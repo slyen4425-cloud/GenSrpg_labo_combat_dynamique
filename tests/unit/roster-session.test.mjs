@@ -14,7 +14,7 @@ const rosterData = await json("data/combat/rosters/demo-2v2.roster.json");
 const maraileron = await json("data/combat/fighters/maraileron.combat.json");
 const braisombre = await json("data/combat/fighters/braisombre.combat.json");
 
-function createHarness() {
+function createHarness(encourage) {
   const session = createCombatSession({
     distance: "medium",
     fighters: [
@@ -26,6 +26,7 @@ function createHarness() {
   const roster = createRosterSession({
     combatSession: session,
     roster: rosterData,
+    encourage,
     fighterConfigs: {
       maraileron,
       braisombre
@@ -207,4 +208,28 @@ test("KO replacement returns team_defeated after both opponent members reach zer
   assert.equal(second.ok, true);
   assert.equal(second.outcome, "team_defeated");
   assert.equal(roster.snapshot().opponent.activeMemberId, null);
+});
+
+
+test("Encourager revives the authorized KO instance and counts only successful uses within that battle", () => {
+  const policy = { teamId: "player", reviveHpPercent: 50 };
+  const { session, roster } = createHarness(policy);
+  const memberId = roster.snapshot().player.activeMemberId;
+  const knockOut = () => {
+    const fighter = session.snapshot().fighters.player;
+    session.replaceFighter("player", { ...fighter, hp: 0, initialHp: 0 });
+  };
+  assert.equal(roster.encourageKnockedOut("player", memberId).outcome, "active_member_not_ko");
+  assert.equal(roster.encourageKnockedOut("opponent", "opponent-drakon").outcome, "encourage_disabled");
+  knockOut();
+  assert.equal(roster.encourageKnockedOut("player", "stale").outcome, "member_no_longer_active");
+  const first = roster.encourageKnockedOut("player", memberId);
+  assert.equal(first.hp, Math.floor(session.snapshot().fighters.player.maxHp / 2));
+  assert.equal(first.encourageUses, 1);
+  assert.equal(roster.encourageKnockedOut("player", memberId).ok, false);
+  knockOut();
+  assert.equal(roster.encourageKnockedOut("player", memberId).encourageUses, 2);
+  assert.equal(roster.snapshot().player.members.find(member => member.id === memberId).encourageUses, 2);
+  assert.equal(createHarness(policy).roster.snapshot().player.members[0].encourageUses ?? 0, 0);
+  assert.equal(createHarness().roster.encourageKnockedOut("player", memberId).outcome, "encourage_disabled");
 });

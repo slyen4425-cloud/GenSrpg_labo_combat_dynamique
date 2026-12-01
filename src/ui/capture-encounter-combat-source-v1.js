@@ -285,7 +285,11 @@ export function buildCaptureEncounterCombatSourceV1({
   const exported = build(mirror
     ? { [local.speciesId]: local.level }
     : { [local.speciesId]: local.level, [opponent.speciesId]: opponent.level },combinedCreatures);
-  const source = adaptCaptureCombatExportStackV1(exported);
+  const native = adaptCaptureCombatExportStackV1(exported);
+  const localMemberId = native.roster.teams[native.battleFormat.localActorId].activeMemberId;
+  const source = typeof local.instanceId === "string" && local.instanceId
+    ? { ...native, localInstanceIdsByMemberId: Object.freeze({ [localMemberId]: local.instanceId }) }
+    : native;
   if (!mirror || (local.level === opponent.level && !hasOwnedStatOverride && !hasNpcOverride)) {
     return applyCaptureNpcOpponentSkillSelectionV1(attachCaptureEncounterDisplayLevelsV1(
       applyCaptureEncounterHpMultiplierV1(Object.freeze({ ...source, exported }), hpMultiplier),

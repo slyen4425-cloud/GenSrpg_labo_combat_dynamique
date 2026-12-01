@@ -48,6 +48,15 @@ test('a real wild battle passes the full saved party through the single native C
  assert.equal(source.fighters.find(f=>f.id==='opponent-1').maxHp,25,'wild enemy uses author stats');
  assert.equal(x.configuredCreatures.get('a').draft.combat.maxHp,100,'never rewrite author');
 });
+test('a solo hero creature retains its saved instance ID even when both species match',()=>{
+ for(const opponent of [{speciesId:'enemy',level:1},{speciesId:'a',level:2}]){
+  const source=buildCaptureEncounterCombatSourceV1({...x,
+   local:{instanceId:'owned-1',speciesId:'a',level:1},opponent
+  });
+  const member=source.roster.teams['local-1'].members[0];
+  assert.deepEqual(source.localInstanceIdsByMemberId,{[member.id]:'owned-1'});
+ }
+});
 test('missing or duplicate instance identity and over-sized roster fail closed',()=>{
  const base={...x,local:{instanceId:'owned-1',speciesId:'a',level:1},
   opponent:{speciesId:'enemy',level:1}};

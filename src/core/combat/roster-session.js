@@ -70,6 +70,7 @@ export function createRosterSession({
   fighterConfigs,
   battleFormat = null,
   recallCooldownMs,
+  encourage = null,
   cancelActiveActionForForcedSwitch = () => {}
 }) {
   const voluntaryCooldownMs = normalizeRosterVoluntarySwitchCooldownMsV1(recallCooldownMs);
@@ -83,6 +84,15 @@ export function createRosterSession({
     throw new TypeError("fighterConfigs are required");
   }
 
+  if (encourage !== null &&
+      (typeof encourage.teamId !== "string" ||
+       !Object.hasOwn(roster.teams, encourage.teamId) ||
+       !Number.isInteger(encourage.reviveHpPercent) ||
+       encourage.reviveHpPercent < 1 || encourage.reviveHpPercent > 100)) {
+    throw new RangeError("Invalid Encourager roster policy");
+  }
+  const encourageTeamId = encourage?.teamId ?? null;
+  const reviveHpPercent = encourage?.reviveHpPercent ?? 0;
   const teams = new Map();
   // Runtime resolutions are consumable once; roster effects never execute twice.
   const consumedTimedReserveResolutions = new WeakSet();
@@ -108,7 +118,8 @@ export function createRosterSession({
         displayName: requiredString(rawMember.displayName, `${id}.displayName`),
         fighterConfigId,
         fighterConfig,
-        savedFighter: null
+        savedFighter: null,
+        encourageUses: 0
       });
     }
 
@@ -329,7 +340,8 @@ export function createRosterSession({
       hp: saved?.hp ?? config.initialHp ?? config.maxHp,
       maxHp: saved?.maxHp ?? config.maxHp,
       energy: saved?.energy ?? config.initialEnergy ?? 0,
-      maxEnergy: saved?.maxEnergy ?? config.maxEnergy
+      maxEnergy: saved?.maxEnergy ?? config.maxEnergy,
+      ...(member.encourageUses > 0 ? { encourageUses: member.encourageUses } : {})
     });
   }
 
@@ -522,6 +534,35 @@ export function createRosterSession({
       ok:true,outcome:"forced_switched",teamId:team.id,slotId:team.slotId,
       recalledMemberId,memberId:member.id,creatureId:member.creatureId,
       displayName:member.displayName
+    });
+  }
+
+  function encourageKnockedOut(teamId, memberId) {
+    if (encourageTeamId === null || teamId !== encourageTeamId) {
+      return Object.freeze({ ok: false, outcome: "encourage_disabled" });
+    }
+    const team = teamOf(teamId);
+    if (!memberId || team.activeMemberId !== memberId) {
+      return Object.freeze({ ok: false, outcome: "member_no_longer_active" });
+    }
+    const fighter = combatSession.snapshot().fighters[team.slotId];
+    if (!fighter || fighter.hp > 0) {
+      return Object.freeze({ ok: false, outcome: "active_member_not_ko" });
+    }
+
+    const member = team.members.get(memberId);
+    const hp = Math.min(fighter.maxHp, Math.max(1, Math.floor(fighter.maxHp * reviveHpPercent / 100)));
+    const revived = cloneFighterForSlot(member.fighterConfig, team.slotId,
+      { ...snapshotFighter(fighter), hp }, combatSession.snapshot().elapsedMs);
+    combatSession.replaceFighter(team.slotId, revived, {
+      clearSourceZones: true,
+      departingMemberId: memberId
+    });
+    member.encourageUses++;
+    syncActiveSnapshot(team);
+    return Object.freeze({
+      ok: true, outcome: "encouraged", teamId, slotId: team.slotId, memberId,
+      creatureId: member.creatureId, displayName: member.displayName, hp, encourageUses: member.encourageUses
     });
   }
 
@@ -1026,6 +1067,7 @@ export function createRosterSession({
     previewSwitch,
     switchMember,
     replaceKnockedOut,
+    encourageKnockedOut,
     applyCommandResolution
   });
 }
