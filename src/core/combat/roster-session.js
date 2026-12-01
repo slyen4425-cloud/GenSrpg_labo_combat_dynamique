@@ -538,7 +538,7 @@ export function createRosterSession({
   }
 
   function encourageKnockedOut(teamId, memberId) {
-    if (teamId !== encourageTeamId) {
+    if (encourageTeamId === null || teamId !== encourageTeamId) {
       return Object.freeze({ ok: false, outcome: "encourage_disabled" });
     }
     const team = teamOf(teamId);
@@ -554,7 +554,10 @@ export function createRosterSession({
     const hp = Math.min(fighter.maxHp, Math.max(1, Math.floor(fighter.maxHp * reviveHpPercent / 100)));
     const revived = cloneFighterForSlot(member.fighterConfig, team.slotId,
       { ...snapshotFighter(fighter), hp }, combatSession.snapshot().elapsedMs);
-    combatSession.replaceFighter(team.slotId, revived, { clearSourceZones: true });
+    combatSession.replaceFighter(team.slotId, revived, {
+      clearSourceZones: true,
+      departingMemberId: memberId
+    });
     member.encourageUses++;
     syncActiveSnapshot(team);
     return Object.freeze({

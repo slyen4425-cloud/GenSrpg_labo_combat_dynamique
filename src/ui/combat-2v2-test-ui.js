@@ -2033,14 +2033,14 @@ export async function mountCoop2v2Test({
   );
 
   function queueAiDecisions() {
-    if (disposed || hudAuthoring || aiDecisionQueued || !runtime) {
+    if (disposed || hudAuthoring || pendingEncourage || aiDecisionQueued || !runtime) {
       return;
     }
 
     aiDecisionQueued = true;
     queueMicrotask(() => {
       aiDecisionQueued = false;
-      if (disposed) {
+      if (disposed || pendingEncourage) {
         return;
       }
 
@@ -2359,8 +2359,9 @@ export async function mountCoop2v2Test({
     }
   }
 
-  function askToEncourage(member) {
+  function askToEncourage(member, decision) {
     const dialog = root.ownerDocument.createElement("dialog");
+    dialog.setAttribute("data-combat-encourage-dialog", "");
     dialog.setAttribute("aria-label", "Encourager une créature K.-O.");
     const message = root.ownerDocument.createElement("p");
     const risk = Math.min(100, ((member.encourageUses ?? 0) + 1) * encourage.lossRiskPerUsePercent);
@@ -2378,12 +2379,17 @@ export async function mountCoop2v2Test({
     dialog.append(message, form);
     root.append(dialog);
     return new Promise(resolve => {
-      pendingEncourage.dialog = dialog;
+      decision.dialog = dialog;
       dialog.addEventListener("close", () => {
         dialog.remove();
         resolve(dialog.returnValue === "encourage");
       }, { once: true });
-      dialog.showModal();
+      try {
+        dialog.showModal();
+      } catch {
+        dialog.remove();
+        resolve(false);
+      }
     });
   }
 
@@ -2399,8 +2405,14 @@ export async function mountCoop2v2Test({
       if (disposed) return;
       runtime.cancelActionsForActor(actorId, { includeTargeted: true, reason: "ko" });
       const decision = pendingEncourage?.actorId === actorId ? pendingEncourage : null;
-      const encourageChosen = decision !== null && await askToEncourage(member);
-      if (disposed || (decision && embeddedLifecycle.settled)) return;
+      const encourageChosen = decision !== null && !embeddedLifecycle.settled &&
+        await askToEncourage(member, decision);
+      if (disposed) return;
+      if (decision && embeddedLifecycle.settled) {
+        pendingEncourage = null;
+        koTransitions.delete(actorId);
+        return;
+      }
       const revived = encourageChosen ? rosterController.encourageKnockedOut(actorId, decision.memberId) : null;
       if (decision) pendingEncourage = null;
       const result = revived?.ok ? revived : rosterController.replaceKnockedOut(actorId);

@@ -2438,3 +2438,27 @@ html {
 
 [data-hud-reserve-portraits="true"] > summary > span:not(.hud-reserve-portraits):not([data-combat-recall-countdown]){min-width:0;flex:1 1 auto;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
 [data-hud-reserve-portraits="true"] > summary .hud-reserve-portraits{flex:0 1 auto;}
+
+[data-combat-encourage-dialog] {
+  width: min(28rem, calc(100vw - 2rem));
+  padding: 1.15rem;
+  border: 1px solid #67a9c1;
+  border-radius: .75rem;
+  background: #0e2533;
+  color: #eef7fa;
+}
+
+[data-combat-encourage-dialog]::backdrop {
+  background: rgba(3, 10, 15, .66);
+}
+
+[data-combat-encourage-dialog] form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .5rem;
+}
+
+[data-combat-encourage-dialog] button {
+  min-height: 44px;
+}
