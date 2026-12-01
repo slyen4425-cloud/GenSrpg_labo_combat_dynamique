@@ -2,9 +2,9 @@ import { createRosterSession } from "../core/combat/roster-session.js";
 import { normalizeCombatCommandDefinition } from "../contracts/combat-command-definition.js";
 
 export function createCaptureCombatRosterControllerV1({
-  session, rosterDefinition, fighterConfigs, skillIdsByCreature, skillIdsByRosterMember, visuals, recallCooldownMs, battleFormat = null, beforeActorChanged = () => {}, onActorChanged = () => {}, cancelActiveActionForForcedSwitch = () => {}
+  session, rosterDefinition, fighterConfigs, skillIdsByCreature, skillIdsByRosterMember, visuals, recallCooldownMs, battleFormat = null, encourage = null, beforeActorChanged = () => {}, onActorChanged = () => {}, cancelActiveActionForForcedSwitch = () => {}
 }) {
-  const roster = createRosterSession({ combatSession: session, roster: rosterDefinition, fighterConfigs, recallCooldownMs, battleFormat, cancelActiveActionForForcedSwitch });
+  const roster = createRosterSession({ combatSession: session, roster: rosterDefinition, fighterConfigs, recallCooldownMs, battleFormat, encourage, cancelActiveActionForForcedSwitch });
   let disposed = false;
   function activeMember(actorId) {
     const state = roster.snapshot()[actorId];
@@ -15,7 +15,7 @@ export function createCaptureCombatRosterControllerV1({
     beforeActorChanged(actorId, result);
     if (result.outcome === "recalled" || result.outcome === "team_defeated") {
       visuals.setSlotVisible(actorId, false);
-    } else if (["summoned", "ko_replaced", "switched", "forced_switched", "allied_relay"].includes(result.outcome)) {
+    } else if (["summoned", "ko_replaced", "switched", "forced_switched", "allied_relay", "encouraged"].includes(result.outcome)) {
       visuals.setCreatureFor(actorId, result.creatureId, { displayName: result.displayName });
       visuals.setSlotVisible(actorId, true);
     } else return result;
@@ -63,6 +63,9 @@ export function createCaptureCombatRosterControllerV1({
       const actorId = resolution.actorId ?? resolution.events?.find(event => event.type === "command-complete")?.actorId;
       if (!resolution.ok || resolution.outcome !== "completed") return { ok: false, outcome: "command_not_completed" };
       return project(actorId, roster.applyCommandResolution(actorId, resolution));
+    },
+    encourageKnockedOut(actorId, memberId) {
+      return disposed ? { ok: false, outcome: "disposed" } : project(actorId, roster.encourageKnockedOut(actorId, memberId));
     },
     replaceKnockedOut(actorId) {
       return disposed ? { ok: false, outcome: "disposed" } : project(actorId, roster.replaceKnockedOut(actorId));

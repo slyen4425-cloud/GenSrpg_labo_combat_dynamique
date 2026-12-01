@@ -679,6 +679,14 @@ export async function mountCoop2v2Test({
     fighters: nativeFighters,
     skillSpeedMultiplier
   });
+  const encourage = embeddedBattle?.encourage ?? null;
+  if (encourage !== null &&
+      (!rosterDefinition || !Number.isInteger(encourage.reviveHpPercent) ||
+       encourage.reviveHpPercent < 1 || encourage.reviveHpPercent > 100 ||
+       !Number.isInteger(encourage.lossRiskPerUsePercent) ||
+       encourage.lossRiskPerUsePercent < 0 || encourage.lossRiskPerUsePercent > 100)) {
+    throw new RangeError("Invalid embedded Combat Encourager policy");
+  }
   const embeddedLifecycle=embeddedBattle===null?null:
     createEmbeddedCombatLifecycleV1({format});
 
@@ -887,6 +895,7 @@ export async function mountCoop2v2Test({
   let rosterController = null;
   let rosterPanel = null;
   const koTransitions = new Set();
+  let pendingEncourage = null;
   let announcedBattleOutcome = null;
   function announceBattleOutcome(outcome) {
     if (disposed || announcedBattleOutcome !== null ||
@@ -2085,7 +2094,7 @@ export async function mountCoop2v2Test({
         }
       }
       renderState(state);
-      embeddedLifecycle?.observe(state,rosterController?.snapshot() ?? null);
+      if (!pendingEncourage) embeddedLifecycle?.observe(state,rosterController?.snapshot() ?? null);
       queueAiDecisions();
     },
     onHealthDelta(feedback) {
@@ -2350,15 +2359,51 @@ export async function mountCoop2v2Test({
     }
   }
 
+  function askToEncourage(member) {
+    const dialog = root.ownerDocument.createElement("dialog");
+    dialog.setAttribute("aria-label", "Encourager une créature K.-O.");
+    const message = root.ownerDocument.createElement("p");
+    const risk = Math.min(100, ((member.encourageUses ?? 0) + 1) * encourage.lossRiskPerUsePercent);
+    message.textContent = member.displayName + " revient avec " + encourage.reviveHpPercent +
+      " % de ses PV max. Risque de perte définitive en cas de défaite : " + risk + " %.";
+    const form = root.ownerDocument.createElement("form");
+    form.method = "dialog";
+    for (const [label, value] of [["Continuer sans encourager", "continue"], ["Encourager", "encourage"]]) {
+      const button = root.ownerDocument.createElement("button");
+      button.type = "submit";
+      button.value = value;
+      button.textContent = label;
+      form.append(button);
+    }
+    dialog.append(message, form);
+    root.append(dialog);
+    return new Promise(resolve => {
+      pendingEncourage.dialog = dialog;
+      dialog.addEventListener("close", () => {
+        dialog.remove();
+        resolve(dialog.returnValue === "encourage");
+      }, { once: true });
+      dialog.showModal();
+    });
+  }
+
   function queueKoReplacement(actorId, finished = null) {
     if (!rosterController || !actorId || koTransitions.has(actorId) || disposed) return;
+    const member = actorId === format.localActorId && encourage !== null && !embeddedLifecycle.settled
+      ? rosterController.activeMember(actorId) : null;
+    if (member && member.hp === 0 && !pendingEncourage) pendingEncourage = { actorId, memberId: member.id };
     koTransitions.add(actorId);
     renderAvailability();
     const completion = finished ?? Promise.resolve(visuals.playEventFor(actorId, "ko"));
-    void Promise.resolve(completion).then(() => {
+    void Promise.resolve(completion).then(async () => {
       if (disposed) return;
       runtime.cancelActionsForActor(actorId, { includeTargeted: true, reason: "ko" });
-      const result = rosterController.replaceKnockedOut(actorId);
+      const decision = pendingEncourage?.actorId === actorId ? pendingEncourage : null;
+      const encourageChosen = decision !== null && await askToEncourage(member);
+      if (disposed || (decision && embeddedLifecycle.settled)) return;
+      const revived = encourageChosen ? rosterController.encourageKnockedOut(actorId, decision.memberId) : null;
+      if (decision) pendingEncourage = null;
+      const result = revived?.ok ? revived : rosterController.replaceKnockedOut(actorId);
       koTransitions.delete(actorId);
       if (result.outcome === "team_defeated") {
         setStatus("Plus de réserve pour cette créature.", "info");
@@ -2372,6 +2417,7 @@ export async function mountCoop2v2Test({
         }
       }
       renderState();
+      if (decision) embeddedLifecycle.observe(session.snapshot(), rosterController.snapshot());
       queueAiDecisions();
     });
   }
@@ -2384,6 +2430,7 @@ export async function mountCoop2v2Test({
     rosterController = createCaptureCombatRosterControllerV1({
       session, rosterDefinition, fighterConfigs, skillIdsByCreature, skillIdsByRosterMember, visuals,
       battleFormat:format,
+      encourage:encourage === null ? null : {teamId:format.localActorId,reviveHpPercent:encourage.reviveHpPercent},
       recallCooldownMs: gameOptions.recallCooldownMs,
       beforeActorChanged: actorId => presenter.cancelActionPresentation(actorId),
       cancelActiveActionForForcedSwitch: actorId => runtime?.cancelActionsForActor(actorId,{reason:"forced_switch"}),
@@ -2448,6 +2495,8 @@ export async function mountCoop2v2Test({
       hudOwner.dispose();
       rosterPanel?.dispose();
       rosterController?.dispose();
+      pendingEncourage?.dialog?.close();
+      pendingEncourage = null;
       koTransitions.clear();
       for (const refs of skillRefs.values()) refs.dispose();
       skillRefs.clear();
