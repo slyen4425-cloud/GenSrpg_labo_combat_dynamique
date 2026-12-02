@@ -1,4 +1,5 @@
 import {normalizeCaptureActiveSkillLoadoutV1} from "../contracts/capture-active-skill-loadout-v1.js";
+import {projectCaptureOwnedCombatPreviewV1} from "./capture-owned-combat-preview-v1.js";
 import {captureStatEffectSummaryV1} from "./capture-stat-effect-summary-v1.js";
 import {captureUiPublishedStatIconV1,captureSkillDamageChannelsV1} from "../assets/capture-ui-stat-icon-bindings-v1.js";
 import {describeCaptureSkillV1} from "./capture-skill-explanation-v1.js?v=-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-self-periodic-prose-20261102-veldra-relay-20261117-ephemus-prose-slow20-20261118";
@@ -48,7 +49,8 @@ export function captureBestiaryCardsV1({
   assetCatalog = {assets:[]},
   statRegistry = {stats:[]},
   nativeSkills = [],
-  publishedLore = []
+  publishedLore = [],
+  ownedActor = null
 } = {}) {
   const assets = new Map((Array.isArray(assetCatalog?.assets) ? assetCatalog.assets : [])
     .filter(asset => asset && typeof asset.id === "string")
@@ -62,6 +64,7 @@ export function captureBestiaryCardsV1({
     publishedLoreById.set(entry.creatureId,entry.text.trim());
   }
   const skillsById = new Map();
+  const skillDefinitionsById = new Map();
   // Derive marker names from authored skills; no secondary authoritative catalog.
   const markerNames=Object.create(null);
   for(const transfer of skillTransfers){
@@ -93,6 +96,7 @@ export function captureBestiaryCardsV1({
     const definition = entry?.definition;
     if (typeof definition?.id !== "string" ||
         typeof definition?.name !== "string") continue;
+    skillDefinitionsById.set(definition.id,definition);
     skillsById.set(definition.id, {
       name:definition.name, element:definition.element ?? null,
       requiredLevel:null, icon:nativeSkillIcon(definition.id),
@@ -107,6 +111,7 @@ export function captureBestiaryCardsV1({
     if (!definition || typeof definition.id !== "string" ||
         typeof definition.name !== "string") continue;
     const icon = readyVisual(assets, draft?.presentation?.visual?.icon, "icon");
+    skillDefinitionsById.set(definition.id,definition);
     skillsById.set(definition.id, {
       name:definition.name,
       element:definition.element || null,
@@ -126,6 +131,7 @@ export function captureBestiaryCardsV1({
     const id = draft?.id;
     if (typeof id !== "string" || !id || seen.has(id) ||
         typeof draft.displayName !== "string" || !draft.displayName.trim()) continue;
+    if(ownedActor!==null&&id!==ownedActor.speciesId)continue;
     const visual = draft?.presentation?.visual;
     const portrait = readyVisual(assets, visual?.front);
     // Readiness checks all three authored views, never displays the back.
@@ -133,7 +139,10 @@ export function captureBestiaryCardsV1({
     const icon = readyVisual(assets, visual?.icon, "icon");
     if (!portrait || !backReady || !icon) continue;
     seen.add(id);
-    const measures = Object.entries(transfer?.statValues?.values ?? {})
+    const owned=ownedActor===null?null:projectCaptureOwnedCombatPreviewV1({
+      record:transfer,statRegistry,statAllocations:ownedActor.statAllocations
+    });
+    const measures = Object.entries(owned?.statValues??transfer?.statValues?.values??{})
       .filter(([,value]) => statNumber(value) !== null)
       .map(([key,value]) => {
         const definition = definitionsById.get(key);
@@ -146,7 +155,10 @@ export function captureBestiaryCardsV1({
           } : {})
         });
       });
-    const resistances = (Array.isArray(draft.resistances) ? draft.resistances : [])
+    const resistances = owned?owned.resistances.map(item=>{
+      const icon=captureUiPublishedStatIconV1(assetCatalog,item.element);
+      return {...item,...(icon?{icon}:{})};
+    }):(Array.isArray(draft.resistances) ? draft.resistances : [])
       .filter(item => typeof item?.kind === "string" &&
         statNumber(item.value) !== null && item.value !== 0)
       .map(item => {
@@ -165,7 +177,10 @@ export function captureBestiaryCardsV1({
       return Object.freeze({
         slot:slot.id,
         state:slot.skillId === null ? "empty" : definition ? "ready" : "unpublished",
-        ...(definition ?? {})
+        ...(definition ?? {}),
+        ...(owned&&definition?{explanation:describeCaptureSkillV1(skillDefinitionsById.get(slot.skillId),{
+          markerNames,ownedFighter:owned.fighter
+        })}:{})
       });
     });
     const evolution = draft?.capture?.evolution;
