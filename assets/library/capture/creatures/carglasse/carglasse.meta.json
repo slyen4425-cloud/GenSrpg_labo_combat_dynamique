@@ -49,13 +49,20 @@
       ],
       "runtimeAlphaBox": [
         48,
-        57,
-        464,
+        107,
+        462,
         464
       ],
-      "runtimeSha256": "bab7037e48e4ffc7e6709c1b2f1363b5212981061ff8cec14fbc428cbf10b0b5",
-      "runtimeDerivativeForMargin42": false,
-      "archiveMember": "sprites_512/face.png"
+      "runtimeSha256": "3880bda2ba7d8822ec48db7a1c6fef449cf371c8cc059e3efc776a33db598f12",
+      "runtimeDerivativeForMargin42": true,
+      "archiveMember": "sprites_512/face.png",
+      "runtimeSourceCrop": [
+        0,
+        0,
+        825,
+        708
+      ],
+      "runtimeSourceMember": "source_planche/carglasse_face_dos_icone_validee.png"
     },
     "dos": {
       "originalSize": [
@@ -78,13 +85,20 @@
       ],
       "runtimeAlphaBox": [
         48,
-        77,
-        464,
+        106,
+        463,
         464
       ],
-      "runtimeSha256": "bb58e79881cd281c7d81db290ea23b92d544c879470e7f03c9df317db0ac69c4",
-      "runtimeDerivativeForMargin42": false,
-      "archiveMember": "sprites_512/dos.png"
+      "runtimeSha256": "640573e5cb4771429cb3006259203c8d3193327248867514a9c8060291bdd65a",
+      "runtimeDerivativeForMargin42": true,
+      "archiveMember": "sprites_512/dos.png",
+      "runtimeSourceCrop": [
+        835,
+        19,
+        1617,
+        692
+      ],
+      "runtimeSourceMember": "source_planche/carglasse_face_dos_icone_validee.png"
     },
     "icone": {
       "originalSize": [
@@ -106,15 +120,22 @@
         81
       ],
       "runtimeAlphaBox": [
+        97,
         48,
-        63,
-        464,
-        431
+        414,
+        464
       ],
-      "runtimeSha256": "c0699c843b953ddcd32296494a8b3e9c874229258a542183557ffdc90242e061",
-      "runtimeDerivativeForMargin42": false,
-      "archiveMember": "sprites_512/icone.png"
+      "runtimeSha256": "76c6cc77c915aaef04432801151884e0abf16e205b900d141e79b90a07f70a5b",
+      "runtimeDerivativeForMargin42": true,
+      "archiveMember": "sprites_512/icone.png",
+      "runtimeSourceCrop": [
+        1661,
+        35,
+        2150,
+        674
+      ],
+      "runtimeSourceMember": "source_planche/carglasse_face_dos_icone_validee.png"
     }
   },
-  "notes": "Source auteur conservée; visuels réels seulement, aucune fiche gameplay ni capacité inventée. Preview revue séparée."
+  "notes": "Source auteur conservée; visuels réels seulement, aucune fiche gameplay ni capacité inventée. Preview revue séparée. Correction 2026-12-02 : découpage depuis la planche originale selon les séparations réelles, sans modification artistique. Les anciens membres sprites_512 sont conservés comme provenance historique; ils comportaient des fragments voisins. Les trois PNG runtime sont les dérivés corrigés. Les IDs restent inchangés."
 }
