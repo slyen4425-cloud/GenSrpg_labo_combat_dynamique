@@ -49,12 +49,12 @@
       ],
       "runtimeAlphaBox": [
         48,
-        57,
-        464,
+        107,
+        461,
         464
       ],
-      "runtimeSha256": "bab7037e48e4ffc7e6709c1b2f1363b5212981061ff8cec14fbc428cbf10b0b5",
-      "runtimeDerivativeForMargin42": false,
+      "runtimeSha256": "dfc4662afeba74d02b79e46d264acfe17f09b844447a5267e2f6bc06b0678919",
+      "runtimeDerivativeForMargin42": true,
       "archiveMember": "sprites_512/face.png"
     },
     "dos": {
@@ -77,13 +77,13 @@
         48
       ],
       "runtimeAlphaBox": [
-        48,
-        77,
-        464,
+        59,
+        125,
+        449,
         464
       ],
-      "runtimeSha256": "bb58e79881cd281c7d81db290ea23b92d544c879470e7f03c9df317db0ac69c4",
-      "runtimeDerivativeForMargin42": false,
+      "runtimeSha256": "986783cf04c75e04c4469199e1f830adc142728c63af9fc3d0694255d97e8e2b",
+      "runtimeDerivativeForMargin42": true,
       "archiveMember": "sprites_512/dos.png"
     },
     "icone": {
@@ -106,15 +106,171 @@
         81
       ],
       "runtimeAlphaBox": [
+        97,
         48,
-        63,
-        464,
-        431
+        415,
+        464
       ],
-      "runtimeSha256": "c0699c843b953ddcd32296494a8b3e9c874229258a542183557ffdc90242e061",
-      "runtimeDerivativeForMargin42": false,
+      "runtimeSha256": "8e5aa3670470a3c9f920f2f04c6608b1a47154995d26d147a0a3823a4b25c9ce",
+      "runtimeDerivativeForMargin42": true,
       "archiveMember": "sprites_512/icone.png"
     }
   },
-  "notes": "Source auteur conservée; visuels réels seulement, aucune fiche gameplay ni capacité inventée. Preview revue séparée."
+  "notes": "Source auteur conservée; visuels réels seulement, aucune fiche gameplay ni capacité inventée. Preview revue séparée.",
+  "recut20261202": {
+    "sourceSheetSha256": "6c54d78c51fc7ad425b722bb0f663b159f311466bda230b205d35f2c77caffde",
+    "sourceSheetSize": [
+      2172,
+      724
+    ],
+    "cuts": {
+      "face": [
+        0,
+        0,
+        827,
+        724
+      ],
+      "dos": [
+        827,
+        0,
+        1635,
+        724
+      ],
+      "icone": [
+        1635,
+        0,
+        2172,
+        724
+      ]
+    },
+    "originalRuntimeVerification": {
+      "face": {
+        "originalSize": [
+          512,
+          512
+        ],
+        "originalRgbaSha256": "69ed1209c901aa58b71ede0dc2886eea78cbb7612f4f7e99af48f96eb481f211",
+        "originalFileSha256": "bab7037e48e4ffc7e6709c1b2f1363b5212981061ff8cec14fbc428cbf10b0b5",
+        "originalAlphaBox": [
+          48,
+          57,
+          464,
+          464
+        ],
+        "originalMargins": [
+          48,
+          57,
+          48,
+          48
+        ],
+        "runtimeAlphaBox": [
+          48,
+          57,
+          464,
+          464
+        ],
+        "runtimeSha256": "bab7037e48e4ffc7e6709c1b2f1363b5212981061ff8cec14fbc428cbf10b0b5",
+        "runtimeDerivativeForMargin42": false,
+        "archiveMember": "sprites_512/face.png"
+      },
+      "dos": {
+        "originalSize": [
+          512,
+          512
+        ],
+        "originalRgbaSha256": "a5ff8bc821e6206e3570f79ececc35c3e8fb685fc977f38afa1acff0600a1d60",
+        "originalFileSha256": "bb58e79881cd281c7d81db290ea23b92d544c879470e7f03c9df317db0ac69c4",
+        "originalAlphaBox": [
+          48,
+          77,
+          464,
+          464
+        ],
+        "originalMargins": [
+          48,
+          77,
+          48,
+          48
+        ],
+        "runtimeAlphaBox": [
+          48,
+          77,
+          464,
+          464
+        ],
+        "runtimeSha256": "bb58e79881cd281c7d81db290ea23b92d544c879470e7f03c9df317db0ac69c4",
+        "runtimeDerivativeForMargin42": false,
+        "archiveMember": "sprites_512/dos.png"
+      },
+      "icone": {
+        "originalSize": [
+          512,
+          512
+        ],
+        "originalRgbaSha256": "dd029cd151fc6b57a3b473798a975208c63f81d832b26d6a9f380a4ac0515945",
+        "originalFileSha256": "c0699c843b953ddcd32296494a8b3e9c874229258a542183557ffdc90242e061",
+        "originalAlphaBox": [
+          48,
+          63,
+          464,
+          431
+        ],
+        "originalMargins": [
+          48,
+          63,
+          48,
+          81
+        ],
+        "runtimeAlphaBox": [
+          48,
+          63,
+          464,
+          431
+        ],
+        "runtimeSha256": "c0699c843b953ddcd32296494a8b3e9c874229258a542183557ffdc90242e061",
+        "runtimeDerivativeForMargin42": false,
+        "archiveMember": "sprites_512/icone.png"
+      }
+    },
+    "method": "Recrop original approved artwork using unequal widths; same scale for both combat views; no redraw.",
+    "face": {
+      "sourceCropSize": [
+        825,
+        708
+      ],
+      "runtimeAlphaBox": [
+        48,
+        107,
+        461,
+        464
+      ],
+      "runtimeSha256": "dfc4662afeba74d02b79e46d264acfe17f09b844447a5267e2f6bc06b0678919"
+    },
+    "dos": {
+      "sourceCropSize": [
+        782,
+        673
+      ],
+      "runtimeAlphaBox": [
+        59,
+        125,
+        449,
+        464
+      ],
+      "runtimeSha256": "986783cf04c75e04c4469199e1f830adc142728c63af9fc3d0694255d97e8e2b"
+    },
+    "icone": {
+      "sourceCropSize": [
+        489,
+        639
+      ],
+      "runtimeAlphaBox": [
+        97,
+        48,
+        415,
+        464
+      ],
+      "runtimeSha256": "8e5aa3670470a3c9f920f2f04c6608b1a47154995d26d147a0a3823a4b25c9ce"
+    }
+  }
 }
