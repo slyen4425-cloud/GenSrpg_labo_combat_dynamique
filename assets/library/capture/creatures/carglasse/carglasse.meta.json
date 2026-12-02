@@ -53,7 +53,7 @@
         461,
         464
       ],
-      "runtimeSha256": "dfc4662afeba74d02b79e46d264acfe17f09b844447a5267e2f6bc06b0678919",
+      "runtimeSha256": "cf739d94d2366f2c4867d43e2ad6b202ccdc3002b3b93ac38f253a47e72cdf04",
       "runtimeDerivativeForMargin42": true,
       "archiveMember": "sprites_512/face.png"
     },
@@ -82,7 +82,7 @@
         449,
         464
       ],
-      "runtimeSha256": "986783cf04c75e04c4469199e1f830adc142728c63af9fc3d0694255d97e8e2b",
+      "runtimeSha256": "ba977f6eed738cb6ff38c8fc15f7b37bfa3198c41e5d4d7c65ad06008d88800c",
       "runtimeDerivativeForMargin42": true,
       "archiveMember": "sprites_512/dos.png"
     },
@@ -106,12 +106,12 @@
         81
       ],
       "runtimeAlphaBox": [
-        97,
-        48,
-        415,
-        464
+        52,
+        49,
+        458,
+        463
       ],
-      "runtimeSha256": "8e5aa3670470a3c9f920f2f04c6608b1a47154995d26d147a0a3823a4b25c9ce",
+      "runtimeSha256": "72ee8ed771de7f26f04724d0174d407de45e9170fb6896cda1b4e0e03851f9a6",
       "runtimeDerivativeForMargin42": true,
       "archiveMember": "sprites_512/icone.png"
     }
@@ -119,6 +119,7 @@
   "notes": "Source auteur conservée; visuels réels seulement, aucune fiche gameplay ni capacité inventée. Preview revue séparée.",
   "recut20261202": {
     "sourceSheetSha256": "6c54d78c51fc7ad425b722bb0f663b159f311466bda230b205d35f2c77caffde",
+    "archiveSha256": "7bffffffd5f98330c5f1d1ec0a48618fac1989dfe0f46d518f34a5af56767d66",
     "sourceSheetSize": [
       2172,
       724
@@ -143,6 +144,26 @@
         724
       ]
     },
+    "sourceBounds": {
+      "face": [
+        0,
+        0,
+        825,
+        708
+      ],
+      "dos": [
+        835,
+        19,
+        1617,
+        692
+      ],
+      "icone": [
+        1658,
+        114,
+        2153,
+        612
+      ]
+    },
     "originalRuntimeVerification": {
       "face": {
         "originalSize": [
@@ -165,12 +186,12 @@
         ],
         "runtimeAlphaBox": [
           48,
-          57,
-          464,
+          107,
+          461,
           464
         ],
-        "runtimeSha256": "bab7037e48e4ffc7e6709c1b2f1363b5212981061ff8cec14fbc428cbf10b0b5",
-        "runtimeDerivativeForMargin42": false,
+        "runtimeSha256": "dfc4662afeba74d02b79e46d264acfe17f09b844447a5267e2f6bc06b0678919",
+        "runtimeDerivativeForMargin42": true,
         "archiveMember": "sprites_512/face.png"
       },
       "dos": {
@@ -193,13 +214,13 @@
           48
         ],
         "runtimeAlphaBox": [
-          48,
-          77,
-          464,
+          59,
+          125,
+          449,
           464
         ],
-        "runtimeSha256": "bb58e79881cd281c7d81db290ea23b92d544c879470e7f03c9df317db0ac69c4",
-        "runtimeDerivativeForMargin42": false,
+        "runtimeSha256": "986783cf04c75e04c4469199e1f830adc142728c63af9fc3d0694255d97e8e2b",
+        "runtimeDerivativeForMargin42": true,
         "archiveMember": "sprites_512/dos.png"
       },
       "icone": {
@@ -222,55 +243,16 @@
           81
         ],
         "runtimeAlphaBox": [
+          97,
           48,
-          63,
-          464,
-          431
+          415,
+          464
         ],
-        "runtimeSha256": "c0699c843b953ddcd32296494a8b3e9c874229258a542183557ffdc90242e061",
-        "runtimeDerivativeForMargin42": false,
+        "runtimeSha256": "8e5aa3670470a3c9f920f2f04c6608b1a47154995d26d147a0a3823a4b25c9ce",
+        "runtimeDerivativeForMargin42": true,
         "archiveMember": "sprites_512/icone.png"
       }
     },
-    "method": "Recrop original approved artwork using unequal widths; same scale for both combat views; no redraw.",
-    "face": {
-      "sourceCropSize": [
-        825,
-        708
-      ],
-      "runtimeAlphaBox": [
-        48,
-        107,
-        461,
-        464
-      ],
-      "runtimeSha256": "dfc4662afeba74d02b79e46d264acfe17f09b844447a5267e2f6bc06b0678919"
-    },
-    "dos": {
-      "sourceCropSize": [
-        782,
-        673
-      ],
-      "runtimeAlphaBox": [
-        59,
-        125,
-        449,
-        464
-      ],
-      "runtimeSha256": "986783cf04c75e04c4469199e1f830adc142728c63af9fc3d0694255d97e8e2b"
-    },
-    "icone": {
-      "sourceCropSize": [
-        489,
-        639
-      ],
-      "runtimeAlphaBox": [
-        97,
-        48,
-        415,
-        464
-      ],
-      "runtimeSha256": "8e5aa3670470a3c9f920f2f04c6608b1a47154995d26d147a0a3823a4b25c9ce"
-    }
+    "method": "Unequal source crops; premultiplied-alpha area resampling, common combat scale; icon isolated and centered; no redraw."
   }
 }
