@@ -1,4 +1,5 @@
 import {normalizeSkillDefinition} from "../contracts/skill-definition.js";
+import {projectCaptureDamageAgainstNeutralV1,projectCaptureSkillDescriptionDamageV1} from "./capture-owned-combat-preview-v1.js";
 
 // Player-facing projection of the one authoritative SkillDefinition.
 // No manually maintained descriptions; no engine timings or ranges.
@@ -500,7 +501,7 @@ function exceptionalReachSentence(d){
   return "Peut toucher les créatures "+targets+
     (intangible?", même immatérielles":"")+", mais pas celles au sol.";
 }
-function specialRules(d){
+function specialRules(d,ownedFighter=null){
   const list=[];
   const exceptionalReach=exceptionalReachSentence(d);
   if(exceptionalReach)list.push(exceptionalReach);
@@ -524,8 +525,9 @@ function specialRules(d){
   if(d.evasionSiphon){
     const rule=d.evasionSiphon;
     list.push(finish("Inflige "+num(rule.baseDamage)+" + "+num(rule.perMaxChargeDamage)+
-      " dégâts "+elementOf(d.element)+" par charge d'esquive MAXIMALE de la cible, "+
+      (ownedFighter?" dégâts de base ":" dégâts ")+elementOf(d.element)+" par charge d'esquive MAXIMALE de la cible, "+
       "même si ses charges sont épuisées"));
+    if(ownedFighter)list.push(finish("Avec les statistiques actuelles : "+num(projectCaptureDamageAgainstNeutralV1(ownedFighter,rule.baseDamage,d.element))+" dégâts sans charge maximale adverse ; le total dépend de sa capacité d'esquive"));
     list.push(finish("Vole jusqu'à "+num(rule.stealCharges)+
       " charge d'esquive encore disponible, sans dépasser le maximum du lanceur"));
   }
@@ -546,16 +548,19 @@ function specialRules(d){
   }
   return list;
 }
-export function describeCaptureSkillV1(input,{markerNames={}}={}) {
-  const d=normalizeSkillDefinition(input);
+export function describeCaptureSkillV1(input,{markerNames={},ownedFighter=null}={}) {
+  const original=normalizeSkillDefinition(input);
+  const owned=ownedFighter?projectCaptureSkillDescriptionDamageV1(original,ownedFighter):null;
+  const d=owned?.definition??original;
+  const adjusted=amount=>ownedFighter?projectCaptureDamageAgainstNeutralV1(ownedFighter,amount,d.element):amount;
   const phrases=[];
   if(d.chargedAttack){
     const c=d.chargedAttack;
     const maxDamage=c.baseDamage+(c.maxCharges-1)*c.bonusDamagePerCharge;
-    phrases.push(finish("Inflige "+num(c.baseDamage)+" dégâts de base. Après chaque préparation, une nouvelle activation pendant la fenêtre de "+duration(c.reactivationWindowMs)+
-      " ajoute "+num(c.bonusDamagePerCharge)+
+    phrases.push(finish("Inflige "+num(adjusted(c.baseDamage))+(ownedFighter?" dégâts avec les statistiques actuelles":" dégâts de base")+". Après chaque préparation, une nouvelle activation pendant la fenêtre de "+duration(c.reactivationWindowMs)+
+      " ajoute "+num(adjusted(c.bonusDamagePerCharge))+
       " dégâts supplémentaires et augmente la taille du cast et du projectile de "+num(c.sizeIncreasePct)+
-      " %, jusqu'à "+num(c.maxCharges)+" activations ("+num(maxDamage)+" dégâts maximum). Chaque activation exige une préparation complète et consomme "+num(d.energyCost)+" énergie. La fenêtre pour réactiver commence après chaque préparation ; à la charge maximale, le tir part une fois la dernière préparation terminée."));
+      " %, jusqu'à "+num(c.maxCharges)+" activations ("+num(adjusted(maxDamage))+" dégâts maximum). Chaque activation exige une préparation complète et consomme "+num(d.energyCost)+" énergie. La fenêtre pour réactiver commence après chaque préparation ; à la charge maximale, le tir part une fois la dernière préparation terminée."));
   }
   if(d.chargedEffects){
     const c=d.chargedEffects;
@@ -565,7 +570,7 @@ export function describeCaptureSkillV1(input,{markerNames={}}={}) {
       " après la préparation. Une seule application à l'impact, immunités conservées."));
   }
   if(d.effect.damage>0&&!d.evasionSiphon&&!d.stampede)
-    phrases.push(finish("Inflige "+num(d.effect.damage)+" dégâts"));
+    phrases.push(finish("Inflige "+num(d.effect.damage)+" dégâts"+(ownedFighter?" "+elementOf(d.element??"physical"):"")));
   if(d.effect.heal>0)phrases.push(finish("Rend "+num(d.effect.heal)+" PV"));
   if(d.effect.stunMs>0)phrases.push(finish("Étourdit pendant "+duration(d.effect.stunMs)));
   if(d.effect.interruptsPreparation)phrases.push("Interrompt l'action en préparation.");
@@ -637,7 +642,8 @@ export function describeCaptureSkillV1(input,{markerNames={}}={}) {
         (hold.maxDurationMs>0?" pendant "+duration(hold.maxDurationMs):"")));
     }
   }
-  phrases.push(...specialRules(d),...conditions(d));
+  phrases.push(...specialRules(d,ownedFighter),...conditions(d));
+  if(owned?.conditionalBase)phrases.push("Les effets dont le lanceur ou l’élément dépend d’une autre action conservent leurs valeurs de base.");
   if(d.maxUsesPerCombat!=null)phrases.push(finish("Utilisable "+
     (d.maxUsesPerCombat===1?"une fois":num(d.maxUsesPerCombat)+" fois")+" par combat"));
   if(!phrases.length)phrases.push("Aucun effet de combat défini.");
