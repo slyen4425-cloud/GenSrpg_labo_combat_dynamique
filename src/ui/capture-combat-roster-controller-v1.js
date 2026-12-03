@@ -246,7 +246,7 @@ export function mountCaptureCombatRosterPanelV1({
       if (!ref) continue;
       paintSummaryPortrait(ref.portrait,member);
       ref.label.textContent = member.displayName + " · " + Math.round(member.hp) + "/" + Math.round(member.maxHp) + " PV · "
-        + (member.hp <= 0 ? "KO" : member.active ? "Actif" : "Réserve");
+        + (member.permanentLoss ? "Mort définitive" : member.hp <= 0 ? "KO" : member.active ? "Actif" : "Réserve");
       // The Roster preview is authoritative: the allied relay may target KO,
       // whereas ordinary reserve skills never expose KO as a candidate.
       const availableForSkill = !member.active &&
@@ -273,7 +273,7 @@ export function mountCaptureCombatRosterPanelV1({
         ref.label.textContent = member.displayName;
         ref.hp.max = maxHp;
         ref.hp.value = hp;
-        ref.hpText.textContent = hp<=0 ? "KO · 0 / "+Math.round(maxHp)+" PV" :
+        ref.hpText.textContent = member.permanentLoss ? "Mort définitive" : hp<=0 ? "KO · 0 / "+Math.round(maxHp)+" PV" :
           Math.round(hp)+" / "+Math.round(maxHp)+" PV";
         const available = hp>0 && targetableReserveKeys.has(ref.actorId+":"+ref.memberId);
         const busy = isTransitionPending() || Boolean(getRuntime()?.hasActiveActionFor(getControlledActorId()));
