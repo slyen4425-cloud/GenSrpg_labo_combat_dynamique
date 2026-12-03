@@ -1,3 +1,9 @@
+## 2026-12-02 — Carglasse : découpe source (WORK / NON GREEN)
+- Base global-assets 3169aaf8ead839683b40d9a17ce4ad1b8ff8cfb6; checkpoint checkpoint/lab-start-carglasse-decoupe-20261202; branche work/lab-carglasse-decoupe-20261202.
+- Propriétaire Asset Library. Défaut reproduit dans les PNG runtime : tiers égaux de la planche 2172×724, face/dos tronqués, fragments voisins dans dos/icône. Source archive auteur main, blob 179ec9f73b9cc593a181a09f15b2f8845279baee; planche examinée réellement.
+- Périmètre : trois PNG Carglasse, preview, meta provenance, script et workflow dédiés. Catalogue/IDs, autres assets, gameplay et UI protégés. Découper aux intervalles transparents x=827,1635, garder alpha, 512×512, marge 48, échelle commune face/dos. Risque : extrémités déjà tangentes au bord dans la source originale, aucun redessin.
+- Gates : hash archive, découpe, dimensions, alpha, marges, CI complète, inspection des vrais PNG, PR global-assets, pas de publication avant GREEN.
+
 ## 2026-11-18 — Veldra : cinq icônes et effets 16f (WORK / NON GREEN)
 - Source ZIP auteur dans `global-assets/_incoming`, base `2fa8f2ea`, checkpoint `checkpoint/lab-start-veldra-skill-media-20261118`, travail isolé `work/lab-veldra-skill-media-20261118`.
 - Périmètre, propriétaires, fichiers autorisés, protections, tests et risques : `docs/LAB_VELDRA_SKILL_MEDIA_2026_11_18.md`. Pas de second moteur/catalogue, pas de modification des données gameplay.
