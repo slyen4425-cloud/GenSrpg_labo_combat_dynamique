@@ -2364,9 +2364,9 @@ export async function mountCoop2v2Test({
     dialog.setAttribute("data-combat-encourage-dialog", "");
     dialog.setAttribute("aria-label", "Encourager une créature K.-O.");
     const message = root.ownerDocument.createElement("p");
-    const risk = Math.min(100, ((member.encourageUses ?? 0) + 1) * encourage.lossRiskPerUsePercent);
-    message.textContent = member.displayName + " revient avec " + encourage.reviveHpPercent +
-      " % de ses PV max. Risque de perte définitive en cas de défaite : " + risk + " %.";
+    const risk = member.nextEncourageRiskPercent;
+    message.textContent = member.displayName + " peut revenir avec " + encourage.reviveHpPercent +
+      " % de ses PV max. Risque immédiat de mort définitive : " + risk + " %.";
     const form = root.ownerDocument.createElement("form");
     form.method = "dialog";
     for (const [label, value] of [["Continuer sans encourager", "continue"], ["Encourager", "encourage"]]) {
@@ -2393,6 +2393,28 @@ export async function mountCoop2v2Test({
     });
   }
 
+  function showEncourageLoss(result, decision) {
+    const dialog = root.ownerDocument.createElement("dialog");
+    dialog.setAttribute("data-combat-encourage-loss-dialog", "");
+    dialog.setAttribute("aria-label", "Perte définitive");
+    const message = root.ownerDocument.createElement("p");
+    message.textContent = result.displayName + " est mort définitivement au combat.";
+    message.setAttribute("role", "alert");
+    const form = root.ownerDocument.createElement("form");
+    form.method = "dialog";
+    const button = root.ownerDocument.createElement("button");
+    button.type = "submit";
+    button.textContent = "Continuer";
+    form.append(button);
+    dialog.append(message, form);
+    root.append(dialog);
+    return new Promise(resolve => {
+      decision.dialog = dialog;
+      dialog.addEventListener("close", () => { dialog.remove(); resolve(); }, {once:true});
+      try { dialog.showModal(); } catch { dialog.remove(); resolve(); }
+    });
+  }
+
   function queueKoReplacement(actorId, finished = null) {
     if (!rosterController || !actorId || koTransitions.has(actorId) || disposed) return;
     const member = actorId === format.localActorId && encourage !== null && !embeddedLifecycle.settled
@@ -2414,8 +2436,12 @@ export async function mountCoop2v2Test({
         return;
       }
       const revived = encourageChosen ? rosterController.encourageKnockedOut(actorId, decision.memberId) : null;
+      if (revived?.outcome === "permanent_loss") {
+        await showEncourageLoss(revived, decision);
+        if (disposed) return;
+      }
       if (decision) pendingEncourage = null;
-      const result = revived?.ok ? revived : rosterController.replaceKnockedOut(actorId);
+      const result = revived?.outcome === "encouraged" ? revived : rosterController.replaceKnockedOut(actorId);
       koTransitions.delete(actorId);
       if (result.outcome === "team_defeated") {
         setStatus("Plus de réserve pour cette créature.", "info");
@@ -2442,7 +2468,7 @@ export async function mountCoop2v2Test({
     rosterController = createCaptureCombatRosterControllerV1({
       session, rosterDefinition, fighterConfigs, skillIdsByCreature, skillIdsByRosterMember, visuals,
       battleFormat:format,
-      encourage:encourage === null ? null : {teamId:format.localActorId,reviveHpPercent:encourage.reviveHpPercent},
+      encourage:encourage === null ? null : {teamId:format.localActorId,reviveHpPercent:encourage.reviveHpPercent,lossRiskPerUsePercent:encourage.lossRiskPerUsePercent},
       recallCooldownMs: gameOptions.recallCooldownMs,
       beforeActorChanged: actorId => presenter.cancelActionPresentation(actorId),
       cancelActiveActionForForcedSwitch: actorId => runtime?.cancelActionsForActor(actorId,{reason:"forced_switch"}),

@@ -71,6 +71,7 @@ export function createRosterSession({
   battleFormat = null,
   recallCooldownMs,
   encourage = null,
+  encourageRandom = Math.random,
   cancelActiveActionForForcedSwitch = () => {}
 }) {
   const voluntaryCooldownMs = normalizeRosterVoluntarySwitchCooldownMsV1(recallCooldownMs);
@@ -93,6 +94,14 @@ export function createRosterSession({
   }
   const encourageTeamId = encourage?.teamId ?? null;
   const reviveHpPercent = encourage?.reviveHpPercent ?? 0;
+  // Legacy standalone harnesses with no risk policy retain their old zero-risk behavior.
+  const immediateRisk = encourage !== null && Object.hasOwn(encourage, "lossRiskPerUsePercent");
+  const lossRiskPerUsePercent = encourage?.lossRiskPerUsePercent ?? 0;
+  if (!Number.isInteger(lossRiskPerUsePercent) || lossRiskPerUsePercent < 0 ||
+      lossRiskPerUsePercent > 100 || typeof encourageRandom !== "function") {
+    throw new RangeError("Invalid Encourager mortality policy");
+  }
+  const riskForNextUse = member => Math.min(100, (member.encourageUses + 1) * lossRiskPerUsePercent);
   const teams = new Map();
   // Runtime resolutions are consumable once; roster effects never execute twice.
   const consumedTimedReserveResolutions = new WeakSet();
@@ -119,7 +128,8 @@ export function createRosterSession({
         fighterConfigId,
         fighterConfig,
         savedFighter: null,
-        encourageUses: 0
+        encourageUses: 0,
+        permanentLoss: null
       });
     }
 
@@ -328,7 +338,7 @@ export function createRosterSession({
     team.members.get(team.activeMemberId).savedFighter = snapshotFighter(fighter);
   }
 
-  function memberView(member, activeMemberId, selectedReserveMemberId) {
+  function memberView(member, activeMemberId, selectedReserveMemberId, teamId) {
     const saved = member.savedFighter;
     const config = member.fighterConfig;
     return Object.freeze({
@@ -341,7 +351,12 @@ export function createRosterSession({
       maxHp: saved?.maxHp ?? config.maxHp,
       energy: saved?.energy ?? config.initialEnergy ?? 0,
       maxEnergy: saved?.maxEnergy ?? config.maxEnergy,
-      ...(member.encourageUses > 0 ? { encourageUses: member.encourageUses } : {})
+      ...(member.encourageUses > 0 ? { encourageUses: member.encourageUses } : {}),
+      ...(immediateRisk && teamId === encourageTeamId ? {
+        encourageRiskResolved: true,
+        nextEncourageRiskPercent: riskForNextUse(member),
+        ...(member.permanentLoss ? { permanentLoss: member.permanentLoss } : {})
+      } : {})
     });
   }
 
@@ -362,7 +377,8 @@ export function createRosterSession({
             memberView(
               member,
               team.activeMemberId,
-              team.selectedReserveMemberId
+              team.selectedReserveMemberId,
+              teamId
             )
           )
         )
@@ -551,6 +567,23 @@ export function createRosterSession({
     }
 
     const member = team.members.get(memberId);
+    if (member.permanentLoss) return Object.freeze({ok:false,outcome:"member_permanently_lost"});
+    const riskPercent = riskForNextUse(member);
+    let failed = riskPercent === 100;
+    if (riskPercent > 0 && riskPercent < 100) {
+      const draw = encourageRandom();
+      if (!Number.isFinite(draw) || draw < 0 || draw >= 1)
+        throw new RangeError("Invalid Encourager random draw");
+      failed = draw * 100 < riskPercent;
+    }
+    member.encourageUses++;
+    if (failed) {
+      member.permanentLoss = Object.freeze({riskPercent});
+      syncActiveSnapshot(team);
+      return Object.freeze({ok:true,outcome:"permanent_loss",teamId,slotId:team.slotId,
+        memberId,creatureId:member.creatureId,displayName:member.displayName,hp:0,
+        encourageUses:member.encourageUses,permanentLoss:member.permanentLoss});
+    }
     const hp = Math.min(fighter.maxHp, Math.max(1, Math.floor(fighter.maxHp * reviveHpPercent / 100)));
     const revived = cloneFighterForSlot(member.fighterConfig, team.slotId,
       { ...snapshotFighter(fighter), hp }, combatSession.snapshot().elapsedMs);
@@ -558,7 +591,6 @@ export function createRosterSession({
       clearSourceZones: true,
       departingMemberId: memberId
     });
-    member.encourageUses++;
     syncActiveSnapshot(team);
     return Object.freeze({
       ok: true, outcome: "encouraged", teamId, slotId: team.slotId, memberId,
@@ -736,6 +768,9 @@ export function createRosterSession({
         "Unknown roster member: " +
           targetRef.memberId
       );
+    }
+    if (member.permanentLoss) {
+      return Object.freeze({ok:false,outcome:"member_permanently_lost",targetRef});
     }
     if (member.id === team.activeMemberId) {
       return Object.freeze({

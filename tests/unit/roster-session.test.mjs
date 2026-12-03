@@ -14,7 +14,7 @@ const rosterData = await json("data/combat/rosters/demo-2v2.roster.json");
 const maraileron = await json("data/combat/fighters/maraileron.combat.json");
 const braisombre = await json("data/combat/fighters/braisombre.combat.json");
 
-function createHarness(encourage) {
+function createHarness(encourage, encourageRandom) {
   const session = createCombatSession({
     distance: "medium",
     fighters: [
@@ -27,6 +27,7 @@ function createHarness(encourage) {
     combatSession: session,
     roster: rosterData,
     encourage,
+    encourageRandom,
     fighterConfigs: {
       maraileron,
       braisombre
@@ -232,4 +233,39 @@ test("Encourager revives the authorized KO instance and counts only successful u
   assert.equal(roster.snapshot().player.members.find(member => member.id === memberId).encourageUses, 2);
   assert.equal(createHarness(policy).roster.snapshot().player.members[0].encourageUses ?? 0, 0);
   assert.equal(createHarness().roster.encourageKnockedOut("player", memberId).outcome, "encourage_disabled");
+});
+
+
+test("Encourager rolls immediately, accumulates by attempt, and permanent loss prevents further revivals",()=>{
+  const draws=[0.99,0.19];
+  const {session,roster}=createHarness({teamId:"player",reviveHpPercent:50,lossRiskPerUsePercent:10},()=>draws.shift());
+  const id=roster.snapshot().player.activeMemberId;
+  const ko=()=>session.replaceFighter("player",{...session.snapshot().fighters.player,hp:0,initialHp:0});
+  assert.equal(roster.snapshot().player.members[0].nextEncourageRiskPercent,10);
+  ko();
+  assert.equal(roster.encourageKnockedOut("player",id).outcome,"encouraged");
+  assert.equal(roster.snapshot().player.members[0].nextEncourageRiskPercent,20);
+  ko();
+  const loss=roster.encourageKnockedOut("player",id);
+  assert.equal(loss.outcome,"permanent_loss");
+  assert.deepEqual(loss.permanentLoss,{riskPercent:20});
+  assert.equal(session.snapshot().fighters.player.hp,0);
+  assert.equal(roster.encourageKnockedOut("player",id).outcome,"member_permanently_lost");
+  assert.equal(draws.length,0);
+  assert.equal(roster.replaceKnockedOut("player").outcome,"ko_replaced");
+  const lost=roster.snapshot().player.members.find(m=>m.id===id);
+  assert.equal(lost.encourageRiskResolved,true);
+  assert.deepEqual(lost.permanentLoss,{riskPercent:20});
+  assert.equal(lost.hp,0);
+  assert.equal(lost.encourageUses,2);
+  assert.equal(roster.previewSwitch("player",id).ok,false);
+});
+
+test("zero and certain Encourager mortality use no random draw; new battle resets risk",()=>{
+  for(const risk of [0,100]){
+    const {session,roster}=createHarness({teamId:"player",reviveHpPercent:50,lossRiskPerUsePercent:risk},()=>assert.fail("no random draw"));
+    const id=roster.snapshot().player.activeMemberId;
+    session.replaceFighter("player",{...session.snapshot().fighters.player,hp:0,initialHp:0});
+    assert.equal(roster.encourageKnockedOut("player",id).outcome,risk===100?"permanent_loss":"encouraged");
+  }
 });
