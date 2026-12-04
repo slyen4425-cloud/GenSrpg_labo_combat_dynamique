@@ -35,6 +35,8 @@ Les standards sont classés **par morphologie/style de mouvement**, pas par cré
 | Cheval / quadrupède équin | [Cheval](styles/cheval/README.md) | Raiiven, 4 planches approuvées 19/11/2026 | **RÉFÉRENCE INSTALLÉE** |
 | Gorille / grand primate massif | [Gorille](styles/gorille/README.md) | Gorice, 4 planches de 12 images et previews, importées 02–03/11/2026 | **RÉFÉRENCE INSTALLÉE** |
 
+| Volatile / oiseau bipède terrestre | [Volatile](styles/volatile/README.md) | Poule, 8 directions et 46 poses validées le 04/12/2026 | **MÉDIAS À DÉPOSER — NE PAS FUSIONNER** |
+
 Les prochains styles seront ajoutés ici, **sans réécrire ni altérer les références déjà installées**.
 
 ### Intégrité
