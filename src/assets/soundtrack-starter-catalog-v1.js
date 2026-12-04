@@ -5,8 +5,21 @@ export const SOUNDTRACK_STARTER_BATTLE_IDS_V1 = Object.freeze(
 );
 // Creator-supplied "Triumph's Call"; public-use rights attested by creator on 2026-11-15.
 export const SOUNDTRACK_STARTER_VICTORY_ID_V1 = "gensrpg:music:combat:victory-triumphs-call";
+const explorationTitles = Object.freeze([
+  "Exploration_1",
+  "Exploration_2",
+  "Exploration_3",
+  "Exploration_4",
+  "Carte de l'Inconnu",
+  "Exploration Jungle",
+  "Exploration Silencieuse",
+  "Ancestral Prayer",
+  "Ancestral Prayer (1)",
+  "Guardians of the Forgotten",
+  "Hymn of the Mountain Guardians"
+]);
 export const SOUNDTRACK_STARTER_EXPLORATION_IDS_V1 = Object.freeze(
-  Array.from({length:4},(_,i)=>`gensrpg:music:exploration:${String(i+1).padStart(2,"0")}`)
+  explorationTitles.map((_,i)=>`gensrpg:music:exploration:${String(i+1).padStart(2,"0")}`)
 );
 export const SOUNDTRACK_STARTER_CATALOG_V1 = Object.freeze({
   schema:"gensrpg-soundtrack-catalog-v1",
@@ -17,7 +30,7 @@ export const SOUNDTRACK_STARTER_CATALOG_V1 = Object.freeze({
       licenseRef:"author-declared-suno-paid-rights-2026-10-22"
     })),
     ...SOUNDTRACK_STARTER_EXPLORATION_IDS_V1.map((assetId,i)=>Object.freeze({
-      assetId,kind:"music",origin:"app",title:`Exploration_${i+1}`
+      assetId,kind:"music",origin:"app",title:explorationTitles[i]
     })),
     Object.freeze({
       assetId:SOUNDTRACK_STARTER_VICTORY_ID_V1,kind:"music",origin:"app",
@@ -47,11 +60,11 @@ export const SOUNDTRACK_STARTER_CAPTURE_PROJECT_V1 = Object.freeze({
     }),
     // A separate defeat slot is author-editable; no invented defeat recording.
     "capture:combat:defeat":Object.freeze({music:null,ambience:null}),
-    // The four author-approved tracks remain in Exploration's native player.
+    // The seven default tracks remain in Exploration's native player.
     // Only their canonical scene configuration is authored here.
     "capture:exploration:map":Object.freeze({
       music:Object.freeze({
-        tracks:SOUNDTRACK_STARTER_EXPLORATION_IDS_V1,
+        tracks:Object.freeze(SOUNDTRACK_STARTER_EXPLORATION_IDS_V1.slice(0,7)),
         order:"shuffle",volume:0.45,fadeMs:0,repeat:true
       }),
       ambience:null
