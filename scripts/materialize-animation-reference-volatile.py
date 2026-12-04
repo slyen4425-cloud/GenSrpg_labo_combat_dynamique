@@ -19,6 +19,7 @@ def visible_equal(a, b):
     bg=Image.new("RGBA",a.size,"black")
     return ImageChops.difference(Image.alpha_composite(bg,a).convert("RGB"),Image.alpha_composite(bg,b).convert("RGB")).getbbox() is None
 
+check(hashlib.sha256(archive.read_bytes()).hexdigest()=="d1d1995d1a7b9a89e4a1aee24a620c1bd72993016f31d8f7e033258b5abb4a60", "Wrong author ZIP")
 with zipfile.ZipFile(archive) as z:
     prefix = "volatile/references/poule/"
     names = {f"{d}/{i:02}.png" for d,n in counts.items() for i in range(1,n+1)}
@@ -29,7 +30,7 @@ with zipfile.ZipFile(archive) as z:
     manifest = json.loads(z.read(prefix+"manifest.json"))
     check(manifest["artisticApproval"] == "2026-12-04" and manifest["totalFrames"] == 46 and manifest["frameMs"] == 125, "Wrong approved source")
     hashes = {a["file"]:a["sha256"] for a in manifest["assets"]}
-    check(set(hashes) == names-{"manifest.json"}, "Manifest inventory mismatch")
+    check(set(hashes) == names-{"manifest.json","planche_controle.png"}, "Manifest inventory mismatch")
     images={}
     for d,n in counts.items():
         check(manifest["directions"][d]["count"] == n, "Count "+d)
