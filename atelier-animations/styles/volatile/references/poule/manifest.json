@@ -1,0 +1,620 @@
+{
+  "schema": "gensrpg-animation-production-reference-v1",
+  "styleId": "volatile",
+  "referenceCreature": "poule",
+  "status": "reference-only-no-runtime-integration",
+  "artisticApproval": "2026-12-04",
+  "frameSize": [
+    512,
+    512
+  ],
+  "frameMs": 125,
+  "playbackMode": "loop",
+  "totalFrames": 46,
+  "directions": {
+    "N": {
+      "count": 6,
+      "mirrorOf": null,
+      "minMargin": 54
+    },
+    "NE": {
+      "count": 6,
+      "mirrorOf": null,
+      "minMargin": 70
+    },
+    "E": {
+      "count": 6,
+      "mirrorOf": null,
+      "minMargin": 54
+    },
+    "SE": {
+      "count": 5,
+      "mirrorOf": null,
+      "minMargin": 71
+    },
+    "S": {
+      "count": 6,
+      "mirrorOf": null,
+      "minMargin": 51
+    },
+    "SO": {
+      "count": 5,
+      "mirrorOf": "SE",
+      "minMargin": 71
+    },
+    "O": {
+      "count": 6,
+      "mirrorOf": "E",
+      "minMargin": 54
+    },
+    "NO": {
+      "count": 6,
+      "mirrorOf": "NE",
+      "minMargin": 70
+    }
+  },
+  "directionOrder": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SO",
+    "O",
+    "NO"
+  ],
+  "sourceFiles": {
+    "N": {
+      "name": "poulet_de_dos_en_marcheҵә.png",
+      "sha256": "85d8bc04d75f921b1750eea845f13234cbe6cebda0c61f20493d1648a8a19cb3"
+    },
+    "NE": {
+      "name": "poule_NE_correction.png",
+      "sha256": "21ab2f75a700a23779ccd12166390cfa6bb43eb18933b7aaf1ec028edf507af2"
+    },
+    "E": {
+      "name": "poule_est_preview.webp",
+      "sha256": "b4f967ed4ea475c624a65dbd73f6b55afb056b753a51c5f839f61b21c15994f6"
+    },
+    "SE": {
+      "name": "poule_preview_5_frames.webp",
+      "sha256": "0b2ccaeb849299dd046dbc02258fe9ebf1773ba40b0e79800065dbc4fc3e2ace"
+    },
+    "S": {
+      "name": "cycle_de_marche_d_un_poulet_réaliste.png",
+      "sha256": "d54aef54d4301e24d0d05bfbb1915055ea9a73f62f792d812bf412b7d7e692fa"
+    }
+  },
+  "notes": [
+    "SE: ordre original 1,2,4,5,6; SO miroir exact.",
+    "Sources N/S/NE découpées depuis les planches HD; E et SE depuis les previews WebP approuvées.",
+    "Nettoyage des seuls pixels isolés hors silhouette; N/S recentrés sur le canevas sans redessin.",
+    "Référence de marche au sol, pas de vol; pas de raccord runtime."
+  ],
+  "assets": [
+    {
+      "file": "N/01.png",
+      "sha256": "143cac8328f9d4dda12b5958440e735a643d2c65577c96eb0d6bb0e55257c0f4",
+      "bbox": [
+        144,
+        75,
+        368,
+        440
+      ]
+    },
+    {
+      "file": "N/02.png",
+      "sha256": "7a848c6f7a5bab0a12e67d7ab96d5c2faa25e376eb8a23c131ed2b8f4cb126bb",
+      "bbox": [
+        143,
+        69,
+        368,
+        440
+      ]
+    },
+    {
+      "file": "N/03.png",
+      "sha256": "e025845b7599f8c8c636ae1e3a7a64836228220f32f5da9aa6832a9814e7015e",
+      "bbox": [
+        143,
+        54,
+        368,
+        440
+      ]
+    },
+    {
+      "file": "N/04.png",
+      "sha256": "261a6c25fe7f581e538658524da6302642fad4ed797244084ba9543b123788dd",
+      "bbox": [
+        144,
+        67,
+        368,
+        440
+      ]
+    },
+    {
+      "file": "N/05.png",
+      "sha256": "6a830440f60b180086913cef756e80df1943d348e9e97d0f9f92ed2cce49648d",
+      "bbox": [
+        142,
+        71,
+        369,
+        440
+      ]
+    },
+    {
+      "file": "N/06.png",
+      "sha256": "acee83589432c51d36d1bd85c3f640708efd32424ffd104527e1328ae8210603",
+      "bbox": [
+        144,
+        70,
+        368,
+        440
+      ]
+    },
+    {
+      "file": "N/atlas.webp",
+      "sha256": "e6e16aae9b956ee7fbaebca12e118705aa1167122e4fbc8dc34295ca5ba4c533"
+    },
+    {
+      "file": "N/preview.webp",
+      "sha256": "bec89dc0e79ead5562d0242f113e0b47e01c4dffee81898a8f8c0f8fec061c40"
+    },
+    {
+      "file": "NE/01.png",
+      "sha256": "92ff80a26721b207524c3518a8f05d3307b74780f941766ee803c0ac2efe78e0",
+      "bbox": [
+        127,
+        77,
+        385,
+        440
+      ]
+    },
+    {
+      "file": "NE/02.png",
+      "sha256": "e8cb0fb20e4020b99ec3152110533b9f080b6f91914980c0102f3cd91cd412de",
+      "bbox": [
+        130,
+        80,
+        382,
+        440
+      ]
+    },
+    {
+      "file": "NE/03.png",
+      "sha256": "483da9d2602d9908b5e1bbb61d03b25b739aa62e3afb679e180cd87dc0b36e13",
+      "bbox": [
+        119,
+        78,
+        393,
+        440
+      ]
+    },
+    {
+      "file": "NE/04.png",
+      "sha256": "06fec317394a5b7fe8fa7ad2250cff4c664908207bcc441929797b8594654587",
+      "bbox": [
+        122,
+        111,
+        390,
+        440
+      ]
+    },
+    {
+      "file": "NE/05.png",
+      "sha256": "3a9ab17cbe1e0e310df8aea8d897c19e947270298a9587a5146ab331b055d78e",
+      "bbox": [
+        123,
+        108,
+        389,
+        440
+      ]
+    },
+    {
+      "file": "NE/06.png",
+      "sha256": "c15fe4c88aa50590d03336c30116b452cbec1f4e3a309d107e3cefa049e40f30",
+      "bbox": [
+        118,
+        70,
+        394,
+        440
+      ]
+    },
+    {
+      "file": "NE/atlas.webp",
+      "sha256": "528d0ad43ea89c7a56813a4993120ce59760b476f010209bbaafc8461f0268a9"
+    },
+    {
+      "file": "NE/preview.webp",
+      "sha256": "855c581a81bb7745fd65c2d29478e76b84b575b0747c823a359e785dc6b7e808"
+    },
+    {
+      "file": "E/01.png",
+      "sha256": "17f1233c20f2cded1394b942ef69e6ecb50b98b5c03d71ab2c7a390de3dec596",
+      "bbox": [
+        71,
+        97,
+        434,
+        420
+      ]
+    },
+    {
+      "file": "E/02.png",
+      "sha256": "d62842b7a1c5cccc14b995cc0786a6fd6bed062e535a947a213deab923ba9286",
+      "bbox": [
+        65,
+        91,
+        425,
+        420
+      ]
+    },
+    {
+      "file": "E/03.png",
+      "sha256": "eee5143da80607f5ea4015b02c7d5e84424eb90d35ecbdac56d053610c949b64",
+      "bbox": [
+        54,
+        87,
+        429,
+        420
+      ]
+    },
+    {
+      "file": "E/04.png",
+      "sha256": "589b465a9772b797c8feb1bde9c65fef05328b9e50dc5d5d0d29a8eedcae899d",
+      "bbox": [
+        69,
+        86,
+        433,
+        420
+      ]
+    },
+    {
+      "file": "E/05.png",
+      "sha256": "0ba81f4b56a1d07f7d0c8488a48f3cc99ca5934c657d7e5e2ff0aaa85dbb6b13",
+      "bbox": [
+        65,
+        90,
+        433,
+        420
+      ]
+    },
+    {
+      "file": "E/06.png",
+      "sha256": "3e7af5d071cfd9458e769c374395e245a53b773689f0ba16222ad8bda91c69c0",
+      "bbox": [
+        63,
+        91,
+        435,
+        420
+      ]
+    },
+    {
+      "file": "E/atlas.webp",
+      "sha256": "dadb1cf4e256c64055568c536bb8ace2fb81c09b63bd8c44c113f5dfa80d7265"
+    },
+    {
+      "file": "E/preview.webp",
+      "sha256": "0b5a8b0994bdc49cb791b07bbc2ed53381b61dab0d5305782b04ecb12b7df5b5"
+    },
+    {
+      "file": "SE/01.png",
+      "sha256": "4adee721a44cf9509728235b12e746a6f886b54db35203145e5dd626fb605bf5",
+      "bbox": [
+        87,
+        92,
+        407,
+        438
+      ]
+    },
+    {
+      "file": "SE/02.png",
+      "sha256": "d8653fb91906d5fa418ec82ff64d7ff6ccedc334bb6ea1dca91b72a01acf6d43",
+      "bbox": [
+        77,
+        88,
+        406,
+        441
+      ]
+    },
+    {
+      "file": "SE/03.png",
+      "sha256": "d269b60142b1f7848e4660c4bfad86246ab7cf6b34343a8b6be0066fd4349eb1",
+      "bbox": [
+        83,
+        81,
+        415,
+        435
+      ]
+    },
+    {
+      "file": "SE/04.png",
+      "sha256": "807dc954415c97d3e4de7a6832f98e29c53436c785d8a2cd91e9123f75f961bd",
+      "bbox": [
+        81,
+        84,
+        415,
+        433
+      ]
+    },
+    {
+      "file": "SE/05.png",
+      "sha256": "e72368e19b93dc338fe00b83339eaf209139dd33864a96d79d40e588dfb79c63",
+      "bbox": [
+        79,
+        90,
+        418,
+        439
+      ]
+    },
+    {
+      "file": "SE/atlas.webp",
+      "sha256": "c34a6c508856db6ec996115da55724049f645ea3707a884309010d0395addfe3"
+    },
+    {
+      "file": "SE/preview.webp",
+      "sha256": "d44f9b2892d896032613adc5f6a52b838b3e01ffab5c51887dccd36a3b454e46"
+    },
+    {
+      "file": "S/01.png",
+      "sha256": "c2e5d5b1b217bfb29226e47c4545e0ec3d8fe410c36c4a395391e81ff1fb4aca",
+      "bbox": [
+        139,
+        71,
+        373,
+        440
+      ]
+    },
+    {
+      "file": "S/02.png",
+      "sha256": "bbb06275631fc6253a1cd3e274ea1f7a0d15efe1d03e82d2c6e0fbfd96c536e9",
+      "bbox": [
+        138,
+        68,
+        373,
+        440
+      ]
+    },
+    {
+      "file": "S/03.png",
+      "sha256": "480adafc625e0b187cce74a8ccbbbb7aee1e68bb7cca84d260d324dbc475b6fb",
+      "bbox": [
+        138,
+        51,
+        373,
+        440
+      ]
+    },
+    {
+      "file": "S/04.png",
+      "sha256": "21e8e811ce76f92597f60a9e86e973c1cdf6a57da23ff0d4accd8154aee79fc9",
+      "bbox": [
+        138,
+        63,
+        373,
+        440
+      ]
+    },
+    {
+      "file": "S/05.png",
+      "sha256": "f8fad8b6d62a5ef17d54bbc08a47ae5bbba8125de731aa4d4f7f5950fcd6f8a9",
+      "bbox": [
+        138,
+        52,
+        374,
+        440
+      ]
+    },
+    {
+      "file": "S/06.png",
+      "sha256": "d59d971fa309a7e485ddeafc7a6d07b290899cb7f24af3bc55d2b1f35f97f5cb",
+      "bbox": [
+        138,
+        56,
+        373,
+        440
+      ]
+    },
+    {
+      "file": "S/atlas.webp",
+      "sha256": "3c749587c42e0ce9ef10649cb2242aa89de9b39c8ac860f4e13b33c8c96d0cb6"
+    },
+    {
+      "file": "S/preview.webp",
+      "sha256": "64653c438b8e75db9a67e18649e9abdb4d18ce71115cd2a88072ca0645e7bbf1"
+    },
+    {
+      "file": "SO/01.png",
+      "sha256": "ce862e9b94090b36cf054ee7b47855d96aec7cd6805b18c4e5963f946570d888",
+      "bbox": [
+        105,
+        92,
+        425,
+        438
+      ]
+    },
+    {
+      "file": "SO/02.png",
+      "sha256": "e1aee9942221f3ebff9d3f3213b6a5383caa073e7ffcf142c53c380d9afd378d",
+      "bbox": [
+        106,
+        88,
+        435,
+        441
+      ]
+    },
+    {
+      "file": "SO/03.png",
+      "sha256": "605efcd3c721d56c4273dd7fae2be3acb547763a245060b6e558819e820b6ad4",
+      "bbox": [
+        97,
+        81,
+        429,
+        435
+      ]
+    },
+    {
+      "file": "SO/04.png",
+      "sha256": "b59f2c502300662a89a85679bd35bd4ef4f0d2936608cbc303ed435343242158",
+      "bbox": [
+        97,
+        84,
+        431,
+        433
+      ]
+    },
+    {
+      "file": "SO/05.png",
+      "sha256": "d3e61bc90953de2fd263c736782d4cb33fd5e0217d4a294c735473a6f6df9320",
+      "bbox": [
+        94,
+        90,
+        433,
+        439
+      ]
+    },
+    {
+      "file": "SO/atlas.webp",
+      "sha256": "06332b64f4662eb5271a1eddbced7ae34c142b496f9dd5fc3f9ede9f973bcfcb"
+    },
+    {
+      "file": "SO/preview.webp",
+      "sha256": "1611dc377a28374f0b4304f6addc1bb330ee5a95c55fbee6b6f702406ffad1f6"
+    },
+    {
+      "file": "O/01.png",
+      "sha256": "ba61b75f8c5f457b7fc34c8a40b861dfbc6fdfe06c83c61ddec60758bf1047e6",
+      "bbox": [
+        78,
+        97,
+        441,
+        420
+      ]
+    },
+    {
+      "file": "O/02.png",
+      "sha256": "dcb32bf13d76f7feac91ac77b1f39c16b5cd9c54f740a15f9b2982d019e10ed3",
+      "bbox": [
+        87,
+        91,
+        447,
+        420
+      ]
+    },
+    {
+      "file": "O/03.png",
+      "sha256": "6c9f281571647bc0de462e62ddcf9e6a869dc20d327cbd1f754fecc741555e22",
+      "bbox": [
+        83,
+        87,
+        458,
+        420
+      ]
+    },
+    {
+      "file": "O/04.png",
+      "sha256": "5b2182aa6ae7039a23ddac4728c4d9a7d30908f4db3c2f2b72fa7af5ed4b0a38",
+      "bbox": [
+        79,
+        86,
+        443,
+        420
+      ]
+    },
+    {
+      "file": "O/05.png",
+      "sha256": "e11037741265a845752ed686923426c66d7f369bc6fdf5a712dfb7f7f00b574a",
+      "bbox": [
+        79,
+        90,
+        447,
+        420
+      ]
+    },
+    {
+      "file": "O/06.png",
+      "sha256": "36d73482e566c0e55bba1b2711c2d511dbf56dd526ece36cb6f84099d170aefe",
+      "bbox": [
+        77,
+        91,
+        449,
+        420
+      ]
+    },
+    {
+      "file": "O/atlas.webp",
+      "sha256": "9910855627930025667f7fce8de2a2a944d768c38b62b8fab04a3286ea6e6c73"
+    },
+    {
+      "file": "O/preview.webp",
+      "sha256": "0e4e82d53e67cf13156800fe667335f1095e736d61d5685f0ad4592d4991fb9a"
+    },
+    {
+      "file": "NO/01.png",
+      "sha256": "36a0b5a47254ae0b6f602ddf64c3ef5106aeb37420598f90b7c13fac96d6f5e1",
+      "bbox": [
+        127,
+        77,
+        385,
+        440
+      ]
+    },
+    {
+      "file": "NO/02.png",
+      "sha256": "a93ef75e2bbdb0adac3589e3baface3827decb54d7cfe1957091ba608305ac35",
+      "bbox": [
+        130,
+        80,
+        382,
+        440
+      ]
+    },
+    {
+      "file": "NO/03.png",
+      "sha256": "a1b94aa7f8a4953c6e9915b40183781deade8f7f8c3e12c6ea677e4a6b9369d4",
+      "bbox": [
+        119,
+        78,
+        393,
+        440
+      ]
+    },
+    {
+      "file": "NO/04.png",
+      "sha256": "221720ac14d9b6fb098474fe0e2f5d162ba57090f8cda3fd5b4cb78b6f6a7e95",
+      "bbox": [
+        122,
+        111,
+        390,
+        440
+      ]
+    },
+    {
+      "file": "NO/05.png",
+      "sha256": "d4ffc2cbae637d14fec18ba500981f02ca18f738937d7c7c6e06691839befb2a",
+      "bbox": [
+        123,
+        108,
+        389,
+        440
+      ]
+    },
+    {
+      "file": "NO/06.png",
+      "sha256": "1960ef86f23d221f6244f29ea082157d3ece8b9005ddb91fb6d927083c8b569a",
+      "bbox": [
+        118,
+        70,
+        394,
+        440
+      ]
+    },
+    {
+      "file": "NO/atlas.webp",
+      "sha256": "eae94c9c6848ba59339c70e719a63bdb3225683992edc66615a3d89959dc948c"
+    },
+    {
+      "file": "NO/preview.webp",
+      "sha256": "fc7f77c43c9f1be8aa5b999f4e269c1a40cb6dad6ca810f6e462c93f371c758f"
+    }
+  ]
+}
