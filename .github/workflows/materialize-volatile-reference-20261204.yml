@@ -1,11 +1,12 @@
 name: Materialise approved volatile reference
 on:
-  push:
-    branches: [work/animation-reference-volatile-20261204]
-    paths:
-      - '.github/workflows/materialize-volatile-reference-20261204.yml'
-      - 'scripts/materialize-animation-reference-volatile.py'
   pull_request:
+    branches: [main]
+    paths:
+      - 'atelier-animations/**'
+      - 'scripts/materialize-animation-reference-volatile.py'
+      - '.github/workflows/materialize-volatile-reference-20261204.yml'
+  push:
     branches: [main]
     paths:
       - 'atelier-animations/styles/volatile/**'
@@ -16,28 +17,14 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event_name == 'push' && github.ref || github.event.pull_request.head.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install 'Pillow>=11,<13'
-      - run: python scripts/materialize-animation-reference-volatile.py
+      - run: python scripts/materialize-animation-reference-volatile.py --verify-only
       - run: |
           python scripts/verify-animation-production-raiiven.py
           python scripts/verify-animation-production-gorice.py
           git diff --check
-      - name: Materialise only the approved files on the existing work branch
-        if: github.event_name == 'push' && github.ref == 'refs/heads/work/animation-reference-volatile-20261204'
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- atelier-animations/styles/volatile/references/poule/
-          git diff --cached --check
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m 'assets(animation): conserver les 46 poses validées du standard volatile'
-          git push origin HEAD:refs/heads/work/animation-reference-volatile-20261204

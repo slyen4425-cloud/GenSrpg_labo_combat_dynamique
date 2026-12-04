@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Materialise only the approved volatile reference ZIP, preserving original bytes."""
 from pathlib import Path
-import hashlib, json, zipfile, io
+import hashlib, json, zipfile, io, sys
 from PIL import Image, ImageChops, ImageOps
 
 root = Path("atelier-animations/styles/volatile")
@@ -62,5 +62,6 @@ with zipfile.ZipFile(archive) as z:
         if path.exists():
             check(path.read_bytes()==data,"Refusing to overwrite "+name)
         else:
+            check('--verify-only' not in sys.argv,'Missing committed file '+name)
             path.write_bytes(data)
 print("PASS: 46 transparent PNG, 8 exact visible atlases, 8 previews, 3 mirror directions, source hashes and 42px margins.")
