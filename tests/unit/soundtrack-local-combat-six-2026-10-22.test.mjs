@@ -26,9 +26,9 @@ const mp3=(name)=>({name,size:4096,type:"audio/mpeg"});
 test("official tracks are public metadata only; exactly six Battle in Capture normal scene",()=>{
   const c=normalizeSoundtrackCatalogV1(catalog);
   const p=normalizeSoundtrackProjectV1(project,c);
-  assert.equal(c.assets.length,18);
+  assert.equal(c.assets.length,20);
   assert.equal(battle.length,6);
-  assert.equal(exploration.length,11);
+  assert.equal(exploration.length,13);
   assert.deepEqual(c.assets.map(x=>x.title),[
     "Battle_1","Battle_2","Battle_3","Battle_4","Battle_5","Battle_6",
     "Exploration_1","Exploration_2","Exploration_3","Exploration_4",
@@ -39,6 +39,8 @@ test("official tracks are public metadata only; exactly six Battle in Capture no
     "Ancestral Prayer (1)",
     "Guardians of the Forgotten",
     "Hymn of the Mountain Guardians",
+    "Le peuple Ronso chante (Mashup)",
+    "Le peuple Ronso chante (Mashup) (1)",
     "Triumph's Call · Victoire"
   ]);
   assert.deepEqual(p.scenes["capture:combat:normal"].music.tracks,battle);
@@ -46,7 +48,7 @@ test("official tracks are public metadata only; exactly six Battle in Capture no
   assert.equal(p.scenes["capture:combat:normal"].ambience,null);
   assert.ok(exploration.every(id=>!battle.includes(id)));
   assert.deepEqual(p.scenes["capture:exploration:map"].music.tracks,exploration.slice(0,7),
-    "seven default tracks play and four additional tracks remain available");
+    "seven default tracks play and six additional tracks remain available");
   assert.equal(p.scenes["capture:exploration:map"].music.order,"shuffle");
   assert.equal(p.scenes["capture:exploration:map"].music.volume,.45);
   const serialized=JSON.stringify({catalog:c,project:p});
