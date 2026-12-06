@@ -147,6 +147,11 @@
         },
         "icon": {
           "assetId": "pack:capture:creature-carglasse-icon-01"
+        },
+        "idle": {
+          "mode": "engine",
+          "frontAssetId": null,
+          "backAssetId": null
         }
       },
       "sockets": [],
