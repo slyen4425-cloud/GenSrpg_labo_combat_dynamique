@@ -35,7 +35,7 @@ test("official Showcase Bestiary projects Sylvorne with all 3 canonical visuals 
   assert.equal(card.measures.find(s=>s.key==="physical")?.value,0);
 });
 test("public editor and Bestiary explicitly refresh the published Sylvorne module graph",()=>{
-  const token="sylvorne-showcase-media-20261111";
+  const token="carglasse-20261206";
   const bestiaryHtml=read("examples/dom-demo/bestiary.html");
   const bestiaryEntry=read("examples/dom-demo/bestiary.js");
   const editorHtml=read("examples/dom-demo/capture-editor-v2.html");
@@ -51,6 +51,8 @@ test("public editor and Bestiary explicitly refresh the published Sylvorne modul
     "global-visual-library.js"
   ])assert.ok(bestiaryEntry.includes(module+"?v="+token),"Bestiary cached module: "+module);
   assert.ok(editorEntry.includes("capture-editor-human-v2.js?v=")&&editorEntry.includes(token));
-  assert.ok(editorOwner.includes("capture-showcase-creature-presets-v1.js?v="+token));
+  const editorRev=editorHtml.match(/capture-editor-v2\.js\?v=([^"]+)/)?.[1];
+  assert.ok(editorRev?.includes("sylvorne-showcase-media-20261111") && editorRev.endsWith(token));
+  assert.ok(editorOwner.includes("capture-showcase-creature-presets-v1.js?v="+editorRev));
   assert.ok(editorOwner.includes("capture-showcase-skill-presets-v1.js?v=")&&editorOwner.includes(token));
 });
