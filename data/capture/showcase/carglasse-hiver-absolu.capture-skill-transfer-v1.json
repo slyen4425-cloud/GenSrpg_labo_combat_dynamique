@@ -1,0 +1,164 @@
+{
+  "schema": "capture-skill-transfer-v1",
+  "version": 1,
+  "draft": {
+    "schema": "capture-skill-editor-draft-v1",
+    "id": "carglasse-hiver-absolu",
+    "description": "Ultime : 42 dégâts Glace à tous les ennemis actifs. Sur la cible principale, +12 par Fracture consommée (66 maximum avant modificateurs) et immobilisation 2 s si elle possède 2 Fractures. Une fois par combat.",
+    "requiredLevel": 20,
+    "usageScopes": [
+      "capture",
+      "combat"
+    ],
+    "definition": {
+      "id": "carglasse-hiver-absolu",
+      "name": "Hiver absolu",
+      "category": "offensive",
+      "form": "area",
+      "projectileTargeting": "direct",
+      "loadoutSlot": "ultimate",
+      "element": "ice",
+      "approachMode": "none",
+      "energyCost": 10,
+      "preparationMs": 2200,
+      "travelMs": 0,
+      "recoveryMs": 500,
+      "cooldownMs": 0,
+      "maxUsesPerCombat": 1,
+      "interruptibleDuringPreparation": true,
+      "allowedDistances": [
+        "short",
+        "medium",
+        "long"
+      ],
+      "targetRelations": [
+        "enemy"
+      ],
+      "targetLocations": [
+        "active"
+      ],
+      "dodgeable": true,
+      "hitsIntangible": false,
+      "activationRequirements": {
+        "mode": "all",
+        "conditions": []
+      },
+      "evasion": {
+        "window": null,
+        "incomingForms": []
+      },
+      "projectileClash": {
+        "power": 0
+      },
+      "reaction": {
+        "blockForms": [],
+        "reflectForms": [],
+        "immuneElements": [],
+        "counterForms": [],
+        "evadeForms": [],
+        "evadeApproaches": []
+      },
+      "effect": {
+        "damage": 0,
+        "heal": 0,
+        "stunMs": 0,
+        "interruptsPreparation": false,
+        "tags": []
+      },
+      "effects": [
+        {
+          "kind": "damage",
+          "targetScope": "all_enemies",
+          "amount": 42,
+          "channel": "ice"
+        },
+        {
+          "kind": "apply_status",
+          "targetScope": "target",
+          "status": {
+            "id": "carglasse-hiver-entrave",
+            "kind": "immobilize",
+            "polarity": "detrimental",
+            "durationModel": "time_ms",
+            "durationMs": 2000,
+            "stacking": "refresh",
+            "maxStacks": 1,
+            "tags": []
+          },
+          "condition": {
+            "type": "marker",
+            "value": "carglasse-fracture",
+            "minimum": 2
+          }
+        },
+        {
+          "kind": "consume_marker",
+          "targetScope": "target",
+          "markerId": "carglasse-fracture",
+          "count": 2,
+          "minimum": 1,
+          "perCharge": true,
+          "effects": [
+            {
+              "kind": "damage",
+              "targetScope": "target",
+              "amount": 12,
+              "channel": "ice"
+            }
+          ]
+        }
+      ]
+    },
+    "presentation": {
+      "id": "skill:carglasse-hiver-absolu",
+      "version": 9,
+      "subjectType": "skill",
+      "subjectId": "carglasse-hiver-absolu",
+      "visual": {
+        "icon": {
+          "assetId": "pack:capture:icon-skill-prisme-de-givre-01"
+        },
+        "cast": {
+          "assetId": "pack:capture:sprite-frost-bolt-cast-01",
+          "displayScale": 1.8,
+          "displayScaleX": 1,
+          "displayScaleY": 1,
+          "attachment": "source",
+          "anchor": null,
+          "offsetX": 0,
+          "offsetY": 0,
+          "trigger": "preparation-start",
+          "playbackMode": "stretch",
+          "rotationDeg": 0,
+          "opacity": 1,
+          "layerByView": {
+            "player": "front",
+            "opponent": "front"
+          },
+          "offsetMode": "same"
+        },
+        "impact": {
+          "assetId": "pack:capture:sprite-zone-gelee-01",
+          "displayScale": 2.4,
+          "displayScaleX": 1,
+          "displayScaleY": 1,
+          "attachment": "fixed-target",
+          "anchor": null,
+          "offsetX": 0,
+          "offsetY": 0,
+          "trigger": "impact",
+          "playbackMode": "once",
+          "rotationDeg": 0,
+          "opacity": 1,
+          "layerByView": {
+            "player": "front",
+            "opponent": "front"
+          },
+          "offsetMode": "same"
+        }
+      },
+      "audio": {},
+      "statusVisuals": {}
+    }
+  }
+}

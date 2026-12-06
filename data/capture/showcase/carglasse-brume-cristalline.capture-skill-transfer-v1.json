@@ -1,0 +1,157 @@
+{
+  "schema": "capture-skill-transfer-v1",
+  "version": 1,
+  "draft": {
+    "schema": "capture-skill-editor-draft-v1",
+    "id": "carglasse-brume-cristalline",
+    "description": "8 dégâts Glace à la cible active, une Fracture de givre et +20 % de temps d'approche pendant 8 s, sans cumul.",
+    "requiredLevel": 5,
+    "usageScopes": [
+      "capture",
+      "combat"
+    ],
+    "definition": {
+      "id": "carglasse-brume-cristalline",
+      "name": "Brume cristalline",
+      "category": "offensive",
+      "form": "area",
+      "projectileTargeting": "direct",
+      "loadoutSlot": "standard",
+      "element": "ice",
+      "approachMode": "none",
+      "energyCost": 3,
+      "preparationMs": 850,
+      "travelMs": 0,
+      "recoveryMs": 250,
+      "cooldownMs": 18000,
+      "maxUsesPerCombat": null,
+      "interruptibleDuringPreparation": true,
+      "allowedDistances": [
+        "short",
+        "medium",
+        "long"
+      ],
+      "targetRelations": [
+        "enemy"
+      ],
+      "targetLocations": [
+        "active"
+      ],
+      "dodgeable": true,
+      "hitsIntangible": false,
+      "activationRequirements": {
+        "mode": "all",
+        "conditions": []
+      },
+      "evasion": {
+        "window": null,
+        "incomingForms": []
+      },
+      "projectileClash": {
+        "power": 0
+      },
+      "reaction": {
+        "blockForms": [],
+        "reflectForms": [],
+        "immuneElements": [],
+        "counterForms": [],
+        "evadeForms": [],
+        "evadeApproaches": []
+      },
+      "effect": {
+        "damage": 0,
+        "heal": 0,
+        "stunMs": 0,
+        "interruptsPreparation": false,
+        "tags": []
+      },
+      "effects": [
+        {
+          "kind": "damage",
+          "targetScope": "target",
+          "amount": 8,
+          "channel": "ice"
+        },
+        {
+          "kind": "apply_marker",
+          "targetScope": "target",
+          "marker": {
+            "id": "carglasse-fracture",
+            "name": "Fracture de givre",
+            "polarity": "detrimental",
+            "durationMs": 18000,
+            "maxStacks": 2,
+            "iconAssetId": "pack:capture:icon-skill-frost-bolt-01"
+          },
+          "charges": 1
+        },
+        {
+          "kind": "apply_status",
+          "targetScope": "target",
+          "status": {
+            "id": "carglasse-brume-lente",
+            "kind": "approach_time_modifier",
+            "polarity": "detrimental",
+            "durationModel": "time_ms",
+            "durationMs": 8000,
+            "stacking": "refresh",
+            "maxStacks": 1,
+            "tags": [],
+            "modifierPct": 20
+          }
+        }
+      ]
+    },
+    "presentation": {
+      "id": "skill:carglasse-brume-cristalline",
+      "version": 9,
+      "subjectType": "skill",
+      "subjectId": "carglasse-brume-cristalline",
+      "visual": {
+        "icon": {
+          "assetId": "pack:capture:icon-skill-gelee-parasitaire-01"
+        },
+        "cast": {
+          "assetId": "pack:capture:sprite-frost-bolt-cast-01",
+          "displayScale": 1.1,
+          "displayScaleX": 1,
+          "displayScaleY": 1,
+          "attachment": "source",
+          "anchor": null,
+          "offsetX": 0,
+          "offsetY": 0,
+          "trigger": "preparation-start",
+          "playbackMode": "stretch",
+          "rotationDeg": 0,
+          "opacity": 1,
+          "layerByView": {
+            "player": "front",
+            "opponent": "front"
+          },
+          "offsetMode": "same"
+        },
+        "impact": {
+          "assetId": "pack:capture:sprite-brouillard-gelant-01",
+          "displayScale": 1.5,
+          "displayScaleX": 1,
+          "displayScaleY": 1,
+          "attachment": "fixed-target",
+          "anchor": null,
+          "offsetX": 0,
+          "offsetY": 0,
+          "trigger": "impact",
+          "playbackMode": "once",
+          "rotationDeg": 0,
+          "opacity": 1,
+          "layerByView": {
+            "player": "front",
+            "opponent": "front"
+          },
+          "offsetMode": "same"
+        }
+      },
+      "audio": {},
+      "statusVisuals": {}
+    }
+  }
+}

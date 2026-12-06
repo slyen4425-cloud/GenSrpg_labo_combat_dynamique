@@ -1,0 +1,204 @@
+{
+  "schema": "capture-creature-transfer-v1",
+  "version": 1,
+  "draft": {
+    "schema": "capture-creature-editor-draft-v3",
+    "id": "carglasse",
+    "displayName": "Carglasse",
+    "description": "Carglasse veille dans les vallées prises par les glaces, où le froid dessine des fissures dans la pierre. Patient, il laisse le givre fragiliser ses adversaires avant de le briser, préférant contrôler le rythme du combat plutôt que de frapper aveuglément.",
+    "level": 1,
+    "sourceStats": {
+      "force": 0,
+      "agility": 0,
+      "intelligence": 0,
+      "spirit": 0,
+      "endurance": 0,
+      "initiative": 0
+    },
+    "elements": [
+      "ice"
+    ],
+    "resistances": [
+      {
+        "kind": "element:fire",
+        "value": -50
+      },
+      {
+        "kind": "element:water",
+        "value": 15
+      },
+      {
+        "kind": "element:earth",
+        "value": 0
+      },
+      {
+        "kind": "element:air",
+        "value": 15
+      },
+      {
+        "kind": "element:electric",
+        "value": 0
+      },
+      {
+        "kind": "element:light",
+        "value": 0
+      },
+      {
+        "kind": "element:shadow",
+        "value": 0
+      },
+      {
+        "kind": "element:nature",
+        "value": 0
+      },
+      {
+        "kind": "element:ice",
+        "value": 30
+      },
+      {
+        "kind": "element:poison",
+        "value": 0
+      },
+      {
+        "kind": "element:steel",
+        "value": -15
+      },
+      {
+        "kind": "element:psy",
+        "value": 0
+      },
+      {
+        "kind": "element:spirit",
+        "value": 0
+      }
+    ],
+    "capture": {
+      "capturable": true,
+      "captureRate": 25,
+      "spawnChance": 10,
+      "rarity": "mythic",
+      "spawnTags": [
+        "ice"
+      ],
+      "evolution": null
+    },
+    "combat": {
+      "maxHp": 150,
+      "maxEnergy": 0,
+      "initialEnergy": 0,
+      "energyChargeAmount": 0,
+      "energyChargeIntervalMs": 0,
+      "movementEnergyPerStep": 0,
+      "chargeTimeModifierPct": 0,
+      "approachTimeModifierPct": 10,
+      "reaction": {
+        "type": "dodge",
+        "maxCharges": 3,
+        "rechargeMs": 30000,
+        "activeWindowMs": 400,
+        "damageReductionPct": 50,
+        "iconAssetId": "pack:capture:icon-reaction-dodge-01"
+      }
+    },
+    "skillIds": [
+      "carglasse-eclat-givre",
+      "carglasse-brume-cristalline",
+      "carglasse-carapace-polaire",
+      "carglasse-fracture-thermique",
+      "carglasse-hiver-absolu"
+    ],
+    "presentation": {
+      "id": "creature:carglasse",
+      "version": 11,
+      "subjectType": "creature",
+      "subjectId": "carglasse",
+      "profileId": "massive",
+      "displayScale": 1,
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "viewOverrides": {
+        "player": {
+          "displayScale": 1.5,
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        "opponent": {
+          "displayScale": 0.9,
+          "position": {
+            "x": 0,
+            "y": 45
+          }
+        }
+      },
+      "transformOrigin": {
+        "x": "50%",
+        "y": "90%"
+      },
+      "visual": {
+        "front": {
+          "assetId": "pack:capture:creature-carglasse-opponent-01"
+        },
+        "back": {
+          "assetId": "pack:capture:creature-carglasse-player-01"
+        },
+        "icon": {
+          "assetId": "pack:capture:creature-carglasse-icon-01"
+        }
+      },
+      "sockets": [],
+      "audio": {}
+    }
+  },
+  "statValues": {
+    "schema": "capture-creature-stat-values-v1",
+    "creatureId": "carglasse",
+    "values": {
+      "health": 150,
+      "speed": 15,
+      "physical": 0,
+      "defense": 30,
+      "fire": 0,
+      "water": 0,
+      "earth": 0,
+      "air": 0,
+      "electric": 0,
+      "light": 0,
+      "shadow": 0,
+      "poison": 0,
+      "acier": 0,
+      "nature": 0,
+      "esprit": 0,
+      "glace": 12
+    }
+  },
+  "loadout": {
+    "schema": "capture-active-skill-loadout-v1",
+    "creatureId": "carglasse",
+    "slots": [
+      {
+        "id": "slot-1",
+        "skillId": "carglasse-eclat-givre"
+      },
+      {
+        "id": "slot-2",
+        "skillId": "carglasse-brume-cristalline"
+      },
+      {
+        "id": "slot-3",
+        "skillId": "carglasse-carapace-polaire"
+      },
+      {
+        "id": "slot-4",
+        "skillId": "carglasse-fracture-thermique"
+      },
+      {
+        "id": "slot-ultimate",
+        "skillId": "carglasse-hiver-absolu"
+      }
+    ]
+  }
+}
