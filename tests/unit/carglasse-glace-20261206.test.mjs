@@ -15,6 +15,9 @@ test("Carglasse is discoverable, Ice-only, with five independent native skills a
  assert.deepEqual(value.draft.elements,["ice"]);
  assert.equal(value.statValues.values.health,150);
  const visual=value.draft.presentation.visual;
+ assert.equal(visual.idle.mode,"engine","author chose engine-only idle");
+ assert.equal(visual.idle.frontAssetId,null);
+ assert.equal(visual.idle.backAssetId,null);
  for(const [role,id] of [["front","opponent"],["back","player"],["icon","icon"]]) assert.equal(visual[role].assetId,"pack:capture:creature-carglasse-"+id+"-01");
  const ids=value.loadout.slots.map(s=>s.skillId);
  assert.equal(new Set(ids).size,5);

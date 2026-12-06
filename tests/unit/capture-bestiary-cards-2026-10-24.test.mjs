@@ -99,7 +99,9 @@ test("HTML: no redundant Force table; gallery opens one presentation route",()=>
   assert.match(app,/history.pushState/);
   assert.match(app,/popstate/);
   assert.match(app,/nativeSkills/);
-  assert.match(editor,/href="\.\/bestiary\.html\?v=sylvorne-showcase-media-20261111"/);
+  const revision=page.match(/bestiary\.js\?v=([^"]+)"/)?.[1];
+  assert.ok(revision,"versioned Bestiary entry required");
+  assert.ok(editor.includes('href="./bestiary.html?v='+revision+'"'),"editor must link to the current Bestiary revision");
 });
 
 test("effects under each stat derive from the identical editor-owned projection",()=>{
