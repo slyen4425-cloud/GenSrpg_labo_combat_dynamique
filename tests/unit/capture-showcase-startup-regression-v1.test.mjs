@@ -182,8 +182,8 @@ test("startup library remains complete while showcase presets are applied throug
 
   assert.equal(
     configuredCreatures.size,
-    114,
-    "Moussados replaces its historical record; Loup, Kitsune, Gorice, Sylvorne, Sélachombre, Vyrâme, Veuve jaune, Ephemus, Veldra Raiiven, Vipfer and Polocendre insert without deleting the roster"
+    115,
+    "Moussados replaces its historical record; Loup, Kitsune, Gorice, Sylvorne, Sélachombre, Vyrâme, Veuve jaune, Ephemus, Veldra Raiiven, Vipfer Polocendre and Carglasse insert without deleting the roster"
   );
   assert.ok(configuredCreatures.has("crea_mossback"));
   assert.ok(configuredCreatures.has("crea-loup"));
@@ -198,6 +198,7 @@ test("startup library remains complete while showcase presets are applied throug
    assert.equal(configuredCreatures.get("raiiven")?.draft?.displayName, "Raiiven");
    assert.equal(configuredCreatures.get("Vipfer")?.draft?.displayName, "Vipfer");
    assert.equal(configuredCreatures.get("polocendre")?.draft?.displayName, "Polocendre");
+   assert.equal(configuredCreatures.get("carglasse")?.draft?.displayName, "Carglasse");
   assert.equal(configuredCreatures.has("nouvelle-creature"), false);
   const ailevent = configuredCreatures.get("crea_ailevent");
   assert.ok(ailevent,"Ailevent remains the one canonical ID");
@@ -217,7 +218,7 @@ test("startup library remains complete while showcase presets are applied throug
       configuredSkills,
       metadata: { producer: "startup-regression-test" }
     }).creatures.length,
-    114
+    115
   );
 });
 
