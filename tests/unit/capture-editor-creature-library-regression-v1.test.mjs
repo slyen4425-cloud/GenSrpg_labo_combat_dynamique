@@ -180,8 +180,8 @@ test("real Human Editor startup data keeps historical creature library when auth
 
   assert.equal(
     configuredCreatures.size,
-    114,
-    "Preserve 102 historical creatures; add Loup, Kitsune, Gorice, Sylvorne, Sélachombre, Vyrâme, Veuve jaune, Ephemus, Veldra, Raiiven, Vipfer and Polocendre once each"
+    115,
+    "Preserve 102 historical creatures; add Loup, Kitsune, Gorice, Sylvorne, Sélachombre, Vyrâme, Veuve jaune, Ephemus, Veldra, Raiiven, Vipfer Polocendre and Carglasse once each"
   );
   assert.equal(
     configuredCreatures.get("crea_maraileron")?.draft?.displayName,
@@ -215,6 +215,7 @@ test("real Human Editor startup data keeps historical creature library when auth
   assert.equal(configuredCreatures.get("raiiven")?.draft?.displayName, "Raiiven");
   assert.equal(configuredCreatures.get("Vipfer")?.draft?.displayName, "Vipfer");
   assert.equal(configuredCreatures.get("polocendre")?.draft?.displayName, "Polocendre");
+   assert.equal(configuredCreatures.get("carglasse")?.draft?.displayName, "Carglasse");
   assert.deepEqual(configuredCreatures.get("Ephemus")?.loadout?.slots?.map(s => s.skillId),["ephemus-poussiere-oubli","ephemus-battement-limbes","ephemus-chrysalide-fantome","ephemus-lanterne-ames","ephemus-danse-mille-ames"]);
   assert.deepEqual(configuredCreatures.get("Veldra_crea")?.loadout?.slots?.map(s => s.skillId),
     ["veldra-plume-solaire","veldra-percee-aurore","veldra-egide-zenith","veldra-rayon-cardinal","veldra-releve-celeste"]);
