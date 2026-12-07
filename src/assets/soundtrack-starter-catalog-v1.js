@@ -16,7 +16,9 @@ const explorationTitles = Object.freeze([
   "Ancestral Prayer",
   "Ancestral Prayer (1)",
   "Guardians of the Forgotten",
-  "Hymn of the Mountain Guardians"
+  "Hymn of the Mountain Guardians",
+  "Le peuple Ronso chante (Mashup)",
+  "Le peuple Ronso chante (Mashup) (1)"
 ]);
 export const SOUNDTRACK_STARTER_EXPLORATION_IDS_V1 = Object.freeze(
   explorationTitles.map((_,i)=>`gensrpg:music:exploration:${String(i+1).padStart(2,"0")}`)
@@ -30,7 +32,8 @@ export const SOUNDTRACK_STARTER_CATALOG_V1 = Object.freeze({
       licenseRef:"author-declared-suno-paid-rights-2026-10-22"
     })),
     ...SOUNDTRACK_STARTER_EXPLORATION_IDS_V1.map((assetId,i)=>Object.freeze({
-      assetId,kind:"music",origin:"app",title:explorationTitles[i]
+      assetId,kind:"music",origin:"app",title:explorationTitles[i],
+      ...(i>=11?{licenseRef:"creator-attested-public-use-2026-12-05"}:{})
     })),
     Object.freeze({
       assetId:SOUNDTRACK_STARTER_VICTORY_ID_V1,kind:"music",origin:"app",
