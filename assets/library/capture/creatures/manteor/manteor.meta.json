@@ -1,0 +1,62 @@
+{
+  "id": "manteor",
+  "name": "Mantéor",
+  "status": "approved-artwork-only-no-bestiary-creature",
+  "profile": "biped",
+  "views": {
+    "opponent": "runtime/manteor_face.png",
+    "player": "runtime/manteor_dos.png",
+    "icon": "runtime/manteor_icone.png"
+  },
+  "assetIds": {
+    "opponent": "pack:capture:creature-manteor-opponent-01",
+    "player": "pack:capture:creature-manteor-player-01",
+    "icon": "pack:capture:creature-manteor-icon-01"
+  },
+  "canvas": {
+    "combat": [
+      512,
+      512
+    ],
+    "icon": [
+      512,
+      512
+    ]
+  },
+  "source": {
+    "sprites": {
+      "commit": "b6299f70cfa2f506aaeea5e32b8ec57a65a60176"
+    },
+    "icon": {
+      "archive": "data/capture/showcase/GenSrpG_humanoides_icons_corrigees.zip",
+      "commit": "baa6d9aa57b87b325a1fc38c4a55c65fb90f2906",
+      "gitBlob": "7c145408d8624f25f682243d1ee17fa41bf9f7e1",
+      "archiveMember": "manteor_icon.png"
+    }
+  },
+  "verification": {
+    "face": {
+      "gitBlob": "a32b6686f98ffaddd209edf0ab7dc1fd15a6c29b"
+    },
+    "dos": {
+      "gitBlob": "0085c029d1abac48d837a75d0aa5f7a0fd5a1f37"
+    },
+    "icon": {
+      "gitBlob": "ae9010d13ce94a112ce8c6b43c6fe35c452b5471",
+      "alphaBox": [
+        24,
+        25,
+        488,
+        487
+      ],
+      "margins": [
+        24,
+        25,
+        24,
+        25
+      ],
+      "zipCrcVerified": true
+    }
+  },
+  "notes": "PNG auteur conservés à l’octet près. Aucune fiche gameplay ni animation inventée."
+}

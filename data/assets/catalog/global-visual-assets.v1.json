@@ -14,13 +14,13 @@
     "workBranchesAreNotRuntimeSources": true
   },
   "counts": {
-    "assets": 555,
+    "assets": 570,
     "icons": 217,
-    "sprites": 305,
+    "sprites": 315,
     "fx": 2,
-    "portraits": 26,
+    "portraits": 31,
     "backgrounds": 5,
-    "creatures": 86
+    "creatures": 96
   },
   "assets": [
     {
@@ -18868,6 +18868,456 @@
         "mime": "image/gif",
         "frameCount": 1,
         "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-lupacier-opponent-01",
+      "label": "Lupacier — opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "lupacier",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archives visuelles auteur validées",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/lupacier/runtime/lupacier_face.png",
+        "mime": "image/png"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-lupacier-player-01",
+      "label": "Lupacier — player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "lupacier",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archives visuelles auteur validées",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/lupacier/runtime/lupacier_dos.png",
+        "mime": "image/png"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-lupacier-icon-01",
+      "label": "Lupacier — icon",
+      "assetType": "portrait",
+      "mediaType": "image",
+      "category": "ui",
+      "tags": [
+        "capture",
+        "creature",
+        "lupacier",
+        "icon"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archives visuelles auteur validées",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/lupacier/runtime/lupacier_icone.png",
+        "mime": "image/png"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-manteor-opponent-01",
+      "label": "Mantéor — opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "manteor",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archives visuelles auteur validées",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/manteor/runtime/manteor_face.png",
+        "mime": "image/png"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-manteor-player-01",
+      "label": "Mantéor — player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "manteor",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archives visuelles auteur validées",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/manteor/runtime/manteor_dos.png",
+        "mime": "image/png"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-manteor-icon-01",
+      "label": "Mantéor — icon",
+      "assetType": "portrait",
+      "mediaType": "image",
+      "category": "ui",
+      "tags": [
+        "capture",
+        "creature",
+        "manteor",
+        "icon"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archives visuelles auteur validées",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/manteor/runtime/manteor_icone.png",
+        "mime": "image/png"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-feralune-opponent-01",
+      "label": "Féralune — opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "feralune",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archives visuelles auteur validées",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/feralune/runtime/feralune_face.png",
+        "mime": "image/png"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-feralune-player-01",
+      "label": "Féralune — player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "feralune",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archives visuelles auteur validées",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/feralune/runtime/feralune_dos.png",
+        "mime": "image/png"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-feralune-icon-01",
+      "label": "Féralune — icon",
+      "assetType": "portrait",
+      "mediaType": "image",
+      "category": "ui",
+      "tags": [
+        "capture",
+        "creature",
+        "feralune",
+        "icon"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archives visuelles auteur validées",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/feralune/runtime/feralune_icone.png",
+        "mime": "image/png"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-volkarion-opponent-01",
+      "label": "Volkarion — opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "volkarion",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archives visuelles auteur validées",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/volkarion/runtime/volkarion_face.png",
+        "mime": "image/png"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-volkarion-player-01",
+      "label": "Volkarion — player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "volkarion",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archives visuelles auteur validées",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/volkarion/runtime/volkarion_dos.png",
+        "mime": "image/png"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-volkarion-icon-01",
+      "label": "Volkarion — icon",
+      "assetType": "portrait",
+      "mediaType": "image",
+      "category": "ui",
+      "tags": [
+        "capture",
+        "creature",
+        "volkarion",
+        "icon"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archives visuelles auteur validées",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/volkarion/runtime/volkarion_icone.png",
+        "mime": "image/png"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-najakhan-opponent-01",
+      "label": "Najakhan — opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "najakhan",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archives visuelles auteur validées",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/najakhan/runtime/najakhan_face.png",
+        "mime": "image/png"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-najakhan-player-01",
+      "label": "Najakhan — player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "najakhan",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archives visuelles auteur validées",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/najakhan/runtime/najakhan_dos.png",
+        "mime": "image/png"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-najakhan-icon-01",
+      "label": "Najakhan — icon",
+      "assetType": "portrait",
+      "mediaType": "image",
+      "category": "ui",
+      "tags": [
+        "capture",
+        "creature",
+        "najakhan",
+        "icon"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archives visuelles auteur validées",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/najakhan/runtime/najakhan_icone.png",
+        "mime": "image/png"
       },
       "compatibility": {
         "uses": [

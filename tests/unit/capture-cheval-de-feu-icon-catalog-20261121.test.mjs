@@ -18,7 +18,8 @@ test("Cheval de feu: auteur icone PNG intacte, sept médias canoniques et catalo
  const catalog=JSON.parse(json.toString("utf8"));
  const meta=JSON.parse(rawMeta.toString("utf8"));
  assert.ok(catalog.counts.assets>=553,'append-only catalog must retain all approved horse assets');
- assert.equal(catalog.counts.portraits,26);
+ assert.ok(catalog.counts.portraits>=26,'append-only portraits');
+ assert.equal(catalog.counts.portraits,catalog.assets.filter(a=>a.assetType==='portrait').length);
  assert.equal(new Set(catalog.assets.map(x=>x.id)).size,catalog.assets.length);
  assert.equal(Buffer.compare(icon,uploaded),0,"le portrait auteur ne doit pas être modifié");
  assert.equal(icon.subarray(0,8).toString("hex"),"89504e470d0a1a0a","le portrait doit être un PNG réel");
