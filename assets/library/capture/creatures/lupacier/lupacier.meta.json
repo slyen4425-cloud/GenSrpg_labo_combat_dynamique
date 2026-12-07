@@ -1,0 +1,62 @@
+{
+  "id": "lupacier",
+  "name": "Lupacier",
+  "status": "approved-artwork-only-no-bestiary-creature",
+  "profile": "biped",
+  "views": {
+    "opponent": "runtime/lupacier_face.png",
+    "player": "runtime/lupacier_dos.png",
+    "icon": "runtime/lupacier_icone.png"
+  },
+  "assetIds": {
+    "opponent": "pack:capture:creature-lupacier-opponent-01",
+    "player": "pack:capture:creature-lupacier-player-01",
+    "icon": "pack:capture:creature-lupacier-icon-01"
+  },
+  "canvas": {
+    "combat": [
+      512,
+      512
+    ],
+    "icon": [
+      512,
+      512
+    ]
+  },
+  "source": {
+    "sprites": {
+      "commit": "b6299f70cfa2f506aaeea5e32b8ec57a65a60176"
+    },
+    "icon": {
+      "archive": "data/capture/showcase/GenSrpG_humanoides_icons_corrigees.zip",
+      "commit": "baa6d9aa57b87b325a1fc38c4a55c65fb90f2906",
+      "gitBlob": "7c145408d8624f25f682243d1ee17fa41bf9f7e1",
+      "archiveMember": "lupacier_icon.png"
+    }
+  },
+  "verification": {
+    "face": {
+      "gitBlob": "5666ab71eb91fb14d80e7c7593c19488bca201c2"
+    },
+    "dos": {
+      "gitBlob": "532490b1d92b4fdf5f7566fcd6f7858dcc40b119"
+    },
+    "icon": {
+      "gitBlob": "c1445fb1f80b8d5bbfdaee301e9bf8e86c66f98f",
+      "alphaBox": [
+        24,
+        25,
+        487,
+        486
+      ],
+      "margins": [
+        24,
+        25,
+        25,
+        26
+      ],
+      "zipCrcVerified": true
+    }
+  },
+  "notes": "PNG auteur conservés à l’octet près. Aucune fiche gameplay ni animation inventée."
+}

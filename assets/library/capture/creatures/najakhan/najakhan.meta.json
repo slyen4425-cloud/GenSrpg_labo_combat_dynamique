@@ -1,0 +1,62 @@
+{
+  "id": "najakhan",
+  "name": "Najakhan",
+  "status": "approved-artwork-only-no-bestiary-creature",
+  "profile": "biped",
+  "views": {
+    "opponent": "runtime/najakhan_face.png",
+    "player": "runtime/najakhan_dos.png",
+    "icon": "runtime/najakhan_icone.png"
+  },
+  "assetIds": {
+    "opponent": "pack:capture:creature-najakhan-opponent-01",
+    "player": "pack:capture:creature-najakhan-player-01",
+    "icon": "pack:capture:creature-najakhan-icon-01"
+  },
+  "canvas": {
+    "combat": [
+      512,
+      512
+    ],
+    "icon": [
+      512,
+      512
+    ]
+  },
+  "source": {
+    "sprites": {
+      "commit": "b6299f70cfa2f506aaeea5e32b8ec57a65a60176"
+    },
+    "icon": {
+      "archive": "data/capture/showcase/GenSrpG_humanoides_icons_corrigees.zip",
+      "commit": "baa6d9aa57b87b325a1fc38c4a55c65fb90f2906",
+      "gitBlob": "7c145408d8624f25f682243d1ee17fa41bf9f7e1",
+      "archiveMember": "najakhan_icon.png"
+    }
+  },
+  "verification": {
+    "face": {
+      "gitBlob": "1eac9f4204097a2792deb9a013b236199d9cf019"
+    },
+    "dos": {
+      "gitBlob": "334d00cd83d43dbe343e5b6236255cd92a7a2ba0"
+    },
+    "icon": {
+      "gitBlob": "99e49f6aec853747a0445241444d37d19a313bd3",
+      "alphaBox": [
+        26,
+        24,
+        486,
+        488
+      ],
+      "margins": [
+        26,
+        24,
+        26,
+        24
+      ],
+      "zipCrcVerified": true
+    }
+  },
+  "notes": "PNG auteur conservés à l’octet près. Aucune fiche gameplay ni animation inventée."
+}

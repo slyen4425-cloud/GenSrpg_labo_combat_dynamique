@@ -1,3 +1,9 @@
+## 2026-12-07 — Cinq humanoïdes : raccord graphique (WORK / NON GREEN)
+- Base global-assets 4f94ba2f89d3388a3f681ef2b67122216df59bfb ; branche existante assets/humanoides-combat-20261207 ; PR #415. Propriétaire Asset Library.
+- Périmètre : 15 PNG auteur (10 sprites déjà vérifiés, 5 icônes corrigées), 5 métadonnées, catalogue canonique, test ciblé et adaptation du compteur portrait historique pour les ajouts. Aucun changement de gameplay, autres médias ou PWA.
+- Source icônes : commit baa6d9aa57b87b325a1fc38c4a55c65fb90f2906, ZIP auteur, CRC vérifiés, PNG RGBA 512×512 décodés, alpha et marges 24–29 px contrôlés. Aucun redessin ni recompression. Profil biped par défaut.
+- Gates : CI sur SHA exact, contrôle de la bibliothèque et validation avant publication. Pas de checkpoint GREEN anticipé.
+
 ## 2026-12-02 — Carglasse : découpe source (WORK / NON GREEN)
 - Base global-assets 3169aaf8ead839683b40d9a17ce4ad1b8ff8cfb6; checkpoint checkpoint/lab-start-carglasse-decoupe-20261202; branche work/lab-carglasse-decoupe-20261202.
 - Propriétaire Asset Library. Défaut reproduit dans les PNG runtime : tiers égaux de la planche 2172×724, face/dos tronqués, fragments voisins dans dos/icône. Source archive auteur main, blob 179ec9f73b9cc593a181a09f15b2f8845279baee; planche examinée réellement.

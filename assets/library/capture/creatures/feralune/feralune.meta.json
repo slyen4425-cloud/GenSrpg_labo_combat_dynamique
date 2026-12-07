@@ -1,0 +1,62 @@
+{
+  "id": "feralune",
+  "name": "Féralune",
+  "status": "approved-artwork-only-no-bestiary-creature",
+  "profile": "biped",
+  "views": {
+    "opponent": "runtime/feralune_face.png",
+    "player": "runtime/feralune_dos.png",
+    "icon": "runtime/feralune_icone.png"
+  },
+  "assetIds": {
+    "opponent": "pack:capture:creature-feralune-opponent-01",
+    "player": "pack:capture:creature-feralune-player-01",
+    "icon": "pack:capture:creature-feralune-icon-01"
+  },
+  "canvas": {
+    "combat": [
+      512,
+      512
+    ],
+    "icon": [
+      512,
+      512
+    ]
+  },
+  "source": {
+    "sprites": {
+      "commit": "b6299f70cfa2f506aaeea5e32b8ec57a65a60176"
+    },
+    "icon": {
+      "archive": "data/capture/showcase/GenSrpG_humanoides_icons_corrigees.zip",
+      "commit": "baa6d9aa57b87b325a1fc38c4a55c65fb90f2906",
+      "gitBlob": "7c145408d8624f25f682243d1ee17fa41bf9f7e1",
+      "archiveMember": "feralune_icon.png"
+    }
+  },
+  "verification": {
+    "face": {
+      "gitBlob": "66c53c6d9c3fdbed25c78f65722efb67854612e3"
+    },
+    "dos": {
+      "gitBlob": "4c3269649c47e13a73106806956edf383de05e9f"
+    },
+    "icon": {
+      "gitBlob": "4c567c593572e324089b3be717986366e788dc79",
+      "alphaBox": [
+        24,
+        24,
+        487,
+        487
+      ],
+      "margins": [
+        24,
+        24,
+        25,
+        25
+      ],
+      "zipCrcVerified": true
+    }
+  },
+  "notes": "PNG auteur conservés à l’octet près. Aucune fiche gameplay ni animation inventée."
+}
