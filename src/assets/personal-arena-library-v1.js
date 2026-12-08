@@ -107,6 +107,8 @@ export function createPersonalArenaStoreV1({indexedDBFactory=globalThis.indexedD
 export function createPersonalArenaLibraryV1({store=createPersonalArenaStoreV1(),subtle,decode}={}){
  return Object.freeze({
   list:()=>store.list(),get:id=>store.get(id),
+  // Portable restore submits fully revalidated records in one atomic transaction.
+  restorePrepared:records=>store.addBatch(records),
   classify:(id,metadata)=>store.classify(id,metadata),
   async importFiles(files,{category='personal'}={}){
    const records=await preparePersonalArenaImagesV1(files,{category,subtle,decode});

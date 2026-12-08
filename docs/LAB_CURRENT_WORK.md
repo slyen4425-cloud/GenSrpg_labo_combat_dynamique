@@ -1,3 +1,6 @@
+## 2026-12-08 — Arènes C4 (NON GREEN)
+C3 aa4e90f4 CI 48102633787/48102613352 et assets 48102633677 verts. Export/restauration portable des médias référencés, vérification SHA/format/dimensions, aucune URL persistée, import atomique sans écrasement. Limite 64 Mio par export ; branche Exploration raccord distinct. CI et recette réelle à suivre.
+
 ## 2026-12-08 — Arènes personnelles C3 (NON GREEN)
 C2 8ddf76ab : CI 48098413311/48098395918 et assets 48098413433 SUCCESS. Projection catalogue personnelle sans URL persistée, URL à la demande et libération pagehide ; sélecteur du test Combat actualisé au retour de la bibliothèque. Préserve options officielles, résolution existante et règles. Raccord Exploration via module consommé du même moteur. Export monde portable, intégration 25 assets et recette réelle à suivre.
 
