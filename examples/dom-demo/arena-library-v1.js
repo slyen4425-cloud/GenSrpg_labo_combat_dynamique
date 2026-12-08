@@ -19,7 +19,7 @@ async function render(){
  for(const category of ARENA_CATEGORIES_V1)$(category).replaceChildren();
  for(const option of demoPresentationAssets.arenaOptions()){
   const url=demoPresentationAssets.presentationForArena(option.id)?.background?.url;
-  if(url){const node=tile(option.label,url);const meta=document.createElement('small');meta.textContent=' · Officielle';node.append(meta);$('natural').append(node);}
+  if(url){const node=tile(option.label,url);const meta=document.createElement('small');meta.textContent=' · Officielle';node.append(meta);$(option.category??'natural').append(node);}
  }
  for(const record of records){
   const url=URL.createObjectURL(record.blob);urls.add(url);

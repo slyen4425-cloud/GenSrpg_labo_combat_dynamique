@@ -52,10 +52,14 @@ test("Battle Setup carries exactly one arena presentation id", () => {
 test("demo presentation owner exposes the canonical arena choices", () => {
   const options = demoPresentationAssets.arenaOptions();
 
-  assert.deepEqual(
-    options.map((option) => option.id),
-    ["forest", "cave", "snow", "city", "lava"]
-  );
+  assert.equal(options.length,30);
+  assert.equal(new Set(options.map(option=>option.id)).size,30);
+  assert.deepEqual(options.filter(option=>!option.category).map(option=>option.id),
+    ["forest","cave","snow","city","lava"]);
+  assert.equal(options.filter(option=>option.category==="temple").length,10);
+  assert.equal(options.filter(option=>option.category==="natural").length,15);
+  for(const id of ["champion-air-01","champion-terre-01","plain-01","forest-03","sea-03"])
+    assert.ok(options.some(option=>option.id===id));
 
   for (const option of options) {
     assert.equal(typeof option.label, "string");

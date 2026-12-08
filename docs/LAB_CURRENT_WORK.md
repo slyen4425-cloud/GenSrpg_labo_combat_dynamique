@@ -1,3 +1,6 @@
+## 2026-12-08 — Arènes officielles C5 (NON GREEN)
+Assets #419, candidat 5faa3921 : 25 nouveaux fonds WebP, 14 080 930 octets, cinq anciens conservés, 30 fonds catalogue. C5 #418 : bindings stables, labels, catégories (10 temples/15 nouvelles naturelles), sélecteurs existants et test de 30 choix. Ne pas publier C5 avant intégration du catalogue #419 et preuve médias/HTTPS. Aucun changement de règles.
+
 ## 2026-12-08 — Arènes C4 (NON GREEN)
 C3 aa4e90f4 CI 48102633787/48102613352 et assets 48102633677 verts. Export/restauration portable des médias référencés, vérification SHA/format/dimensions, aucune URL persistée, import atomique sans écrasement. Limite 64 Mio par export ; branche Exploration raccord distinct. CI et recette réelle à suivre.
 
