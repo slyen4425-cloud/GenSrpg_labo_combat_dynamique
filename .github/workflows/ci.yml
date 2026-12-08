@@ -206,3 +206,14 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/bestiary-browser"
           "$RUNNER_TEMP/bestiary-browser/bin/pip" install --quiet playwright==1.55.0
           "$RUNNER_TEMP/bestiary-browser/bin/python" tests/browser/bestiary-species-stats.py
+
+  arena-library-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode the exact arena pack and import original ZIPs in real Chromium
+        run: |
+          python3 -m venv "$RUNNER_TEMP/arena-browser"
+          "$RUNNER_TEMP/arena-browser/bin/pip" install --quiet playwright==1.55.0
+          "$RUNNER_TEMP/arena-browser/bin/python" tests/browser/arena-library-original-pack.py

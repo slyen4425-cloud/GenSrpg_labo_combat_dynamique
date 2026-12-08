@@ -1,3 +1,6 @@
+## 2026-12-08 — Recette navigateur arènes C5 (NON GREEN)
+C5 656c8cc3 : CI 48134677122 et assets 48134677319 SUCCESS après mise à jour des deux sentinelles de révision v74. Nouvelle gate Chromium : décodage des 25 WebP du candidat assets immuable, import des trois ZIP auteur par l’UI native, contrôle Git SHA des octets, déduplication et classement persistant. Aucune modification du moteur. Publication canonique et preuve HTTPS restent requises.
+
 ## 2026-12-08 — Arènes officielles C5 (NON GREEN)
 Assets #419, candidat 5faa3921 : 25 nouveaux fonds WebP, 14 080 930 octets, cinq anciens conservés, 30 fonds catalogue. C5 #418 : bindings stables, labels, catégories (10 temples/15 nouvelles naturelles), sélecteurs existants et test de 30 choix. Ne pas publier C5 avant intégration du catalogue #419 et preuve médias/HTTPS. Aucun changement de règles.
 
