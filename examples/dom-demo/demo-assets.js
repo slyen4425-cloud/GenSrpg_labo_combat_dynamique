@@ -1,3 +1,4 @@
+import {OFFICIAL_ARENA_PACK_20261208} from '../../src/assets/official-arena-pack-20261208.js';
 import {
   GLOBAL_VISUAL_LIBRARY,
   globalVisualAssetUrl
@@ -79,6 +80,7 @@ function captureSequenceAsset({
 }
 
 const ASSETS = Object.freeze({
+  ...Object.fromEntries(OFFICIAL_ARENA_PACK_20261208.map(entry=>[entry.assetId,Object.freeze({assetId:entry.assetId,url:globalVisualAssetUrl(entry.file)})])),
   "pack:capture:sprite-status-healing-aura-01": globalCaptureStripAsset({
     assetId: "pack:capture:sprite-status-healing-aura-01",
     family: "statuses",
@@ -463,6 +465,7 @@ const ASSETS = Object.freeze({
 });
 
 const ARENA_BINDINGS = Object.freeze({
+  ...Object.fromEntries(OFFICIAL_ARENA_PACK_20261208.map(entry=>[entry.id,Object.freeze({label:entry.label,background:entry.assetId,category:entry.category})])),
   forest: Object.freeze({
     label: "Forêt",
     background: "core:arena-forest-01"
@@ -573,7 +576,8 @@ export const demoPresentationAssets = Object.freeze({
         ([id, binding]) =>
           Object.freeze({
             id,
-            label: binding.label
+            label: binding.label,
+            ...(binding.category ? {category:binding.category} : {})
           })
       )
     );

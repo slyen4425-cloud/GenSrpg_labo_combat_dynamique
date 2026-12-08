@@ -1,3 +1,18 @@
+## 2026-12-08 — Recette navigateur arènes C5 (NON GREEN)
+C5 656c8cc3 : CI 48134677122 et assets 48134677319 SUCCESS après mise à jour des deux sentinelles de révision v74. Nouvelle gate Chromium : décodage des 25 WebP du candidat assets immuable, import des trois ZIP auteur par l’UI native, contrôle Git SHA des octets, déduplication et classement persistant. Aucune modification du moteur. Publication canonique et preuve HTTPS restent requises.
+
+## 2026-12-08 — Arènes officielles C5 (NON GREEN)
+Assets #419, candidat 5faa3921 : 25 nouveaux fonds WebP, 14 080 930 octets, cinq anciens conservés, 30 fonds catalogue. C5 #418 : bindings stables, labels, catégories (10 temples/15 nouvelles naturelles), sélecteurs existants et test de 30 choix. Ne pas publier C5 avant intégration du catalogue #419 et preuve médias/HTTPS. Aucun changement de règles.
+
+## 2026-12-08 — Arènes C4 (NON GREEN)
+C3 aa4e90f4 CI 48102633787/48102613352 et assets 48102633677 verts. Export/restauration portable des médias référencés, vérification SHA/format/dimensions, aucune URL persistée, import atomique sans écrasement. Limite 64 Mio par export ; branche Exploration raccord distinct. CI et recette réelle à suivre.
+
+## 2026-12-08 — Arènes personnelles C3 (NON GREEN)
+C2 8ddf76ab : CI 48098413311/48098395918 et assets 48098413433 SUCCESS. Projection catalogue personnelle sans URL persistée, URL à la demande et libération pagehide ; sélecteur du test Combat actualisé au retour de la bibliothèque. Préserve options officielles, résolution existante et règles. Raccord Exploration via module consommé du même moteur. Export monde portable, intégration 25 assets et recette réelle à suivre.
+
+## 2026-12-08 — Bibliothèque d’arènes personnelles C2 (NON GREEN)
+Voir `docs/LAB_PERSONAL_ARENA_LIBRARY_20261208.md`. Import images/ZIP, stockage IndexedDB et interface de classement. Raccord jeu/export et CI à suivre.
+
 ## 2026-12-06 — Carglasse : fiche Glace (NON GREEN)
 Base main e8a094746eb4ca83931bf75b2255a03084333323, checkpoint `checkpoint/lab-start-carglasse-2026-12-06`, branche `work/carglasse-glace-20261206`. Ajout d'une fiche native avec 5 capacités autonomes, synergie Fracture de givre, stats, rareté, capture et visuels canoniques déjà publiés. Aucun changement de moteur ni d'assets ni des autres créatures. Pas de GIF certifié Carglasse : idle moteur, réglages d'échelle initiaux à vérifier en navigateur. Tests import, manifestes, synergies et non-régression; CI et preuve HTTPS requises avant GREEN. PWA hors périmètre.
 
