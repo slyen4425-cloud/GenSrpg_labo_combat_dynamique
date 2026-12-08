@@ -14,12 +14,12 @@
     "workBranchesAreNotRuntimeSources": true
   },
   "counts": {
-    "assets": 570,
+    "assets": 595,
     "icons": 217,
     "sprites": 315,
     "fx": 2,
     "portraits": 31,
-    "backgrounds": 5,
+    "backgrounds": 30,
     "creatures": 96
   },
   "assets": [
@@ -19318,6 +19318,756 @@
       "resource": {
         "file": "capture/creatures/najakhan/runtime/najakhan_icone.png",
         "mime": "image/png"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "core:arena-cave-02",
+      "label": "Arène Grotte 02",
+      "assetType": "background",
+      "mediaType": "image",
+      "category": "ui",
+      "tags": [
+        "cave",
+        "natural",
+        "arena",
+        "combat"
+      ],
+      "source": {
+        "scope": "core",
+        "packId": null,
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "core/arenas/cave/arena_cave_02.webp",
+        "mime": "image/webp"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "core:arena-champion-air-01",
+      "label": "Temple — Air",
+      "assetType": "background",
+      "mediaType": "image",
+      "category": "ui",
+      "tags": [
+        "air",
+        "temple",
+        "arena",
+        "combat"
+      ],
+      "source": {
+        "scope": "core",
+        "packId": null,
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "core/arenas/champion/air/arena_champion_air_01.webp",
+        "mime": "image/webp"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "core:arena-champion-arcane-01",
+      "label": "Temple — Arcane",
+      "assetType": "background",
+      "mediaType": "image",
+      "category": "ui",
+      "tags": [
+        "arcane",
+        "temple",
+        "arena",
+        "combat"
+      ],
+      "source": {
+        "scope": "core",
+        "packId": null,
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "core/arenas/champion/arcane/arena_champion_arcane_01.webp",
+        "mime": "image/webp"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "core:arena-champion-eau-01",
+      "label": "Temple — Eau",
+      "assetType": "background",
+      "mediaType": "image",
+      "category": "ui",
+      "tags": [
+        "eau",
+        "temple",
+        "arena",
+        "combat"
+      ],
+      "source": {
+        "scope": "core",
+        "packId": null,
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "core/arenas/champion/eau/arena_champion_eau_01.webp",
+        "mime": "image/webp"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "core:arena-champion-feu-01",
+      "label": "Temple — Feu",
+      "assetType": "background",
+      "mediaType": "image",
+      "category": "ui",
+      "tags": [
+        "feu",
+        "temple",
+        "arena",
+        "combat"
+      ],
+      "source": {
+        "scope": "core",
+        "packId": null,
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "core/arenas/champion/feu/arena_champion_feu_01.webp",
+        "mime": "image/webp"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "core:arena-champion-foudre-01",
+      "label": "Temple — Foudre",
+      "assetType": "background",
+      "mediaType": "image",
+      "category": "ui",
+      "tags": [
+        "foudre",
+        "temple",
+        "arena",
+        "combat"
+      ],
+      "source": {
+        "scope": "core",
+        "packId": null,
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "core/arenas/champion/foudre/arena_champion_foudre_01.webp",
+        "mime": "image/webp"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "core:arena-champion-glace-01",
+      "label": "Temple — Glace",
+      "assetType": "background",
+      "mediaType": "image",
+      "category": "ui",
+      "tags": [
+        "glace",
+        "temple",
+        "arena",
+        "combat"
+      ],
+      "source": {
+        "scope": "core",
+        "packId": null,
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "core/arenas/champion/glace/arena_champion_glace_01.webp",
+        "mime": "image/webp"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "core:arena-champion-lumiere-01",
+      "label": "Temple — Lumière",
+      "assetType": "background",
+      "mediaType": "image",
+      "category": "ui",
+      "tags": [
+        "lumiere",
+        "temple",
+        "arena",
+        "combat"
+      ],
+      "source": {
+        "scope": "core",
+        "packId": null,
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "core/arenas/champion/lumiere/arena_champion_lumiere_01.webp",
+        "mime": "image/webp"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "core:arena-champion-nature-01",
+      "label": "Temple — Nature",
+      "assetType": "background",
+      "mediaType": "image",
+      "category": "ui",
+      "tags": [
+        "nature",
+        "temple",
+        "arena",
+        "combat"
+      ],
+      "source": {
+        "scope": "core",
+        "packId": null,
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "core/arenas/champion/nature/arena_champion_nature_01.webp",
+        "mime": "image/webp"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "core:arena-champion-tenebres-01",
+      "label": "Temple — Ténèbres",
+      "assetType": "background",
+      "mediaType": "image",
+      "category": "ui",
+      "tags": [
+        "tenebres",
+        "temple",
+        "arena",
+        "combat"
+      ],
+      "source": {
+        "scope": "core",
+        "packId": null,
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "core/arenas/champion/tenebres/arena_champion_tenebres_01.webp",
+        "mime": "image/webp"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "core:arena-champion-terre-01",
+      "label": "Temple — Terre",
+      "assetType": "background",
+      "mediaType": "image",
+      "category": "ui",
+      "tags": [
+        "terre",
+        "temple",
+        "arena",
+        "combat"
+      ],
+      "source": {
+        "scope": "core",
+        "packId": null,
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "core/arenas/champion/terre/arena_champion_terre_01.webp",
+        "mime": "image/webp"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "core:arena-city-02",
+      "label": "Arène Ville 02",
+      "assetType": "background",
+      "mediaType": "image",
+      "category": "ui",
+      "tags": [
+        "city",
+        "natural",
+        "arena",
+        "combat"
+      ],
+      "source": {
+        "scope": "core",
+        "packId": null,
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "core/arenas/city/arena_city_02.webp",
+        "mime": "image/webp"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "core:arena-desert-01",
+      "label": "Arène Désert 01",
+      "assetType": "background",
+      "mediaType": "image",
+      "category": "ui",
+      "tags": [
+        "desert",
+        "natural",
+        "arena",
+        "combat"
+      ],
+      "source": {
+        "scope": "core",
+        "packId": null,
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "core/arenas/desert/arena_desert_01.webp",
+        "mime": "image/webp"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "core:arena-forest-02",
+      "label": "Arène Forêt 02",
+      "assetType": "background",
+      "mediaType": "image",
+      "category": "ui",
+      "tags": [
+        "forest",
+        "natural",
+        "arena",
+        "combat"
+      ],
+      "source": {
+        "scope": "core",
+        "packId": null,
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "core/arenas/forest/arena_forest_02.webp",
+        "mime": "image/webp"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "core:arena-forest-03",
+      "label": "Arène Forêt 03",
+      "assetType": "background",
+      "mediaType": "image",
+      "category": "ui",
+      "tags": [
+        "forest",
+        "natural",
+        "arena",
+        "combat"
+      ],
+      "source": {
+        "scope": "core",
+        "packId": null,
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "core/arenas/forest/arena_forest_03.webp",
+        "mime": "image/webp"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "core:arena-lava-02",
+      "label": "Arène Volcan 02",
+      "assetType": "background",
+      "mediaType": "image",
+      "category": "ui",
+      "tags": [
+        "lava",
+        "natural",
+        "arena",
+        "combat"
+      ],
+      "source": {
+        "scope": "core",
+        "packId": null,
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "core/arenas/lava/arena_lava_02.webp",
+        "mime": "image/webp"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "core:arena-lava-03",
+      "label": "Arène Volcan 03",
+      "assetType": "background",
+      "mediaType": "image",
+      "category": "ui",
+      "tags": [
+        "lava",
+        "natural",
+        "arena",
+        "combat"
+      ],
+      "source": {
+        "scope": "core",
+        "packId": null,
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "core/arenas/lava/arena_lava_03.webp",
+        "mime": "image/webp"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "core:arena-mountain-01",
+      "label": "Arène Montagne 01",
+      "assetType": "background",
+      "mediaType": "image",
+      "category": "ui",
+      "tags": [
+        "mountain",
+        "natural",
+        "arena",
+        "combat"
+      ],
+      "source": {
+        "scope": "core",
+        "packId": null,
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "core/arenas/mountain/arena_mountain_01.webp",
+        "mime": "image/webp"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "core:arena-mountain-03",
+      "label": "Arène Montagne 03",
+      "assetType": "background",
+      "mediaType": "image",
+      "category": "ui",
+      "tags": [
+        "mountain",
+        "natural",
+        "arena",
+        "combat"
+      ],
+      "source": {
+        "scope": "core",
+        "packId": null,
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "core/arenas/mountain/arena_mountain_03.webp",
+        "mime": "image/webp"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "core:arena-plain-01",
+      "label": "Arène Plaine 01",
+      "assetType": "background",
+      "mediaType": "image",
+      "category": "ui",
+      "tags": [
+        "plain",
+        "natural",
+        "arena",
+        "combat"
+      ],
+      "source": {
+        "scope": "core",
+        "packId": null,
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "core/arenas/plain/arena_plain_01.webp",
+        "mime": "image/webp"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "core:arena-plain-03",
+      "label": "Arène Plaine 03",
+      "assetType": "background",
+      "mediaType": "image",
+      "category": "ui",
+      "tags": [
+        "plain",
+        "natural",
+        "arena",
+        "combat"
+      ],
+      "source": {
+        "scope": "core",
+        "packId": null,
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "core/arenas/plain/arena_plain_03.webp",
+        "mime": "image/webp"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "core:arena-sea-01",
+      "label": "Arène Littoral 01",
+      "assetType": "background",
+      "mediaType": "image",
+      "category": "ui",
+      "tags": [
+        "sea",
+        "natural",
+        "arena",
+        "combat"
+      ],
+      "source": {
+        "scope": "core",
+        "packId": null,
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "core/arenas/sea/arena_sea_01.webp",
+        "mime": "image/webp"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "core:arena-sea-03",
+      "label": "Arène Littoral 03",
+      "assetType": "background",
+      "mediaType": "image",
+      "category": "ui",
+      "tags": [
+        "sea",
+        "natural",
+        "arena",
+        "combat"
+      ],
+      "source": {
+        "scope": "core",
+        "packId": null,
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "core/arenas/sea/arena_sea_03.webp",
+        "mime": "image/webp"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "core:arena-snow-02",
+      "label": "Arène Neige 02",
+      "assetType": "background",
+      "mediaType": "image",
+      "category": "ui",
+      "tags": [
+        "snow",
+        "natural",
+        "arena",
+        "combat"
+      ],
+      "source": {
+        "scope": "core",
+        "packId": null,
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "core/arenas/snow/arena_snow_02.webp",
+        "mime": "image/webp"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "core:arena-snow-03",
+      "label": "Arène Neige 03",
+      "assetType": "background",
+      "mediaType": "image",
+      "category": "ui",
+      "tags": [
+        "snow",
+        "natural",
+        "arena",
+        "combat"
+      ],
+      "source": {
+        "scope": "core",
+        "packId": null,
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "core/arenas/snow/arena_snow_03.webp",
+        "mime": "image/webp"
       },
       "compatibility": {
         "uses": [
