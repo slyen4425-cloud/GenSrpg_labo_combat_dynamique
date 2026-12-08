@@ -25,7 +25,7 @@ with zipfile.ZipFile(archive) as z:
     names = {f"{d}/{i:02}.png" for d,n in counts.items() for i in range(1,n+1)}
     names |= {f"{d}/{k}.webp" for d in counts for k in ("atlas","preview")}
     names |= {"manifest.json","planche_controle.png"}
-    check(len(z.namelist()) == 60 and len(set(z.namelist())) == 66, "Unexpected ZIP entry count")
+    check(len(z.namelist()) == 60 and len(set(z.namelist())) == 60, "Unexpected ZIP entry count")
     check(set(z.namelist()) == {prefix+n for n in names} | {"quadrupede/README.md",prefix+"README.md"}, "Unexpected ZIP members")
     manifest = json.loads(z.read(prefix+"manifest.json"))
     check(manifest["artisticApproval"] == "2026-12-07" and manifest["totalFrames"] == 40 and manifest["frameMs"] == 125, "Wrong approved source")
