@@ -1,3 +1,6 @@
+## 2026-12-08 — Bibliothèque d’arènes personnelles C2 (NON GREEN)
+Voir `docs/LAB_PERSONAL_ARENA_LIBRARY_20261208.md`. Import images/ZIP, stockage IndexedDB et interface de classement. Raccord jeu/export et CI à suivre.
+
 ## 2026-12-06 — Carglasse : fiche Glace (NON GREEN)
 Base main e8a094746eb4ca83931bf75b2255a03084333323, checkpoint `checkpoint/lab-start-carglasse-2026-12-06`, branche `work/carglasse-glace-20261206`. Ajout d'une fiche native avec 5 capacités autonomes, synergie Fracture de givre, stats, rareté, capture et visuels canoniques déjà publiés. Aucun changement de moteur ni d'assets ni des autres créatures. Pas de GIF certifié Carglasse : idle moteur, réglages d'échelle initiaux à vérifier en navigateur. Tests import, manifestes, synergies et non-régression; CI et preuve HTTPS requises avant GREEN. PWA hors périmètre.
 
