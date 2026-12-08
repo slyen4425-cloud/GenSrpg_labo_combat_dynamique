@@ -1,0 +1,189 @@
+{
+  "version": 1,
+  "sourceCommit": "7cb1a81a23892fe8f3fde1c14599c6c629a32f7f",
+  "sourceArchives": [
+    "_incoming/GenSRPG_Arenes_10_Temples_WebP.zip",
+    "_incoming/GenSRPG_Arenes_6_Biomes_Variantes_WebP.zip",
+    "_incoming/GenSRPG_Arenes_9_Biomes_WebP.zip"
+  ],
+  "width": 1536,
+  "height": 864,
+  "added": [
+    {
+      "id": "core:arena-cave-02",
+      "label": "Arène Grotte 02",
+      "file": "core/arenas/cave/arena_cave_02.webp",
+      "bytes": 566530,
+      "blobSha": "1e7b6cab7ca4e0c91d2d47eed171ccf2fe17df9a"
+    },
+    {
+      "id": "core:arena-champion-air-01",
+      "label": "Temple — Air",
+      "file": "core/arenas/champion/air/arena_champion_air_01.webp",
+      "bytes": 446206,
+      "blobSha": "35e6eb09d50e6538052fdec391f5378310a31814"
+    },
+    {
+      "id": "core:arena-champion-arcane-01",
+      "label": "Temple — Arcane",
+      "file": "core/arenas/champion/arcane/arena_champion_arcane_01.webp",
+      "bytes": 540052,
+      "blobSha": "5da784f89e98cb23910cf061edece7d68cbdb176"
+    },
+    {
+      "id": "core:arena-champion-eau-01",
+      "label": "Temple — Eau",
+      "file": "core/arenas/champion/eau/arena_champion_eau_01.webp",
+      "bytes": 574672,
+      "blobSha": "c516a330224efbbb250af8ecb5d472586e8e70de"
+    },
+    {
+      "id": "core:arena-champion-feu-01",
+      "label": "Temple — Feu",
+      "file": "core/arenas/champion/feu/arena_champion_feu_01.webp",
+      "bytes": 534580,
+      "blobSha": "fff73cb60d0c26daf5133c78e3459aea20423d63"
+    },
+    {
+      "id": "core:arena-champion-foudre-01",
+      "label": "Temple — Foudre",
+      "file": "core/arenas/champion/foudre/arena_champion_foudre_01.webp",
+      "bytes": 595076,
+      "blobSha": "342048b2e23265372474c440f4f885b2210c8f6d"
+    },
+    {
+      "id": "core:arena-champion-glace-01",
+      "label": "Temple — Glace",
+      "file": "core/arenas/champion/glace/arena_champion_glace_01.webp",
+      "bytes": 569714,
+      "blobSha": "133ceb75c45743066f6caf2cb7953b82cd39d034"
+    },
+    {
+      "id": "core:arena-champion-lumiere-01",
+      "label": "Temple — Lumière",
+      "file": "core/arenas/champion/lumiere/arena_champion_lumiere_01.webp",
+      "bytes": 574840,
+      "blobSha": "efb0f226114108baa8d5e3a33a4a363f1aeaead2"
+    },
+    {
+      "id": "core:arena-champion-nature-01",
+      "label": "Temple — Nature",
+      "file": "core/arenas/champion/nature/arena_champion_nature_01.webp",
+      "bytes": 678300,
+      "blobSha": "00c929de536aefb73ff397c8cc5748777d4b191d"
+    },
+    {
+      "id": "core:arena-champion-tenebres-01",
+      "label": "Temple — Ténèbres",
+      "file": "core/arenas/champion/tenebres/arena_champion_tenebres_01.webp",
+      "bytes": 490142,
+      "blobSha": "8be5920e8cdfd1447ae2a6fb3b8d4b76dd0f6d22"
+    },
+    {
+      "id": "core:arena-champion-terre-01",
+      "label": "Temple — Terre",
+      "file": "core/arenas/champion/terre/arena_champion_terre_01.webp",
+      "bytes": 715964,
+      "blobSha": "debd93e2ed6944752d21b8558c936607a5b5a896"
+    },
+    {
+      "id": "core:arena-city-02",
+      "label": "Arène Ville 02",
+      "file": "core/arenas/city/arena_city_02.webp",
+      "bytes": 644122,
+      "blobSha": "584de89f315c3603f06cdcb87d8adc71695c6006"
+    },
+    {
+      "id": "core:arena-desert-01",
+      "label": "Arène Désert 01",
+      "file": "core/arenas/desert/arena_desert_01.webp",
+      "bytes": 475892,
+      "blobSha": "3b2e26c89b38e92e9286d43d97acbec353e9532a"
+    },
+    {
+      "id": "core:arena-forest-02",
+      "label": "Arène Forêt 02",
+      "file": "core/arenas/forest/arena_forest_02.webp",
+      "bytes": 676880,
+      "blobSha": "8f0896006f2e42fb2c05b59a42072cc4991110ad"
+    },
+    {
+      "id": "core:arena-forest-03",
+      "label": "Arène Forêt 03",
+      "file": "core/arenas/forest/arena_forest_03.webp",
+      "bytes": 650498,
+      "blobSha": "33f6825dc5b63d7c67e9de110455fd18d68b92b8"
+    },
+    {
+      "id": "core:arena-lava-02",
+      "label": "Arène Volcan 02",
+      "file": "core/arenas/lava/arena_lava_02.webp",
+      "bytes": 515124,
+      "blobSha": "b43811086a7bb8a7f8efda3aea0b8aca73822840"
+    },
+    {
+      "id": "core:arena-lava-03",
+      "label": "Arène Volcan 03",
+      "file": "core/arenas/lava/arena_lava_03.webp",
+      "bytes": 377274,
+      "blobSha": "4fad44aaa04ce3aa3107bc90321fda4ab1fe57c5"
+    },
+    {
+      "id": "core:arena-mountain-01",
+      "label": "Arène Montagne 01",
+      "file": "core/arenas/mountain/arena_mountain_01.webp",
+      "bytes": 657264,
+      "blobSha": "f18482b4e2cc98e4c6a4f9587fe04cdc4d13aa90"
+    },
+    {
+      "id": "core:arena-mountain-03",
+      "label": "Arène Montagne 03",
+      "file": "core/arenas/mountain/arena_mountain_03.webp",
+      "bytes": 607230,
+      "blobSha": "90ee61e98be0f4ab120f384a04d6e0c35d28b061"
+    },
+    {
+      "id": "core:arena-plain-01",
+      "label": "Arène Plaine 01",
+      "file": "core/arenas/plain/arena_plain_01.webp",
+      "bytes": 568892,
+      "blobSha": "7a9d8d3422f34a4aced5ce9ccd9ab78c99c5d1de"
+    },
+    {
+      "id": "core:arena-plain-03",
+      "label": "Arène Plaine 03",
+      "file": "core/arenas/plain/arena_plain_03.webp",
+      "bytes": 564782,
+      "blobSha": "3328e180f6b13acd63782095a6e936c7c67000dc"
+    },
+    {
+      "id": "core:arena-sea-01",
+      "label": "Arène Littoral 01",
+      "file": "core/arenas/sea/arena_sea_01.webp",
+      "bytes": 563878,
+      "blobSha": "cb27e308e1fbba23e3220d9532e015c4a5e1c7a0"
+    },
+    {
+      "id": "core:arena-sea-03",
+      "label": "Arène Littoral 03",
+      "file": "core/arenas/sea/arena_sea_03.webp",
+      "bytes": 483118,
+      "blobSha": "1f6743e75c8268e3f092d040b573543e161d717e"
+    },
+    {
+      "id": "core:arena-snow-02",
+      "label": "Arène Neige 02",
+      "file": "core/arenas/snow/arena_snow_02.webp",
+      "bytes": 550384,
+      "blobSha": "e4e3a690e0ea74619949aec979b87923ae40bd33"
+    },
+    {
+      "id": "core:arena-snow-03",
+      "label": "Arène Neige 03",
+      "file": "core/arenas/snow/arena_snow_03.webp",
+      "bytes": 459516,
+      "blobSha": "35b5073726af3110cb857d9479ce0030a74b9f2b"
+    }
+  ],
+  "validation": "CRC32 of each archive entry, WebP RIFF header and dimensions, original compressed WebP bytes preserved; browser decode pending"
+}
