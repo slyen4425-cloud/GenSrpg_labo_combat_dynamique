@@ -414,8 +414,10 @@ export function resolveSkillStart({
     // Silence prevents only distance/beam/area abilities. Contact, self
     // and aura abilities stay available unless another status blocks them.
     // Immobilize prevents movement-based approaches, not stationary attacks.
-    if (kind === "silence" &&
-        !["projectile", "beam", "area"].includes(skill.form)) continue;
+    if (kind === "silence" && !activeStatusEffectsV1(state, actorId).some(({definition}) =>
+      definition.kind === "silence" && (definition.silenceScope === "offensive"
+        ? skill.category === "offensive"
+        : ["projectile", "beam", "area"].includes(skill.form)))) continue;
     if (kind === "immobilize" &&
         (skill.approachMode ?? "none") === "none") continue;
     if (

@@ -94,7 +94,8 @@
             "durationMs": 2000,
             "stacking": "refresh",
             "maxStacks": 1,
-            "tags": []
+            "tags": [],
+            "silenceScope": "offensive"
           }
         }
       ]

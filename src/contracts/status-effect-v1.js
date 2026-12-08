@@ -170,7 +170,7 @@ const FIELDS_BY_KIND = Object.freeze({
   ]),
   immobilize: COMMON_FIELDS,
   roster_lock: COMMON_FIELDS,
-  silence: COMMON_FIELDS,
+  silence: new Set([...COMMON_FIELDS, "silenceScope"]),
   stun: COMMON_FIELDS,
   taunt: COMMON_FIELDS
 });
@@ -592,6 +592,11 @@ export function normalizeStatusEffectV1(input) {
     if (output.percent < 0 || output.percent > 100) {
       throw new RangeError("StatusEffectV1.heal_inversion percent must be between 0 and 100");
     }
+  }
+
+  if (kind === "silence" && value.silenceScope != null) {
+    if (value.silenceScope !== "offensive") throw new RangeError("Unsupported StatusEffectV1.silenceScope");
+    output.silenceScope = value.silenceScope;
   }
 
   if (kind === "damage_over_time") {
