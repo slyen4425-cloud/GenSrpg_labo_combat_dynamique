@@ -428,7 +428,9 @@ function humanTacticalStatusToContractV1(
           );
   }
 
+  if (output.kind === "silence" && status.silenceScope === "offensive") output.silenceScope = "offensive";
   if (output.kind === "damage_over_time") {
+    if (status.activationCondition === "moving") output.activationCondition = "moving";
     const damageChannel =
       optionalText(status.channel) ??
       optionalText(defaultDamageChannel);
@@ -6298,6 +6300,20 @@ function appendHumanSkillEffectV1(
       root,statRegistry,"skillStatusChannel",status.channel??""
     );
 
+  const dotMovement = document.createElement("select");
+  dotMovement.dataset.skillStatusDotActivation = "true";
+  createOption(dotMovement,"always","Pendant toute la durée");
+  createOption(dotMovement,"moving","Uniquement pendant le déplacement réel");
+  dotMovement.value = status.activationCondition ?? "always";
+  const silenceScope = document.createElement("select");
+  silenceScope.dataset.skillStatusSilenceScope = "true";
+  createOption(silenceScope,"ranged","Compétences à distance (historique)");
+  createOption(silenceScope,"offensive","Toutes les compétences offensives");
+  silenceScope.value = status.silenceScope ?? "ranged";
+  const silenceConfig = document.createElement("div");
+  silenceConfig.className = "skill-status-config__specific";
+  silenceConfig.dataset.skillStatusConfigKind = "silence";
+  silenceConfig.append(tacticalFieldV1("Compétences bloquées",silenceScope));
   const dotConfig = document.createElement("div");
   dotConfig.className =
     "skill-status-config__specific";
@@ -6315,7 +6331,8 @@ function appendHumanSkillEffectV1(
     tacticalFieldV1(
       "Élément des dégâts",
       statusChannel
-    )
+    ),
+    tacticalFieldV1("Activation des dégâts",dotMovement)
   );
 
   const hotAmount =
@@ -6773,6 +6790,7 @@ function appendHumanSkillEffectV1(
     energyRegenConfig,
     skillCooldownConfig,
     dotConfig,
+    silenceConfig,
     hotConfig,
     shieldConfig,
     reflectionConfig,
@@ -7721,6 +7739,7 @@ function readHumanSkillEffectsV1(root, hostSelector = "[data-skill-effects-host]
       } else if (
         statusKind === "damage_over_time"
       ) {
+        if (row.querySelector("[data-skill-status-dot-activation]")?.value === "moving") status.activationCondition = "moving";
         status.amount = Number(
           row.querySelector(
             "[data-skill-status-amount]"
@@ -7734,6 +7753,8 @@ function readHumanSkillEffectsV1(root, hostSelector = "[data-skill-effects-host]
         status.channel = row.querySelector(
           "[data-skill-status-channel]"
         ).value;
+      } else if (statusKind === "silence") {
+        if (row.querySelector("[data-skill-status-silence-scope]")?.value === "offensive") status.silenceScope = "offensive";
       } else if (
         statusKind === "heal_over_time"
       ) {
