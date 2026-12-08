@@ -9,11 +9,13 @@
 
 **Standard VOLATILE : [Poule — planches et animations 8 directions](styles/volatile/references/poule/README.md)**
 
+**Standard QUADRUPÈDE : [Mouton — planches et animations 8 directions](styles/quadrupede/references/mouton/README.md)**
+
 Les standards sont classés **par morphologie/style de mouvement**, pas par créature et pas par identité graphique. Ils définissent la logique des poses, l'ordre des frames, les appuis au sol, les directions et les transitions. La créature à animer garde **ses propres maîtres FACE/DOS**, anatomie, textures, palette et orientation.
 
 ## Procédure (nouvelle direction)
 
-1. Choisir un standard existant : **cheval**, **gorille** ou **volatile**, puis lire sa fiche.
+1. Choisir un standard existant : **cheval**, **gorille**, **volatile** ou **quadrupède**, puis lire sa fiche.
 2. Récupérer les vrais PNG maîtres FACE/DOS de la créature cible ; frame 01 = le modèle approuvé à l'identique.
 3. Définir les poses clés, puis dessiner les véritables poses intermédiaires : **pas de déplacement global ou d'interpolation floue en guise d'animation**.
 4. Inspecter les membres et les transitions, et conserver 512×512 RGBA, marges transparentes, ancrages cohérents.
@@ -38,6 +40,8 @@ Les standards sont classés **par morphologie/style de mouvement**, pas par cré
 | Gorille / grand primate massif | [Gorille](styles/gorille/README.md) | Gorice, 4 planches de 12 images et previews, importées 02–03/11/2026 | **RÉFÉRENCE INSTALLÉE** |
 
 | Volatile / oiseau bipède terrestre | [Volatile](styles/volatile/README.md) | Poule, 8 directions et 46 poses validées le 04/12/2026 | **RÉFÉRENCE INSTALLÉE** |
+
+| Quadrupède terrestre | [Quadrupède](styles/quadrupede/README.md) | Mouton, 8 directions et 40 poses validées le 07/12/2026 | Référence soumise aux contrôles CI |
 
 Les prochains styles seront ajoutés ici, **sans réécrire ni altérer les références déjà installées**.
 

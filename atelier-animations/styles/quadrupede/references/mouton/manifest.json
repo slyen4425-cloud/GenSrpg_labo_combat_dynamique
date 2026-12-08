@@ -1,0 +1,572 @@
+{
+  "schema": "gensrpg-animation-production-reference-v1",
+  "styleId": "quadrupede",
+  "referenceCreature": "mouton",
+  "status": "reference-only-no-runtime-integration",
+  "artisticApproval": "2026-12-07",
+  "frameSize": [
+    512,
+    512
+  ],
+  "frameMs": 125,
+  "playbackMode": "loop",
+  "totalFrames": 40,
+  "directions": {
+    "N": {
+      "count": 5,
+      "mirrorOf": null,
+      "minMargin": 48
+    },
+    "NE": {
+      "count": 5,
+      "mirrorOf": null,
+      "minMargin": 48
+    },
+    "E": {
+      "count": 5,
+      "mirrorOf": null,
+      "minMargin": 45
+    },
+    "SE": {
+      "count": 5,
+      "mirrorOf": null,
+      "minMargin": 61
+    },
+    "S": {
+      "count": 5,
+      "mirrorOf": null,
+      "minMargin": 42
+    },
+    "SO": {
+      "count": 5,
+      "mirrorOf": "SE",
+      "minMargin": 61
+    },
+    "O": {
+      "count": 5,
+      "mirrorOf": "E",
+      "minMargin": 45
+    },
+    "NO": {
+      "count": 5,
+      "mirrorOf": null,
+      "minMargin": 48
+    }
+  },
+  "directionOrder": [
+    "N",
+    "NE",
+    "E",
+    "SE",
+    "S",
+    "SO",
+    "O",
+    "NO"
+  ],
+  "sourceFiles": {
+    "N": {
+      "name": "mouton_rework_N_planche.png",
+      "sha256": "35c6ed2fc2086966a932814b7ddf3a5d03eb4673b90c3bbccdb5cf254d2b8419"
+    },
+    "NE": {
+      "name": "sprite_sheet_de_moutons_en_marche_ne.png",
+      "sha256": "e418f17eebd800dd403da6bc6971fd9ba09aed135103511cbe54ad072ad98829"
+    },
+    "E": {
+      "name": "mouton_rework_E_planche.png",
+      "sha256": "a1d682b2168ef98e35be77db4594e7908004ea9da65f23b48a1d29481e91bb1f"
+    },
+    "SE": {
+      "name": "mouton_candidat_SE_planche.png",
+      "sha256": "e20b102d21fb637363de57fc09d688eb475905cef39c98f1d20a82754fafccf8"
+    },
+    "S": {
+      "name": "mouton_sud_plongee_planche.png",
+      "sha256": "9697687c398828f5734724f66dab6a0e6001f81be40568ae4479cde051dcf2ee"
+    },
+    "SO": {
+      "name": "mouton_candidat_SO_planche.png",
+      "sha256": "b7743f577e5f1e772b0b13427266408c3f0a0b5737516a34504f8c1c21d62fbc"
+    },
+    "O": {
+      "name": "mouton_rework_O_planche.png",
+      "sha256": "e1b0845bae9d84663350bfc7a5b89e67ad5accbd29c60908f80c38a32a1d6310"
+    },
+    "NO": {
+      "name": "cinq_moutons_en_marche_nord_ouest.png",
+      "sha256": "548e698979dd4afe0da6cdb7c894ee34bad10c4af8645b4a06a253345aafd558"
+    }
+  },
+  "notes": [
+    "N, E, O, S, SE, SO : poses extraites des planches approuvées, pixels inchangés.",
+    "NE et NO : découpe, nettoyage de l’alpha périphérique et centrage à échelle constante par direction. Les deux séquences sont approuvées séparément, pas des miroirs pixel à pixel.",
+    "O et SO sont les miroirs exacts de E et SE. Aucun redessin.",
+    "Référence de fabrication, pas de raccord runtime."
+  ],
+  "assets": [
+    {
+      "file": "N/01.png",
+      "sha256": "abf53e8d88203f08642441f688ddb4559ccdf4c61e9c78d18f5649c99dfca7d4",
+      "bbox": [
+        145,
+        48,
+        367,
+        463
+      ]
+    },
+    {
+      "file": "N/02.png",
+      "sha256": "aa838abe62162848459f882edf58cd60d21238485b6a7a26b1e8db895f2a6724",
+      "bbox": [
+        147,
+        48,
+        365,
+        457
+      ]
+    },
+    {
+      "file": "N/03.png",
+      "sha256": "190541c373acb383a2dac89ab1cbeb7052a359061fc3b2d9bc9bc7b3c74547f2",
+      "bbox": [
+        146,
+        48,
+        365,
+        463
+      ]
+    },
+    {
+      "file": "N/04.png",
+      "sha256": "d5d1615fe7a6d3ff6de4dc8dd6c92b2d537d9d0b8d11704d6bd56d23b8ee4608",
+      "bbox": [
+        145,
+        48,
+        366,
+        463
+      ]
+    },
+    {
+      "file": "N/05.png",
+      "sha256": "38e231d059efecfc84d4e33b2f056cf86aa188ce3a4c1b69b07ade762a0c6094",
+      "bbox": [
+        145,
+        48,
+        367,
+        463
+      ]
+    },
+    {
+      "file": "N/atlas.webp",
+      "sha256": "5e3178793c30d52d9463999a8a34682715e23f32222fa6f4f2810320e8948682"
+    },
+    {
+      "file": "N/preview.webp",
+      "sha256": "49b8a6ae364285c8e4d28b559757b19fef83d776564bbf4b3ff59f3f65df8a5b"
+    },
+    {
+      "file": "NE/01.png",
+      "sha256": "effc20904e177841c52c0839c04f53710b679207df9fed2be6a6396e61cc9922",
+      "bbox": [
+        116,
+        48,
+        396,
+        460
+      ]
+    },
+    {
+      "file": "NE/02.png",
+      "sha256": "cd14c83eed942d51e399f3f5f1d41451ed2f12a37d0fdfe9b6459358cddb01aa",
+      "bbox": [
+        115,
+        48,
+        397,
+        464
+      ]
+    },
+    {
+      "file": "NE/03.png",
+      "sha256": "4211e6fb300620e9ee7671d32ee78aea7a8df77cd2187f38018b3ea8ea6c164a",
+      "bbox": [
+        112,
+        48,
+        400,
+        440
+      ]
+    },
+    {
+      "file": "NE/04.png",
+      "sha256": "95dde3f2bb30dda12d7e3219fdf46aeeca04856a1973c9e69a806383825125eb",
+      "bbox": [
+        115,
+        48,
+        397,
+        446
+      ]
+    },
+    {
+      "file": "NE/05.png",
+      "sha256": "9df86b9e417b28018e09b3628c6ac1341e6f6c417909393cce034cface48d4a9",
+      "bbox": [
+        115,
+        48,
+        396,
+        452
+      ]
+    },
+    {
+      "file": "NE/atlas.webp",
+      "sha256": "a979028eae7d6a1a0cec7d6243c83cc531bd0476853f9c0509c5783be5dbf307"
+    },
+    {
+      "file": "NE/preview.webp",
+      "sha256": "3aa3ee1a9e8cbe4067caac3fa8366a7f6da5a345e0adf292dfbd512e1f67f4a5"
+    },
+    {
+      "file": "E/01.png",
+      "sha256": "3fcf9cbeafebb89fb8ced25fcddbbbdd4c3ff7465dabea45db3a185f1ea90805",
+      "bbox": [
+        56,
+        137,
+        455,
+        411
+      ]
+    },
+    {
+      "file": "E/02.png",
+      "sha256": "568eba035a5c963c58015c59f44f75dc3510c5366873805c6cc076b6738db1dd",
+      "bbox": [
+        61,
+        137,
+        451,
+        429
+      ]
+    },
+    {
+      "file": "E/03.png",
+      "sha256": "ec81fffe1a22388a99a8effb75fef9aedc74c87fbc0048083bfc76451ea8ce3c",
+      "bbox": [
+        62,
+        137,
+        450,
+        427
+      ]
+    },
+    {
+      "file": "E/04.png",
+      "sha256": "d18e6ae9827b4072e23ba65b5af920756a576a0a20942889ed19bd0ab5649ab7",
+      "bbox": [
+        59,
+        137,
+        453,
+        420
+      ]
+    },
+    {
+      "file": "E/05.png",
+      "sha256": "85ae7304e23dfb1023ac084c3b8c6de3d295f1dec90444fb10c63c98e0644419",
+      "bbox": [
+        45,
+        137,
+        467,
+        414
+      ]
+    },
+    {
+      "file": "E/atlas.webp",
+      "sha256": "8969e790417d7db9b28370d099b1e4db7e3d8bb0eb3cf9cdb7acd168a092d856"
+    },
+    {
+      "file": "E/preview.webp",
+      "sha256": "0a55f8db6f5019f4acde8a3ae17e9ce2e85bd4b32ccda098e77c4906c180db07"
+    },
+    {
+      "file": "SE/01.png",
+      "sha256": "e815fd7c150eee15df931f52af6a8f6ddeab0570471b6d8e7164cc5de8f30dae",
+      "bbox": [
+        73,
+        61,
+        438,
+        427
+      ]
+    },
+    {
+      "file": "SE/02.png",
+      "sha256": "4a0b9b8620d1fe675182c60666005925aa133f76cc24beb7aca0d8246c5421e9",
+      "bbox": [
+        73,
+        61,
+        438,
+        422
+      ]
+    },
+    {
+      "file": "SE/03.png",
+      "sha256": "6ac661be3e1c542c063bdcb1baeaf0ad7e7bb6eb5ef8ec01f9a769ad3d4ff3ae",
+      "bbox": [
+        66,
+        61,
+        445,
+        444
+      ]
+    },
+    {
+      "file": "SE/04.png",
+      "sha256": "98d250e104e54bfdae969fd8924d4925775724241caa07baaa8abdb9e696b3ca",
+      "bbox": [
+        65,
+        61,
+        447,
+        436
+      ]
+    },
+    {
+      "file": "SE/05.png",
+      "sha256": "69c0fcf15ba236b52a44e58bf50c4c398392ce97c20260891b89033a909daec8",
+      "bbox": [
+        68,
+        61,
+        444,
+        436
+      ]
+    },
+    {
+      "file": "SE/atlas.webp",
+      "sha256": "7c9f6b6a5161327525e6fc07b33030faf21fdb2013733ba4ae4147ed52cb05e1"
+    },
+    {
+      "file": "SE/preview.webp",
+      "sha256": "de2921689f0f9802f953f46da0fde70d38f127bf2c4f6eaca51674b55e81dbcd"
+    },
+    {
+      "file": "S/01.png",
+      "sha256": "bb4f28dd7b83660d80d8a3e1199c4ec859b98e0974270cc466fef97b3556bc4b",
+      "bbox": [
+        129,
+        48,
+        382,
+        443
+      ]
+    },
+    {
+      "file": "S/02.png",
+      "sha256": "742d1dbf1294fb5662745e3fa7c8e5091af3bcf80bbc7ceaeee1c1b275d8c5f6",
+      "bbox": [
+        128,
+        48,
+        383,
+        470
+      ]
+    },
+    {
+      "file": "S/03.png",
+      "sha256": "86655a5be80b224ebdff2a81982b94d3eccb5c0314d35516164daa9a71b75e86",
+      "bbox": [
+        129,
+        48,
+        382,
+        470
+      ]
+    },
+    {
+      "file": "S/04.png",
+      "sha256": "b7125029237a9eb6d8bb163bfdab74749c16668c30ae9e9d0c83e2a191ef4120",
+      "bbox": [
+        131,
+        48,
+        381,
+        428
+      ]
+    },
+    {
+      "file": "S/05.png",
+      "sha256": "273e62e73dba9e0dd49f7c055799ef2c851d14f653fab1e82a5d324efe8078c3",
+      "bbox": [
+        128,
+        48,
+        384,
+        454
+      ]
+    },
+    {
+      "file": "S/atlas.webp",
+      "sha256": "2174b0f884475444d9b81d6d784fb13638da4aff2349ba24013a5f1681d5221f"
+    },
+    {
+      "file": "S/preview.webp",
+      "sha256": "32dfe919662032e302a09487c0fd65a101c91662e52fcbf3b90e990af2cc2339"
+    },
+    {
+      "file": "SO/01.png",
+      "sha256": "4ec4736cc5b79841bddd85458322672be5155d9d0f083de03a8fd91689242bd2",
+      "bbox": [
+        74,
+        61,
+        439,
+        427
+      ]
+    },
+    {
+      "file": "SO/02.png",
+      "sha256": "29454e46fff472c021a1357562747b74dbfd3dbeab35913c4b06da3e921fc37c",
+      "bbox": [
+        74,
+        61,
+        439,
+        422
+      ]
+    },
+    {
+      "file": "SO/03.png",
+      "sha256": "11045e2f219d8115a92459e18047d0fa0339bcbb543947be5c2e95adfc4836bb",
+      "bbox": [
+        67,
+        61,
+        446,
+        444
+      ]
+    },
+    {
+      "file": "SO/04.png",
+      "sha256": "f69c000455722eb113295c4cbc169d4756ab78d5df87ae1c36bbd68e503122be",
+      "bbox": [
+        65,
+        61,
+        447,
+        436
+      ]
+    },
+    {
+      "file": "SO/05.png",
+      "sha256": "659f859bed8674498187a7ce49a7fde1e170385eebe3c09a15dd5b21f71869be",
+      "bbox": [
+        68,
+        61,
+        444,
+        436
+      ]
+    },
+    {
+      "file": "SO/atlas.webp",
+      "sha256": "b4de92517ee3a9da9659a0e3f1e1d1bf0e9153b5fdf89270f777402f2d5011d0"
+    },
+    {
+      "file": "SO/preview.webp",
+      "sha256": "90221b8f4ef52da50670295dd73eeeaa7b2b0eb5bc2fbf95d6160d476d2dd49b"
+    },
+    {
+      "file": "O/01.png",
+      "sha256": "d7edecc7f7d904f50df913b403ae4f029c3d418cc6af337dfb3b50bb5433a062",
+      "bbox": [
+        57,
+        137,
+        456,
+        411
+      ]
+    },
+    {
+      "file": "O/02.png",
+      "sha256": "d8fe6b4a678a935a35c76c149db1a08869d4c66aa4d2afe67314454a4794430a",
+      "bbox": [
+        61,
+        137,
+        451,
+        429
+      ]
+    },
+    {
+      "file": "O/03.png",
+      "sha256": "f04068da8fee4640a99ae79703a1ae431dca4bc71077fac1390ba946fd843b54",
+      "bbox": [
+        62,
+        137,
+        450,
+        427
+      ]
+    },
+    {
+      "file": "O/04.png",
+      "sha256": "8b23593a6d2c062957424712b494362fa412ea078e41d363a88bcef752b1082b",
+      "bbox": [
+        59,
+        137,
+        453,
+        420
+      ]
+    },
+    {
+      "file": "O/05.png",
+      "sha256": "670ce0232d025efdb73098fc040bd3d2307fc8ae8979b3075e5097f3fe583ea5",
+      "bbox": [
+        45,
+        137,
+        467,
+        414
+      ]
+    },
+    {
+      "file": "O/atlas.webp",
+      "sha256": "cfeceaee2f398483eb1f4981c13b21f8ecce0e8f6cb538c1c87ee5e339377663"
+    },
+    {
+      "file": "O/preview.webp",
+      "sha256": "d175eb16f3687a7a9bbcba5151c356c27535bb46d0f0f71384a612448d9c4457"
+    },
+    {
+      "file": "NO/01.png",
+      "sha256": "4020cd7f4c078bd899236dd48ed8ee4c55dab39c4c9118ce6d34a4c7ec925afe",
+      "bbox": [
+        115,
+        48,
+        396,
+        462
+      ]
+    },
+    {
+      "file": "NO/02.png",
+      "sha256": "358783799e87f5ccde272fd5a252282a29fc1446ebdec42e585d35be04dacf40",
+      "bbox": [
+        114,
+        48,
+        397,
+        464
+      ]
+    },
+    {
+      "file": "NO/03.png",
+      "sha256": "ef6fe0b9fca183f18633179588242eca727f880589177d95da8c5302d0bbd6da",
+      "bbox": [
+        111,
+        48,
+        401,
+        441
+      ]
+    },
+    {
+      "file": "NO/04.png",
+      "sha256": "bb165304a04211b556da18ccf53f876b9b76f59f8329fd9bed81969b4e8e8e41",
+      "bbox": [
+        111,
+        48,
+        400,
+        453
+      ]
+    },
+    {
+      "file": "NO/05.png",
+      "sha256": "19a5ff0aafc37821b6d049601c57843d84e2f5cdb9604d58ac24e4f6d30bcd47",
+      "bbox": [
+        112,
+        48,
+        399,
+        459
+      ]
+    },
+    {
+      "file": "NO/atlas.webp",
+      "sha256": "c5dddbc84c6e0a7655f54eb7a7f895f6ad7f342b91afd3e8e874bc35956acdaf"
+    },
+    {
+      "file": "NO/preview.webp",
+      "sha256": "1be448f6b16353275ca76c145d934e264ace0494c7d356c2cb6b9e253318c910"
+    }
+  ]
+}

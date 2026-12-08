@@ -1,0 +1,44 @@
+name: Verify and materialize Mouton reference
+on:
+  push:
+    branches: [work/animation-reference-quadrupede-mouton-20261207]
+    paths:
+      - '.github/workflows/materialize-quadrupede-mouton.yml'
+      - 'scripts/materialize-animation-reference-mouton.py'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'atelier-animations/styles/quadrupede/**'
+      - 'scripts/materialize-animation-reference-mouton.py'
+      - '.github/workflows/materialize-quadrupede-mouton.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && github.ref || github.event.pull_request.head.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'Pillow>=11,<13'
+      - run: python scripts/materialize-animation-reference-mouton.py ${{ github.event_name == 'pull_request' && '--verify-only' || '' }}
+      - run: |
+          python scripts/verify-animation-production-raiiven.py
+          python scripts/verify-animation-production-gorice.py
+          python scripts/materialize-animation-reference-volatile.py --verify-only
+          git diff --check
+      - name: Commit only approved media
+        if: github.event_name == 'push' && github.ref == 'refs/heads/work/animation-reference-quadrupede-mouton-20261207'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- atelier-animations/styles/quadrupede/references/mouton
+          git diff --cached --check
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'assets(animation): materialiser les 40 poses approuvees du mouton'
+          git push origin HEAD:refs/heads/work/animation-reference-quadrupede-mouton-20261207
