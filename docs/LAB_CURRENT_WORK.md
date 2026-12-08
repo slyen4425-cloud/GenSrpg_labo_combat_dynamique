@@ -1,3 +1,6 @@
+## 2026-12-08 — Arènes personnelles C3 (NON GREEN)
+C2 8ddf76ab : CI 48098413311/48098395918 et assets 48098413433 SUCCESS. Projection catalogue personnelle sans URL persistée, URL à la demande et libération pagehide ; sélecteur du test Combat actualisé au retour de la bibliothèque. Préserve options officielles, résolution existante et règles. Raccord Exploration via module consommé du même moteur. Export monde portable, intégration 25 assets et recette réelle à suivre.
+
 ## 2026-12-08 — Bibliothèque d’arènes personnelles C2 (NON GREEN)
 Voir `docs/LAB_PERSONAL_ARENA_LIBRARY_20261208.md`. Import images/ZIP, stockage IndexedDB et interface de classement. Raccord jeu/export et CI à suivre.
 

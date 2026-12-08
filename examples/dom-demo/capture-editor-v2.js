@@ -1,3 +1,4 @@
+import {createPersonalArenaCatalogV1} from '../../src/assets/personal-arena-catalog-v1.js';
 import {
   SOUNDTRACK_STARTER_CATALOG_V1,
   SOUNDTRACK_STARTER_CAPTURE_PROJECT_V1,
@@ -127,6 +128,7 @@ if (
   throw new Error("Structure Capture Editor preview incomplète");
 }
 
+const personalArenaCatalog=createPersonalArenaCatalogV1();
 arenaSelect.textContent = "";
 for (
   const option of
@@ -138,6 +140,24 @@ for (
   arenaSelect.append(element);
 }
 arenaSelect.value = "city";
+async function refreshPersonalArenaOptions(){
+ try{
+  if(!await personalArenaCatalog.refresh())return;
+  const selected=arenaSelect.value;
+  for(const option of [...arenaSelect.options])if(option.dataset.personalArena)option.remove();
+  for(const entry of personalArenaCatalog.arenaOptions()){
+   const option=new Option(entry.label+' · personnelle',entry.id);
+   option.dataset.personalArena='true';arenaSelect.add(option);
+  }
+  arenaSelect.value=[...arenaSelect.options].some(o=>o.value===selected)?selected:'city';
+ }catch(error){console.warn('Catalogue personnel indisponible : décors officiels conservés',error);}
+}
+void refreshPersonalArenaOptions();
+window.addEventListener('focus',refreshPersonalArenaOptions);
+window.addEventListener('pagehide',()=>{
+ window.removeEventListener('focus',refreshPersonalArenaOptions);
+ personalArenaCatalog.dispose();
+},{once:true});
 
 // Independent per-game soundtrack authoring. No coupling to creature drafts,
 // skill FX, test-runtime timing or user-upload storage.
@@ -423,6 +443,7 @@ function applyPreviewArenaPresentation(
   }
 
   const presentation =
+    personalArenaCatalog.presentationForArena(arenaId) ??
     demoPresentationAssets.presentationForArena(
       arenaId
     );
@@ -494,9 +515,10 @@ function buildPreviewPresentationAssets(
     // both 1v1 and 2v2. 2v2 reads visualAsset, not the legacy asset alias.
     visualAsset(assetId) { return native.visualAsset(assetId); },
     presentationForArena(arenaId) {
-      return demoPresentationAssets.presentationForArena(
-        arenaId
-      );
+      return personalArenaCatalog.presentationForArena(arenaId) ??
+        demoPresentationAssets.presentationForArena(
+          arenaId
+        );
     },
     presentationForSkill(skillId, context = {}) {
       return (
