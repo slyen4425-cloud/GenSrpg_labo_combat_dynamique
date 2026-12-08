@@ -788,3 +788,41 @@ test("applying stun emits the existing semantic charge-interrupt event", () => {
     true
   );
 });
+
+
+test("moving-only DoT ticks only on the afflicted moving fighter, with no stationary backlog", () => {
+  const session = createCombatSession({fighters:[fighter("a"),fighter("b")]});
+  const result = session.useSkill({actorId:"a",targetId:"b",skill:statusSkill("moving-ice",{
+    id:"moving-ice",kind:"damage_over_time",polarity:"detrimental",durationMs:8000,
+    stacking:"refresh",amount:3,channel:"ice",tickIntervalMs:500,activationCondition:"moving"
+  })});
+  assert.equal(result.ok,true);
+  session.setMovementActiveV1("a",true);
+  session.advanceMs(1000);
+  assert.equal(session.snapshot().fighters.b.hp,100);
+  session.setMovementActiveV1("b",true);
+  session.advanceMs(1000);
+  assert.equal(session.snapshot().fighters.b.hp,94);
+  session.setMovementActiveV1("b",false);
+  session.advanceMs(1000);
+  assert.equal(session.snapshot().fighters.b.hp,94);
+  session.advanceMs(5000);
+  assert.equal(session.snapshot().fighters.b.statusEffects.length,0);
+});
+test("offensive-only silence blocks melee and ranged attacks without blocking defensive skills",()=>{
+  const session=createCombatSession({fighters:[fighter("a"),fighter("b")]});
+  const shell=statusSkill("shell-lock",{
+    id:"shell-lock",kind:"silence",polarity:"detrimental",durationMs:2000,
+    stacking:"refresh",silenceScope:"offensive"
+  },{targetScope:"self"});
+  assert.equal(session.useSkill({actorId:"a",targetId:"a",skill:shell}).ok,true);
+  for(const form of ["contact","projectile","beam","area"]){
+    const offensive=skill("blocked-"+form,{category:"offensive",form,damage:10,energyCost:2,targetRelations:["enemy"]});
+    assert.equal(session.startSkill({actorId:"a",targetId:"b",skill:offensive}).outcome,"silenced");
+  }
+  assert.equal(session.snapshot().fighters.a.energy,10);
+  const defense=skill("allowed-defense",{category:"defensive",form:"self",targetRelations:["self"]});
+  assert.equal(session.useSkill({actorId:"a",targetId:"a",skill:defense}).ok,true);
+  session.advanceMs(2000);
+  assert.equal(session.useSkill({actorId:"a",targetId:"b",skill:attack("after-shell")}).ok,true);
+});

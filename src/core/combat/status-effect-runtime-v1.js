@@ -765,7 +765,8 @@ export function advanceStatusEffectsV1({
           ? instance.definition.periodic ?? null : null;
         const amount = (periodic?.amount ?? instance.definition.amount ?? 0) * instance.stacks;
 
-        if (instance.definition.kind === "damage_over_time" ||
+        if ((instance.definition.kind === "damage_over_time" &&
+             (instance.definition.activationCondition !== "moving" || fighterOf(nextState, fighterId).movementActive === true)) ||
             periodic?.kind === "damage" || periodic?.kind === "life_steal") {
           // Same native DoT clock and Combat Damage owner: shield, immunity,
           // resistance, overkill, knockout and reflection remain authoritative.

@@ -4,7 +4,7 @@
   "draft": {
     "schema": "capture-skill-editor-draft-v1",
     "id": "carglasse-hiver-absolu",
-    "description": "Ultime : 42 dégâts Glace à tous les ennemis actifs. Sur la cible principale, +12 par Fracture consommée (66 maximum avant modificateurs) et immobilisation 2 s si elle possède 2 Fractures. Une fois par combat.",
+    "description": "42 dégâts Glace à tous les ennemis actifs, +30 par Fracture consommée sur la cible principale (102 maximum). Immobilisation et étourdissement simultanés pendant 5 s. Une fois par combat.",
     "requiredLevel": 20,
     "usageScopes": [
       "capture",
@@ -73,25 +73,6 @@
           "channel": "ice"
         },
         {
-          "kind": "apply_status",
-          "targetScope": "target",
-          "status": {
-            "id": "carglasse-hiver-entrave",
-            "kind": "immobilize",
-            "polarity": "detrimental",
-            "durationModel": "time_ms",
-            "durationMs": 2000,
-            "stacking": "refresh",
-            "maxStacks": 1,
-            "tags": []
-          },
-          "condition": {
-            "type": "marker",
-            "value": "carglasse-fracture",
-            "minimum": 2
-          }
-        },
-        {
           "kind": "consume_marker",
           "targetScope": "target",
           "markerId": "carglasse-fracture",
@@ -102,10 +83,38 @@
             {
               "kind": "damage",
               "targetScope": "target",
-              "amount": 12,
+              "amount": 30,
               "channel": "ice"
             }
           ]
+        },
+        {
+          "kind": "apply_status",
+          "targetScope": "target",
+          "status": {
+            "id": "carglasse-hiver-entrave",
+            "kind": "immobilize",
+            "polarity": "detrimental",
+            "durationModel": "time_ms",
+            "durationMs": 5000,
+            "stacking": "refresh",
+            "maxStacks": 1,
+            "tags": []
+          }
+        },
+        {
+          "kind": "apply_status",
+          "targetScope": "target",
+          "status": {
+            "id": "carglasse-hiver-stun",
+            "kind": "stun",
+            "polarity": "detrimental",
+            "durationModel": "time_ms",
+            "durationMs": 5000,
+            "stacking": "refresh",
+            "maxStacks": 1,
+            "tags": []
+          }
         }
       ]
     },

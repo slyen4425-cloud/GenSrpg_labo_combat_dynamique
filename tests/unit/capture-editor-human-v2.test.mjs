@@ -732,3 +732,14 @@ test("human editor routes asset-catalog listeners through the disposable listene
     "asset catalog hydration must register listeners through the mount-owned listener registrar"
   );
 });
+
+
+test("human editor preserves moving-only periodic damage and offensive-only silence on save", () => {
+  const effects = buildHumanTacticalSkillEffectsV1([
+    {kind:"apply_status",targetScope:"target",status:{id:"moving-frost",kind:"damage_over_time",polarity:"detrimental",durationSeconds:8,stacking:"refresh",amount:3,channel:"ice",tickSeconds:0.5,activationCondition:"moving"}},
+    {kind:"apply_status",targetScope:"self",status:{id:"shell-attack-lock",kind:"silence",polarity:"detrimental",durationSeconds:2,stacking:"refresh",silenceScope:"offensive"}}
+  ]);
+  assert.equal(effects[0].status.activationCondition,"moving");
+  assert.equal(effects[0].status.tickIntervalMs,500);
+  assert.equal(effects[1].status.silenceScope,"offensive");
+});

@@ -4,7 +4,7 @@
   "draft": {
     "schema": "capture-skill-editor-draft-v1",
     "id": "carglasse-brume-cristalline",
-    "description": "8 dégâts Glace à la cible active, une Fracture de givre et +20 % de temps d'approche pendant 8 s, sans cumul.",
+    "description": "8 dégâts Glace, une Fracture de givre et 3 dégâts Glace toutes les 0,5 s de déplacement pendant 8 s, sans ralentissement.",
     "requiredLevel": 5,
     "usageScopes": [
       "capture",
@@ -89,15 +89,19 @@
           "kind": "apply_status",
           "targetScope": "target",
           "status": {
-            "id": "carglasse-brume-lente",
-            "kind": "approach_time_modifier",
+            "id": "carglasse-brume-givre",
+            "kind": "damage_over_time",
             "polarity": "detrimental",
             "durationModel": "time_ms",
             "durationMs": 8000,
             "stacking": "refresh",
             "maxStacks": 1,
             "tags": [],
-            "modifierPct": 20
+            "amount": 3,
+            "channel": "ice",
+            "damageMode": "combat",
+            "tickIntervalMs": 500,
+            "activationCondition": "moving"
           }
         }
       ]

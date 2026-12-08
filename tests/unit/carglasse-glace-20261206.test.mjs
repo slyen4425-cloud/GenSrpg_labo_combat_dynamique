@@ -27,3 +27,23 @@ test("Carglasse is discoverable, Ice-only, with five independent native skills a
  for(const d of raw.slice(0,2)){const mark=d.effects.find(e=>e.kind==="apply_marker");assert.equal(mark.marker.maxStacks,2);assert.equal(mark.marker.durationMs,18000);}
  for(const d of [raw[3],raw[4]]){const consume=d.effects.find(e=>e.kind==="consume_marker");assert.equal(consume.markerId,"carglasse-fracture");assert.equal(consume.count,2);assert.equal(consume.perCharge,true);}
 });
+
+
+test("Carglasse V2 imports the three approved skills with exact parameters",()=>{
+ const get=id=>load(skills.find(p=>p.endsWith("/carglasse-"+id+".capture-skill-transfer-v1.json"))).value.draft.definition;
+ const brume=get("brume-cristalline");
+ const dot=brume.effects.find(e=>e.status?.kind==="damage_over_time").status;
+ assert.equal(dot.activationCondition,"moving");assert.equal(dot.amount,3);
+ assert.equal(dot.tickIntervalMs,500);assert.equal(dot.durationMs,8000);
+ assert.ok(!brume.effects.some(e=>e.status?.kind==="approach_time_modifier"));
+ const shell=get("carapace-polaire");
+ assert.equal(shell.energyCost,4);assert.equal(shell.cooldownMs,3000);
+ const immune=shell.effects.find(e=>e.status?.kind==="immunity").status;
+ assert.deepEqual(immune.domains,["damage"]);assert.equal(immune.durationMs,2000);
+ const lock=shell.effects.find(e=>e.status?.kind==="silence").status;
+ assert.equal(lock.durationMs,2000);assert.equal(lock.silenceScope,"offensive");
+ const ultimate=get("hiver-absolu");
+ assert.equal(ultimate.effects.find(e=>e.kind==="damage").amount,42);
+ assert.equal(ultimate.effects.find(e=>e.kind==="consume_marker").effects[0].amount,30);
+ for(const kind of ["immobilize","stun"])assert.equal(ultimate.effects.find(e=>e.status?.kind===kind).status.durationMs,5000);
+});
