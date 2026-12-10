@@ -86,14 +86,29 @@ try:
         page.locator("#import").click()
         expect(page.locator("#status")).to_have_text(re.compile(r"^0 ajoutée\(s\), [1-9][0-9]* déjà présente\(s\)\.$"))
         tile=page.locator("#personal .tile").first
-        tile.locator("input").fill("Recette arène")
+        tile.get_by_role("textbox", name=re.compile(r"^Nom de ")).fill("Recette arène")
+        tile.get_by_text("Position des créatures (%)", exact=True).click()
+        tile.get_by_label("Joueur 1v1", exact=True).fill("71.5")
+        tile.get_by_label("Adversaire 1v1", exact=True).fill("43")
         tile.locator("select").select_option("temple")
         tile.get_by_role("button", name="Enregistrer").click()
         expect(page.locator("#status")).to_have_text("Classement enregistré.")
         page.reload(wait_until="domcontentloaded")
         expect(page.locator("#personal-count")).to_have_text("(24)")
         expect(page.locator("#temple-count")).to_have_text("(11)")
-        assert page.locator("#temple input").first.input_value() == "Recette arène"
+        tile=page.locator("#temple .tile").filter(has=page.get_by_role("textbox", name="Nom de Recette arène"))
+        assert tile.get_by_role("textbox", name="Nom de Recette arène").input_value() == "Recette arène"
+        anchors=page.evaluate("""async () => {
+          const {createPersonalArenaLibraryV1}=await import("/src/assets/personal-arena-library-v1.js");
+          const {createPersonalArenaCatalogV1}=await import("/src/assets/personal-arena-catalog-v1.js");
+          const {applyArenaGroundAnchorsV1}=await import("/src/assets/arena-ground-anchors-v1.js");
+          const library=createPersonalArenaLibraryV1();const row=(await library.list()).find(r=>r.label==="Recette arène");
+          const catalog=createPersonalArenaCatalogV1({library});await catalog.refresh();
+          const arena=document.createElement("div");applyArenaGroundAnchorsV1(arena,catalog.presentationForArena(row.id).groundAnchors);
+          const result=[row.groundAnchors,arena.style.getPropertyValue("--arena-near-y"),arena.style.getPropertyValue("--arena-far-y")];
+          applyArenaGroundAnchorsV1(arena,null);result.push(arena.style.getPropertyValue("--arena-near-y"));catalog.dispose();return result;
+        }""")
+        assert anchors == [{"nearY":71.5,"farY":43},"71.5%","43%",""], anchors
         print("25 official images decoded; three original ZIPs imported byte-identically; deduplication and persistent classification passed.")
         browser.close()
 finally:
