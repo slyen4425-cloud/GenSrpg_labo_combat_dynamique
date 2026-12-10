@@ -6,7 +6,7 @@
   "sources": [
     {
       "action": "ko",
-      "view": "unconfirmed",
+      "view": "face",
       "file": "Carglasse_KO_preview_V3.webp",
       "sourcePath": "data/capture/showcase/Carglasse_KO_preview_V3.webp",
       "sourceCommit": "0cfde07d9411cf371c7df63e47099563c4e70063",
@@ -26,14 +26,40 @@
         900
       ],
       "decodedFrames": "extract_frames.py",
-      "artisticValidation": "pending"
+      "artisticValidation": "approved-2026-12-10"
+    },
+    {
+      "action": "attack",
+      "view": "face",
+      "file": "carglasse_attaque_face.gif",
+      "sourcePath": "data/capture/showcase/sprite-max-px-frames-36-rows-6-cols-6.gif",
+      "sourceCommit": "64f8f4daf1062e582755373e202c7eb026c43169",
+      "gitBlob": "b456f2c31d00a8d5a9f5239743c907447a4bb964",
+      "identityVerification": "exact original Ludo AI archive hash",
+      "status": "source-archived-not-runtime"
+    },
+    {
+      "action": "movement",
+      "view": "unconfirmed",
+      "file": "carglasse_mouvement_vue_a_verifier.gif",
+      "sourcePath": "data/capture/showcase/sprite-max-px-frames-36-rows-6-cols-6_mouv.gif",
+      "sourceCommit": "b6476e7b01ce29d39ab1e1f215c51c55f25f3263",
+      "gitBlob": "7373ec88ddc1553d1a19559b2f5d51d065a4bb39",
+      "status": "source-archived-view-pending"
     }
   ],
   "missing": [
-    "movement face/dos",
-    "attack face/dos",
+    "movement: identify deposited view and receive other view",
+    "attack dos",
     "idle face/dos",
-    "attack audio",
-    "individual original KO frames"
-  ]
+    "ko dos",
+    "movement audio",
+    "attack dos audio"
+  ],
+  "audio": {
+    "attackFace": {
+      "gitBlob": "8b6d949600ad6a5624d41d5cd969bf221a2f9921",
+      "status": "verified source archived in private audio draft PR; runtime pending"
+    }
+  }
 }
