@@ -141,6 +141,7 @@ try:
                     preview.locator("[data-test-local-creature]").first.select_option("crea_sylvorne")
                 for i in range(count):
                     preview.locator("[data-test-opponent-creature]").nth(i).select_option("crea_sylvorne")
+                preview.locator("[data-combat-hud-layout-editor] > summary").click()
                 preview.locator("[data-hud-layout-preview]").click()
                 arena = preview.locator("[data-capture-preview-host] [data-combat-arena]")
                 expect(arena).to_be_visible()
