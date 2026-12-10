@@ -1,3 +1,4 @@
+import {normalizeArenaGroundAnchorsV1} from './arena-ground-anchors-v1.js';
 import {createPersonalArenaLibraryV1,preparePersonalArenaImagesV1,ARENA_CATEGORIES_V1} from './personal-arena-library-v1.js';
 export const ARENA_BACKUP_KIND_V1='gensrpg.personal-arena-media.v1';
 export const ARENA_BACKUP_MAX_BYTES_V1=64*1024*1024;
@@ -14,7 +15,8 @@ function metadata(r){
  if(!isPersonalArenaIdV1(r.id)||r.id!=='user-arena:'+r.sha256||
  !ARENA_CATEGORIES_V1.includes(r.category)||typeof r.label!=='string'||!r.label.trim()||r.label.trim()!==r.label||r.label.length>160)
  throw Error('Métadonnées d’arène invalides.');
- return {id:r.id,sha256:r.sha256,label:r.label,category:r.category,mime:r.mime,width:r.width,height:r.height,bytes:sizeOf(r)};
+ const groundAnchors=normalizeArenaGroundAnchorsV1(r.groundAnchors);
+ return {id:r.id,sha256:r.sha256,label:r.label,category:r.category,mime:r.mime,width:r.width,height:r.height,bytes:sizeOf(r),...(groundAnchors?{groundAnchors}:{})};
 }
 export function createPersonalArenaBackupV1({library=createPersonalArenaLibraryV1(),subtle=globalThis.crypto?.subtle,decodeImage}={}){
  async function validate(meta,blob){
@@ -23,7 +25,7 @@ export function createPersonalArenaBackupV1({library=createPersonalArenaLibraryV
   Object.defineProperty(blob,'name',{value:'arena'});
   const [record]=await preparePersonalArenaImagesV1([blob],{category:m.category,subtle,decode:decodeImage});
   for(const key of ['id','sha256','mime','width','height','bytes'])if(record[key]!==m[key])throw Error('Média non conforme : '+m.id);
-  return Object.freeze({...record,label:m.label});
+  return Object.freeze({...record,label:m.label,...(m.groundAnchors?{groundAnchors:m.groundAnchors}:{})});
  }
  return Object.freeze({
   async export(ids){

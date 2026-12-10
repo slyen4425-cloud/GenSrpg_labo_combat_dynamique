@@ -1,3 +1,4 @@
+import {normalizeArenaGroundAnchorsV1} from './arena-ground-anchors-v1.js';
 import {createPersonalArenaLibraryV1} from './personal-arena-library-v1.js';
 
 const isPersonalId=id=>typeof id==='string'&&/^user-arena:[a-f0-9]{64}$/.test(id);
@@ -20,7 +21,8 @@ export function createPersonalArenaCatalogV1({
       typeof record.label!=='string'||!(record.blob instanceof Blob)||
       record.blob.size!==record.bytes||record.blob.type!==record.mime)
      throw Error('Bibliothèque d’arènes illisible : médias conservés.');
-   next.set(record.id,record);
+   const groundAnchors=normalizeArenaGroundAnchorsV1(record.groundAnchors);
+   next.set(record.id,{...record,groundAnchors});
   }
   records=next;return true;
  }
@@ -32,7 +34,8 @@ export function createPersonalArenaCatalogV1({
   let url=urls.get(id);
   if(!url){url=createObjectURL(record.blob);urls.set(id,url);}
   return Object.freeze({background:Object.freeze({assetId:id,url}),
-    backgroundPosition:'center',backgroundSize:'cover'});
+    backgroundPosition:'center',backgroundSize:'cover',
+    ...(record.groundAnchors?{groundAnchors:record.groundAnchors}:{})});
  }
  function dispose(){
   if(disposed)return;disposed=true;revision++;
