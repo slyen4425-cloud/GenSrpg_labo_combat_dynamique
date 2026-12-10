@@ -1,3 +1,7 @@
+# 2026-12-10 — Ancrages verticaux par arène (NON GREEN)
+- START fbef66a7751b99cea04310e7e54465ac6ea0969e, checkpoint/lab-start-arena-ground-anchors-2026-12-10, work/arena-ground-anchors-20261210. CI push 48162435146 SUCCESS. Aucun run actif ; trois anciens queued 46911335194, 37642387886, 37642387764 préservés.
+- Propriétaire Combat, présentation seulement. Contrat facultatif groundAnchors (six pourcentages de scène) projeté dans les variables CSS natives du combat, réinitialisation lors du changement de décor. Catalogue officiel et bibliothèque personnelle existants, édition des fonds personnels et export portable. Ne modifier ni échelles créatures, ni ombres, ni distances métier, ni assets. Valeurs officielles à calibrer visuellement ; aucune estimation présentée comme validée. Raccord Exploration/PWA distinct. Tests de validation, reset, catalogue, export et navigateur requis. Aucune fusion/publication.
+
 ## 2026-12-08 — Recette navigateur arènes C5 (NON GREEN)
 C5 656c8cc3 : CI 48134677122 et assets 48134677319 SUCCESS après mise à jour des deux sentinelles de révision v74. Nouvelle gate Chromium : décodage des 25 WebP du candidat assets immuable, import des trois ZIP auteur par l’UI native, contrôle Git SHA des octets, déduplication et classement persistant. Aucune modification du moteur. Publication canonique et preuve HTTPS restent requises.
 
