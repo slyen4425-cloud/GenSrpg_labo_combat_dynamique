@@ -1,3 +1,6 @@
+## 2026-12-10 — Lupacier : référence humanoïde bipède (NON GREEN)
+Base 7027c43d0107020bc25b963b6bb3c42315867019, checkpoint `checkpoint/lab-start-lupacier-reference-2026-12-10`, branche `work/lupacier-humanoid-reference-20261210`. Index atelier, manifeste et extraction GIF/PNG avec CI dédiée. ZIP auteur préservé; aucune seconde autorité, pas de fiche gameplay ni de changement moteur, audio ou PWA dans ce lot. Course dos à contrôler en combat. Vérification du ZIP, des 8 GIF, des 195 poses et des timings requise avant fusion.
+
 ## 2026-12-08 — Recette navigateur arènes C5 (NON GREEN)
 C5 656c8cc3 : CI 48134677122 et assets 48134677319 SUCCESS après mise à jour des deux sentinelles de révision v74. Nouvelle gate Chromium : décodage des 25 WebP du candidat assets immuable, import des trois ZIP auteur par l’UI native, contrôle Git SHA des octets, déduplication et classement persistant. Aucune modification du moteur. Publication canonique et preuve HTTPS restent requises.
 

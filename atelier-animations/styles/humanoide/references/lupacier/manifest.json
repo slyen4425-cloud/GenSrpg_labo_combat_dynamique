@@ -1,0 +1,117 @@
+{
+  "schema": "animation-reference-v1",
+  "creature": "Lupacier",
+  "morphology": "humanoide-bipede",
+  "status": "author-deposited-reference-movement-back-orientation-reserved",
+  "archive": {
+    "path": "Lupacier_animations_GIF.zip",
+    "gitBlob": "2a49ab4e5d6ebbba7b0d12d090a7fcd68201abc9",
+    "commit": "7027c43d0107020bc25b963b6bb3c42315867019"
+  },
+  "sources": [
+    {
+      "file": "Lupacier_attaque_dos.gif",
+      "action": "attaque",
+      "view": "dos",
+      "gitBlob": "31c12cf2c3c62f6226e526d11573fb9256266d32",
+      "canvas": [
+        616,
+        496
+      ],
+      "frameCount": 25,
+      "totalDurationMs": 2750,
+      "playbackMode": "once"
+    },
+    {
+      "file": "Lupacier_attaque_face.gif",
+      "action": "attaque",
+      "view": "face",
+      "gitBlob": "4ab52934f59d4f3a565b8200ca264841f0995326",
+      "canvas": [
+        732,
+        476
+      ],
+      "frameCount": 21,
+      "totalDurationMs": 1010,
+      "playbackMode": "once"
+    },
+    {
+      "file": "Lupacier_idle_dos.gif",
+      "action": "idle",
+      "view": "dos",
+      "gitBlob": "dfaf95fe0f954ef7cffe9d738c5785ca5eb9ecc5",
+      "canvas": [
+        480,
+        438
+      ],
+      "frameCount": 25,
+      "totalDurationMs": 2750,
+      "playbackMode": "loop"
+    },
+    {
+      "file": "Lupacier_idle_face.gif",
+      "action": "idle",
+      "view": "face",
+      "gitBlob": "d84d30e0d272eb0fb76da3fdb4a0f90db31d410b",
+      "canvas": [
+        486,
+        438
+      ],
+      "frameCount": 36,
+      "totalDurationMs": 2520,
+      "playbackMode": "loop"
+    },
+    {
+      "file": "Lupacier_ko_dos.gif",
+      "action": "ko",
+      "view": "dos",
+      "gitBlob": "49a71451596b55848cc693e1d989e456e177ba35",
+      "canvas": [
+        512,
+        512
+      ],
+      "frameCount": 8,
+      "totalDurationMs": 2370,
+      "playbackMode": "hold-last"
+    },
+    {
+      "file": "Lupacier_ko_face.gif",
+      "action": "ko",
+      "view": "face",
+      "gitBlob": "d14a6723cea6188b06b5ee4b6830a0250e869578",
+      "canvas": [
+        512,
+        512
+      ],
+      "frameCount": 8,
+      "totalDurationMs": 1770,
+      "playbackMode": "hold-last"
+    },
+    {
+      "file": "Lupacier_mouvement_dos.gif",
+      "action": "mouvement",
+      "view": "dos",
+      "gitBlob": "5683c080e1f89ceb2f8f0a3e9a7d13920b62b80e",
+      "canvas": [
+        572,
+        452
+      ],
+      "frameCount": 36,
+      "totalDurationMs": 2270,
+      "playbackMode": "loop"
+    },
+    {
+      "file": "Lupacier_mouvement_face.gif",
+      "action": "mouvement",
+      "view": "face",
+      "gitBlob": "8be5db36a592549c3dc00fcee2c50d54d7c86db3",
+      "canvas": [
+        424,
+        434
+      ],
+      "frameCount": 36,
+      "totalDurationMs": 2160,
+      "playbackMode": "loop"
+    }
+  ]
+}
