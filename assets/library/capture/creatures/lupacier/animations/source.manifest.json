@@ -1,0 +1,115 @@
+{
+  "schema": "lupacier-author-gif-v1",
+  "archive": {
+    "gitBlob": "2a49ab4e5d6ebbba7b0d12d090a7fcd68201abc9",
+    "commit": "7027c43d0107020bc25b963b6bb3c42315867019",
+    "path": "Lupacier_animations_GIF.zip"
+  },
+  "animations": [
+    {
+      "id": "pack:capture:creature-lupacier-attack-player-gif-v1",
+      "file": "capture/creatures/lupacier/animations/attack/player/lupacier_attaque_dos.gif",
+      "sha": "31c12cf2c3c62f6226e526d11573fb9256266d32",
+      "canvas": [
+        616,
+        496
+      ],
+      "frames": 25,
+      "durationMs": 2750,
+      "event": "attack",
+      "view": "player"
+    },
+    {
+      "id": "pack:capture:creature-lupacier-attack-opponent-gif-v1",
+      "file": "capture/creatures/lupacier/animations/attack/opponent/lupacier_attaque_face.gif",
+      "sha": "4ab52934f59d4f3a565b8200ca264841f0995326",
+      "canvas": [
+        732,
+        476
+      ],
+      "frames": 21,
+      "durationMs": 1010,
+      "event": "attack",
+      "view": "opponent"
+    },
+    {
+      "id": "pack:capture:creature-lupacier-idle-player-gif-v1",
+      "file": "capture/creatures/lupacier/animations/idle/player/lupacier_idle_dos.gif",
+      "sha": "dfaf95fe0f954ef7cffe9d738c5785ca5eb9ecc5",
+      "canvas": [
+        480,
+        438
+      ],
+      "frames": 25,
+      "durationMs": 2750,
+      "event": "idle",
+      "view": "player"
+    },
+    {
+      "id": "pack:capture:creature-lupacier-idle-opponent-gif-v1",
+      "file": "capture/creatures/lupacier/animations/idle/opponent/lupacier_idle_face.gif",
+      "sha": "d84d30e0d272eb0fb76da3fdb4a0f90db31d410b",
+      "canvas": [
+        486,
+        438
+      ],
+      "frames": 36,
+      "durationMs": 2520,
+      "event": "idle",
+      "view": "opponent"
+    },
+    {
+      "id": "pack:capture:creature-lupacier-ko-player-gif-v1",
+      "file": "capture/creatures/lupacier/animations/ko/player/lupacier_ko_dos.gif",
+      "sha": "49a71451596b55848cc693e1d989e456e177ba35",
+      "canvas": [
+        512,
+        512
+      ],
+      "frames": 8,
+      "durationMs": 2370,
+      "event": "ko",
+      "view": "player"
+    },
+    {
+      "id": "pack:capture:creature-lupacier-ko-opponent-gif-v1",
+      "file": "capture/creatures/lupacier/animations/ko/opponent/lupacier_ko_face.gif",
+      "sha": "d14a6723cea6188b06b5ee4b6830a0250e869578",
+      "canvas": [
+        512,
+        512
+      ],
+      "frames": 8,
+      "durationMs": 1770,
+      "event": "ko",
+      "view": "opponent"
+    },
+    {
+      "id": "pack:capture:creature-lupacier-movement-player-gif-v1",
+      "file": "capture/creatures/lupacier/animations/movement/player/lupacier_mouvement_dos.gif",
+      "sha": "5683c080e1f89ceb2f8f0a3e9a7d13920b62b80e",
+      "canvas": [
+        572,
+        452
+      ],
+      "frames": 36,
+      "durationMs": 2270,
+      "event": "movement",
+      "view": "player"
+    },
+    {
+      "id": "pack:capture:creature-lupacier-movement-opponent-gif-v1",
+      "file": "capture/creatures/lupacier/animations/movement/opponent/lupacier_mouvement_face.gif",
+      "sha": "8be5db36a592549c3dc00fcee2c50d54d7c86db3",
+      "canvas": [
+        424,
+        434
+      ],
+      "frames": 36,
+      "durationMs": 2160,
+      "event": "movement",
+      "view": "opponent"
+    }
+  ],
+  "notes": "GIF originaux. Idle compatible image animée. Mouvement, attaque, KO disponibles comme médias éditeur; raccord sprite-strip et événements à certifier. Réserve orientation course dos."
+}
