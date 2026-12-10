@@ -165,6 +165,13 @@ try:
                 expect(arena).to_be_visible()
                 expect(arena).to_have_attribute("data-arena-theme", arena_id)
                 expect(arena).to_have_attribute("data-combat-active-count", str(count))
+                # Keep the native paused author preview but fold its toolbar so
+                # all fighters are visible in the landscape phone screenshots.
+                collapse = preview.locator("[data-hud-author-collapse]")
+                expect(collapse).to_be_visible()
+                if collapse.get_attribute("aria-expanded") == "true":
+                    collapse.click()
+                expect(collapse).to_have_attribute("aria-expanded", "false")
                 slots = ["local-1", "opponent-1"] if count == 1 else ["local-1", "local-2", "opponent-1", "opponent-2"]
                 # Wait for the actual native actor images and actual selected background.
                 preview.wait_for_function("""slots => {
