@@ -128,21 +128,39 @@ try:
             try:
                 preview = preview_context.new_page()
                 preview.set_default_timeout(60000)
-                preview.goto(origin + "/examples/dom-demo/capture-editor-v2.html", wait_until="domcontentloaded")
+                preview.goto(origin + "/examples/dom-demo/capture-editor-v2.html?tab=creature", wait_until="domcontentloaded")
                 preview.wait_for_function("""() => [...document.querySelector('[data-creature-library-select]').options].some(o=>o.value==='crea_sylvorne')""")
-                preview.locator("[data-creature-library-select]").select_option("crea_sylvorne")
-                preview.locator('[data-editor-tab="combat"]').click()
+                # Use the editor's existing select/change handlers for setup,
+                # independently of collapsed authoring sections.
+                preview.evaluate("""({arenaId,count}) => {
+                    const q=s=>document.querySelector(s);
+                    const choose=(node,value)=>{
+                        if(!node || ![...node.options].some(o=>o.value===value))
+                            throw Error('Missing native author option '+value);
+                        node.value=value;
+                        node.dispatchEvent(new Event('input',{bubbles:true}));
+                        node.dispatchEvent(new Event('change',{bubbles:true}));
+                    };
+                    q('[data-editor-tab="creature"]').click();
+                    choose(q('[data-creature-library-select]'),'crea_sylvorne');
+                    q('[data-editor-tab="combat"]').click();
+                    choose(q('[data-test-arena]'),arenaId);
+                    if(count===2){
+                        choose(q('[data-test-local-team-size]'),'2');
+                        choose(q('[data-test-opponent-team-size]'),'2');
+                    }
+                    choose(q('[data-active-per-team]'),String(count));
+                    if(count===2)choose(q('[data-test-local-creature]'),'crea_sylvorne');
+                    const opponents=[...document.querySelectorAll('[data-test-opponent-creature]')];
+                    for(let i=0;i<count;i++)choose(opponents[i],'crea_sylvorne');
+                }""", {"arenaId": arena_id, "count": count})
                 expect(preview.locator("[data-editor-test-combat]")).to_be_enabled()
-                preview.locator("[data-test-arena]").select_option(arena_id)
-                preview.locator("[data-active-per-team]").select_option(str(count))
-                if count == 2:
-                    preview.locator("[data-test-local-team-size]").select_option("2")
-                    preview.locator("[data-test-opponent-team-size]").select_option("2")
-                    preview.locator("[data-test-local-creature]").first.select_option("crea_sylvorne")
-                for i in range(count):
-                    preview.locator("[data-test-opponent-creature]").nth(i).select_option("crea_sylvorne")
-                preview.locator("[data-combat-hud-layout-editor] > summary").click()
-                preview.locator("[data-hud-layout-preview]").click()
+                # Start the real paused HUD author preview; not a simulated fight.
+                preview.evaluate("""() => {
+                    const button=document.querySelector('[data-hud-layout-preview]');
+                    if(!button || button.disabled)throw Error('Native HUD preview unavailable');
+                    button.click();
+                }""")
                 arena = preview.locator("[data-capture-preview-host] [data-combat-arena]")
                 expect(arena).to_be_visible()
                 expect(arena).to_have_attribute("data-arena-theme", arena_id)
