@@ -96,7 +96,7 @@ try:
         page.reload(wait_until="domcontentloaded")
         expect(page.locator("#personal-count")).to_have_text("(24)")
         expect(page.locator("#temple-count")).to_have_text("(11)")
-        page.locator("details").filter(has=page.locator("#temple")).locator("summary").click()
+        page.get_by_text("Temples (11)", exact=True).click()
         tile=page.locator("#temple .tile").filter(has=page.get_by_role("textbox", name="Nom de Recette arène"))
         assert tile.get_by_role("textbox", name="Nom de Recette arène").input_value() == "Recette arène"
         anchors=page.evaluate("""async () => {
