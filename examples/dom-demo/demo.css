@@ -2459,3 +2459,13 @@ button.reserve-card {
 [data-hud-box="local-reserves"] > summary,[data-hud-box="opponent-reserves"] > summary{height:100%;box-sizing:border-box;}
 
 [data-hud-authoring="true"] [data-hud-empty-skill]:not([data-hud-page-hidden])::before{content:"+";font-weight:800;}
+
+/* Native shared battle template: a real single-active BattleFormat reads its
+   own authored anchors only when present. Historical 1v1 layouts, and all
+   actual two-active slots, keep their existing CSS defaults and overrides. */
+.arena--coop-2v2[data-combat-active-count="1"][data-arena-ground-near] .fighter--player {
+  top: var(--arena-near-y);
+}
+.arena--coop-2v2[data-combat-active-count="1"][data-arena-ground-far] .fighter--opponent {
+  top: var(--arena-far-y);
+}

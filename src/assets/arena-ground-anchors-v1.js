@@ -20,6 +20,10 @@ export function normalizeArenaGroundAnchorsV1(raw){
 }
 export function applyArenaGroundAnchorsV1(arena,raw){
  const anchors=normalizeArenaGroundAnchorsV1(raw);
+ // The shared 2v2 template also renders 1v1. Flags distinguish authored
+ // single-slot overrides from inherited CSS defaults, without another value.
+ arena.toggleAttribute?.('data-arena-ground-near',!!anchors&&Object.hasOwn(anchors,'nearY'));
+ arena.toggleAttribute?.('data-arena-ground-far',!!anchors&&Object.hasOwn(anchors,'farY'));
  for(const [key,property] of Object.entries(ARENA_GROUND_ANCHOR_VARS_V1)){
   if(anchors&&Object.hasOwn(anchors,key))arena.style.setProperty(property,anchors[key]+'%');
   else arena.style.removeProperty(property);

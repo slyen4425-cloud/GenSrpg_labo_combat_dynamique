@@ -11,11 +11,14 @@ const original=await readFile("examples/dom-demo/capture-editor-v2.html","utf8")
 const template=original.match(/<template data-capture-preview-template>([\s\S]*?)<\/template>/)?.[1];
 if(!template?.includes('data-demo-slot="opponent-1"'))throw Error("real preview template missing");
 const browserScript=[
-  '<script>',
+  '<script type="module">',
+  'import {applyArenaGroundAnchorsV1} from "/src/assets/arena-ground-anchors-v1.js";',
   'try {',
   'const count=new URLSearchParams(location.search).get("count");',
   'const arena=document.querySelector("[data-combat-arena]");',
   'if(arena.dataset.combatActiveCount!==count)throw Error("native active count not set before first paint");',
+  'const authored=new URLSearchParams(location.search).has("authored");',
+  'if(authored){arena.querySelectorAll(".fighter").forEach(node=>node.style.transition="none");applyArenaGroundAnchorsV1(arena,{nearY:58,farY:42,coopNearPrimaryY:65,coopNearSecondaryY:61,coopFarPrimaryY:37,coopFarSecondaryY:39});}',
   'const bounding=arena.getBoundingClientRect();',
   'if(Math.abs(bounding.width/bounding.height-16/9)>.01)throw Error("native arena not 16:9");',
   'const ids=count==="2"?["local-1","local-2","opponent-1","opponent-2"]:["local-1","opponent-1"];',
@@ -26,6 +29,7 @@ const browserScript=[
   'const rect=node.getBoundingClientRect();',
   'const motion=node.querySelector("[data-demo-motion]").getBoundingClientRect();',
   'result.slots[id]={width:parseFloat(getComputedStyle(node).width)/bounding.height,',
+  '  top:parseFloat(getComputedStyle(node).top)/arena.clientHeight,',
   '  centerX:(rect.left+rect.width/2-bounding.left)/bounding.width,',
   '  centerY:(rect.top+rect.height/2-bounding.top)/bounding.height,',
   '  footY:(motion.bottom-bounding.top)/bounding.height};',
@@ -69,8 +73,8 @@ server.listen(0,"127.0.0.1");await once(server,"listening");
 const chrome=[process.env.CHROME_PATH,"google-chrome","google-chrome-stable","chromium","chromium-browser"]
   .filter(Boolean).find(bin=>spawnSync("which",[bin]).status===0);
 if(!chrome){server.close();throw Error("real Chromium is required for viewport parity");}
-async function measure(width,height,count){
-  const url="http://127.0.0.1:"+server.address().port+"/__arena_parity__?count="+count;
+async function measure(width,height,count,authored=false){
+  const url="http://127.0.0.1:"+server.address().port+"/__arena_parity__?count="+count+(authored?"&authored=1":"");
   const args=["--headless=new","--no-sandbox","--disable-gpu","--disable-dev-shm-usage",
     "--no-first-run","--window-size="+width+","+height,"--virtual-time-budget=1800","--dump-dom",url];
   const proc=spawn(chrome,args,{stdio:["ignore","pipe","pipe"]});
@@ -108,5 +112,11 @@ try{
           throw Error("mobile/PC diverged on "+id+" "+key+": "+small[key]+" / "+large[key]);
     }
     console.log("PASS native mobile/PC parity "+count+" active: "+JSON.stringify({phone:phone.arena,pc:pc.arena,slots:Object.keys(expected)}));
+    const authoredExpected=count===1?{'local-1':.58,'opponent-1':.42}:{'local-1':.65,'local-2':.61,'opponent-1':.37,'opponent-2':.39};
+    for(const [w,h] of [[900,400],[1920,1080]]){
+      const measured=await measure(w,h,count,true);
+      for(const [id,y] of Object.entries(authoredExpected))if(Math.abs(measured.slots[id].top-y)>.012)throw Error('Authored '+count+'v'+count+' anchor '+id+' '+measured.slots[id].top+' expected '+y);
+    }
+    console.log('PASS native authored anchors in shared template on PC and phone: '+count+'v'+count);
   }
 }finally{server.close();}

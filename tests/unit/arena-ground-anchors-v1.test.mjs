@@ -20,3 +20,10 @@ test('native personal arena presentation projects saved anchors without changing
  const catalog=createPersonalArenaCatalogV1({library:{list:async()=>[{id,sha256:sha,label:'Test',category:'personal',blob,mime:blob.type,bytes:blob.size,groundAnchors:{nearY:71,farY:43}}]},createObjectURL:()=> 'blob:test/1',revokeObjectURL:()=>{}});
  await catalog.refresh();const p=catalog.presentationForArena(id);assert.deepEqual(p.groundAnchors,{nearY:71,farY:43});assert.equal(p.background.assetId,id);catalog.dispose();
 });
+
+test('single-active markers reflect only authored values, and reset on arena switch',()=>{
+ const attrs=new Set(),arena={style:{setProperty(){},removeProperty(){}},toggleAttribute:(k,v)=>v?attrs.add(k):attrs.delete(k)};
+ applyArenaGroundAnchorsV1(arena,{nearY:58,coopFarPrimaryY:37});assert.deepEqual([...attrs],['data-arena-ground-near']);
+ applyArenaGroundAnchorsV1(arena,{farY:42});assert.deepEqual([...attrs],['data-arena-ground-far']);
+ applyArenaGroundAnchorsV1(arena,null);assert.equal(attrs.size,0);
+});
