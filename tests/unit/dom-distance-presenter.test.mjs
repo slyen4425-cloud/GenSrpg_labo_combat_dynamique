@@ -234,3 +234,14 @@ test("reset restores medium x y anchors and scales", () => {
   assert.equal(player.style.getPropertyValue("--distance-scale"), "0.98");
   assert.equal(opponent.style.getPropertyValue("--distance-scale"), "0.98");
 });
+
+test("authored scene anchors survive native 1v1 distance movement and reset",()=>{
+ const arena={style:styleHarness()};arena.style.setProperty("--arena-near-y","71.5%");arena.style.setProperty("--arena-far-y","43%");
+ const player={style:styleHarness(),closest:()=>arena},opponent={style:styleHarness(),closest:()=>arena};
+ const presenter=createDomDistancePresenter({fighters:{player,opponent}});
+ assert.equal(player.style.top,"71.50%");assert.equal(opponent.style.top,"43.00%");
+ presenter.presentMovement({result:moved("medium","short"),actorSlot:"player"});
+ assert.equal(player.style.top,"63.50%");assert.equal(opponent.style.top,"43.00%");
+ arena.style.setProperty("--arena-near-y","");arena.style.setProperty("--arena-far-y","");presenter.reset();
+ assert.equal(player.style.top,"64.00%");assert.equal(opponent.style.top,"32.00%");
+});

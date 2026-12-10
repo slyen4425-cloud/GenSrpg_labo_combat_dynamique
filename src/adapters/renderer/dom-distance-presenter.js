@@ -1,3 +1,4 @@
+import {ARENA_GROUND_ANCHOR_VARS_V1} from '../../assets/arena-ground-anchors-v1.js';
 const ANCHOR_BY_SLOT_AND_DISTANCE = Object.freeze({
   player: Object.freeze({
     long: Object.freeze({ x: 0.16, y: 0.72 }),
@@ -55,9 +56,21 @@ export function createDomDistancePresenter({ fighters }) {
     );
   }
 
+  // The scene override belongs to the existing arena; preserve the historical
+  // distance curve when none is authored. No independent placement settings.
+  function sceneAnchorFor(slot,distance){
+    const base=anchorFor(slot,distance);
+    const property=ARENA_GROUND_ANCHOR_VARS_V1[slot==='player'?'nearY':'farY'];
+    const raw=fighters[slot].closest?.('[data-combat-arena]')?.style?.getPropertyValue?.(property);
+    if(typeof raw!=='string'||!/^\d+(?:\.\d+)?%$/.test(raw))return base;
+    const value=Number.parseFloat(raw)/100;
+    if(value<0||value>1)return base;
+    const y=distance==='medium'?value:Math.max(0,Math.min(1,value+base.y-anchorFor(slot,'medium').y));
+    return {...base,y};
+  }
   const anchors = {
-    player: { ...anchorFor("player", "medium") },
-    opponent: { ...anchorFor("opponent", "medium") }
+    player: { ...sceneAnchorFor("player", "medium") },
+    opponent: { ...sceneAnchorFor("opponent", "medium") }
   };
 
   const scales = {
@@ -86,8 +99,8 @@ export function createDomDistancePresenter({ fighters }) {
   }
 
   function reset() {
-    anchors.player = { ...anchorFor("player", "medium") };
-    anchors.opponent = { ...anchorFor("opponent", "medium") };
+    anchors.player = { ...sceneAnchorFor("player", "medium") };
+    anchors.opponent = { ...sceneAnchorFor("opponent", "medium") };
     scales.player = scaleFor("player", "medium");
     scales.opponent = scaleFor("opponent", "medium");
     apply("player");
@@ -117,7 +130,7 @@ export function createDomDistancePresenter({ fighters }) {
       actorSlot === "player" ? "opponent" : "player";
 
     anchors[actorSlot] = {
-      ...anchorFor(actorSlot, distanceEvent.to)
+      ...sceneAnchorFor(actorSlot, distanceEvent.to)
     };
     scales[actorSlot] = scaleFor(actorSlot, distanceEvent.to);
     apply(actorSlot, durationMs);
