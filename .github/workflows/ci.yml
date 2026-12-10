@@ -217,3 +217,10 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/arena-browser"
           "$RUNNER_TEMP/arena-browser/bin/pip" install --quiet playwright==1.55.0
           "$RUNNER_TEMP/arena-browser/bin/python" tests/browser/arena-library-original-pack.py
+      - name: Preserve native arena height before/after screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arena-ground-anchors-before-after
+          path: artifacts/arena-ground-anchors/*.png
+          if-no-files-found: warn
