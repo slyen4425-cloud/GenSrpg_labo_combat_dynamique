@@ -1,65 +1,125 @@
 {
-  "schema": "animation-reference-candidate-v1",
+  "schema": "animation-reference-v1",
   "creature": "Carglasse",
   "morphology": "tortue",
-  "status": "reference-candidate-not-runtime",
+  "status": "author-approved-source-not-runtime",
+  "archive": {
+    "path": "data/capture/showcase/Carglasse_Animations_WebP_renommees.zip",
+    "gitBlob": "6fef67fd466cf87c4548a00e8cfbe93737d9ccd5",
+    "commit": "b23483571aee8ed36cced0dc0bd390babc9841f7"
+  },
   "sources": [
     {
+      "file": "Carglasse_attaque_dos.webp",
+      "gitBlob": "fae2b6f20254f73ddcf05d81c7b954ff6b0bcb14",
+      "action": "attaque",
+      "view": "dos",
+      "canvas": [
+        576,
+        394
+      ],
+      "frameCount": 36,
+      "totalDurationMs": 2268,
+      "playbackMode": "once"
+    },
+    {
+      "file": "Carglasse_attaque_face.webp",
+      "gitBlob": "2c30a15d4a8745715835205eda7b19016a9acee5",
+      "action": "attaque",
+      "view": "face",
+      "canvas": [
+        866,
+        768
+      ],
+      "frameCount": 36,
+      "totalDurationMs": 4176,
+      "playbackMode": "once"
+    },
+    {
+      "file": "Carglasse_idle_dos.webp",
+      "gitBlob": "4ac0cf259b403067cdb554d579c696d9fff2b15b",
+      "action": "idle",
+      "view": "dos",
+      "canvas": [
+        452,
+        402
+      ],
+      "frameCount": 36,
+      "totalDurationMs": 2484,
+      "playbackMode": "loop"
+    },
+    {
+      "file": "Carglasse_idle_face.webp",
+      "gitBlob": "d76ef650da471dcb340d15133184ae5b638d4ab0",
+      "action": "idle",
+      "view": "face",
+      "canvas": [
+        456,
+        404
+      ],
+      "frameCount": 36,
+      "totalDurationMs": 2124,
+      "playbackMode": "loop"
+    },
+    {
+      "file": "Carglasse_ko_dos.webp",
+      "gitBlob": "3ec4f2cf78ca7c45125e5df80f1597a29521a001",
+      "action": "ko",
+      "view": "dos",
+      "canvas": [
+        512,
+        512
+      ],
+      "frameCount": 8,
+      "totalDurationMs": 1830,
+      "playbackMode": "hold-last"
+    },
+    {
+      "file": "Carglasse_ko_face.webp",
+      "gitBlob": "65b36d822dce5a2a275ce81f21a15120aaaf740e",
       "action": "ko",
       "view": "face",
-      "file": "Carglasse_KO_preview_V3.webp",
-      "sourcePath": "data/capture/showcase/Carglasse_KO_preview_V3.webp",
-      "sourceCommit": "0cfde07d9411cf371c7df63e47099563c4e70063",
-      "gitBlob": "65b36d822dce5a2a275ce81f21a15120aaaf740e",
       "canvas": [
         512,
         512
       ],
       "frameCount": 7,
-      "durationsMs": [
-        70,
-        80,
-        80,
-        80,
-        80,
-        90,
-        900
+      "totalDurationMs": 1380,
+      "playbackMode": "hold-last"
+    },
+    {
+      "file": "Carglasse_mouvement_dos.webp",
+      "gitBlob": "8af77964a1d9a1a806faf8b8fa743fb88acd2760",
+      "action": "mouvement",
+      "view": "dos",
+      "canvas": [
+        584,
+        482
       ],
-      "decodedFrames": "extract_frames.py",
-      "artisticValidation": "approved-2026-12-10"
+      "frameCount": 36,
+      "totalDurationMs": 2124,
+      "playbackMode": "loop"
     },
     {
-      "action": "attack",
+      "file": "Carglasse_mouvement_face.webp",
+      "gitBlob": "5a03eab57f86f05b951d5e2cd85d258b757df2a8",
+      "action": "mouvement",
       "view": "face",
-      "file": "carglasse_attaque_face.gif",
-      "sourcePath": "data/capture/showcase/sprite-max-px-frames-36-rows-6-cols-6.gif",
-      "sourceCommit": "64f8f4daf1062e582755373e202c7eb026c43169",
-      "gitBlob": "b456f2c31d00a8d5a9f5239743c907447a4bb964",
-      "identityVerification": "exact original Ludo AI archive hash",
-      "status": "source-archived-not-runtime"
-    },
-    {
-      "action": "movement",
-      "view": "unconfirmed",
-      "file": "carglasse_mouvement_vue_a_verifier.gif",
-      "sourcePath": "data/capture/showcase/sprite-max-px-frames-36-rows-6-cols-6_mouv.gif",
-      "sourceCommit": "b6476e7b01ce29d39ab1e1f215c51c55f25f3263",
-      "gitBlob": "7373ec88ddc1553d1a19559b2f5d51d065a4bb39",
-      "status": "source-archived-view-pending"
+      "canvas": [
+        848,
+        662
+      ],
+      "frameCount": 36,
+      "totalDurationMs": 4176,
+      "playbackMode": "loop"
     }
-  ],
-  "missing": [
-    "movement: identify deposited view and receive other view",
-    "attack dos",
-    "idle face/dos",
-    "ko dos",
-    "movement audio",
-    "attack dos audio"
   ],
   "audio": {
-    "attackFace": {
-      "gitBlob": "8b6d949600ad6a5624d41d5cd969bf221a2f9921",
-      "status": "verified source archived in private audio draft PR; runtime pending"
-    }
+    "repository": "slyen4425-cloud/GenSrpG_audio_prive",
+    "pullRequest": 6,
+    "sourceCommit": "29c05e8fa41b1ec92d6382702c5fce4a0a9699b0",
+    "movement": "carglasse_mouvement.wav",
+    "attackFace": "carglasse_attaque_face.wav",
+    "attackBack": "carglasse_attaque_dos.wav"
   }
 }
