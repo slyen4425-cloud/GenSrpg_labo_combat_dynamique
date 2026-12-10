@@ -14,9 +14,9 @@
     "workBranchesAreNotRuntimeSources": true
   },
   "counts": {
-    "assets": 595,
+    "assets": 603,
     "icons": 217,
-    "sprites": 315,
+    "sprites": 323,
     "fx": 2,
     "portraits": 31,
     "backgrounds": 30,
@@ -20073,6 +20073,282 @@
         "uses": [
           "combat",
           "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-lupacier-attack-player-gif-v1",
+      "label": "Lupacier — attaque DOS (GIF)",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "lupacier",
+        "attack",
+        "animated",
+        "player",
+        "author-upload"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / ZIP auteur 2026-12-10",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/lupacier/animations/attack/player/lupacier_attaque_dos.gif",
+        "format": "animated-image",
+        "mime": "image/gif",
+        "frameCount": 1,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-lupacier-attack-opponent-gif-v1",
+      "label": "Lupacier — attaque FACE (GIF)",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "lupacier",
+        "attack",
+        "animated",
+        "opponent",
+        "author-upload"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / ZIP auteur 2026-12-10",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/lupacier/animations/attack/opponent/lupacier_attaque_face.gif",
+        "format": "animated-image",
+        "mime": "image/gif",
+        "frameCount": 1,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-lupacier-idle-player-gif-v1",
+      "label": "Lupacier — idle DOS (GIF)",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "lupacier",
+        "idle",
+        "animated",
+        "player",
+        "author-upload"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / ZIP auteur 2026-12-10",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/lupacier/animations/idle/player/lupacier_idle_dos.gif",
+        "format": "animated-image",
+        "mime": "image/gif",
+        "frameCount": 1,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-lupacier-idle-opponent-gif-v1",
+      "label": "Lupacier — idle FACE (GIF)",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "lupacier",
+        "idle",
+        "animated",
+        "opponent",
+        "author-upload"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / ZIP auteur 2026-12-10",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/lupacier/animations/idle/opponent/lupacier_idle_face.gif",
+        "format": "animated-image",
+        "mime": "image/gif",
+        "frameCount": 1,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-lupacier-ko-player-gif-v1",
+      "label": "Lupacier — ko DOS (GIF)",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "lupacier",
+        "ko",
+        "animated",
+        "player",
+        "author-upload"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / ZIP auteur 2026-12-10",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/lupacier/animations/ko/player/lupacier_ko_dos.gif",
+        "format": "animated-image",
+        "mime": "image/gif",
+        "frameCount": 1,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-lupacier-ko-opponent-gif-v1",
+      "label": "Lupacier — ko FACE (GIF)",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "lupacier",
+        "ko",
+        "animated",
+        "opponent",
+        "author-upload"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / ZIP auteur 2026-12-10",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/lupacier/animations/ko/opponent/lupacier_ko_face.gif",
+        "format": "animated-image",
+        "mime": "image/gif",
+        "frameCount": 1,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-lupacier-movement-player-gif-v1",
+      "label": "Lupacier — mouvement DOS (GIF)",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "lupacier",
+        "movement",
+        "animated",
+        "player",
+        "author-upload"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / ZIP auteur 2026-12-10",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/lupacier/animations/movement/player/lupacier_mouvement_dos.gif",
+        "format": "animated-image",
+        "mime": "image/gif",
+        "frameCount": 1,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-lupacier-movement-opponent-gif-v1",
+      "label": "Lupacier — mouvement FACE (GIF)",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "lupacier",
+        "movement",
+        "animated",
+        "opponent",
+        "author-upload"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / ZIP auteur 2026-12-10",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/lupacier/animations/movement/opponent/lupacier_mouvement_face.gif",
+        "format": "animated-image",
+        "mime": "image/gif",
+        "frameCount": 1,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
           "editor"
         ]
       }
