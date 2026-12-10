@@ -560,7 +560,8 @@ const server = createServer(async (req, res) => {
             const back=get("[data-creature-movement-back-visual]");
             const choices=[...face?.querySelectorAll('optgroup[data-asset-kind="movement"] option')??[]]
               .map(n=>n.value).filter(Boolean);
-            if(!lib?.querySelector('option[value="crea-loup"]') || !face || !back ||
+            if(!get("[data-creature-library-state]")?.textContent?.includes("3 modèles vitrine chargés") ||
+               !lib?.querySelector('option[value="crea-loup"]') || !face || !back ||
                choices.length < 2 || ![...back.options].some(n=>n.value===choices[1])){
               if(++attempts>95){clearInterval(timer);document.body.dataset.movementFaceBackProbe="timeout:missing-real-catalog"; }
               return;
@@ -599,14 +600,15 @@ const server = createServer(async (req, res) => {
                 URL.createObjectURL=value=>{blob=value;return original.call(URL,value);};
                 get("[data-export-current-creature]").click();
               }finally{URL.createObjectURL=original;}
-              const exported=blob?JSON.parse(await blob.text()):null;
+              if(!blob)throw Error("export absent: "+get("[data-transfer-state]")?.textContent);
+               const exported=JSON.parse(await blob.text());
               const p=exported?.draft?.presentation;
               if(p?.version!==11 || p.visual.movement?.assetId!==choices[0] ||
                  p.visual.movementBack?.assetId!==choices[1] ||
                  p.visual.movementPlayback?.frameMs!==80 ||
                  p.visual.movementScaleByView?.player!==1.3 ||
                  p.visual.movementScaleByView?.opponent!==0.9)
-                throw Error("real exported movement FACE/DOS not persisted");
+                throw Error("real exported movement FACE/DOS not persisted: "+JSON.stringify({version:p?.version,face:p?.visual?.movement?.assetId,back:p?.visual?.movementBack?.assetId,frameMs:p?.visual?.movementPlayback?.frameMs,scales:p?.visual?.movementScaleByView,expected:choices.slice(0,2)}));
               const idle=p.visual.idle;
               if(idle?.mode!=="both" ||
                  idle.frontAssetId!=="pack:capture:creature-loup-volcanique-idle-opponent-gif-v1" ||
