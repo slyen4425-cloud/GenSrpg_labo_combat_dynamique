@@ -43,6 +43,8 @@ Les standards sont classés **par morphologie/style de mouvement**, pas par cré
 
 | Quadrupède terrestre | [Quadrupède](styles/quadrupede/README.md) | Mouton, 8 directions et 40 poses validées le 07/12/2026 | Référence soumise aux contrôles CI |
 
+| Tortue / reptile à carapace | [Tortue](styles/tortue/README.md) | Carglasse, aperçu KO V3 | Candidat — 7 poses décodables, non validé runtime |
+
 Les prochains styles seront ajoutés ici, **sans réécrire ni altérer les références déjà installées**.
 
 ### Intégrité

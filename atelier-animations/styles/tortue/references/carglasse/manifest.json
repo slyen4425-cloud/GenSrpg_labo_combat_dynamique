@@ -1,0 +1,39 @@
+{
+  "schema": "animation-reference-candidate-v1",
+  "creature": "Carglasse",
+  "morphology": "tortue",
+  "status": "reference-candidate-not-runtime",
+  "sources": [
+    {
+      "action": "ko",
+      "view": "unconfirmed",
+      "file": "Carglasse_KO_preview_V3.webp",
+      "sourcePath": "data/capture/showcase/Carglasse_KO_preview_V3.webp",
+      "sourceCommit": "0cfde07d9411cf371c7df63e47099563c4e70063",
+      "gitBlob": "65b36d822dce5a2a275ce81f21a15120aaaf740e",
+      "canvas": [
+        512,
+        512
+      ],
+      "frameCount": 7,
+      "durationsMs": [
+        70,
+        80,
+        80,
+        80,
+        80,
+        90,
+        900
+      ],
+      "decodedFrames": "extract_frames.py",
+      "artisticValidation": "pending"
+    }
+  ],
+  "missing": [
+    "movement face/dos",
+    "attack face/dos",
+    "idle face/dos",
+    "attack audio",
+    "individual original KO frames"
+  ]
+}
