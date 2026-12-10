@@ -39,7 +39,7 @@ test('portable arena metadata roundtrips authored ground anchors and rejects inv
  await backup.restore(JSON.parse(JSON.stringify(exported)),{requiredIds:[record.id]});
  assert.deepEqual(restored[0].groundAnchors,record.groundAnchors);
  assert.equal(restored[0].id,record.id);
- exported.assets[0].groundAnchors.farY=101;
+ exported.assets[0].groundAnchors={...exported.assets[0].groundAnchors,farY:101};
  await assert.rejects(backup.restore(exported),/Ancrage/);
  assert.equal(writes,1);
 });
