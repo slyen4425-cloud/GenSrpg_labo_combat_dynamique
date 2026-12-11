@@ -1,0 +1,126 @@
+{
+  "schema": "capture-skill-transfer-v1",
+  "version": 1,
+  "draft": {
+    "schema": "capture-skill-editor-draft-v1",
+    "id": "lupacier-sentence-de-la-meute",
+    "description": "45 dégâts Acier, +15 par Entaille consommée (90 maximum). Si trois Entailles : immobilise 2 s. Une fois par combat.",
+    "requiredLevel": 20,
+    "usageScopes": [
+      "capture",
+      "combat"
+    ],
+    "definition": {
+      "id": "lupacier-sentence-de-la-meute",
+      "name": "Sentence de la meute",
+      "category": "offensive",
+      "form": "contact",
+      "loadoutSlot": "ultimate",
+      "element": "steel",
+      "approachMode": "ground",
+      "energyCost": 9,
+      "preparationMs": 1500,
+      "travelMs": 850,
+      "recoveryMs": 200,
+      "cooldownMs": 0,
+      "maxUsesPerCombat": 1,
+      "interruptibleDuringPreparation": true,
+      "allowedDistances": [
+        "short",
+        "medium",
+        "long"
+      ],
+      "targetRelations": [
+        "enemy"
+      ],
+      "targetLocations": [
+        "active"
+      ],
+      "hitPresenceStates": null,
+      "dodgeable": true,
+      "activationRequirements": {
+        "mode": "all",
+        "conditions": []
+      },
+      "evasion": {
+        "window": null,
+        "incomingForms": []
+      },
+      "projectileClash": {
+        "power": 0
+      },
+      "reaction": {
+        "blockForms": [],
+        "reflectForms": [],
+        "immuneElements": [],
+        "counterForms": [],
+        "evadeForms": [],
+        "evadeApproaches": []
+      },
+      "effect": {
+        "damage": 0,
+        "heal": 0,
+        "interruptsPreparation": false,
+        "stunMs": 0,
+        "tags": []
+      },
+      "effects": [
+        {
+          "kind": "damage",
+          "targetScope": "target",
+          "amount": 45,
+          "channel": "steel"
+        },
+        {
+          "kind": "apply_status",
+          "targetScope": "target",
+          "status": {
+            "id": "lupacier-sentence",
+            "label": "Sentence de la meute",
+            "kind": "immobilize",
+            "polarity": "detrimental",
+            "durationModel": "time_ms",
+            "durationMs": 2000,
+            "stacking": "refresh",
+            "maxStacks": 1,
+            "tags": []
+          },
+          "condition": {
+            "type": "marker",
+            "value": "lupacier-entaille",
+            "minimum": 3
+          }
+        },
+        {
+          "kind": "consume_marker",
+          "targetScope": "target",
+          "markerId": "lupacier-entaille",
+          "count": 3,
+          "minimum": 1,
+          "perCharge": true,
+          "effects": [
+            {
+              "kind": "damage",
+              "targetScope": "target",
+              "amount": 15,
+              "channel": "steel"
+            }
+          ]
+        }
+      ]
+    },
+    "presentation": {
+      "id": "skill:lupacier-sentence-de-la-meute",
+      "version": 9,
+      "subjectType": "skill",
+      "subjectId": "lupacier-sentence-de-la-meute",
+      "visual": {
+        "icon": {
+          "assetId": "pack:capture:icon-skill-vipfer-broyeur-serpentin-v1"
+        }
+      },
+      "audio": {},
+      "statusVisuals": {}
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "schema": "capture-skill-transfer-v1",
+  "version": 1,
+  "draft": {
+    "schema": "capture-skill-editor-draft-v1",
+    "id": "lupacier-garde-du-forgeron",
+    "description": "+25 points de défense pendant 5 s. Le premier contact subi renvoie 18 dégâts et consomme la riposte.",
+    "requiredLevel": 10,
+    "usageScopes": [
+      "capture",
+      "combat"
+    ],
+    "definition": {
+      "id": "lupacier-garde-du-forgeron",
+      "name": "Garde du forgeron",
+      "category": "defensive",
+      "form": "self",
+      "loadoutSlot": "standard",
+      "element": "steel",
+      "approachMode": "none",
+      "energyCost": 3,
+      "preparationMs": 200,
+      "travelMs": 0,
+      "recoveryMs": 200,
+      "cooldownMs": 16000,
+      "maxUsesPerCombat": null,
+      "interruptibleDuringPreparation": true,
+      "allowedDistances": [
+        "short",
+        "medium",
+        "long"
+      ],
+      "targetRelations": [
+        "self"
+      ],
+      "targetLocations": [
+        "active"
+      ],
+      "hitPresenceStates": null,
+      "dodgeable": false,
+      "activationRequirements": {
+        "mode": "all",
+        "conditions": []
+      },
+      "evasion": {
+        "window": null,
+        "incomingForms": []
+      },
+      "projectileClash": {
+        "power": 0
+      },
+      "reaction": {
+        "blockForms": [],
+        "reflectForms": [],
+        "immuneElements": [],
+        "counterForms": [],
+        "evadeForms": [],
+        "evadeApproaches": []
+      },
+      "effect": {
+        "damage": 0,
+        "heal": 0,
+        "interruptsPreparation": false,
+        "stunMs": 0,
+        "tags": []
+      },
+      "effects": [
+        {
+          "kind": "apply_status",
+          "targetScope": "self",
+          "status": {
+            "id": "lupacier-garde",
+            "label": "Garde du forgeron",
+            "kind": "stat_modifier",
+            "polarity": "beneficial",
+            "durationModel": "time_ms",
+            "durationMs": 5000,
+            "stacking": "refresh",
+            "maxStacks": 1,
+            "tags": [],
+            "statId": "defense",
+            "modifierMode": "points",
+            "deltaPoints": 25
+          }
+        },
+        {
+          "kind": "apply_status",
+          "targetScope": "self",
+          "status": {
+            "id": "lupacier-riposte",
+            "label": "Riposte du forgeron",
+            "kind": "damage_reflection",
+            "polarity": "beneficial",
+            "durationModel": "time_ms",
+            "durationMs": 5000,
+            "stacking": "refresh",
+            "maxStacks": 1,
+            "tags": [],
+            "percent": 0,
+            "incomingKinds": [
+              "contact"
+            ],
+            "contactDamage": 18,
+            "consumeOnContact": true
+          }
+        }
+      ]
+    },
+    "presentation": {
+      "id": "skill:lupacier-garde-du-forgeron",
+      "version": 9,
+      "subjectType": "skill",
+      "subjectId": "lupacier-garde-du-forgeron",
+      "visual": {
+        "icon": {
+          "assetId": "pack:capture:icon-skill-vipfer-mue-tranchante-v1"
+        },
+        "cast": {
+          "assetId": "pack:capture:sprite-skill-vipfer-mue-tranchante-v1",
+          "displayScale": 1.3,
+          "attachment": "source",
+          "offsetX": 0,
+          "offsetY": 0,
+          "trigger": "preparation-start",
+          "playbackMode": "once",
+          "durationMs": 720
+        }
+      },
+      "audio": {},
+      "statusVisuals": {}
+    }
+  }
+}
