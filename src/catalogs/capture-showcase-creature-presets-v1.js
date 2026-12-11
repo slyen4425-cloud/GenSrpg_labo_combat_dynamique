@@ -26,4 +26,5 @@ export const CAPTURE_SHOWCASE_CREATURE_PRESET_FILES_V1 =
     "data/capture/showcase/polocendre.capture-creature-transfer-v1.json",
     "data/capture/showcase/Veldra_crea.capture-creature-transfer-v1.json",
     "data/capture/showcase/carglasse.capture-creature-transfer-v1.json",
+    "data/capture/showcase/lupacier.capture-creature-transfer-v1.json",
   ]);

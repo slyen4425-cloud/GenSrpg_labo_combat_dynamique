@@ -5551,7 +5551,7 @@ const STACK_THRESHOLD_EFFECT_KINDS_V1 = Object.freeze([
 
 // Editor only: the existing tactical-effect contract and combat runtime
 // remain the sole validators and executors of threshold effects.
-function appendStackThresholdEffectRowV1(host, effect = {}, { damageBuff = false } = {}) {
+function appendStackThresholdEffectRowV1(host, effect = {}, { damageBuff = false, root = null } = {}) {
   const row = document.createElement("div");
   row.className = "skill-effect-row";
   row.dataset.stackThresholdEffectRow = "true";
@@ -5573,7 +5573,7 @@ function appendStackThresholdEffectRowV1(host, effect = {}, { damageBuff = false
   const header = document.createElement("div");
   header.className = "skill-effect-row__header";
   const kind = select(header, damageBuff ? "Effet après dégâts" : "Effet au seuil", "stackThresholdEffectKind",
-    STACK_THRESHOLD_EFFECT_KINDS_V1.map(x=>[x,tacticalEffectKindLabelV1(x)]),
+    (damageBuff ? [...STACK_THRESHOLD_EFFECT_KINDS_V1, "apply_marker"] : STACK_THRESHOLD_EFFECT_KINDS_V1).map(x=>[x,tacticalEffectKindLabelV1(x)]),
     effect.kind ?? "damage");
   select(header, "Cible", "stackThresholdEffectScope",
     damageBuff
@@ -5591,6 +5591,12 @@ function appendStackThresholdEffectRowV1(host, effect = {}, { damageBuff = false
   const amountBox = document.createElement("div");
   const damageChannelBox = document.createElement("div");
   const tagsBox = document.createElement("div");
+  const markerBox = document.createElement("div");
+  const markerOptions = root ? captureMarkerOptionsV1(root) : [];
+  if(effect.marker && !markerOptions.some(m=>m.id===effect.marker.id)) markerOptions.push(effect.marker);
+  const markerPick = select(markerBox,"Marqueur","triggerMarkerPick",[["","Choisir un marqueur"],...markerOptions.map(m=>[m.id,m.name])],effect.marker?.id??"");
+  if(effect.marker) markerPick.dataset.originalMarker=JSON.stringify(effect.marker);
+  addField(markerBox,"Charges","triggerMarkerCharges",effect.charges??1,{number:true,min:1});
   const statusBox = document.createElement("div");
   statusBox.className = "skill-status-config";
   addField(amountBox, "Quantité (dégâts / PV / énergie)", "stackThresholdAmount", effect.amount ?? 10,
@@ -5630,7 +5636,7 @@ function appendStackThresholdEffectRowV1(host, effect = {}, { damageBuff = false
   note.className = "note";
   note.textContent = "Le buff/malus se crée dans le moteur de statuts existant. Les autres types d'effets utilisent les mêmes règles de combat.";
   statusBox.append(note);
-  config.append(amountBox, damageChannelBox, tagsBox, statusBox);
+  config.append(amountBox, damageChannelBox, tagsBox, markerBox, statusBox);
   row.append(header, config);
   host.append(row);
   function sync() {
@@ -5638,6 +5644,7 @@ function appendStackThresholdEffectRowV1(host, effect = {}, { damageBuff = false
     amountBox.hidden = !["damage","heal","energy_restore","energy_drain"].includes(k);
     damageChannelBox.hidden = k !== "damage";
     tagsBox.hidden = !["cleanse","dispel"].includes(k);
+    markerBox.hidden = k !== "apply_marker";
     statusBox.hidden = k !== "apply_status";
     const sk = stKind.value;
     stAmount.parentElement.hidden = ![
@@ -5670,11 +5677,18 @@ function appendStackThresholdEffectRowV1(host, effect = {}, { damageBuff = false
   return row;
 }
 
-function readStackThresholdEffectRowsV1(host) {
+function readStackThresholdEffectRowsV1(host, root = null) {
   return [...host.querySelectorAll("[data-stack-threshold-effect-row]")].map(row => {
     const field = name => row.querySelector("[data-" + name + "]")?.value;
     const kind = field("stack-threshold-effect-kind");
     const targetScope = field("stack-threshold-effect-scope");
+    if(kind === "apply_marker") {
+      const pick=row.querySelector("[data-trigger-marker-pick]");
+      const original=pick?.dataset.originalMarker ? JSON.parse(pick.dataset.originalMarker) : null;
+      const marker=(root && captureMarkerOptionsV1(root).find(m=>m.id===pick?.value)) ?? (original?.id===pick?.value ? original : null);
+      if(!marker) throw new RangeError("Choisir un marqueur pour le déclencheur");
+      return {kind,targetScope,marker,charges:Number(field("trigger-marker-charges"))};
+    }
     if (kind === "cleanse" || kind === "dispel") {
       return {kind,targetScope,statusTags:commaValuesV1(field("stack-threshold-tags"))};
     }
@@ -6707,7 +6721,7 @@ function appendHumanSkillEffectV1(
   const triggeredBuffHost = document.createElement("div");
   triggeredBuffHost.dataset.triggeredBuffEffectsHost = "true";
   for (const triggered of status.onEvent?.effects ?? status.onDamageDealt?.effects ?? []) {
-    appendStackThresholdEffectRowV1(triggeredBuffHost, triggered, {damageBuff:true});
+    appendStackThresholdEffectRowV1(triggeredBuffHost, triggered, {damageBuff:true,root});
   }
   const addTriggeredBuffEffect = document.createElement("button");
   addTriggeredBuffEffect.type = "button";
@@ -6718,7 +6732,7 @@ function appendHumanSkillEffectV1(
       kind:"apply_status", targetScope:"target",
       status:{id:"buff-trigger-burn",kind:"damage_over_time",polarity:"detrimental",
         durationMs:3000,stacking:"refresh",amount:2,tickIntervalMs:1000,channel:"fire"}
-    }, {damageBuff:true}));
+    }, {damageBuff:true,root}));
   const triggeredBuffNote = document.createElement("small");
   triggeredBuffNote.className = "note";
   triggeredBuffNote.textContent =
@@ -7780,7 +7794,7 @@ function readHumanSkillEffectsV1(root, hostSelector = "[data-skill-effects-host]
       } else if (statusKind === "triggered_buff") {
         const triggerNode = row.querySelector("[data-triggered-buff-event]");
         const effects = readStackThresholdEffectRowsV1(
-          row.querySelector("[data-triggered-buff-effects-host]")
+          row.querySelector("[data-triggered-buff-effects-host]"),root
         );
         if (triggerNode?.dataset.legacy === "true" && triggerNode.value === "damage_dealt") {
           status.onDamageDealt = {effects};

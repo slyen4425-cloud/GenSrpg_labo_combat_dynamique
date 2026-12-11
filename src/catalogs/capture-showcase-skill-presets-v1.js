@@ -123,6 +123,11 @@ export const CAPTURE_SHOWCASE_SKILL_PRESET_FILES_V1 =
     "data/capture/showcase/carglasse-carapace-polaire.capture-skill-transfer-v1.json",
     "data/capture/showcase/carglasse-fracture-thermique.capture-skill-transfer-v1.json",
     "data/capture/showcase/carglasse-hiver-absolu.capture-skill-transfer-v1.json",
+    "data/capture/showcase/lupacier-laceration-eclair.capture-skill-transfer-v1.json",
+    "data/capture/showcase/lupacier-instinct-du-predateur.capture-skill-transfer-v1.json",
+    "data/capture/showcase/lupacier-pas-fantome.capture-skill-transfer-v1.json",
+    "data/capture/showcase/lupacier-frappe-chirurgicale.capture-skill-transfer-v1.json",
+    "data/capture/showcase/lupacier-danse-de-l-assassin.capture-skill-transfer-v1.json",
   ]);
 
 // Author-approved retirement from the ACTIVE Capture skill library.

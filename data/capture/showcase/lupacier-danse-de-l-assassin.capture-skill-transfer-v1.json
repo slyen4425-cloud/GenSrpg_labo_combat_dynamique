@@ -1,0 +1,130 @@
+{
+  "schema": "capture-skill-transfer-v1",
+  "version": 1,
+  "draft": {
+    "schema": "capture-skill-editor-draft-v1",
+    "id": "lupacier-danse-de-l-assassin",
+    "description": "Dépense 5 combos. Pendant 30 s, chaque attaque infligeant réellement des PV déclenche 20 dégâts Acier supplémentaires et rend 1 énergie. Une fois par combat.",
+    "requiredLevel": 20,
+    "usageScopes": [
+      "capture",
+      "combat"
+    ],
+    "definition": {
+      "id": "lupacier-danse-de-l-assassin",
+      "name": "Danse de l’assassin",
+      "category": "buff_debuff",
+      "form": "self",
+      "loadoutSlot": "ultimate",
+      "element": "steel",
+      "approachMode": "none",
+      "energyCost": 5,
+      "preparationMs": 500,
+      "travelMs": 0,
+      "recoveryMs": 200,
+      "cooldownMs": 0,
+      "maxUsesPerCombat": 1,
+      "interruptibleDuringPreparation": true,
+      "allowedDistances": [
+        "short",
+        "medium",
+        "long"
+      ],
+      "targetRelations": [
+        "self"
+      ],
+      "targetLocations": [
+        "active"
+      ],
+      "hitPresenceStates": null,
+      "dodgeable": false,
+      "activationRequirements": {
+        "mode": "all",
+        "conditions": []
+      },
+      "evasion": {
+        "window": null,
+        "incomingForms": []
+      },
+      "projectileClash": {
+        "power": 0
+      },
+      "reaction": {
+        "blockForms": [],
+        "reflectForms": [],
+        "immuneElements": [],
+        "counterForms": [],
+        "evadeForms": [],
+        "evadeApproaches": []
+      },
+      "effect": {
+        "damage": 0,
+        "heal": 0,
+        "interruptsPreparation": false,
+        "stunMs": 0,
+        "tags": []
+      },
+      "effects": [
+        {
+          "kind": "apply_status",
+          "targetScope": "self",
+          "status": {
+            "id": "lupacier-danse",
+            "label": "Danse de l’assassin",
+            "kind": "triggered_buff",
+            "polarity": "beneficial",
+            "durationModel": "time_ms",
+            "durationMs": 30000,
+            "stacking": "refresh",
+            "maxStacks": 1,
+            "tags": [],
+            "onEvent": {
+              "event": "damage_dealt",
+              "effects": [
+                {
+                  "kind": "damage",
+                  "targetScope": "target",
+                  "amount": 20,
+                  "channel": "steel"
+                },
+                {
+                  "kind": "energy_restore",
+                  "targetScope": "self",
+                  "amount": 1
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "markerCost": {
+        "markerId": "lupacier-combo",
+        "count": 5,
+        "source": "self"
+      }
+    },
+    "presentation": {
+      "id": "skill:lupacier-danse-de-l-assassin",
+      "version": 9,
+      "subjectType": "skill",
+      "subjectId": "lupacier-danse-de-l-assassin",
+      "visual": {
+        "icon": {
+          "assetId": "pack:capture:icon-skill-vipfer-mue-tranchante-v1"
+        },
+        "cast": {
+          "assetId": "pack:capture:sprite-skill-vipfer-mue-tranchante-v1",
+          "displayScale": 1.3,
+          "attachment": "source",
+          "offsetX": 0,
+          "offsetY": 0,
+          "trigger": "preparation-start",
+          "playbackMode": "once",
+          "durationMs": 720
+        }
+      },
+      "audio": {},
+      "statusVisuals": {}
+    }
+  }
+}

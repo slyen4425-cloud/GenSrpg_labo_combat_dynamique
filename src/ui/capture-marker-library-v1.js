@@ -550,10 +550,13 @@ function propagateMarker(root,definition){
   for(const [id,draft] of state.configuredSkills){
     const appliesMarker=effect=>effect.kind==="apply_marker"&&effect.marker.id===definition.id;
     const areaUsesMarker=effect=>effect.kind==="persistent_zone"&&appliesMarker(effect.tickEffect??{});
-    if(!draft?.definition?.effects?.some(effect=>appliesMarker(effect)||areaUsesMarker(effect)))continue;
+    const triggerKey=effect=>effect.kind==="apply_status"&&effect.status.kind==="triggered_buff" ? (effect.status.onEvent?"onEvent":"onDamageDealt") : null;
+    const triggerUsesMarker=effect=>{const key=triggerKey(effect);return key && effect.status[key]?.effects.some(appliesMarker);};
+    if(!draft?.definition?.effects?.some(effect=>appliesMarker(effect)||areaUsesMarker(effect)||triggerUsesMarker(effect)))continue;
     const effects=draft.definition.effects.map(effect=>
       appliesMarker(effect) ? {...effect,marker:definition}
         : areaUsesMarker(effect) ? {...effect,tickEffect:{...effect.tickEffect,marker:definition}}
+        : triggerUsesMarker(effect) ? {...effect,status:{...effect.status,[triggerKey(effect)]:{...effect.status[triggerKey(effect)],effects:effect.status[triggerKey(effect)].effects.map(child=>appliesMarker(child)?{...child,marker:definition}:child)}}}
         : effect);
     updates.push([id,normalizeCaptureSkillEditorDraftV1({
       ...draft,definition:{...draft.definition,effects}
@@ -570,6 +573,7 @@ export function mountCaptureMarkerLibraryV1({root,listen,configuredSkills,getSta
     for(const draft of configuredSkills.values()){
       for(const effect of draft?.definition?.effects??[]){
         if(effect.kind==="apply_marker")captureMarkerRegisterFromSkillV1(root,effect.marker);
+        if(effect.kind==="apply_status"&&effect.status.kind==="triggered_buff") for(const child of effect.status.onEvent?.effects??effect.status.onDamageDealt?.effects??[]) if(child.kind==="apply_marker")captureMarkerRegisterFromSkillV1(root,child.marker);
         if(effect.kind==="persistent_zone"&&effect.tickEffect?.kind==="apply_marker")
           captureMarkerRegisterFromSkillV1(root,effect.tickEffect.marker);
       }

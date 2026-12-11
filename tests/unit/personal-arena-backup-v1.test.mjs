@@ -29,3 +29,17 @@ test('tamper or missing referenced media cannot write anything',async()=>{
  await assert.rejects(backup.restore(exported),/non conforme/);
  assert.equal(writes,0);
 });
+
+test('portable arena metadata roundtrips authored ground anchors and rejects invalid values before writes',async()=>{
+ const record={...(await fixture()),groundAnchors:{nearY:71.5,farY:43,coopFarSecondaryY:45}};
+ let restored,writes=0;
+ const backup=createPersonalArenaBackupV1({...options,library:{get:async()=>record,restorePrepared:async r=>{restored=r;writes++;return {added:1,reused:0};}}});
+ const exported=await backup.export([record.id]);
+ assert.deepEqual(exported.assets[0].groundAnchors,record.groundAnchors);
+ await backup.restore(JSON.parse(JSON.stringify(exported)),{requiredIds:[record.id]});
+ assert.deepEqual(restored[0].groundAnchors,record.groundAnchors);
+ assert.equal(restored[0].id,record.id);
+ exported.assets[0].groundAnchors={...exported.assets[0].groundAnchors,farY:101};
+ await assert.rejects(backup.restore(exported),/Ancrage/);
+ assert.equal(writes,1);
+});

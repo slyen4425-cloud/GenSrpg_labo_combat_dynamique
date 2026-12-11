@@ -1,3 +1,4 @@
+import {normalizeArenaGroundAnchorsV1} from './arena-ground-anchors-v1.js';
 import {createImageSourceManager} from './image-source-manager.js';
 import {unpackArenaImagesZipV1,ARENA_ZIP_MAX_BYTES,ARENA_ZIP_MAX_IMAGES} from './arena-image-zip-v1.js';
 
@@ -92,12 +93,14 @@ export function createPersonalArenaStoreV1({indexedDBFactory=globalThis.indexedD
     }catch(e){fail(e);}};
    }step(0);
   });},
-  classify(id,{label,category}){
+  classify(id,{label,category,groundAnchors}){
    label=labelOf(label);category=categoryOf(category);
+   const anchors=groundAnchors===undefined?undefined:normalizeArenaGroundAnchorsV1(groundAnchors);
    return transaction('readwrite',(store,done,fail)=>{
     const req=store.get(id);req.onsuccess=()=>{try{
      if(!req.result)throw Error('Arène introuvable.');
      const next={...req.result,label,category};
+     if(anchors!==undefined){if(anchors)next.groundAnchors=anchors;else delete next.groundAnchors;}
      const put=store.put(next);put.onsuccess=()=>done(next);
     }catch(e){fail(e);}};
    });
