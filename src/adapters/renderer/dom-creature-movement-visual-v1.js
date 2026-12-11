@@ -177,6 +177,14 @@ export function createDomCreatureMovementVisualV1({ motion, image, collisionMode
         frameCount:decodedGif?.frames.length ?? frame.count,
         playbackMode:visual.playbackMode ?? (frame.count>1 ? "loop" : "once")
       },duration);
+      // A genuine GIF with its native timing is a single image, not a strip.
+      // Preserve source proportions; don't animate its background coordinates.
+      if(visual.animatedGif && !decodedGif) {
+        sprite.style.backgroundSize="contain";
+        sprite.style.backgroundRepeat="no-repeat";
+        sprite.style.backgroundPosition="center";
+        sprite.style.animationName="none";
+      }
       if(visual.animatedGif && visual.frameSpeedMultiplier!==1 && !decodedGif)
         shell.dataset.idleSpeedFallback="native";
       record.frame = playback;

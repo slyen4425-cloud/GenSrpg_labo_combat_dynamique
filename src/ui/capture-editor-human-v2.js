@@ -8540,13 +8540,14 @@ export function captureEditorAssetMatchesRoleV1(asset, role) {
        asset.resource?.mime === "image/webp");
   }
   if (role === "movement" || role === "attack") {
-    // The selectable catalog contains genuine animated creature sprite strips
-    // only. Legacy static choices are preserved by populateSelect's fallback,
+    // Genuine animated movement GIFs share the existing sprite appearance path.
+    // Legacy static choices are preserved by populateSelect's fallback,
     // never offered as NEW movement or attack animation options.
     return captureEditorCreatureVisualKindV1(asset) === role &&
       asset.assetType === "sprite" &&
-      Number.isInteger(asset.resource?.frameCount) &&
-      asset.resource.frameCount > 1;
+      ((Number.isInteger(asset.resource?.frameCount) && asset.resource.frameCount > 1) ||
+       (role === "movement" && asset.resource?.format === "animated-image" &&
+        asset.resource?.mime === "image/gif" && asset.compatibility?.uses?.includes("combat")));
   }
 
   if (

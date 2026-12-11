@@ -56,3 +56,11 @@ test("real mobile-native UI uses provenance and elementary category and preserve
   assert.match(html,/Sprite de déplacement — DOS \(joueur\)/);
   assert.match(html,/Sprite d’attaque|Sprite d'attaque/);
 });
+
+test("a certified movement GIF is animated without a fake multi-frame strip or attack role",()=>{
+const gif={...face,resource:{file:"movement.gif",format:"animated-image",mime:"image/gif",frameCount:1}};
+assert.equal(captureEditorAssetMatchesRoleV1(gif,"movement"),true);
+assert.equal(captureEditorAssetMatchesRoleV1(gif,"attack"),false);
+assert.equal(captureEditorAssetMatchesRoleV1({...gif,compatibility:{uses:["editor"]}},"movement"),false);
+assert.equal(captureEditorAssetMatchesRoleV1({...gif,resource:{...gif.resource,format:"image"}}, "movement"),false);
+});
