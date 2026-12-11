@@ -1,6 +1,6 @@
 // Media IDs and paths generated from the certified global-assets arena-pack-20261208 manifest.
 // Initial ground composition authored after inspection of the exact 25 images (5faa3921).
-// Opponent anchors raised by 2 percentage points after author review on 2026-12-10.
+// Author review 2026-12-11: from the previous official positions, player +10 and opponent -10 percentage points, including both 2v2 slots.
 // Requires real fighter preview validation; legacy five arena aliases remain unchanged.
 export const OFFICIAL_ARENA_PACK_20261208=Object.freeze([
   {
@@ -10,12 +10,12 @@ export const OFFICIAL_ARENA_PACK_20261208=Object.freeze([
     "file": "core/arenas/cave/arena_cave_02.webp",
     "category": "natural",
     "groundAnchors": {
-      "nearY": 61,
-      "farY": 34,
-      "coopNearPrimaryY": 63,
-      "coopNearSecondaryY": 61,
-      "coopFarPrimaryY": 35,
-      "coopFarSecondaryY": 36
+      "nearY": 71,
+      "farY": 24,
+      "coopNearPrimaryY": 73,
+      "coopNearSecondaryY": 71,
+      "coopFarPrimaryY": 25,
+      "coopFarSecondaryY": 26
     }
   },
   {
@@ -25,12 +25,12 @@ export const OFFICIAL_ARENA_PACK_20261208=Object.freeze([
     "file": "core/arenas/champion/air/arena_champion_air_01.webp",
     "category": "temple",
     "groundAnchors": {
-      "nearY": 64,
-      "farY": 43,
-      "coopNearPrimaryY": 65,
-      "coopNearSecondaryY": 64,
-      "coopFarPrimaryY": 42,
-      "coopFarSecondaryY": 43
+      "nearY": 74,
+      "farY": 33,
+      "coopNearPrimaryY": 75,
+      "coopNearSecondaryY": 74,
+      "coopFarPrimaryY": 32,
+      "coopFarSecondaryY": 33
     }
   },
   {
@@ -40,12 +40,12 @@ export const OFFICIAL_ARENA_PACK_20261208=Object.freeze([
     "file": "core/arenas/champion/arcane/arena_champion_arcane_01.webp",
     "category": "temple",
     "groundAnchors": {
-      "nearY": 64,
-      "farY": 43,
-      "coopNearPrimaryY": 65,
-      "coopNearSecondaryY": 64,
-      "coopFarPrimaryY": 42,
-      "coopFarSecondaryY": 43
+      "nearY": 74,
+      "farY": 33,
+      "coopNearPrimaryY": 75,
+      "coopNearSecondaryY": 74,
+      "coopFarPrimaryY": 32,
+      "coopFarSecondaryY": 33
     }
   },
   {
@@ -55,12 +55,12 @@ export const OFFICIAL_ARENA_PACK_20261208=Object.freeze([
     "file": "core/arenas/champion/eau/arena_champion_eau_01.webp",
     "category": "temple",
     "groundAnchors": {
-      "nearY": 62,
-      "farY": 42,
-      "coopNearPrimaryY": 63,
-      "coopNearSecondaryY": 62,
-      "coopFarPrimaryY": 41,
-      "coopFarSecondaryY": 42
+      "nearY": 72,
+      "farY": 32,
+      "coopNearPrimaryY": 73,
+      "coopNearSecondaryY": 72,
+      "coopFarPrimaryY": 31,
+      "coopFarSecondaryY": 32
     }
   },
   {
@@ -70,12 +70,12 @@ export const OFFICIAL_ARENA_PACK_20261208=Object.freeze([
     "file": "core/arenas/champion/feu/arena_champion_feu_01.webp",
     "category": "temple",
     "groundAnchors": {
-      "nearY": 64,
-      "farY": 43,
-      "coopNearPrimaryY": 65,
-      "coopNearSecondaryY": 64,
-      "coopFarPrimaryY": 42,
-      "coopFarSecondaryY": 43
+      "nearY": 74,
+      "farY": 33,
+      "coopNearPrimaryY": 75,
+      "coopNearSecondaryY": 74,
+      "coopFarPrimaryY": 32,
+      "coopFarSecondaryY": 33
     }
   },
   {
@@ -85,12 +85,12 @@ export const OFFICIAL_ARENA_PACK_20261208=Object.freeze([
     "file": "core/arenas/champion/foudre/arena_champion_foudre_01.webp",
     "category": "temple",
     "groundAnchors": {
-      "nearY": 64,
-      "farY": 43,
-      "coopNearPrimaryY": 65,
-      "coopNearSecondaryY": 64,
-      "coopFarPrimaryY": 42,
-      "coopFarSecondaryY": 43
+      "nearY": 74,
+      "farY": 33,
+      "coopNearPrimaryY": 75,
+      "coopNearSecondaryY": 74,
+      "coopFarPrimaryY": 32,
+      "coopFarSecondaryY": 33
     }
   },
   {
@@ -100,12 +100,12 @@ export const OFFICIAL_ARENA_PACK_20261208=Object.freeze([
     "file": "core/arenas/champion/glace/arena_champion_glace_01.webp",
     "category": "temple",
     "groundAnchors": {
-      "nearY": 64,
-      "farY": 44,
-      "coopNearPrimaryY": 65,
-      "coopNearSecondaryY": 64,
-      "coopFarPrimaryY": 43,
-      "coopFarSecondaryY": 44
+      "nearY": 74,
+      "farY": 34,
+      "coopNearPrimaryY": 75,
+      "coopNearSecondaryY": 74,
+      "coopFarPrimaryY": 33,
+      "coopFarSecondaryY": 34
     }
   },
   {
@@ -115,12 +115,12 @@ export const OFFICIAL_ARENA_PACK_20261208=Object.freeze([
     "file": "core/arenas/champion/lumiere/arena_champion_lumiere_01.webp",
     "category": "temple",
     "groundAnchors": {
-      "nearY": 64,
-      "farY": 44,
-      "coopNearPrimaryY": 65,
-      "coopNearSecondaryY": 64,
-      "coopFarPrimaryY": 43,
-      "coopFarSecondaryY": 44
+      "nearY": 74,
+      "farY": 34,
+      "coopNearPrimaryY": 75,
+      "coopNearSecondaryY": 74,
+      "coopFarPrimaryY": 33,
+      "coopFarSecondaryY": 34
     }
   },
   {
@@ -130,12 +130,12 @@ export const OFFICIAL_ARENA_PACK_20261208=Object.freeze([
     "file": "core/arenas/champion/nature/arena_champion_nature_01.webp",
     "category": "temple",
     "groundAnchors": {
-      "nearY": 64,
-      "farY": 43,
-      "coopNearPrimaryY": 65,
-      "coopNearSecondaryY": 64,
-      "coopFarPrimaryY": 42,
-      "coopFarSecondaryY": 43
+      "nearY": 74,
+      "farY": 33,
+      "coopNearPrimaryY": 75,
+      "coopNearSecondaryY": 74,
+      "coopFarPrimaryY": 32,
+      "coopFarSecondaryY": 33
     }
   },
   {
@@ -145,12 +145,12 @@ export const OFFICIAL_ARENA_PACK_20261208=Object.freeze([
     "file": "core/arenas/champion/tenebres/arena_champion_tenebres_01.webp",
     "category": "temple",
     "groundAnchors": {
-      "nearY": 64,
-      "farY": 43,
-      "coopNearPrimaryY": 65,
-      "coopNearSecondaryY": 64,
-      "coopFarPrimaryY": 42,
-      "coopFarSecondaryY": 43
+      "nearY": 74,
+      "farY": 33,
+      "coopNearPrimaryY": 75,
+      "coopNearSecondaryY": 74,
+      "coopFarPrimaryY": 32,
+      "coopFarSecondaryY": 33
     }
   },
   {
@@ -160,12 +160,12 @@ export const OFFICIAL_ARENA_PACK_20261208=Object.freeze([
     "file": "core/arenas/champion/terre/arena_champion_terre_01.webp",
     "category": "temple",
     "groundAnchors": {
-      "nearY": 65,
-      "farY": 46,
-      "coopNearPrimaryY": 66,
-      "coopNearSecondaryY": 65,
-      "coopFarPrimaryY": 45,
-      "coopFarSecondaryY": 46
+      "nearY": 75,
+      "farY": 36,
+      "coopNearPrimaryY": 76,
+      "coopNearSecondaryY": 75,
+      "coopFarPrimaryY": 35,
+      "coopFarSecondaryY": 36
     }
   },
   {
@@ -175,12 +175,12 @@ export const OFFICIAL_ARENA_PACK_20261208=Object.freeze([
     "file": "core/arenas/city/arena_city_02.webp",
     "category": "natural",
     "groundAnchors": {
-      "nearY": 61,
-      "farY": 36,
-      "coopNearPrimaryY": 63,
-      "coopNearSecondaryY": 61,
-      "coopFarPrimaryY": 36,
-      "coopFarSecondaryY": 37
+      "nearY": 71,
+      "farY": 26,
+      "coopNearPrimaryY": 73,
+      "coopNearSecondaryY": 71,
+      "coopFarPrimaryY": 26,
+      "coopFarSecondaryY": 27
     }
   },
   {
@@ -190,12 +190,12 @@ export const OFFICIAL_ARENA_PACK_20261208=Object.freeze([
     "file": "core/arenas/desert/arena_desert_01.webp",
     "category": "natural",
     "groundAnchors": {
-      "nearY": 63,
-      "farY": 33,
-      "coopNearPrimaryY": 65,
-      "coopNearSecondaryY": 63,
-      "coopFarPrimaryY": 34,
-      "coopFarSecondaryY": 34
+      "nearY": 73,
+      "farY": 23,
+      "coopNearPrimaryY": 75,
+      "coopNearSecondaryY": 73,
+      "coopFarPrimaryY": 24,
+      "coopFarSecondaryY": 24
     }
   },
   {
@@ -205,12 +205,12 @@ export const OFFICIAL_ARENA_PACK_20261208=Object.freeze([
     "file": "core/arenas/forest/arena_forest_02.webp",
     "category": "natural",
     "groundAnchors": {
-      "nearY": 62,
-      "farY": 33,
-      "coopNearPrimaryY": 64,
-      "coopNearSecondaryY": 62,
-      "coopFarPrimaryY": 34,
-      "coopFarSecondaryY": 34
+      "nearY": 72,
+      "farY": 23,
+      "coopNearPrimaryY": 74,
+      "coopNearSecondaryY": 72,
+      "coopFarPrimaryY": 24,
+      "coopFarSecondaryY": 24
     }
   },
   {
@@ -220,12 +220,12 @@ export const OFFICIAL_ARENA_PACK_20261208=Object.freeze([
     "file": "core/arenas/forest/arena_forest_03.webp",
     "category": "natural",
     "groundAnchors": {
-      "nearY": 60,
-      "farY": 35,
-      "coopNearPrimaryY": 62,
-      "coopNearSecondaryY": 60,
-      "coopFarPrimaryY": 35,
-      "coopFarSecondaryY": 36
+      "nearY": 70,
+      "farY": 25,
+      "coopNearPrimaryY": 72,
+      "coopNearSecondaryY": 70,
+      "coopFarPrimaryY": 25,
+      "coopFarSecondaryY": 26
     }
   },
   {
@@ -235,12 +235,12 @@ export const OFFICIAL_ARENA_PACK_20261208=Object.freeze([
     "file": "core/arenas/lava/arena_lava_02.webp",
     "category": "natural",
     "groundAnchors": {
-      "nearY": 60,
-      "farY": 34,
-      "coopNearPrimaryY": 62,
-      "coopNearSecondaryY": 60,
-      "coopFarPrimaryY": 35,
-      "coopFarSecondaryY": 35
+      "nearY": 70,
+      "farY": 24,
+      "coopNearPrimaryY": 72,
+      "coopNearSecondaryY": 70,
+      "coopFarPrimaryY": 25,
+      "coopFarSecondaryY": 25
     }
   },
   {
@@ -250,12 +250,12 @@ export const OFFICIAL_ARENA_PACK_20261208=Object.freeze([
     "file": "core/arenas/lava/arena_lava_03.webp",
     "category": "natural",
     "groundAnchors": {
-      "nearY": 59,
-      "farY": 33,
-      "coopNearPrimaryY": 61,
-      "coopNearSecondaryY": 59,
-      "coopFarPrimaryY": 34,
-      "coopFarSecondaryY": 34
+      "nearY": 69,
+      "farY": 23,
+      "coopNearPrimaryY": 71,
+      "coopNearSecondaryY": 69,
+      "coopFarPrimaryY": 24,
+      "coopFarSecondaryY": 24
     }
   },
   {
@@ -265,12 +265,12 @@ export const OFFICIAL_ARENA_PACK_20261208=Object.freeze([
     "file": "core/arenas/mountain/arena_mountain_01.webp",
     "category": "natural",
     "groundAnchors": {
-      "nearY": 61,
-      "farY": 36,
-      "coopNearPrimaryY": 63,
-      "coopNearSecondaryY": 61,
-      "coopFarPrimaryY": 36,
-      "coopFarSecondaryY": 37
+      "nearY": 71,
+      "farY": 26,
+      "coopNearPrimaryY": 73,
+      "coopNearSecondaryY": 71,
+      "coopFarPrimaryY": 26,
+      "coopFarSecondaryY": 27
     }
   },
   {
@@ -280,12 +280,12 @@ export const OFFICIAL_ARENA_PACK_20261208=Object.freeze([
     "file": "core/arenas/mountain/arena_mountain_03.webp",
     "category": "natural",
     "groundAnchors": {
-      "nearY": 60,
-      "farY": 37,
-      "coopNearPrimaryY": 62,
-      "coopNearSecondaryY": 60,
-      "coopFarPrimaryY": 37,
-      "coopFarSecondaryY": 38
+      "nearY": 70,
+      "farY": 27,
+      "coopNearPrimaryY": 72,
+      "coopNearSecondaryY": 70,
+      "coopFarPrimaryY": 27,
+      "coopFarSecondaryY": 28
     }
   },
   {
@@ -295,12 +295,12 @@ export const OFFICIAL_ARENA_PACK_20261208=Object.freeze([
     "file": "core/arenas/plain/arena_plain_01.webp",
     "category": "natural",
     "groundAnchors": {
-      "nearY": 63,
-      "farY": 33,
-      "coopNearPrimaryY": 65,
-      "coopNearSecondaryY": 63,
-      "coopFarPrimaryY": 34,
-      "coopFarSecondaryY": 34
+      "nearY": 73,
+      "farY": 23,
+      "coopNearPrimaryY": 75,
+      "coopNearSecondaryY": 73,
+      "coopFarPrimaryY": 24,
+      "coopFarSecondaryY": 24
     }
   },
   {
@@ -310,12 +310,12 @@ export const OFFICIAL_ARENA_PACK_20261208=Object.freeze([
     "file": "core/arenas/plain/arena_plain_03.webp",
     "category": "natural",
     "groundAnchors": {
-      "nearY": 62,
-      "farY": 33,
-      "coopNearPrimaryY": 64,
-      "coopNearSecondaryY": 62,
-      "coopFarPrimaryY": 34,
-      "coopFarSecondaryY": 35
+      "nearY": 72,
+      "farY": 23,
+      "coopNearPrimaryY": 74,
+      "coopNearSecondaryY": 72,
+      "coopFarPrimaryY": 24,
+      "coopFarSecondaryY": 25
     }
   },
   {
@@ -325,12 +325,12 @@ export const OFFICIAL_ARENA_PACK_20261208=Object.freeze([
     "file": "core/arenas/sea/arena_sea_01.webp",
     "category": "natural",
     "groundAnchors": {
-      "nearY": 59,
-      "farY": 35,
-      "coopNearPrimaryY": 61,
-      "coopNearSecondaryY": 59,
-      "coopFarPrimaryY": 36,
-      "coopFarSecondaryY": 36
+      "nearY": 69,
+      "farY": 25,
+      "coopNearPrimaryY": 71,
+      "coopNearSecondaryY": 69,
+      "coopFarPrimaryY": 26,
+      "coopFarSecondaryY": 26
     }
   },
   {
@@ -340,12 +340,12 @@ export const OFFICIAL_ARENA_PACK_20261208=Object.freeze([
     "file": "core/arenas/sea/arena_sea_03.webp",
     "category": "natural",
     "groundAnchors": {
-      "nearY": 57,
-      "farY": 33,
-      "coopNearPrimaryY": 59,
-      "coopNearSecondaryY": 57,
-      "coopFarPrimaryY": 34,
-      "coopFarSecondaryY": 34
+      "nearY": 67,
+      "farY": 23,
+      "coopNearPrimaryY": 69,
+      "coopNearSecondaryY": 67,
+      "coopFarPrimaryY": 24,
+      "coopFarSecondaryY": 24
     }
   },
   {
@@ -355,12 +355,12 @@ export const OFFICIAL_ARENA_PACK_20261208=Object.freeze([
     "file": "core/arenas/snow/arena_snow_02.webp",
     "category": "natural",
     "groundAnchors": {
-      "nearY": 62,
-      "farY": 33,
-      "coopNearPrimaryY": 64,
-      "coopNearSecondaryY": 62,
-      "coopFarPrimaryY": 34,
-      "coopFarSecondaryY": 34
+      "nearY": 72,
+      "farY": 23,
+      "coopNearPrimaryY": 74,
+      "coopNearSecondaryY": 72,
+      "coopFarPrimaryY": 24,
+      "coopFarSecondaryY": 24
     }
   },
   {
@@ -370,12 +370,12 @@ export const OFFICIAL_ARENA_PACK_20261208=Object.freeze([
     "file": "core/arenas/snow/arena_snow_03.webp",
     "category": "natural",
     "groundAnchors": {
-      "nearY": 60,
-      "farY": 35,
-      "coopNearPrimaryY": 62,
-      "coopNearSecondaryY": 60,
-      "coopFarPrimaryY": 35,
-      "coopFarSecondaryY": 36
+      "nearY": 70,
+      "farY": 25,
+      "coopNearPrimaryY": 72,
+      "coopNearSecondaryY": 70,
+      "coopFarPrimaryY": 25,
+      "coopFarSecondaryY": 26
     }
   }
 ].map(entry=>Object.freeze({...entry,groundAnchors:Object.freeze(entry.groundAnchors)})));

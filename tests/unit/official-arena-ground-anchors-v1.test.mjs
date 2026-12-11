@@ -15,3 +15,11 @@ test('all 25 official backdrops project their authored ground coordinates; legac
  for(const id of ['forest','city','cave','snow','lava'])assert.equal(demoPresentationAssets.presentationForArena(id).groundAnchors,undefined);
  assert.ok(demoPresentationAssets.presentationForArena('champion-terre-01').groundAnchors.farY>demoPresentationAssets.presentationForArena('plain-01').groundAnchors.farY);
 });
+
+test('reviewed player and opponent spacing is applied to both single and coop slots',()=>{
+ for(const {groundAnchors:a} of OFFICIAL_ARENA_PACK_20261208){
+  for(const key of ['nearY','coopNearPrimaryY','coopNearSecondaryY'])assert.ok(a[key]>=67&&a[key]<=76,key);
+  for(const key of ['farY','coopFarPrimaryY','coopFarSecondaryY'])assert.ok(a[key]>=23&&a[key]<=36,key);
+ }
+ assert.deepEqual(demoPresentationAssets.presentationForArena('forest-02').groundAnchors,{nearY:72,farY:23,coopNearPrimaryY:74,coopNearSecondaryY:72,coopFarPrimaryY:24,coopFarSecondaryY:24});
+});
