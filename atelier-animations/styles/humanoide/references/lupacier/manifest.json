@@ -13,14 +13,20 @@
       "file": "Lupacier_attaque_dos.gif",
       "action": "attaque",
       "view": "dos",
-      "gitBlob": "31c12cf2c3c62f6226e526d11573fb9256266d32",
+      "gitBlob": "c7189052f9fef1fa94081e8a6d99a5ee402c70c4",
       "canvas": [
-        616,
-        496
+        636,
+        408
       ],
       "frameCount": 25,
-      "totalDurationMs": 2750,
-      "playbackMode": "once"
+      "totalDurationMs": 1500,
+      "playbackMode": "once",
+      "replacement": {
+        "path": "Lupacier_attaque_dos.gif",
+        "commit": "4e559f6835fb0eb12172fef57f5face19278a4bf",
+        "archivedGitBlob": "31c12cf2c3c62f6226e526d11573fb9256266d32",
+        "reason": "Correction auteur : attaque dos au lieu du mouvement"
+      }
     },
     {
       "file": "Lupacier_attaque_face.gif",
