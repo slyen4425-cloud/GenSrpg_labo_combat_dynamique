@@ -1,3 +1,4 @@
+import {applyArenaGroundAnchorsV1} from '../../src/assets/arena-ground-anchors-v1.js';
 import {createPersonalArenaCatalogV1} from '../../src/assets/personal-arena-catalog-v1.js';
 import {
   SOUNDTRACK_STARTER_CATALOG_V1,
@@ -454,6 +455,8 @@ function applyPreviewArenaPresentation(
         arenaId
     );
   }
+
+  applyArenaGroundAnchorsV1(arena,presentation?.groundAnchors);
 
   arena.dataset.arenaBackground = "image";
   arena.dataset.arenaTheme = arenaId;

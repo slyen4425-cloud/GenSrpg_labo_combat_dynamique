@@ -1,3 +1,4 @@
+import {ARENA_GROUND_ANCHOR_VARS_V1} from '../../src/assets/arena-ground-anchors-v1.js';
 import {createPersonalArenaLibraryV1,ARENA_CATEGORIES_V1} from '../../src/assets/personal-arena-library-v1.js';
 import {demoPresentationAssets} from './demo-assets.js';
 const $=id=>document.getElementById(id);
@@ -27,10 +28,18 @@ async function render(){
   name.value=record.label;name.maxLength=160;name.setAttribute('aria-label','Nom de '+record.label);
   for(const category of ARENA_CATEGORIES_V1)select.add(new Option(categories[category],category));
   select.value=record.category;select.setAttribute('aria-label','Catégorie de '+record.label);
+  const anchors=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Position des créatures (%)';anchors.append(summary);
+  const fields={};const titles={nearY:'Joueur 1v1',farY:'Adversaire 1v1',coopNearPrimaryY:'Joueur 2v2',coopNearSecondaryY:'Allié 2v2',coopFarPrimaryY:'Adversaire 1 (2v2)',coopFarSecondaryY:'Adversaire 2 (2v2)'};
+  for(const key of Object.keys(ARENA_GROUND_ANCHOR_VARS_V1)){
+   const label=document.createElement('label'),input=document.createElement('input');
+   label.textContent=titles[key];input.type='number';input.min='0';input.max='100';input.step='0.5';input.placeholder='Par défaut';input.value=record.groundAnchors?.[key]??'';
+   label.append(input);anchors.append(label);fields[key]=input;
+  }
   save.textContent='Enregistrer';save.onclick=async()=>{save.disabled=true;try{
-   await library.classify(record.id,{label:name.value,category:select.value});await render();$('status').textContent='Classement enregistré.';
+   const groundAnchors={};for(const [key,input] of Object.entries(fields)){if(input.value!==''){if(!input.checkValidity())throw Error('Ancrage : pourcentage de 0 à 100.');groundAnchors[key]=Number(input.value);}}
+   await library.classify(record.id,{label:name.value,category:select.value,groundAnchors});await render();$('status').textContent='Classement enregistré.';
   }catch(e){$('status').textContent=e.message;save.disabled=false;}};
-  node.append(name,select,save);$(record.category).append(node);
+  node.append(name,select,anchors,save);$(record.category).append(node);
  }
  for(const category of ARENA_CATEGORIES_V1)$(category+'-count').textContent='('+$(category).children.length+')';
 }

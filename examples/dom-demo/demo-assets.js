@@ -1,3 +1,4 @@
+import {normalizeArenaGroundAnchorsV1} from '../../src/assets/arena-ground-anchors-v1.js';
 import {OFFICIAL_ARENA_PACK_20261208} from '../../src/assets/official-arena-pack-20261208.js';
 import {
   GLOBAL_VISUAL_LIBRARY,
@@ -465,7 +466,7 @@ const ASSETS = Object.freeze({
 });
 
 const ARENA_BINDINGS = Object.freeze({
-  ...Object.fromEntries(OFFICIAL_ARENA_PACK_20261208.map(entry=>[entry.id,Object.freeze({label:entry.label,background:entry.assetId,category:entry.category})])),
+  ...Object.fromEntries(OFFICIAL_ARENA_PACK_20261208.map(entry=>[entry.id,Object.freeze({label:entry.label,background:entry.assetId,category:entry.category,...(entry.groundAnchors?{groundAnchors:normalizeArenaGroundAnchorsV1(entry.groundAnchors)}:{})})])),
   forest: Object.freeze({
     label: "Forêt",
     background: "core:arena-forest-01"
@@ -591,7 +592,8 @@ export const demoPresentationAssets = Object.freeze({
     return Object.freeze({
       background: resolveAsset(binding.background),
       backgroundPosition: binding.backgroundPosition ?? "center",
-      backgroundSize: binding.backgroundSize ?? "cover"
+      backgroundSize: binding.backgroundSize ?? "cover",
+      ...(binding.groundAnchors?{groundAnchors:binding.groundAnchors}:{})
     });
   },
   presentationForSkill(skillId, { sourceView = null } = {}) {
