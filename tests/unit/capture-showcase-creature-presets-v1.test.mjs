@@ -64,7 +64,8 @@ test("showcase preset catalog discovers authored transfer files without duplicat
       "data/capture/showcase/Vipfer.capture-creature-transfer-v1.json",
     "data/capture/showcase/polocendre.capture-creature-transfer-v1.json",
     "data/capture/showcase/Veldra_crea.capture-creature-transfer-v1.json",
-      "data/capture/showcase/carglasse.capture-creature-transfer-v1.json"
+      "data/capture/showcase/carglasse.capture-creature-transfer-v1.json",
+      "data/capture/showcase/lupacier.capture-creature-transfer-v1.json"
     ]
   );
 });

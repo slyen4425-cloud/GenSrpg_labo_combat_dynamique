@@ -1,0 +1,135 @@
+{
+  "schema": "capture-skill-transfer-v1",
+  "version": 1,
+  "draft": {
+    "schema": "capture-skill-editor-draft-v1",
+    "id": "lupacier-pas-fantome",
+    "description": "Dépense 2 combos. Immatériel pendant 5 s; temps d’approche réduit de 50 % pendant 6 s.",
+    "requiredLevel": 10,
+    "usageScopes": [
+      "capture",
+      "combat"
+    ],
+    "definition": {
+      "id": "lupacier-pas-fantome",
+      "name": "Pas fantôme",
+      "category": "buff_debuff",
+      "form": "self",
+      "loadoutSlot": "standard",
+      "element": "steel",
+      "approachMode": "none",
+      "energyCost": 1,
+      "preparationMs": 0,
+      "travelMs": 0,
+      "recoveryMs": 200,
+      "cooldownMs": 10000,
+      "maxUsesPerCombat": null,
+      "interruptibleDuringPreparation": true,
+      "allowedDistances": [
+        "short",
+        "medium",
+        "long"
+      ],
+      "targetRelations": [
+        "self"
+      ],
+      "targetLocations": [
+        "active"
+      ],
+      "hitPresenceStates": null,
+      "dodgeable": false,
+      "activationRequirements": {
+        "mode": "all",
+        "conditions": []
+      },
+      "evasion": {
+        "window": null,
+        "incomingForms": []
+      },
+      "projectileClash": {
+        "power": 0
+      },
+      "reaction": {
+        "blockForms": [],
+        "reflectForms": [],
+        "immuneElements": [],
+        "counterForms": [],
+        "evadeForms": [],
+        "evadeApproaches": []
+      },
+      "effect": {
+        "damage": 0,
+        "heal": 0,
+        "interruptsPreparation": false,
+        "stunMs": 0,
+        "tags": []
+      },
+      "effects": [
+        {
+          "kind": "apply_status",
+          "targetScope": "self",
+          "status": {
+            "id": "lupacier-fantome",
+            "label": "Pas fantôme",
+            "kind": "immunity",
+            "polarity": "beneficial",
+            "durationModel": "time_ms",
+            "durationMs": 5000,
+            "stacking": "refresh",
+            "maxStacks": 1,
+            "tags": [],
+            "domains": [
+              "damage",
+              "negative_status"
+            ],
+            "intangible": true
+          }
+        },
+        {
+          "kind": "apply_status",
+          "targetScope": "self",
+          "status": {
+            "id": "lupacier-elan",
+            "label": "Élan fantôme",
+            "kind": "approach_time_modifier",
+            "polarity": "beneficial",
+            "durationModel": "time_ms",
+            "durationMs": 6000,
+            "stacking": "refresh",
+            "maxStacks": 1,
+            "tags": [],
+            "modifierPct": -50
+          }
+        }
+      ],
+      "markerCost": {
+        "markerId": "lupacier-combo",
+        "count": 2,
+        "source": "self"
+      }
+    },
+    "presentation": {
+      "id": "skill:lupacier-pas-fantome",
+      "version": 9,
+      "subjectType": "skill",
+      "subjectId": "lupacier-pas-fantome",
+      "visual": {
+        "icon": {
+          "assetId": "pack:capture:icon-skill-vipfer-mue-tranchante-v1"
+        },
+        "cast": {
+          "assetId": "pack:capture:sprite-skill-vipfer-mue-tranchante-v1",
+          "displayScale": 1.3,
+          "attachment": "source",
+          "offsetX": 0,
+          "offsetY": 0,
+          "trigger": "preparation-start",
+          "playbackMode": "once",
+          "durationMs": 720
+        }
+      },
+      "audio": {},
+      "statusVisuals": {}
+    }
+  }
+}

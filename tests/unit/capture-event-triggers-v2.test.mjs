@@ -88,3 +88,12 @@ test("author UI builds event+effects as a single exported status and exposes the
  assert.match(ui,/data-triggered-buff-event/);
  assert.match(ui,/triggered-buff-effects-host/);
 });
+
+test("a real evade grants permanent personal combo points",()=>{
+ const s=make(["a","b"]);const marker={id:"test-combo",name:"Combo",polarity:"beneficial",permanent:true,maxStacks:5};
+ give(s,"b",trigger("combo-evade","evaded",[{kind:"apply_marker",targetScope:"self",marker,charges:2}]));
+ give(s,"b",{id:"auto",kind:"auto_dodge",polarity:"beneficial",durationMs:5000,stacking:"refresh"});
+ assert.equal(strike(s,"a","b").outcome,"evaded");
+ const stacks=()=>s.snapshot().fighters.b.statusEffects.find(x=>x.definition.id==="marker:test-combo");
+ assert.ok(stacks());assert.equal(stacks().stacks,2);assert.ok(!s.snapshot().fighters.a.statusEffects.some(x=>x.definition.id==="marker:test-combo"));
+});

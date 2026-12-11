@@ -1,0 +1,132 @@
+{
+  "schema": "capture-skill-transfer-v1",
+  "version": 1,
+  "draft": {
+    "schema": "capture-skill-editor-draft-v1",
+    "id": "lupacier-instinct-du-predateur",
+    "description": "Pendant 12 s, chaque esquive réellement réussie donne 2 points de combo (5 max) et rend 1 énergie.",
+    "requiredLevel": 5,
+    "usageScopes": [
+      "capture",
+      "combat"
+    ],
+    "definition": {
+      "id": "lupacier-instinct-du-predateur",
+      "name": "Instinct du prédateur",
+      "category": "buff_debuff",
+      "form": "self",
+      "loadoutSlot": "standard",
+      "element": "steel",
+      "approachMode": "none",
+      "energyCost": 2,
+      "preparationMs": 200,
+      "travelMs": 0,
+      "recoveryMs": 200,
+      "cooldownMs": 20000,
+      "maxUsesPerCombat": null,
+      "interruptibleDuringPreparation": true,
+      "allowedDistances": [
+        "short",
+        "medium",
+        "long"
+      ],
+      "targetRelations": [
+        "self"
+      ],
+      "targetLocations": [
+        "active"
+      ],
+      "hitPresenceStates": null,
+      "dodgeable": false,
+      "activationRequirements": {
+        "mode": "all",
+        "conditions": []
+      },
+      "evasion": {
+        "window": null,
+        "incomingForms": []
+      },
+      "projectileClash": {
+        "power": 0
+      },
+      "reaction": {
+        "blockForms": [],
+        "reflectForms": [],
+        "immuneElements": [],
+        "counterForms": [],
+        "evadeForms": [],
+        "evadeApproaches": []
+      },
+      "effect": {
+        "damage": 0,
+        "heal": 0,
+        "interruptsPreparation": false,
+        "stunMs": 0,
+        "tags": []
+      },
+      "effects": [
+        {
+          "kind": "apply_status",
+          "targetScope": "self",
+          "status": {
+            "id": "lupacier-instinct",
+            "label": "Instinct du prédateur",
+            "kind": "triggered_buff",
+            "polarity": "beneficial",
+            "durationModel": "time_ms",
+            "durationMs": 12000,
+            "stacking": "refresh",
+            "maxStacks": 1,
+            "tags": [],
+            "onEvent": {
+              "event": "evaded",
+              "effects": [
+                {
+                  "kind": "apply_marker",
+                  "targetScope": "self",
+                  "marker": {
+                    "id": "lupacier-combo",
+                    "name": "Points de combo",
+                    "polarity": "beneficial",
+                    "permanent": true,
+                    "maxStacks": 5,
+                    "iconAssetId": "core:icon-skill-claw-01"
+                  },
+                  "charges": 2
+                },
+                {
+                  "kind": "energy_restore",
+                  "targetScope": "self",
+                  "amount": 1
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "presentation": {
+      "id": "skill:lupacier-instinct-du-predateur",
+      "version": 9,
+      "subjectType": "skill",
+      "subjectId": "lupacier-instinct-du-predateur",
+      "visual": {
+        "icon": {
+          "assetId": "pack:capture:icon-skill-vipfer-mue-tranchante-v1"
+        },
+        "cast": {
+          "assetId": "pack:capture:sprite-skill-vipfer-mue-tranchante-v1",
+          "displayScale": 1.3,
+          "attachment": "source",
+          "offsetX": 0,
+          "offsetY": 0,
+          "trigger": "preparation-start",
+          "playbackMode": "once",
+          "durationMs": 720
+        }
+      },
+      "audio": {},
+      "statusVisuals": {}
+    }
+  }
+}
