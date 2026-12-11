@@ -14,9 +14,9 @@
     "workBranchesAreNotRuntimeSources": true
   },
   "counts": {
-    "assets": 603,
+    "assets": 605,
     "icons": 217,
-    "sprites": 323,
+    "sprites": 325,
     "fx": 2,
     "portraits": 31,
     "backgrounds": 30,
@@ -20349,6 +20349,82 @@
       },
       "compatibility": {
         "uses": [
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-lupacier-attack-player-strip-v1",
+      "label": "Lupacier — attaque DOS (sprite runtime)",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "lupacier",
+        "attack",
+        "animated",
+        "player",
+        "author-upload",
+        "steel"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / ZIP auteur 2026-12-10",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/lupacier/animations/attack/player/lupacier-attack-player-strip.png",
+        "mime": "image/png",
+        "format": "sprite-strip",
+        "frameCount": 25,
+        "frameMs": 60,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-lupacier-attack-opponent-strip-v1",
+      "label": "Lupacier — attaque FACE (sprite runtime)",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "lupacier",
+        "attack",
+        "animated",
+        "opponent",
+        "author-upload",
+        "steel"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / ZIP auteur 2026-12-10",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/lupacier/animations/attack/opponent/lupacier-attack-opponent-strip.png",
+        "mime": "image/png",
+        "format": "sprite-strip",
+        "frameCount": 21,
+        "frameMs": 48,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
           "editor"
         ]
       }
