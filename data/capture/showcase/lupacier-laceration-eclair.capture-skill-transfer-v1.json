@@ -3,16 +3,16 @@
   "version": 1,
   "draft": {
     "schema": "capture-skill-editor-draft-v1",
-    "id": "lupacier-griffes-rivetees",
-    "description": "12 dégâts Acier et une Entaille métallique (20 s, 3 max).",
+    "id": "lupacier-laceration-eclair",
+    "description": "10 dégâts Physique au contact et 1 point de combo personnel si le coup atteint sa cible.",
     "requiredLevel": 1,
     "usageScopes": [
       "capture",
       "combat"
     ],
     "definition": {
-      "id": "lupacier-griffes-rivetees",
-      "name": "Griffes rivetées",
+      "id": "lupacier-laceration-eclair",
+      "name": "Lacération éclair",
       "category": "offensive",
       "form": "contact",
       "projectileTargeting": "direct",
@@ -23,7 +23,7 @@
       "preparationMs": 350,
       "travelMs": 650,
       "recoveryMs": 200,
-      "cooldownMs": 6500,
+      "cooldownMs": 5000,
       "maxUsesPerCombat": null,
       "interruptibleDuringPreparation": true,
       "allowedDistances": [
@@ -70,18 +70,18 @@
         {
           "kind": "damage",
           "targetScope": "target",
-          "amount": 12,
-          "channel": "steel"
+          "amount": 10,
+          "channel": "physical"
         },
         {
           "kind": "apply_marker",
-          "targetScope": "target",
+          "targetScope": "self",
           "marker": {
-            "id": "lupacier-entaille",
-            "name": "Entaille métallique",
-            "polarity": "detrimental",
-            "durationMs": 20000,
-            "maxStacks": 3,
+            "id": "lupacier-combo",
+            "name": "Points de combo",
+            "polarity": "beneficial",
+            "permanent": true,
+            "maxStacks": 5,
             "iconAssetId": "core:icon-skill-claw-01"
           },
           "charges": 1
@@ -89,10 +89,10 @@
       ]
     },
     "presentation": {
-      "id": "skill:lupacier-griffes-rivetees",
+      "id": "skill:lupacier-laceration-eclair",
       "version": 9,
       "subjectType": "skill",
-      "subjectId": "lupacier-griffes-rivetees",
+      "subjectId": "lupacier-laceration-eclair",
       "visual": {
         "icon": {
           "assetId": "core:icon-skill-claw-01"

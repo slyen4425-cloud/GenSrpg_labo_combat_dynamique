@@ -3,27 +3,27 @@
   "version": 1,
   "draft": {
     "schema": "capture-skill-editor-draft-v1",
-    "id": "lupacier-cisaillement-polaire",
-    "description": "18 dégâts Acier, +9 par Entaille consommée (45 maximum avant modificateurs).",
+    "id": "lupacier-frappe-chirurgicale",
+    "description": "Dépense 3 combos. Téléportation au contact; 40 dégâts Acier ignorant 75 % de la résistance Acier positive. Pas de nouveau canal de dégâts.",
     "requiredLevel": 15,
     "usageScopes": [
       "capture",
       "combat"
     ],
     "definition": {
-      "id": "lupacier-cisaillement-polaire",
-      "name": "Cisaillement polaire",
+      "id": "lupacier-frappe-chirurgicale",
+      "name": "Frappe chirurgicale",
       "category": "offensive",
       "form": "contact",
       "projectileTargeting": "direct",
       "loadoutSlot": "standard",
       "element": "steel",
-      "approachMode": "ground",
-      "energyCost": 4,
-      "preparationMs": 750,
-      "travelMs": 850,
+      "approachMode": "teleport",
+      "energyCost": 3,
+      "preparationMs": 350,
+      "travelMs": 250,
       "recoveryMs": 200,
-      "cooldownMs": 18000,
+      "cooldownMs": 8000,
       "maxUsesPerCombat": null,
       "interruptibleDuringPreparation": true,
       "allowedDistances": [
@@ -70,32 +70,22 @@
         {
           "kind": "damage",
           "targetScope": "target",
-          "amount": 18,
-          "channel": "steel"
-        },
-        {
-          "kind": "consume_marker",
-          "targetScope": "target",
-          "markerId": "lupacier-entaille",
-          "count": 3,
-          "minimum": 1,
-          "perCharge": true,
-          "effects": [
-            {
-              "kind": "damage",
-              "targetScope": "target",
-              "amount": 9,
-              "channel": "steel"
-            }
-          ]
+          "amount": 40,
+          "channel": "steel",
+          "ignoreResistancePct": 75
         }
-      ]
+      ],
+      "markerCost": {
+        "markerId": "lupacier-combo",
+        "count": 3,
+        "source": "self"
+      }
     },
     "presentation": {
-      "id": "skill:lupacier-cisaillement-polaire",
+      "id": "skill:lupacier-frappe-chirurgicale",
       "version": 9,
       "subjectType": "skill",
-      "subjectId": "lupacier-cisaillement-polaire",
+      "subjectId": "lupacier-frappe-chirurgicale",
       "visual": {
         "icon": {
           "assetId": "core:icon-skill-claw-01"

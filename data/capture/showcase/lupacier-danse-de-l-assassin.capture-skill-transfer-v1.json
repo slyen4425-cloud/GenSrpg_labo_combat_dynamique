@@ -3,27 +3,27 @@
   "version": 1,
   "draft": {
     "schema": "capture-skill-editor-draft-v1",
-    "id": "lupacier-garde-du-forgeron",
-    "description": "+25 points de défense pendant 5 s. Le premier contact subi renvoie 18 dégâts et consomme la riposte.",
-    "requiredLevel": 10,
+    "id": "lupacier-danse-de-l-assassin",
+    "description": "Dépense 5 combos. Pendant 30 s, chaque attaque infligeant réellement des PV déclenche 20 dégâts Acier supplémentaires et rend 1 énergie. Une fois par combat.",
+    "requiredLevel": 20,
     "usageScopes": [
       "capture",
       "combat"
     ],
     "definition": {
-      "id": "lupacier-garde-du-forgeron",
-      "name": "Garde du forgeron",
-      "category": "defensive",
+      "id": "lupacier-danse-de-l-assassin",
+      "name": "Danse de l’assassin",
+      "category": "buff_debuff",
       "form": "self",
-      "loadoutSlot": "standard",
+      "loadoutSlot": "ultimate",
       "element": "steel",
       "approachMode": "none",
-      "energyCost": 3,
-      "preparationMs": 200,
+      "energyCost": 5,
+      "preparationMs": 500,
       "travelMs": 0,
       "recoveryMs": 200,
-      "cooldownMs": 16000,
-      "maxUsesPerCombat": null,
+      "cooldownMs": 0,
+      "maxUsesPerCombat": 1,
       "interruptibleDuringPreparation": true,
       "allowedDistances": [
         "short",
@@ -69,48 +69,45 @@
           "kind": "apply_status",
           "targetScope": "self",
           "status": {
-            "id": "lupacier-garde",
-            "label": "Garde du forgeron",
-            "kind": "stat_modifier",
+            "id": "lupacier-danse",
+            "label": "Danse de l’assassin",
+            "kind": "triggered_buff",
             "polarity": "beneficial",
             "durationModel": "time_ms",
-            "durationMs": 5000,
+            "durationMs": 30000,
             "stacking": "refresh",
             "maxStacks": 1,
             "tags": [],
-            "statId": "defense",
-            "modifierMode": "points",
-            "deltaPoints": 25
-          }
-        },
-        {
-          "kind": "apply_status",
-          "targetScope": "self",
-          "status": {
-            "id": "lupacier-riposte",
-            "label": "Riposte du forgeron",
-            "kind": "damage_reflection",
-            "polarity": "beneficial",
-            "durationModel": "time_ms",
-            "durationMs": 5000,
-            "stacking": "refresh",
-            "maxStacks": 1,
-            "tags": [],
-            "percent": 0,
-            "incomingKinds": [
-              "contact"
-            ],
-            "contactDamage": 18,
-            "consumeOnContact": true
+            "onEvent": {
+              "event": "damage_dealt",
+              "effects": [
+                {
+                  "kind": "damage",
+                  "targetScope": "target",
+                  "amount": 20,
+                  "channel": "steel"
+                },
+                {
+                  "kind": "energy_restore",
+                  "targetScope": "self",
+                  "amount": 1
+                }
+              ]
+            }
           }
         }
-      ]
+      ],
+      "markerCost": {
+        "markerId": "lupacier-combo",
+        "count": 5,
+        "source": "self"
+      }
     },
     "presentation": {
-      "id": "skill:lupacier-garde-du-forgeron",
+      "id": "skill:lupacier-danse-de-l-assassin",
       "version": 9,
       "subjectType": "skill",
-      "subjectId": "lupacier-garde-du-forgeron",
+      "subjectId": "lupacier-danse-de-l-assassin",
       "visual": {
         "icon": {
           "assetId": "pack:capture:icon-skill-vipfer-mue-tranchante-v1"

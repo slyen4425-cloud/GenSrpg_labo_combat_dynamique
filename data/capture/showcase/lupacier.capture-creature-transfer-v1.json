@@ -5,7 +5,7 @@
     "schema": "capture-creature-editor-draft-v3",
     "id": "lupacier",
     "displayName": "Lupacier",
-    "description": "Prédateur bipède aux griffes métalliques, Lupacier repère les failles de ses adversaires et retourne leur élan contre eux.",
+    "description": "Assassin bipède aux griffes d’acier, Lupacier esquive pour accumuler des points de combo, puis les dépense pour disparaître ou frapper avec précision.",
     "level": 1,
     "sourceStats": {
       "force": 0,
@@ -83,7 +83,7 @@
       "evolution": null
     },
     "combat": {
-      "maxHp": 155,
+      "maxHp": 140,
       "maxEnergy": 0,
       "initialEnergy": 0,
       "energyChargeAmount": 0,
@@ -101,11 +101,11 @@
       }
     },
     "skillIds": [
-      "lupacier-griffes-rivetees",
-      "lupacier-traque-magnetique",
-      "lupacier-garde-du-forgeron",
-      "lupacier-cisaillement-polaire",
-      "lupacier-sentence-de-la-meute"
+      "lupacier-laceration-eclair",
+      "lupacier-instinct-du-predateur",
+      "lupacier-pas-fantome",
+      "lupacier-frappe-chirurgicale",
+      "lupacier-danse-de-l-assassin"
     ],
     "presentation": {
       "id": "creature:lupacier",
@@ -174,10 +174,10 @@
     "schema": "capture-creature-stat-values-v1",
     "creatureId": "lupacier",
     "values": {
-      "health": 155,
-      "speed": 25,
-      "physical": 0,
-      "defense": 20,
+      "health": 140,
+      "speed": 35,
+      "physical": 15,
+      "defense": 7,
       "fire": 0,
       "water": 0,
       "earth": 0,
@@ -186,7 +186,7 @@
       "light": 0,
       "shadow": 0,
       "poison": 0,
-      "acier": 10,
+      "acier": 15,
       "nature": 0,
       "esprit": 0,
       "glace": 0
@@ -198,23 +198,23 @@
     "slots": [
       {
         "id": "slot-1",
-        "skillId": "lupacier-griffes-rivetees"
+        "skillId": "lupacier-laceration-eclair"
       },
       {
         "id": "slot-2",
-        "skillId": "lupacier-traque-magnetique"
+        "skillId": "lupacier-instinct-du-predateur"
       },
       {
         "id": "slot-3",
-        "skillId": "lupacier-garde-du-forgeron"
+        "skillId": "lupacier-pas-fantome"
       },
       {
         "id": "slot-4",
-        "skillId": "lupacier-cisaillement-polaire"
+        "skillId": "lupacier-frappe-chirurgicale"
       },
       {
         "id": "slot-ultimate",
-        "skillId": "lupacier-sentence-de-la-meute"
+        "skillId": "lupacier-danse-de-l-assassin"
       }
     ]
   }
