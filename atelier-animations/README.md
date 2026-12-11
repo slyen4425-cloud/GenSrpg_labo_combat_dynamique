@@ -15,7 +15,7 @@ Les standards sont classés **par morphologie/style de mouvement**, pas par cré
 
 ## Procédure (nouvelle direction)
 
-1. Choisir un standard existant : **cheval**, **gorille**, **volatile** ou **quadrupède**, puis lire sa fiche.
+1. Choisir un standard existant : **cheval**, **gorille**, **volatile**, **quadrupède**, **tortue** ou **humanoïde**, puis lire sa fiche.
 2. Récupérer les vrais PNG maîtres FACE/DOS de la créature cible ; frame 01 = le modèle approuvé à l'identique.
 3. Définir les poses clés, puis dessiner les véritables poses intermédiaires : **pas de déplacement global ou d'interpolation floue en guise d'animation**.
 4. Inspecter les membres et les transitions, et conserver 512×512 RGBA, marges transparentes, ancrages cohérents.
@@ -42,6 +42,10 @@ Les standards sont classés **par morphologie/style de mouvement**, pas par cré
 | Volatile / oiseau bipède terrestre | [Volatile](styles/volatile/README.md) | Poule, 8 directions et 46 poses validées le 04/12/2026 | **RÉFÉRENCE INSTALLÉE** |
 
 | Quadrupède terrestre | [Quadrupède](styles/quadrupede/README.md) | Mouton, 8 directions et 40 poses validées le 07/12/2026 | Référence soumise aux contrôles CI |
+
+| Tortue / quadrupède à carapace | [Tortue](styles/tortue/README.md) | Carglasse, 8 WebP approuvés | Référence auteur — contrôle CI requis |
+
+| Humanoïde bipède | [Humanoïde](styles/humanoide/README.md) | Lupacier, 8 GIF et 195 frames | Dépôt auteur, course DOS à vérifier en jeu |
 
 Les prochains styles seront ajoutés ici, **sans réécrire ni altérer les références déjà installées**.
 

@@ -1,0 +1,25 @@
+name: Atelier animations — intégrité du standard HUMANOÏDE
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'atelier-animations/styles/humanoide/**'
+      - '.github/workflows/animation-production-humanoid-integrity.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'atelier-animations/styles/humanoide/**'
+      - '.github/workflows/animation-production-humanoid-integrity.yml'
+permissions:
+  contents: read
+jobs:
+  humanoid-reference-integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'Pillow>=11,<13'
+      - run: python atelier-animations/styles/humanoide/references/lupacier/extract_frames.py
+      - run: git diff --check

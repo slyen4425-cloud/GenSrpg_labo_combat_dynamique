@@ -1,9 +1,15 @@
+# 2026-12-11 — Réconciliation du lot ancrages (CI à recertifier)
+- Autorisation auteur de réconcilier/publier. CI Combat 48656465137 et assets 48656464833 SUCCESS sur 0c464441. Capture avant/après disponible (16461705380). Historique Lupacier préservé; intégration Exploration/PWA après certification du candidat réconcilié.
+
 # 2026-12-10 — Ajustement adversaires après revue utilisateur (NON GREEN)
 - Base 4d15d1e2, CI verte. Remontée de 2 points des 75 coordonnées adverses des 25 nouvelles arènes, joueur/allié inchangés, anciennes arènes et réglages personnels inchangés. Nouvelle capture réelle requise, aucune publication.
 
 # 2026-12-10 — Ancrages verticaux par arène (NON GREEN)
 - START fbef66a7751b99cea04310e7e54465ac6ea0969e, checkpoint/lab-start-arena-ground-anchors-2026-12-10, work/arena-ground-anchors-20261210. CI push 48162435146 SUCCESS. Aucun run actif ; trois anciens queued 46911335194, 37642387886, 37642387764 préservés.
 - Propriétaire Combat, présentation seulement. Contrat facultatif groundAnchors (six pourcentages de scène) projeté dans les variables CSS natives du combat, réinitialisation lors du changement de décor. Catalogue officiel et bibliothèque personnelle existants, édition des fonds personnels et export portable. Ne modifier ni échelles créatures, ni ombres, ni distances métier, ni assets. Première calibration des 25 fonds à partir de l’inspection des WebP réels du candidat assets 5faa3921 : sols des temples à mi-hauteur, sols naturels plus hauts, plages et avant-plans rocheux gardés en retrait. Valeurs initiales de composition (centres de sprites, pas coordonnées anatomiques), non certifiées avec créatures réelles et tous ratios ; aucun réglage historique modifié. Raccord Exploration/PWA distinct. Tests de validation, reset, catalogue, export et navigateur requis. Aucune fusion/publication.
+
+## 2026-12-10 — Lupacier : référence humanoïde bipède (NON GREEN)
+Base 7027c43d0107020bc25b963b6bb3c42315867019, checkpoint `checkpoint/lab-start-lupacier-reference-2026-12-10`, branche `work/lupacier-humanoid-reference-20261210`. Index atelier, manifeste et extraction GIF/PNG avec CI dédiée. ZIP auteur préservé; aucune seconde autorité, pas de fiche gameplay ni de changement moteur, audio ou PWA dans ce lot. Course dos à contrôler en combat. Vérification du ZIP, des 8 GIF, des 195 poses et des timings requise avant fusion.
 
 ## 2026-12-08 — Recette navigateur arènes C5 (NON GREEN)
 C5 656c8cc3 : CI 48134677122 et assets 48134677319 SUCCESS après mise à jour des deux sentinelles de révision v74. Nouvelle gate Chromium : décodage des 25 WebP du candidat assets immuable, import des trois ZIP auteur par l’UI native, contrôle Git SHA des octets, déduplication et classement persistant. Aucune modification du moteur. Publication canonique et preuve HTTPS restent requises.
