@@ -11,6 +11,9 @@
 ➡️ **[Standard VOLATILE — marche au sol](atelier-animations/styles/volatile/README.md)**  
 ➡️ **[Poule — planches, PNG et animations](atelier-animations/styles/volatile/references/poule/README.md)**
 
+➡️ **[Standard TORTUE — Carglasse](atelier-animations/styles/tortue/README.md)**  
+➡️ **[Standard HUMANOÏDE — Lupacier](atelier-animations/styles/humanoide/README.md)**
+
 ## Ce qu'est cet espace
 
 C'est la **chaîne de référence pour fabriquer et valider les animations des créatures**, par morphologie/style de locomotion (cheval et gorille comme premiers standards). Les références approuvées servent à décrire des trajectoires et poses, **pas à remplacer la silhouette d'une nouvelle créature**.
