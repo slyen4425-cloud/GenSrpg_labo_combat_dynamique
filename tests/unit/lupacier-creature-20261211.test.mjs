@@ -26,3 +26,37 @@ assert.equal(v.movement.assetId,"pack:capture:creature-lupacier-movement-opponen
 assert.equal(v.rangedAttack.assetId,"pack:capture:creature-lupacier-attack-opponent-strip-v1");assert.equal(v.rangedAttackBack.assetId,"pack:capture:creature-lupacier-attack-player-strip-v1");assert.equal(v.rangedAttackBack.frameCount,25);
 assert.equal(p.audio.attack.assetId,"gensrpg:sound:lupacier-815fc2f3");assert.equal(p.audio.movement.assetId,"gensrpg:sound:lupacier-91f1ff17");assert.equal(p.audio.movement.mode,"loop");
 });
+
+test("Lupacier: resting, movement and attack first-frame alpha heights match the original idle reference in both views",()=>{
+ const {value}=load(creatures.find(p=>p.endsWith("/lupacier.capture-creature-transfer-v1.json"))),p=value.draft.presentation,v=p.visual;
+ // Measured nontransparent silhouette heights / square presentation canvas;
+ // the two attack values come from the actual runtime PNG strips, not the GIF originals.
+ const cases=[
+  ["player","back",1.2,400/480,398/512,405/572,241/384,v.movementBack,v.rangedAttackBack],
+  ["opponent","front",0.9,402/486,384/512,374/434,212/384,v.movement,v.rangedAttack]
+ ];
+ for(const [side,pose,oldBase,idle,rest,move,attack,moveSlot,attackSlot] of cases){
+  const target=oldBase*1.2*idle,base=p.viewOverrides[side].displayScale;
+  for(const [name,height] of [["rest",base*rest],["idle",base*v.idle[pose].displayScale*idle],["move",base*v.movementScaleByView[side]*move],["attack",base*v.rangedAttackScaleByView[side]*attack]]){
+   assert.ok(Math.abs(height/target-1)<0.002,side+" "+name+" "+height+" vs "+target);
+  }
+  assert.equal(moveSlot.displayScale,v.movementScaleByView[side]);
+  assert.equal(attackSlot.displayScale,v.rangedAttackScaleByView[side]);
+ }
+});
+
+test("Lupacier: five distinct existing skill icon references; shared combo marker remains unchanged",()=>{
+ const expected=[
+  "core:icon-skill-claw-01",
+  "pack:capture:icon-skill-il-ethere-01",
+  "pack:capture:icon-skill-silhouette-malefique-01",
+  "pack:capture:icon-skill-attaque-teleporte-01",
+  "pack:capture:icon-skill-serres-de-titane-01"
+ ];
+ const {value}=load(creatures.find(p=>p.endsWith("/lupacier.capture-creature-transfer-v1.json")));
+ const defs=value.loadout.slots.map(({skillId})=>load(skills.find(p=>p.endsWith("/"+skillId+".capture-skill-transfer-v1.json"))).value.draft);
+ assert.deepEqual(defs.map(s=>s.presentation.visual.icon.assetId),expected);
+ assert.equal(new Set(expected).size,5);
+ assert.equal(defs[0].definition.effects[1].marker.iconAssetId,"core:icon-skill-claw-01");
+ assert.equal(defs[1].definition.effects[0].status.onEvent.effects[0].marker.iconAssetId,"core:icon-skill-claw-01");
+});

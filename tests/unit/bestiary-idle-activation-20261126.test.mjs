@@ -6,7 +6,7 @@ import {CAPTURE_SHOWCASE_CREATURE_PRESET_FILES_V1} from "../../src/catalogs/capt
 import {normalizeCreaturePresentationBinding} from "../../src/contracts/creature-presentation-binding.js";
 
 const read=path=>JSON.parse(readFileSync(new URL("../../"+path,import.meta.url),"utf8"));
-test("every published creature with a certified idle pair has its own FACE and DOS, combined engine mode, scale 1.2",()=>{
+test("every published creature with a certified idle pair has its own FACE and DOS, combined engine mode and authored idle scale",()=>{
  const files=CAPTURE_SHOWCASE_CREATURE_PRESET_FILES_V1;
  assert.equal(files.length,27);
  const ids=new Set();
@@ -22,8 +22,9 @@ test("every published creature with a certified idle pair has its own FACE and D
   assert.equal(normalized.version,11,path);
   const idle=normalized.visual.idle;
   assert.equal(idle.mode,"both",path);
-  assert.equal(idle.front.displayScale,1.2,path);
-  assert.equal(idle.back.displayScale,1.2,path);
+  const calibrated=path.endsWith("/lupacier.capture-creature-transfer-v1.json");
+  assert.equal(idle.front.displayScale,calibrated ? 0.907 : 1.2,path);
+  assert.equal(idle.back.displayScale,calibrated ? 0.933 : 1.2,path);
   assert.equal(idle.frontAssetId,p.visual.front.assetId.replace(/-opponent-(01|v1)$/,"-idle-opponent-gif-v1"),path);
   assert.equal(idle.backAssetId,p.visual.back.assetId.replace(/-player-(01|v1)$/,"-idle-player-gif-v1"),path);
   for(const id of [idle.frontAssetId,idle.backAssetId]){
