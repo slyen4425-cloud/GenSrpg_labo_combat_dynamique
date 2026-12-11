@@ -20298,7 +20298,8 @@
         "movement",
         "animated",
         "player",
-        "author-upload"
+        "author-upload",
+        "steel"
       ],
       "source": {
         "scope": "pack",
@@ -20315,6 +20316,8 @@
       },
       "compatibility": {
         "uses": [
+          "combat",
+          "capture",
           "editor"
         ]
       }
@@ -20332,7 +20335,8 @@
         "movement",
         "animated",
         "opponent",
-        "author-upload"
+        "author-upload",
+        "steel"
       ],
       "source": {
         "scope": "pack",
@@ -20349,6 +20353,8 @@
       },
       "compatibility": {
         "uses": [
+          "combat",
+          "capture",
           "editor"
         ]
       }
