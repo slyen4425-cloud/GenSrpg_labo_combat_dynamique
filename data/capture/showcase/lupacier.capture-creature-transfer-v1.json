@@ -164,10 +164,74 @@
             "offsetY": 0,
             "frameSpeedMultiplier": 1
           }
+        },
+        "movement": {
+          "assetId": "pack:capture:creature-lupacier-movement-opponent-gif-v1",
+          "mode": "sprite",
+          "displayScale": 1,
+          "rotationTurns": 0,
+          "frameCount": 1,
+          "transitionMs": 80
+        },
+        "movementBack": {
+          "assetId": "pack:capture:creature-lupacier-movement-player-gif-v1",
+          "mode": "sprite",
+          "displayScale": 1,
+          "rotationTurns": 0,
+          "frameCount": 1,
+          "transitionMs": 80
+        },
+        "movementScaleByView": {
+          "player": 1,
+          "opponent": 1
+        },
+        "movementPlayback": {
+          "frameMs": 0,
+          "mode": "loop"
+        },
+        "rangedAttack": {
+          "assetId": "pack:capture:creature-lupacier-attack-opponent-strip-v1",
+          "mode": "sprite",
+          "displayScale": 1,
+          "rotationTurns": 0,
+          "frameCount": 21,
+          "transitionMs": 80
+        },
+        "rangedAttackBack": {
+          "assetId": "pack:capture:creature-lupacier-attack-player-strip-v1",
+          "mode": "sprite",
+          "displayScale": 1,
+          "rotationTurns": 0,
+          "frameCount": 25,
+          "transitionMs": 80
+        },
+        "rangedAttackPlacement": {
+          "front": {
+            "x": 0,
+            "y": 0
+          },
+          "back": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        "rangedAttackScaleByView": {
+          "player": 1,
+          "opponent": 1
         }
       },
       "sockets": [],
-      "audio": {}
+      "audio": {
+        "attack": {
+          "assetId": "gensrpg:sound:lupacier-815fc2f3",
+          "volume": 1
+        },
+        "movement": {
+          "assetId": "gensrpg:sound:lupacier-91f1ff17",
+          "volume": 1,
+          "mode": "loop"
+        }
+      }
     }
   },
   "statValues": {

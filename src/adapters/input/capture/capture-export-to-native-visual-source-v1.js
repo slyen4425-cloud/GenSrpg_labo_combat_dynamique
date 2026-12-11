@@ -178,7 +178,8 @@ export function adaptCaptureExportToNativeVisualSourceV1({
     return Object.freeze({
       ...slot,
       url: assetUrl(slot.assetId),
-      frameCount: Math.max(slot.frameCount, Number(resource.frameCount) || 1)
+      frameCount: Math.max(slot.frameCount, Number(resource.frameCount) || 1),
+      ...(resource.format === "animated-image" && resource.mime === "image/gif" ? {animatedGif:true,frameSpeedMultiplier:1} : {})
     });
   }
 

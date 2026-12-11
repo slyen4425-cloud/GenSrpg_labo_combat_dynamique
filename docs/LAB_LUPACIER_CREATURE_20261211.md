@@ -9,3 +9,6 @@ PV 140, vitesse 35, défense 7, physique 15, Acier 15. Mythique. Combo personnel
 - Danse de l’assassin: Dépense 5 combos. Pendant 30 s, chaque attaque infligeant réellement des PV déclenche 20 dégâts Acier supplémentaires et rend 1 énergie. Une fois par combat. Énergie 5; recharge 0s.
 
 Dégâts Physique ou Acier uniquement. La pénétration de résistance est un paramètre existant. Extension du déclencheur natif pour apply_marker, sans deuxième compteur ou horloge. Les procs n'alimentent pas le dispatcher. CI et tests navigateur nécessaires. Le GIF attaque dos corrigé est fusionné dans global-assets #426; raccord mouvement/attaque/KO runtime et sons restent distincts. Aucune publication PWA.
+
+## Premier raccord médias
+Attaque native : deux sprites PNG de #428 (dos corrigé 25 frames, face 21). Mouvement : deux GIF auteur originaux #429, proportions préservées et lecteur existant, sans inventer frameCount. Idle déjà configuré. Audio #424 : les 6 sons sont dans la bibliothèque ; le moteur actuel n'a qu'un rôle attaque et mouvement par créature, donc sons DOS utilisés provisoirement pour les deux vues. Les sons idle et face distincts restent sélectionnables mais pas automatiquement déclenchés. KO différé à la demande auteur. Vérification navigateur et PWA à faire.
