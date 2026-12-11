@@ -9,15 +9,20 @@
     {
       "id": "pack:capture:creature-lupacier-attack-player-gif-v1",
       "file": "capture/creatures/lupacier/animations/attack/player/lupacier_attaque_dos.gif",
-      "sha": "31c12cf2c3c62f6226e526d11573fb9256266d32",
+      "sha": "c7189052f9fef1fa94081e8a6d99a5ee402c70c4",
       "canvas": [
-        616,
-        496
+        636,
+        408
       ],
       "frames": 25,
-      "durationMs": 2750,
+      "durationMs": 1500,
       "event": "attack",
-      "view": "player"
+      "view": "player",
+      "replacement": {
+        "authorCommit": "4e559f6835fb0eb12172fef57f5face19278a4bf",
+        "authorFile": "sprite-max-px-frames-25-rows-5-cols-5 (1).gif",
+        "archivedSha": "31c12cf2c3c62f6226e526d11573fb9256266d32"
+      }
     },
     {
       "id": "pack:capture:creature-lupacier-attack-opponent-gif-v1",
