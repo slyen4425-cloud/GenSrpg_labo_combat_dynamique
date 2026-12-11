@@ -88,7 +88,7 @@
       "subjectId": "lupacier-frappe-chirurgicale",
       "visual": {
         "icon": {
-          "assetId": "core:icon-skill-claw-01"
+          "assetId": "pack:capture:icon-skill-attaque-teleporte-01"
         },
         "impact": {
           "assetId": "pack:capture:sprite-impact-blade-01",

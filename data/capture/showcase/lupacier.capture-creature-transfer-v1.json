@@ -120,14 +120,14 @@
       },
       "viewOverrides": {
         "player": {
-          "displayScale": 1.2,
+          "displayScale": 1.544,
           "position": {
             "x": 0,
             "y": 0
           }
         },
         "opponent": {
-          "displayScale": 0.9,
+          "displayScale": 1.191,
           "position": {
             "x": 0,
             "y": 45
@@ -153,13 +153,13 @@
           "frontAssetId": "pack:capture:creature-lupacier-idle-opponent-gif-v1",
           "backAssetId": "pack:capture:creature-lupacier-idle-player-gif-v1",
           "front": {
-            "displayScale": 1.2,
+            "displayScale": 0.907,
             "offsetX": 0,
             "offsetY": 0,
             "frameSpeedMultiplier": 1
           },
           "back": {
-            "displayScale": 1.2,
+            "displayScale": 0.933,
             "offsetX": 0,
             "offsetY": 0,
             "frameSpeedMultiplier": 1
@@ -168,7 +168,7 @@
         "movement": {
           "assetId": "pack:capture:creature-lupacier-movement-opponent-gif-v1",
           "mode": "sprite",
-          "displayScale": 1,
+          "displayScale": 0.87,
           "rotationTurns": 0,
           "frameCount": 1,
           "transitionMs": 80
@@ -176,14 +176,14 @@
         "movementBack": {
           "assetId": "pack:capture:creature-lupacier-movement-player-gif-v1",
           "mode": "sprite",
-          "displayScale": 1,
+          "displayScale": 1.098,
           "rotationTurns": 0,
           "frameCount": 1,
           "transitionMs": 80
         },
         "movementScaleByView": {
-          "player": 1,
-          "opponent": 1
+          "player": 1.098,
+          "opponent": 0.87
         },
         "movementPlayback": {
           "frameMs": 0,
@@ -192,7 +192,7 @@
         "rangedAttack": {
           "assetId": "pack:capture:creature-lupacier-attack-opponent-strip-v1",
           "mode": "sprite",
-          "displayScale": 1,
+          "displayScale": 1.359,
           "rotationTurns": 0,
           "frameCount": 21,
           "transitionMs": 80
@@ -200,7 +200,7 @@
         "rangedAttackBack": {
           "assetId": "pack:capture:creature-lupacier-attack-player-strip-v1",
           "mode": "sprite",
-          "displayScale": 1,
+          "displayScale": 1.238,
           "rotationTurns": 0,
           "frameCount": 25,
           "transitionMs": 80
@@ -216,8 +216,8 @@
           }
         },
         "rangedAttackScaleByView": {
-          "player": 1,
-          "opponent": 1
+          "player": 1.238,
+          "opponent": 1.359
         }
       },
       "sockets": [],
