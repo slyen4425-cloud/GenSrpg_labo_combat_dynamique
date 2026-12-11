@@ -1,0 +1,32 @@
+{
+  "schema": "lupacier-runtime-strips-v1",
+  "note": "Original GIF frames decoded and resized proportionally into 384px square cells. Uniform timing averages source GIF durations; KO intentionally deferred.",
+  "animations": [
+    {
+      "id": "pack:capture:creature-lupacier-attack-player-strip-v1",
+      "file": "capture/creatures/lupacier/animations/attack/player/lupacier-attack-player-strip.png",
+      "gitBlob": "2386537730224f1997016388db9cb78614218d03",
+      "sourceId": "pack:capture:creature-lupacier-attack-player-gif-v1",
+      "sourceGitBlob": "c7189052f9fef1fa94081e8a6d99a5ee402c70c4",
+      "frames": 25,
+      "frameMs": 60,
+      "cell": [
+        384,
+        384
+      ]
+    },
+    {
+      "id": "pack:capture:creature-lupacier-attack-opponent-strip-v1",
+      "file": "capture/creatures/lupacier/animations/attack/opponent/lupacier-attack-opponent-strip.png",
+      "gitBlob": "37baf5360f6217254b6099a1cbee8738c610baa3",
+      "sourceId": "pack:capture:creature-lupacier-attack-opponent-gif-v1",
+      "sourceGitBlob": "4ab52934f59d4f3a565b8200ca264841f0995326",
+      "frames": 21,
+      "frameMs": 48,
+      "cell": [
+        384,
+        384
+      ]
+    }
+  ]
+}
