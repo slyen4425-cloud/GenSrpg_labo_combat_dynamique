@@ -1,0 +1,60 @@
+{
+  "schema": "lupacier-runtime-source-v1",
+  "source": "private audio CI run 48658204837; exact encoded transfer; ID suffix from source SHA-256",
+  "entries": [
+    {
+      "event": "attack",
+      "view": "opponent",
+      "sourceSha256": "95b877639fd84b3edadc41c3ebaa65028f14cb87a0f2ba60263f0fd26f195a4a",
+      "runtimeSha256": "199b2d39a3db80e039b6f222575e12aa9e7014c7b4f4c09b9596d351da5e157b",
+      "bytes": 15620,
+      "assetId": "gensrpg:sound:lupacier-95b87763",
+      "runtimeFile": "private-v1/lupacier-95b87763.mp3"
+    },
+    {
+      "event": "attack",
+      "view": "player",
+      "sourceSha256": "815fc2f3a03e299eaa2f221c8bfc73e6007da1b9320c5b5326f14368b8133541",
+      "runtimeSha256": "a5c4722b649f1d305ada2f0fd816206a81291b1860e4874f4c376d5109b9ff70",
+      "bytes": 21092,
+      "assetId": "gensrpg:sound:lupacier-815fc2f3",
+      "runtimeFile": "private-v1/lupacier-815fc2f3.mp3"
+    },
+    {
+      "event": "idle",
+      "view": "opponent",
+      "sourceSha256": "908b31d8bd3fa18b974d6ba150278df4f84718c68b66bd78a57af04e0c254f7e",
+      "runtimeSha256": "b8643fe4249cccdd9cd890d5cda288d2df1e8fc808b06c8e4023480863a5b31c",
+      "bytes": 34052,
+      "assetId": "gensrpg:sound:lupacier-908b31d8",
+      "runtimeFile": "private-v1/lupacier-908b31d8.mp3"
+    },
+    {
+      "event": "idle",
+      "view": "player",
+      "sourceSha256": "00989d0a54d85a048e96f769b08b49611e14bc0b3af207ea9099af695fa3b432",
+      "runtimeSha256": "89d9539be699f4796e2b272ed22cb686025a38affdb4ddb2da627263df4048f9",
+      "bytes": 36068,
+      "assetId": "gensrpg:sound:lupacier-00989d0a",
+      "runtimeFile": "private-v1/lupacier-00989d0a.mp3"
+    },
+    {
+      "event": "movement",
+      "view": "opponent",
+      "sourceSha256": "59e3109cfb89850bbcb9145127546769dd279ddcf6b0b4cc87d1b1c32940b71f",
+      "runtimeSha256": "c02573ec609d98afacedf7adeaa2951adab17b4a0f7953d2a4d414e4d5658b88",
+      "bytes": 28004,
+      "assetId": "gensrpg:sound:lupacier-59e3109c",
+      "runtimeFile": "private-v1/lupacier-59e3109c.mp3"
+    },
+    {
+      "event": "movement",
+      "view": "player",
+      "sourceSha256": "91f1ff17f2872698c7f79cc6025656c43fe1c07ea88b7ade4cce981b22fa0ee2",
+      "runtimeSha256": "c3bf74f6adaccdda884b71cbcd353c09864d64cc3725ad531f0ec6df6d177b2c",
+      "bytes": 28004,
+      "assetId": "gensrpg:sound:lupacier-91f1ff17",
+      "runtimeFile": "private-v1/lupacier-91f1ff17.mp3"
+    }
+  ]
+}

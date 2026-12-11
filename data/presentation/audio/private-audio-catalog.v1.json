@@ -2859,6 +2859,102 @@
         "xel"
       ],
       "status": "reviewed"
+    },
+    {
+      "assetId": "gensrpg:sound:lupacier-95b87763",
+      "label": "Lupacier — attaque FACE",
+      "category": "lupacier",
+      "format": "wav",
+      "roles": [
+        "release"
+      ],
+      "tags": [
+        "lupacier",
+        "creature",
+        "attack",
+        "opponent"
+      ],
+      "status": "reviewed"
+    },
+    {
+      "assetId": "gensrpg:sound:lupacier-815fc2f3",
+      "label": "Lupacier — attaque DOS",
+      "category": "lupacier",
+      "format": "wav",
+      "roles": [
+        "release"
+      ],
+      "tags": [
+        "lupacier",
+        "creature",
+        "attack",
+        "player"
+      ],
+      "status": "reviewed"
+    },
+    {
+      "assetId": "gensrpg:sound:lupacier-908b31d8",
+      "label": "Lupacier — idle FACE",
+      "category": "lupacier",
+      "format": "wav",
+      "roles": [
+        "other"
+      ],
+      "tags": [
+        "lupacier",
+        "creature",
+        "idle",
+        "opponent"
+      ],
+      "status": "reviewed"
+    },
+    {
+      "assetId": "gensrpg:sound:lupacier-00989d0a",
+      "label": "Lupacier — idle DOS",
+      "category": "lupacier",
+      "format": "wav",
+      "roles": [
+        "other"
+      ],
+      "tags": [
+        "lupacier",
+        "creature",
+        "idle",
+        "player"
+      ],
+      "status": "reviewed"
+    },
+    {
+      "assetId": "gensrpg:sound:lupacier-59e3109c",
+      "label": "Lupacier — mouvement FACE",
+      "category": "lupacier",
+      "format": "wav",
+      "roles": [
+        "movement"
+      ],
+      "tags": [
+        "lupacier",
+        "creature",
+        "movement",
+        "opponent"
+      ],
+      "status": "reviewed"
+    },
+    {
+      "assetId": "gensrpg:sound:lupacier-91f1ff17",
+      "label": "Lupacier — mouvement DOS",
+      "category": "lupacier",
+      "format": "wav",
+      "roles": [
+        "movement"
+      ],
+      "tags": [
+        "lupacier",
+        "creature",
+        "movement",
+        "player"
+      ],
+      "status": "reviewed"
     }
   ]
 }

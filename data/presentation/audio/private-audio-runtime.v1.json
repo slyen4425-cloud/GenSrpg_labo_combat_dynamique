@@ -1,6 +1,6 @@
 {
   "schema": "gensrpg-private-audio-runtime-v1",
-  "count": 203,
+  "count": 209,
   "entries": [
     {
       "assetId": "gensrpg:sound:academie-01fc18a6",
@@ -2418,6 +2418,90 @@
         "xel"
       ],
       "runtimeFile": "private-v1/xel-ed096b78.mp3"
+    },
+    {
+      "assetId": "gensrpg:sound:lupacier-95b87763",
+      "label": "Lupacier — attaque FACE",
+      "roles": [
+        "release"
+      ],
+      "tags": [
+        "lupacier",
+        "creature",
+        "attack",
+        "opponent"
+      ],
+      "runtimeFile": "private-v1/lupacier-95b87763.mp3"
+    },
+    {
+      "assetId": "gensrpg:sound:lupacier-815fc2f3",
+      "label": "Lupacier — attaque DOS",
+      "roles": [
+        "release"
+      ],
+      "tags": [
+        "lupacier",
+        "creature",
+        "attack",
+        "player"
+      ],
+      "runtimeFile": "private-v1/lupacier-815fc2f3.mp3"
+    },
+    {
+      "assetId": "gensrpg:sound:lupacier-908b31d8",
+      "label": "Lupacier — idle FACE",
+      "roles": [
+        "other"
+      ],
+      "tags": [
+        "lupacier",
+        "creature",
+        "idle",
+        "opponent"
+      ],
+      "runtimeFile": "private-v1/lupacier-908b31d8.mp3"
+    },
+    {
+      "assetId": "gensrpg:sound:lupacier-00989d0a",
+      "label": "Lupacier — idle DOS",
+      "roles": [
+        "other"
+      ],
+      "tags": [
+        "lupacier",
+        "creature",
+        "idle",
+        "player"
+      ],
+      "runtimeFile": "private-v1/lupacier-00989d0a.mp3"
+    },
+    {
+      "assetId": "gensrpg:sound:lupacier-59e3109c",
+      "label": "Lupacier — mouvement FACE",
+      "roles": [
+        "movement"
+      ],
+      "tags": [
+        "lupacier",
+        "creature",
+        "movement",
+        "opponent"
+      ],
+      "runtimeFile": "private-v1/lupacier-59e3109c.mp3"
+    },
+    {
+      "assetId": "gensrpg:sound:lupacier-91f1ff17",
+      "label": "Lupacier — mouvement DOS",
+      "roles": [
+        "movement"
+      ],
+      "tags": [
+        "lupacier",
+        "creature",
+        "movement",
+        "player"
+      ],
+      "runtimeFile": "private-v1/lupacier-91f1ff17.mp3"
     }
   ]
 }
