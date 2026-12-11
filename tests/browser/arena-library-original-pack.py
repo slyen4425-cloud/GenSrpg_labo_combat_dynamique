@@ -115,7 +115,7 @@ try:
         # Native author preview, with real roster sprites and the exact selected
         # background. Compare the previous certified catalog to this candidate
         # without modifying the saved editor state or the runtime geometry.
-        before_source = read_remote("4d15d1e2f14467c82e7a59d7c09c0dffd99392e7",
+        before_source = read_remote("318c58ceb119df3036be1de39ac0fef47cdaf7e6",
                                     "src/assets/official-arena-pack-20261208.js").decode("utf-8")
         evidence = ROOT / "artifacts" / "arena-ground-anchors"
         evidence.mkdir(parents=True, exist_ok=True)
@@ -211,7 +211,7 @@ try:
                 for i, slot in enumerate(slots):
                     assert abs(current["before"][i] - current["expectedBefore"][i]) < 1.2, current
                     assert abs(current["after"][i] - current["expectedAfter"][i]) < 1.2, current
-                    expected_delta = -2 if slot.startswith("opponent") else 0
+                    expected_delta = -10 if slot.startswith("opponent") else 10
                     assert abs(current["after"][i] - current["before"][i] - expected_delta) < 0.6, current
                 print(f"Native arena visual evidence {arena_id} {count}v{count}: {current}")
             finally:
