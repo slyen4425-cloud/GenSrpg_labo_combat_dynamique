@@ -207,7 +207,13 @@ export const PRIVATE_AUDIO_RUNTIME_ASSET_IDS_V1 =
   "gensrpg:sound:genrpg-pack2-d213bf07",
   "gensrpg:sound:genrpg-pack2-c3350e1b",
   "gensrpg:sound:genrpg-pack2-c0a77bc4",
-  "gensrpg:sound:genrpg-pack2-85f6f942"
+  "gensrpg:sound:genrpg-pack2-85f6f942",
+  "gensrpg:sound:lupacier-95b87763",
+  "gensrpg:sound:lupacier-815fc2f3",
+  "gensrpg:sound:lupacier-908b31d8",
+  "gensrpg:sound:lupacier-00989d0a",
+  "gensrpg:sound:lupacier-59e3109c",
+  "gensrpg:sound:lupacier-91f1ff17"
 ]);
 
 const PRIVATE_AUDIO_RUNTIME_ASSET_ID_SET_V1 =
