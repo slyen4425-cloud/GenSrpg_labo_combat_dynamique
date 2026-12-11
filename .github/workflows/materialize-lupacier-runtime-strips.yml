@@ -1,0 +1,29 @@
+name: Materialize Lupacier runtime strips
+on:
+  push:
+    branches: [work/lupacier-runtime-strips-20261211]
+    paths:
+      - scripts/materialize-lupacier-runtime-strips.py
+      - .github/workflows/materialize-lupacier-runtime-strips.yml
+permissions:
+  contents: write
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'Pillow>=10,<13'
+      - run: python scripts/materialize-lupacier-runtime-strips.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run ci
+      - run: |
+          git add assets/library/capture/creatures/lupacier data/assets/catalog/global-visual-assets.v1.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "assets(lupacier): materialize six verified runtime strips"
+          git push origin HEAD:refs/heads/work/lupacier-runtime-strips-20261211
