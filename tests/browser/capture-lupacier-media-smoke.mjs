@@ -60,7 +60,7 @@ try{
 finally{await fetch("/__done",{method:"POST"});}
 </script>`;
 let done=false;const pending=[];const tiny=Buffer.from("R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=","base64");
-function finish(){done=true;for(const res of pending)res.writeHead(200,{"Content-Type":"image/gif"}).end(tiny);pending.length=0;}
+function finish(){done=true;for(const res of pending.splice(0)){if(!res.destroyed&&!res.writableEnded&&!res.headersSent)res.writeHead(200,{"Content-Type":"image/gif"}).end(tiny);}}
 const server=createServer(async(req,res)=>{
  try{
   const path=decodeURIComponent(new URL(req.url,"http://localhost").pathname);
@@ -70,8 +70,9 @@ const server=createServer(async(req,res)=>{
   if(path.startsWith("/__media/")){const m=media.get(path.slice(9));return m?void res.writeHead(200,{"Content-Type":m.mime}).end(m.bytes):void res.writeHead(404).end();}
   if(path==="/")return void res.writeHead(200,{"Content-Type":"text/html"}).end('<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/examples/dom-demo/demo.css"><body><div id="motion" style="position:relative;width:240px;height:240px"><img id="body" style="width:100%;height:100%"></div>'+script+'<img src="/__hold" hidden></body>');
   const file=resolve(root,"."+path);if(!file.startsWith(root+sep))return void res.writeHead(403).end();
-  return void res.writeHead(200,{"Content-Type":extname(path)===".js"?"text/javascript":extname(path)===".css"?"text/css":"application/octet-stream"}).end(await readFile(file));
- }catch(e){res.writeHead(404).end(String(e));}
+  const bytes=await readFile(file);
+  return void res.writeHead(200,{"Content-Type":extname(path)===".js"?"text/javascript":extname(path)===".css"?"text/css":"application/octet-stream"}).end(bytes);
+ }catch(e){if(res.destroyed||res.writableEnded)return;if(res.headersSent){res.destroy(e);return;}res.writeHead(e.code==="ENOENT"?404:500).end(String(e));}
 });
 server.listen(0,"127.0.0.1");await once(server,"listening");
 try{
