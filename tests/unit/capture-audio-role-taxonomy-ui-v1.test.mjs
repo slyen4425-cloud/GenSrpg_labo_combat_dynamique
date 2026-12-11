@@ -149,7 +149,7 @@ test("human editor delegates audio grouping to the role taxonomy model", async (
 });
 
 
-test("every real editor audio selector hint still exposes all 203 catalog sounds", async () => {
+test("every real editor audio selector hint still exposes all 209 catalog sounds", async () => {
   const catalog = JSON.parse(
     await readFile(
       new URL(
@@ -160,7 +160,7 @@ test("every real editor audio selector hint still exposes all 203 catalog sounds
     )
   );
   const entries = catalog.entries ?? [];
-  assert.equal(entries.length, 203);
+  assert.equal(entries.length, 209);
 
   for (const hints of [
     ["release", "voice"],
@@ -180,12 +180,12 @@ test("every real editor audio selector hint still exposes all 203 catalog sounds
 
     assert.equal(
       ids.length,
-      203,
+      209,
       "selector hints " + hints.join(",") + " must not filter audio"
     );
     assert.equal(
       new Set(ids).size,
-      203,
+      209,
       "selector hints " + hints.join(",") + " must not duplicate audio"
     );
   }
