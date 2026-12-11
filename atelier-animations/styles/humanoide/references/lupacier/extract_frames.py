@@ -23,7 +23,14 @@ def run(output=None):
         for spec in info["sources"]:
             name = spec["file"]
             assert Path(name).name == name
-            data = z.read(name)
+            archived = z.read(name)
+            replacement = spec.get("replacement")
+            if replacement is not None:
+                assert git_blob(archived) == replacement["archivedGitBlob"]
+                assert Path(replacement["path"]).name == replacement["path"] == name
+                data = (REPO / replacement["path"]).read_bytes()
+            else:
+                data = archived
             assert git_blob(data) == spec["gitBlob"]
             target = output / Path(name).stem if output is not None else None
             if target is not None:
