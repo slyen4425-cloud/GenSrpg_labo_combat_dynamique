@@ -14,9 +14,9 @@
     "workBranchesAreNotRuntimeSources": true
   },
   "counts": {
-    "assets": 605,
+    "assets": 613,
     "icons": 217,
-    "sprites": 325,
+    "sprites": 333,
     "fx": 2,
     "portraits": 31,
     "backgrounds": 30,
@@ -20426,6 +20426,302 @@
         "frameCount": 21,
         "frameMs": 48,
         "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-carglasse-attack-player-strip-v1",
+      "label": "Carglasse — attaque DOS",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "carglasse",
+        "attack",
+        "animated",
+        "player",
+        "author-upload",
+        "ice"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archive auteur Carglasse validée",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/carglasse/animations/attack/player/carglasse-attack-player.png",
+        "format": "sprite-strip",
+        "mime": "image/png",
+        "frameCount": 36,
+        "frameMs": 63,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-carglasse-attack-opponent-strip-v1",
+      "label": "Carglasse — attaque FACE",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "carglasse",
+        "attack",
+        "animated",
+        "opponent",
+        "author-upload",
+        "ice"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archive auteur Carglasse validée",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/carglasse/animations/attack/opponent/carglasse-attack-opponent.png",
+        "format": "sprite-strip",
+        "mime": "image/png",
+        "frameCount": 36,
+        "frameMs": 116,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-carglasse-idle-player-strip-v1",
+      "label": "Carglasse — idle DOS",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "carglasse",
+        "idle",
+        "animated",
+        "player",
+        "author-upload",
+        "ice"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archive auteur Carglasse validée",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/carglasse/animations/idle/player/carglasse-idle-player.png",
+        "format": "sprite-strip",
+        "mime": "image/png",
+        "frameCount": 36,
+        "frameMs": 69,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-carglasse-idle-opponent-strip-v1",
+      "label": "Carglasse — idle FACE",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "carglasse",
+        "idle",
+        "animated",
+        "opponent",
+        "author-upload",
+        "ice"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archive auteur Carglasse validée",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/carglasse/animations/idle/opponent/carglasse-idle-opponent.png",
+        "format": "sprite-strip",
+        "mime": "image/png",
+        "frameCount": 36,
+        "frameMs": 59,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-carglasse-ko-player-webp-v1",
+      "label": "Carglasse — ko DOS",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "carglasse",
+        "ko",
+        "animated",
+        "player",
+        "author-upload",
+        "ice"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archive auteur Carglasse validée",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/carglasse/animations/ko/player/carglasse-ko-player.webp",
+        "format": "animated-image",
+        "mime": "image/webp",
+        "frameCount": 1
+      },
+      "compatibility": {
+        "uses": [
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-carglasse-ko-opponent-webp-v1",
+      "label": "Carglasse — ko FACE",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "carglasse",
+        "ko",
+        "animated",
+        "opponent",
+        "author-upload",
+        "ice"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archive auteur Carglasse validée",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/carglasse/animations/ko/opponent/carglasse-ko-opponent.webp",
+        "format": "animated-image",
+        "mime": "image/webp",
+        "frameCount": 1
+      },
+      "compatibility": {
+        "uses": [
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-carglasse-movement-player-strip-v1",
+      "label": "Carglasse — mouvement DOS",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "carglasse",
+        "movement",
+        "animated",
+        "player",
+        "author-upload",
+        "ice"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archive auteur Carglasse validée",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/carglasse/animations/movement/player/carglasse-movement-player.png",
+        "format": "sprite-strip",
+        "mime": "image/png",
+        "frameCount": 36,
+        "frameMs": 59,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-carglasse-movement-opponent-strip-v1",
+      "label": "Carglasse — mouvement FACE",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "carglasse",
+        "movement",
+        "animated",
+        "opponent",
+        "author-upload",
+        "ice"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archive auteur Carglasse validée",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/carglasse/animations/movement/opponent/carglasse-movement-opponent.png",
+        "format": "sprite-strip",
+        "mime": "image/png",
+        "frameCount": 36,
+        "frameMs": 116,
+        "playbackMode": "loop"
       },
       "compatibility": {
         "uses": [
