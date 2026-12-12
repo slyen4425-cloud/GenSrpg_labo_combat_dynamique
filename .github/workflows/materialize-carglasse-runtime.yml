@@ -1,0 +1,38 @@
+name: Materialize reviewed Carglasse media
+on:
+  push:
+    branches:
+      - work/carglasse-runtime-assets-20261212
+    paths:
+      - .github/workflows/materialize-carglasse-runtime.yml
+permissions:
+  contents: write
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: work/carglasse-runtime-assets-20261212
+      - uses: actions/checkout@v4
+        with:
+          ref: ec9040607cf0cd1171bf01f610370659a0669478
+          path: author-source
+          persist-credentials: false
+          sparse-checkout: |
+            atelier-animations/styles/tortue/references/carglasse
+            data/capture/showcase/Carglasse_Animations_WebP_renommees.zip
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'Pillow>=11,<13'
+      - run: python tools/import_carglasse_runtime.py author-source
+      - name: Commit only reviewed outputs to the work branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/library/capture/creatures/carglasse/animations data/assets/catalog/global-visual-assets.v1.json
+          git diff --cached --check
+          git commit -m "Import eight verified Carglasse animations from approved archive"
+          git push origin HEAD:refs/heads/work/carglasse-runtime-assets-20261212
