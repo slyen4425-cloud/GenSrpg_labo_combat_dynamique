@@ -5,10 +5,16 @@ on:
       - work/carglasse-runtime-assets-20261212
     paths:
       - .github/workflows/materialize-carglasse-runtime.yml
+  pull_request:
+    branches: [global-assets]
+    types: [opened, synchronize]
+    paths:
+      - .github/workflows/materialize-carglasse-runtime.yml
 permissions:
   contents: write
 jobs:
   materialize:
+    if: github.event_name == 'push' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'work/carglasse-runtime-assets-20261212')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
