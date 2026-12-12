@@ -72,6 +72,8 @@ jobs:
         run: node tests/browser/capture-sylvorne-combat-visual-smoke.mjs
       - name: Real Chromium Lupacier six author media and native appearance owner
         run: node tests/browser/capture-lupacier-media-smoke.mjs
+      - name: Real Chromium Carglasse six reviewed sprite strips
+        run: node tests/browser/capture-carglasse-media-smoke.mjs
       - name: Real Chromium Capture Bestiaire (front only)
         run: node tests/browser/capture-bestiary-smoke.mjs
 
