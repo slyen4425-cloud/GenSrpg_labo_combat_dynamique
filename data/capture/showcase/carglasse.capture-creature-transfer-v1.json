@@ -149,9 +149,75 @@
           "assetId": "pack:capture:creature-carglasse-icon-01"
         },
         "idle": {
-          "mode": "engine",
-          "frontAssetId": null,
-          "backAssetId": null
+          "mode": "both",
+          "frontAssetId": "pack:capture:creature-carglasse-idle-opponent-strip-v1",
+          "backAssetId": "pack:capture:creature-carglasse-idle-player-strip-v1",
+          "front": {
+            "displayScale": 1.2,
+            "offsetX": 0,
+            "offsetY": 0,
+            "frameSpeedMultiplier": 1
+          },
+          "back": {
+            "displayScale": 1.2,
+            "offsetX": 0,
+            "offsetY": 0,
+            "frameSpeedMultiplier": 1
+          }
+        },
+        "movement": {
+          "assetId": "pack:capture:creature-carglasse-movement-opponent-strip-v1",
+          "mode": "sprite",
+          "displayScale": 1,
+          "rotationTurns": 0,
+          "frameCount": 36,
+          "transitionMs": 80
+        },
+        "movementBack": {
+          "assetId": "pack:capture:creature-carglasse-movement-player-strip-v1",
+          "mode": "sprite",
+          "displayScale": 1,
+          "rotationTurns": 0,
+          "frameCount": 36,
+          "transitionMs": 80
+        },
+        "movementScaleByView": {
+          "player": 1,
+          "opponent": 1
+        },
+        "movementPlayback": {
+          "frameMs": 0,
+          "mode": "loop"
+        },
+        "rangedAttack": {
+          "assetId": "pack:capture:creature-carglasse-attack-opponent-strip-v1",
+          "mode": "sprite",
+          "displayScale": 1,
+          "rotationTurns": 0,
+          "frameCount": 36,
+          "transitionMs": 80
+        },
+        "rangedAttackBack": {
+          "assetId": "pack:capture:creature-carglasse-attack-player-strip-v1",
+          "mode": "sprite",
+          "displayScale": 1,
+          "rotationTurns": 0,
+          "frameCount": 36,
+          "transitionMs": 80
+        },
+        "rangedAttackPlacement": {
+          "front": {
+            "x": 0,
+            "y": 0
+          },
+          "back": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        "rangedAttackScaleByView": {
+          "player": 1,
+          "opponent": 1
         }
       },
       "sockets": [],
