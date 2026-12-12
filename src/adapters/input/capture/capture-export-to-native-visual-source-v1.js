@@ -179,6 +179,8 @@ export function adaptCaptureExportToNativeVisualSourceV1({
       ...slot,
       url: assetUrl(slot.assetId),
       frameCount: Math.max(slot.frameCount, Number(resource.frameCount) || 1),
+      ...(resource.format === "sprite-strip" && Number(resource.frameMs)>0 ? {frameMs:Number(resource.frameMs)} : {}),
+      ...(resource.format === "sprite-strip" && ["once","loop","stretch","hold-last"].includes(resource.playbackMode) ? {playbackMode:resource.playbackMode} : {}),
       ...(resource.format === "animated-image" && resource.mime === "image/gif" ? {animatedGif:true,frameSpeedMultiplier:1} : {})
     });
   }
