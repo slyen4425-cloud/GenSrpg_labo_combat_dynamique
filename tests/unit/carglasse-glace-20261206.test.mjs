@@ -15,9 +15,13 @@ test("Carglasse is discoverable, Ice-only, with five independent native skills a
  assert.deepEqual(value.draft.elements,["ice"]);
  assert.equal(value.statValues.values.health,150);
  const visual=value.draft.presentation.visual;
- assert.equal(visual.idle.mode,"engine","author chose engine-only idle");
- assert.equal(visual.idle.frontAssetId,null);
- assert.equal(visual.idle.backAssetId,null);
+ assert.equal(visual.idle.mode,"both");
+ assert.equal(visual.idle.frontAssetId,"pack:capture:creature-carglasse-idle-opponent-strip-v1");
+ assert.equal(visual.idle.backAssetId,"pack:capture:creature-carglasse-idle-player-strip-v1");
+ for(const [role,action,side] of [["movement","movement","opponent"],["movementBack","movement","player"],["rangedAttack","attack","opponent"],["rangedAttackBack","attack","player"]]){
+  assert.equal(visual[role].assetId,"pack:capture:creature-carglasse-"+action+"-"+side+"-strip-v1");
+  assert.equal(visual[role].frameCount,36);
+ }
  for(const [role,id] of [["front","opponent"],["back","player"],["icon","icon"]]) assert.equal(visual[role].assetId,"pack:capture:creature-carglasse-"+id+"-01");
  const ids=value.loadout.slots.map(s=>s.skillId);
  assert.equal(new Set(ids).size,5);
