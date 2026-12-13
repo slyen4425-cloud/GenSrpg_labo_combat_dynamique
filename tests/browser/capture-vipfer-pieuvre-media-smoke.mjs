@@ -1,4 +1,4 @@
-// Browser proof of Vipfer and Krakenor's six author media in the existing appearance renderer.
+// Browser proof of Vipfer and Krakenor's twelve author media in the existing appearance renderer.
 // This is a presentation smoke, not a full combat/skill or collision certification.
 import {createServer} from "node:http";
 import {readFileSync} from "node:fs";
@@ -78,7 +78,7 @@ try{
  const p=spawn(chrome,["--headless=new","--no-sandbox","--disable-gpu","--disable-dev-shm-usage","--virtual-time-budget=30000","--dump-dom","http://127.0.0.1:"+server.address().port+"/"],{stdio:["ignore","pipe","pipe"]});
  const out=[],err=[];p.stdout.on("data",x=>out.push(x));p.stderr.on("data",x=>err.push(x));
  const code=await Promise.race([once(p,"close").then(([n])=>n),new Promise((_,reject)=>{const t=setTimeout(()=>{p.kill("SIGKILL");reject(Error("Chromium timeout"));},75000);t.unref();p.once("close",()=>clearTimeout(t));})]);
- const state=Buffer.concat(out).toString().match(/data-carglasse-media="([^"]*)"/)?.[1]??"no-result";
+ const state=Buffer.concat(out).toString().match(/data-vipfer-pieuvre-media="([^"]*)"/)?.[1]??"no-result";
  if(code!==0||!state.startsWith("pass:"))throw Error(state+" "+Buffer.concat(err).toString().slice(-500));
  console.log(state);
 }finally{finish();server.close();}
