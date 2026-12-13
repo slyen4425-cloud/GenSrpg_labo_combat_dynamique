@@ -8,12 +8,12 @@ import {normalizeCreaturePresentationBinding} from "../../src/contracts/creature
 const read=path=>JSON.parse(readFileSync(new URL("../../"+path,import.meta.url),"utf8"));
 test("every published creature with a certified idle pair has its own FACE and DOS, combined engine mode and authored idle scale",()=>{
  const files=CAPTURE_SHOWCASE_CREATURE_PRESET_FILES_V1;
- assert.equal(files.length,27);
+ assert.equal(files.length,28);
  const ids=new Set();
  let configured=0,waiting=0;
  for(const path of files){
   const p=read(path).draft.presentation;
-  if(path.endsWith("/Ephemus.capture-creature-transfer-v1.json")){
+  if(path.endsWith("/Ephemus.capture-creature-transfer-v1.json") || path.endsWith("/feralune.capture-creature-transfer-v1.json")){
    // Separate #398 owns the as-yet unpublished Ephemus animation media.
    waiting++;continue;
   }
@@ -34,12 +34,12 @@ test("every published creature with a certified idle pair has its own FACE and D
   assert.deepEqual(normalizeCreaturePresentationBinding(normalized),normalized,path);
   configured++;
  }
- assert.equal(configured,26);assert.equal(ids.size,52);assert.equal(waiting,1);
+ assert.equal(configured,26);assert.equal(ids.size,52);assert.equal(waiting,2);
 });
 
 test("all 24 live cards reconstruct the exact pre-activation Git blobs; no other author fields changed",()=>{
  for(const path of CAPTURE_SHOWCASE_CREATURE_PRESET_FILES_V1){
-  if(path.endsWith("/Ephemus.capture-creature-transfer-v1.json") || path.endsWith("/carglasse.capture-creature-transfer-v1.json") || path.endsWith("/lupacier.capture-creature-transfer-v1.json")) continue;
+  if(path.endsWith("/Ephemus.capture-creature-transfer-v1.json") || path.endsWith("/carglasse.capture-creature-transfer-v1.json") || path.endsWith("/lupacier.capture-creature-transfer-v1.json") || path.endsWith("/feralune.capture-creature-transfer-v1.json")) continue;
   beforeBestiaryIdleActivationBytesV1(readFileSync(new URL("../../"+path,import.meta.url)));
  }
 });

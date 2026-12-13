@@ -128,6 +128,11 @@ export const CAPTURE_SHOWCASE_SKILL_PRESET_FILES_V1 =
     "data/capture/showcase/lupacier-pas-fantome.capture-skill-transfer-v1.json",
     "data/capture/showcase/lupacier-frappe-chirurgicale.capture-skill-transfer-v1.json",
     "data/capture/showcase/lupacier-danse-de-l-assassin.capture-skill-transfer-v1.json",
+    "data/capture/showcase/feralune-griffes-croissant.capture-skill-transfer-v1.json",
+    "data/capture/showcase/feralune-hurlement-nocturne.capture-skill-transfer-v1.json",
+    "data/capture/showcase/feralune-pacte-penombre.capture-skill-transfer-v1.json",
+    "data/capture/showcase/feralune-traque-minuit.capture-skill-transfer-v1.json",
+    "data/capture/showcase/feralune-eclipse-sauvage.capture-skill-transfer-v1.json",
   ]);
 
 // Author-approved retirement from the ACTIVE Capture skill library.

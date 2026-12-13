@@ -1,0 +1,131 @@
+{
+  "schema": "capture-skill-transfer-v1",
+  "version": 1,
+  "draft": {
+    "schema": "capture-skill-editor-draft-v1",
+    "id": "feralune-traque-minuit",
+    "description": "24 dégâts Ombre au contact, plus 10 si la cible porte au moins deux marques. Ne consomme aucune marque.",
+    "requiredLevel": 15,
+    "usageScopes": [
+      "capture",
+      "combat"
+    ],
+    "definition": {
+      "id": "feralune-traque-minuit",
+      "name": "Traque de minuit",
+      "category": "offensive",
+      "form": "contact",
+      "projectileTargeting": "direct",
+      "loadoutSlot": "standard",
+      "element": "shadow",
+      "approachMode": "ground",
+      "energyCost": 5,
+      "preparationMs": 750,
+      "travelMs": 550,
+      "recoveryMs": 250,
+      "cooldownMs": 18000,
+      "maxUsesPerCombat": null,
+      "interruptibleDuringPreparation": true,
+      "allowedDistances": [
+        "short",
+        "medium",
+        "long"
+      ],
+      "targetRelations": [
+        "enemy"
+      ],
+      "targetLocations": [
+        "active"
+      ],
+      "hitPresenceStates": null,
+      "dodgeable": true,
+      "hitsIntangible": false,
+      "activationRequirements": {
+        "mode": "all",
+        "conditions": []
+      },
+      "evasion": {
+        "window": null,
+        "incomingForms": []
+      },
+      "projectileClash": {
+        "power": 0
+      },
+      "reaction": {
+        "blockForms": [],
+        "reflectForms": [],
+        "immuneElements": [],
+        "counterForms": [],
+        "evadeForms": [],
+        "evadeApproaches": []
+      },
+      "effect": {
+        "damage": 0,
+        "heal": 0,
+        "interruptsPreparation": false,
+        "stunMs": 0,
+        "tags": []
+      },
+      "effects": [
+        {
+          "kind": "damage",
+          "targetScope": "target",
+          "amount": 24,
+          "channel": "shadow"
+        },
+        {
+          "kind": "damage",
+          "targetScope": "target",
+          "amount": 10,
+          "channel": "shadow",
+          "condition": {
+            "type": "marker",
+            "value": "feralune-croissant",
+            "minimum": 2
+          }
+        }
+      ]
+    },
+    "presentation": {
+      "id": "skill:feralune-traque-minuit",
+      "version": 11,
+      "subjectType": "skill",
+      "subjectId": "feralune-traque-minuit",
+      "visual": {
+        "icon": {
+          "assetId": "pack:capture:icon-skill-malediction-feline-01"
+        },
+        "impact": {
+          "assetId": "pack:capture:sprite-impact-blade-01",
+          "displayScale": 1.45,
+          "displayScaleX": 1,
+          "displayScaleY": 1,
+          "attachment": "fixed-target",
+          "anchor": null,
+          "offsetX": 0,
+          "offsetY": 0,
+          "trigger": "impact",
+          "playbackMode": "once",
+          "rotationDeg": 0,
+          "opacity": 1,
+          "layerByView": {
+            "player": "front",
+            "opponent": "front"
+          },
+          "offsetMode": "same"
+        }
+      },
+      "audio": {},
+      "statusVisuals": {},
+      "feedback": {
+        "glow": null,
+        "impactFlash": null,
+        "cameraShake": null,
+        "projectileTrail": null,
+        "impactBurst": null,
+        "aftermathSmoke": null,
+        "castBurst": null
+      }
+    }
+  }
+}
