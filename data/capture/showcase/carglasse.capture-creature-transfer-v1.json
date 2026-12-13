@@ -153,13 +153,13 @@
           "frontAssetId": "pack:capture:creature-carglasse-idle-opponent-strip-v1",
           "backAssetId": "pack:capture:creature-carglasse-idle-player-strip-v1",
           "front": {
-            "displayScale": 1.2,
+            "displayScale": 0.8,
             "offsetX": 0,
             "offsetY": 0,
             "frameSpeedMultiplier": 1
           },
           "back": {
-            "displayScale": 1.2,
+            "displayScale": 0.75,
             "offsetX": 0,
             "offsetY": 0,
             "frameSpeedMultiplier": 1
@@ -168,7 +168,7 @@
         "movement": {
           "assetId": "pack:capture:creature-carglasse-movement-opponent-strip-v1",
           "mode": "sprite",
-          "displayScale": 1,
+          "displayScale": 0.94,
           "rotationTurns": 0,
           "frameCount": 36,
           "transitionMs": 80
@@ -176,14 +176,14 @@
         "movementBack": {
           "assetId": "pack:capture:creature-carglasse-movement-player-strip-v1",
           "mode": "sprite",
-          "displayScale": 1,
+          "displayScale": 0.82,
           "rotationTurns": 0,
           "frameCount": 36,
           "transitionMs": 80
         },
         "movementScaleByView": {
-          "player": 1,
-          "opponent": 1
+          "player": 0.82,
+          "opponent": 0.94
         },
         "movementPlayback": {
           "frameMs": 0,
@@ -192,7 +192,7 @@
         "rangedAttack": {
           "assetId": "pack:capture:creature-carglasse-attack-opponent-strip-v1",
           "mode": "sprite",
-          "displayScale": 1,
+          "displayScale": 1.1,
           "rotationTurns": 0,
           "frameCount": 36,
           "transitionMs": 80
@@ -200,7 +200,7 @@
         "rangedAttackBack": {
           "assetId": "pack:capture:creature-carglasse-attack-player-strip-v1",
           "mode": "sprite",
-          "displayScale": 1,
+          "displayScale": 0.9,
           "rotationTurns": 0,
           "frameCount": 36,
           "transitionMs": 80
@@ -216,8 +216,8 @@
           }
         },
         "rangedAttackScaleByView": {
-          "player": 1,
-          "opponent": 1
+          "player": 0.9,
+          "opponent": 1.1
         }
       },
       "sockets": [],
