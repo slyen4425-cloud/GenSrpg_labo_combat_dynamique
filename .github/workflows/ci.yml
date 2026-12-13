@@ -8,6 +8,7 @@ concurrency:
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 jobs:
   foundation:
@@ -122,6 +123,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Real Chromium Vipfer and Krakenor twelve registered combat animations
+        run: node tests/browser/capture-vipfer-pieuvre-media-smoke.mjs
       - name: Real Chromium Vipfer author edit save reload without gameplay loss
         run: node tests/browser/vipfer-editor-native-roundtrip-smoke.mjs
       - name: Real Chromium Vipfer five official icons and three six-frame sprites with canonical remote resolution
@@ -192,7 +195,7 @@ jobs:
       - name: Real native Capture HUD / Chromium (1v1, 2v2, PC sizes, zoom breakpoints, phone parity)
         run: node tests/browser/capture-combat-pc-hud-geometry-smoke.mjs
       - name: Preserve before/after Chromium screenshot evidence
-        if: always()
+        if: always() && github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
           name: combat-pc-hud-before-after
@@ -222,7 +225,7 @@ jobs:
           "$RUNNER_TEMP/arena-browser/bin/pip" install --quiet playwright==1.55.0
           "$RUNNER_TEMP/arena-browser/bin/python" tests/browser/arena-library-original-pack.py
       - name: Preserve native arena height before/after screenshots
-        if: always()
+        if: always() && github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
           name: arena-ground-anchors-before-after
