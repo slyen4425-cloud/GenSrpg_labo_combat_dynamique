@@ -4,7 +4,7 @@
   "draft": {
     "schema": "capture-skill-editor-draft-v1",
     "id": "feralune-eclipse-sauvage",
-    "description": "36 dégâts Ombre à la cible principale, plus 12 par Marque du croissant consommée (72 maximum). Une fois par combat.",
+    "description": "80 dégâts Ombre. En Forme spectrale, draine 100 % des PV effectivement retirés à la cible. Une fois par combat.",
     "requiredLevel": 20,
     "usageScopes": [
       "capture",
@@ -70,24 +70,18 @@
         {
           "kind": "damage",
           "targetScope": "target",
-          "amount": 36,
+          "amount": 80,
           "channel": "shadow"
         },
         {
-          "kind": "consume_marker",
-          "targetScope": "target",
-          "markerId": "feralune-croissant",
-          "count": 3,
-          "minimum": 1,
-          "perCharge": true,
-          "effects": [
-            {
-              "kind": "damage",
-              "targetScope": "target",
-              "amount": 12,
-              "channel": "shadow"
-            }
-          ]
+          "kind": "life_steal",
+          "targetScope": "self",
+          "percent": 100,
+          "condition": {
+            "type": "source_status_id",
+            "value": "feralune-forme-spectrale",
+            "minimum": 1
+          }
         }
       ]
     },

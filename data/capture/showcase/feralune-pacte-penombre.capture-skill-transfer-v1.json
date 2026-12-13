@@ -4,7 +4,7 @@
   "draft": {
     "schema": "capture-skill-editor-draft-v1",
     "id": "feralune-pacte-penombre",
-    "description": "8 dégâts Ombre. Si la cible est marquée, ses dégâts diminuent de 25 % pendant 6 s, une marque est consommée et Féralune récupère 18 PV.",
+    "description": "20 dégâts Ombre. En Forme spectrale, draine 100 % des PV effectivement retirés à la cible.",
     "requiredLevel": 10,
     "usageScopes": [
       "capture",
@@ -70,43 +70,18 @@
         {
           "kind": "damage",
           "targetScope": "target",
-          "amount": 8,
+          "amount": 20,
           "channel": "shadow"
         },
         {
-          "kind": "apply_status",
-          "targetScope": "target",
-          "status": {
-            "id": "feralune-penombre-affaiblissement",
-            "label": "Pénombre",
-            "kind": "outgoing_damage_modifier",
-            "polarity": "detrimental",
-            "durationModel": "time_ms",
-            "durationMs": 6000,
-            "stacking": "refresh",
-            "maxStacks": 1,
-            "tags": [],
-            "modifierPct": -25
-          },
+          "kind": "life_steal",
+          "targetScope": "self",
+          "percent": 100,
           "condition": {
-            "type": "marker",
-            "value": "feralune-croissant",
+            "type": "source_status_id",
+            "value": "feralune-forme-spectrale",
             "minimum": 1
           }
-        },
-        {
-          "kind": "consume_marker",
-          "targetScope": "target",
-          "markerId": "feralune-croissant",
-          "count": 1,
-          "minimum": 1,
-          "effects": [
-            {
-              "kind": "heal",
-              "targetScope": "self",
-              "amount": 18
-            }
-          ]
         }
       ]
     },

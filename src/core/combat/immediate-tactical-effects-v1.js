@@ -225,7 +225,8 @@ function targetMeetsEffectConditionV1({state,targetActorId,condition,atMs}){
   if(!state.fighters[targetActorId])return false;
   const present=activeStatusEffectsV1(state,targetActorId,atMs).some(entry=>{
     const definition=entry.definition;
-    const matches=condition.type==="sleep"
+    const matches=condition.type==="source_status_id" ? definition.id===condition.value
+      : condition.type==="sleep"
       ? definition.kind==="stun" && definition.durationModel==="until_damage"
       : condition.type==="status_kind" ? definition.kind===condition.value
       : condition.type==="status_kind_any" ? condition.values.includes(definition.kind)
@@ -377,7 +378,7 @@ export function applyImmediateTacticalEffectsV1({
       }
       // The impact snapshot is immutable: an earlier hit in the same skill
       // cannot suppress its explicitly authored bonus against a sleeper.
-      if(!targetMeetsEffectConditionV1({state:conditionState,targetActorId:affectedId,
+      if(!targetMeetsEffectConditionV1({state:conditionState,targetActorId:effect.condition?.type==="source_status_id"?actorId:affectedId,
         condition:effect.condition,atMs:combatAtMs}))continue;
       if (hasHostileMultiTargetEffect && isHostileEffect(effect) &&
           actorId !== affectedId) {
@@ -743,6 +744,7 @@ export function applyImmediateTacticalEffectsV1({
       Number(fighterOf(nextState, actorId).hp) > 0) {
     for (const effect of effects) {
       if (effect.kind !== "life_steal") continue;
+      if(!targetMeetsEffectConditionV1({state:conditionState,targetActorId:actorId,condition:effect.condition,atMs:combatAtMs})) continue;
       const requested = Math.min(
         effect.maxHeal ?? Infinity,
         Math.round(lifeStealDamage * effect.percent) / 100

@@ -4,7 +4,7 @@
   "draft": {
     "schema": "capture-skill-editor-draft-v1",
     "id": "feralune-griffes-croissant",
-    "description": "12 dégâts Physique au contact et une Marque du croissant (22 s, 3 maximum).",
+    "description": "12 dégâts physiques au contact.",
     "requiredLevel": 1,
     "usageScopes": [
       "capture",
@@ -72,25 +72,12 @@
           "targetScope": "target",
           "amount": 12,
           "channel": "physical"
-        },
-        {
-          "kind": "apply_marker",
-          "targetScope": "target",
-          "marker": {
-            "id": "feralune-croissant",
-            "name": "Marque du croissant",
-            "polarity": "detrimental",
-            "durationMs": 22000,
-            "maxStacks": 3,
-            "iconAssetId": "pack:capture:icon-skill-malediction-feline-01"
-          },
-          "charges": 1
         }
       ]
     },
     "presentation": {
       "id": "skill:feralune-griffes-croissant",
-      "version": 11,
+      "version": 9,
       "subjectType": "skill",
       "subjectId": "feralune-griffes-croissant",
       "visual": {

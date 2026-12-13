@@ -5,7 +5,7 @@
     "schema": "capture-creature-editor-draft-v3",
     "id": "feralune",
     "displayName": "Féralune",
-    "description": "Prédateur lunaire de l’Ombre : marque ses proies, choisit entre affaiblissement et régénération ou une décharge d’énergie lunaire.",
+    "description": "Prédateur lunaire de l’Ombre. Sa forme spectrale le rend immatériel, augmente ses dégâts et débloque l’étourdissement et le drain de vie de ses attaques.",
     "level": 1,
     "sourceStats": {
       "force": 0,
@@ -147,6 +147,11 @@
         },
         "icon": {
           "assetId": "pack:capture:creature-feralune-icon-01"
+        },
+        "idle": {
+          "mode": "engine",
+          "frontAssetId": null,
+          "backAssetId": null
         }
       },
       "sockets": [

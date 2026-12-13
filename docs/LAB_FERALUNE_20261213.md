@@ -1,6 +1,6 @@
-# Féralune — proposition mythique
+# Féralune — mythique, version spectrale
 
-Ombre, 150 PV, vitesse 25, physique 10, défense 10, ombre 20. Cinq compétences et cinq icônes du catalogue existant, effets natifs, ancre bouche face (0.316, 0.346), dos (0.681, 0.326). Les dégâts affichés sont les bases avant modificateurs.
+Ombre, 150 PV, vitesse 25, physique 10, défense 10, ombre 20. Aucun marqueur. Griffes 12 physique ; Hurlement 16 Ombre + stun 2 s si statut exact Forme spectrale ; Pacte 20 Ombre + drain 100 % des PV réels si spectrale ; Forme spectrale 20 s immatérielle, +25 % dégâts, coût 4, recharge 45 s ; Éclipse 80 Ombre + drain 100 % si spectrale, une fois/combat. Les conditions génériques source_status_id sont évaluées à l'impact via le moteur existant, non via des règles spécifiques à une créature. Le statut exact évite le déclenchement par un autre bouclier ou une autre immunité. L'ancien ID de Traque reste stable, son nom et ses effets sont remplacés.
 
-## Limite de ce lot
-Le catalogue global-assets ne contient que les trois PNG de Féralune ; aucun idle, déplacement, attaque ou KO de Féralune n'a été retrouvé dans les arbres main/global-assets ou le studio main. Ne pas substituer Lupacier ou créer des IDs de médias fictifs. L'échelle statique est une proposition à vérifier en arène ; calibrage des séquences et validation artistique encore requis. Aucun déploiement PWA avant validation.
+## Visuels
+Cinq icônes et effets du catalogue, modèles auteur, bouche face/dos. Idle moteur provisoire. Les fichiers d'animation Féralune n'ont pas été retrouvés dans les dépôts main/global-assets ou studio main : raccord et calibrage animé, preview et validation artistique encore requis. Aucun déploiement PWA avant validation.
