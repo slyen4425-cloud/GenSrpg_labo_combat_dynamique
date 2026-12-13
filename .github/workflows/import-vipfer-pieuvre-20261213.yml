@@ -1,0 +1,41 @@
+name: Import Vipfer and Krakenor author animations
+on:
+  push:
+    branches: [work/vipfer-pieuvre-animation-assets-20261213]
+    paths:
+      - scripts/import-vipfer-pieuvre-20261213.py
+      - scripts/vipfer-pieuvre-source-20261213.json
+      - .github/workflows/import-vipfer-pieuvre-20261213.yml
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 747964cad781a509d99c789c656674df63374c10
+          path: _author
+          sparse-checkout: |
+            /Vipfer_Animations_face.zip
+            /Vipfer_Animations_dos.zip
+            /Pieuvre_Animations_face.zip
+            /Pieuvre_Animations_dos.zip
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow==11.3.0
+      - run: python scripts/import-vipfer-pieuvre-20261213.py _author
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run ci
+      - name: Commit only validated generated assets to the preparation branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/library/capture/creatures/vipfer assets/library/capture/creatures/pieuvre data/assets/catalog/global-visual-assets.v1.json
+          git diff --cached --exit-code || (git commit -m "assets: register sixteen verified author animations" && git push)

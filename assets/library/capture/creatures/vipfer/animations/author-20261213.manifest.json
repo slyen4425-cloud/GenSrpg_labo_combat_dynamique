@@ -1,0 +1,203 @@
+{
+  "schema": "animation-author-source-v1",
+  "entries": [
+    {
+      "file": "Vipfer_attaque_face.gif",
+      "sha": "57004e704fc79d8bdf100cf9827f390a1f7ef429",
+      "action": "attaque",
+      "frames": 25,
+      "ms": 70,
+      "archive": "Vipfer_Animations_face.zip",
+      "archiveBlob": "6f837c35b77361be6b67f45a6d56ed57f02387af",
+      "view": "face",
+      "canvas": [
+        706,
+        368
+      ],
+      "assetId": "pack:capture:creature-vipfer-attack-opponent-strip-v1",
+      "runtime": {
+        "file": "capture/creatures/vipfer/animations/attack/opponent/vipfer-attack-opponent.png",
+        "format": "sprite-strip",
+        "mime": "image/png",
+        "frameCount": 25,
+        "frameMs": 70,
+        "playbackMode": "once"
+      },
+      "runtimeGitBlob": "2ee1bc602221c9ede554026e0ba687e3853adfa6",
+      "firstFrameAlphaHeight": 264
+    },
+    {
+      "file": "Vipfer_idle_face.gif",
+      "sha": "a8eef612e5e9c4f08c2a734cd00d9242e2452512",
+      "action": "idle",
+      "frames": 25,
+      "ms": 100,
+      "archive": "Vipfer_Animations_face.zip",
+      "archiveBlob": "6f837c35b77361be6b67f45a6d56ed57f02387af",
+      "view": "face",
+      "canvas": [
+        680,
+        416
+      ],
+      "assetId": "pack:capture:creature-vipfer-idle-opponent-strip-v1",
+      "runtime": {
+        "file": "capture/creatures/vipfer/animations/idle/opponent/vipfer-idle-opponent.png",
+        "format": "sprite-strip",
+        "mime": "image/png",
+        "frameCount": 25,
+        "frameMs": 100,
+        "playbackMode": "loop"
+      },
+      "runtimeGitBlob": "ea9a879ded0ca61f4ca3df1d714d30b102c8bf81",
+      "firstFrameAlphaHeight": 295
+    },
+    {
+      "file": "Vipfer_ko_face.webp",
+      "sha": "36c54206970dda80aa5606bf006691e8705e824d",
+      "action": "ko",
+      "frames": 25,
+      "ms": 70,
+      "archive": "Vipfer_Animations_face.zip",
+      "archiveBlob": "6f837c35b77361be6b67f45a6d56ed57f02387af",
+      "view": "face",
+      "canvas": [
+        640,
+        512
+      ],
+      "assetId": "pack:capture:creature-vipfer-ko-opponent-webp-v1",
+      "runtime": {
+        "file": "capture/creatures/vipfer/animations/ko/opponent/vipfer-ko-opponent.webp",
+        "format": "animated-image",
+        "mime": "image/webp",
+        "frameCount": 1,
+        "playbackMode": "once"
+      },
+      "runtimeGitBlob": "36c54206970dda80aa5606bf006691e8705e824d",
+      "firstFrameAlphaHeight": 285
+    },
+    {
+      "file": "Vipfer_mouvement_face.webp",
+      "sha": "518aac0d8008eb37c60c9e50d245c0bba04fc5da",
+      "action": "mouvement",
+      "frames": 24,
+      "ms": 60,
+      "archive": "Vipfer_Animations_face.zip",
+      "archiveBlob": "6f837c35b77361be6b67f45a6d56ed57f02387af",
+      "view": "face",
+      "canvas": [
+        640,
+        512
+      ],
+      "assetId": "pack:capture:creature-vipfer-movement-opponent-strip-v1",
+      "runtime": {
+        "file": "capture/creatures/vipfer/animations/movement/opponent/vipfer-movement-opponent.png",
+        "format": "sprite-strip",
+        "mime": "image/png",
+        "frameCount": 24,
+        "frameMs": 60,
+        "playbackMode": "loop"
+      },
+      "runtimeGitBlob": "871968f512cb0ab81bbbbbd9377a2d767bf73260",
+      "firstFrameAlphaHeight": 254
+    },
+    {
+      "file": "Vipfer_attaque_dos.webp",
+      "sha": "f1ea4423c9786ee9a7b78a7dc029bf2477c1d138",
+      "action": "attaque",
+      "frames": 25,
+      "ms": 70,
+      "archive": "Vipfer_Animations_dos.zip",
+      "archiveBlob": "0ede89f72c5632ba74734940125a57825b093a43",
+      "view": "dos",
+      "canvas": [
+        640,
+        512
+      ],
+      "assetId": "pack:capture:creature-vipfer-attack-player-strip-v1",
+      "runtime": {
+        "file": "capture/creatures/vipfer/animations/attack/player/vipfer-attack-player.png",
+        "format": "sprite-strip",
+        "mime": "image/png",
+        "frameCount": 25,
+        "frameMs": 70,
+        "playbackMode": "once"
+      },
+      "runtimeGitBlob": "befbee4607291b7dde7991725d7d63f9e8384aab",
+      "firstFrameAlphaHeight": 306
+    },
+    {
+      "file": "Vipfer_idle_dos.webp",
+      "sha": "30d288cae4096b417551c25d55d2e053e1b71f18",
+      "action": "idle",
+      "frames": 25,
+      "ms": 100,
+      "archive": "Vipfer_Animations_dos.zip",
+      "archiveBlob": "0ede89f72c5632ba74734940125a57825b093a43",
+      "view": "dos",
+      "canvas": [
+        640,
+        512
+      ],
+      "assetId": "pack:capture:creature-vipfer-idle-player-strip-v1",
+      "runtime": {
+        "file": "capture/creatures/vipfer/animations/idle/player/vipfer-idle-player.png",
+        "format": "sprite-strip",
+        "mime": "image/png",
+        "frameCount": 25,
+        "frameMs": 100,
+        "playbackMode": "loop"
+      },
+      "runtimeGitBlob": "2b53e56d3cc95d5963b346efd9a5c350b160afca",
+      "firstFrameAlphaHeight": 306
+    },
+    {
+      "file": "Vipfer_ko_dos.webp",
+      "sha": "8a67212600190eaf9be7eaf90c561e4f654b3253",
+      "action": "ko",
+      "frames": 25,
+      "ms": 70,
+      "archive": "Vipfer_Animations_dos.zip",
+      "archiveBlob": "0ede89f72c5632ba74734940125a57825b093a43",
+      "view": "dos",
+      "canvas": [
+        640,
+        512
+      ],
+      "assetId": "pack:capture:creature-vipfer-ko-player-webp-v1",
+      "runtime": {
+        "file": "capture/creatures/vipfer/animations/ko/player/vipfer-ko-player.webp",
+        "format": "animated-image",
+        "mime": "image/webp",
+        "frameCount": 1,
+        "playbackMode": "once"
+      },
+      "runtimeGitBlob": "8a67212600190eaf9be7eaf90c561e4f654b3253",
+      "firstFrameAlphaHeight": 306
+    },
+    {
+      "file": "Vipfer_mouvement_dos.webp",
+      "sha": "a76c346e8ff5b363109f78fc2957ad6f15cc9467",
+      "action": "mouvement",
+      "frames": 24,
+      "ms": 60,
+      "archive": "Vipfer_Animations_dos.zip",
+      "archiveBlob": "0ede89f72c5632ba74734940125a57825b093a43",
+      "view": "dos",
+      "canvas": [
+        640,
+        512
+      ],
+      "assetId": "pack:capture:creature-vipfer-movement-player-strip-v1",
+      "runtime": {
+        "file": "capture/creatures/vipfer/animations/movement/player/vipfer-movement-player.png",
+        "format": "sprite-strip",
+        "mime": "image/png",
+        "frameCount": 24,
+        "frameMs": 60,
+        "playbackMode": "loop"
+      },
+      "runtimeGitBlob": "c7c06fd2d1536f241970290d519fecfa8ae4945a",
+      "firstFrameAlphaHeight": 311
+    }
+  ]
+}
