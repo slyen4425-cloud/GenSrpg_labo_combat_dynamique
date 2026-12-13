@@ -14,9 +14,9 @@
     "workBranchesAreNotRuntimeSources": true
   },
   "counts": {
-    "assets": 613,
+    "assets": 629,
     "icons": 217,
-    "sprites": 333,
+    "sprites": 349,
     "fx": 2,
     "portraits": 31,
     "backgrounds": 30,
@@ -20721,6 +20721,586 @@
         "mime": "image/png",
         "frameCount": 36,
         "frameMs": 116,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-vipfer-attack-opponent-strip-v1",
+      "label": "Vipfer — attaque FACE",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "vipfer",
+        "attack",
+        "animated",
+        "opponent",
+        "author-upload"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archive auteur 2026-12-13",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/vipfer/animations/attack/opponent/vipfer-attack-opponent.png",
+        "format": "sprite-strip",
+        "mime": "image/png",
+        "frameCount": 25,
+        "frameMs": 70,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-vipfer-idle-opponent-strip-v1",
+      "label": "Vipfer — idle FACE",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "vipfer",
+        "idle",
+        "animated",
+        "opponent",
+        "author-upload"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archive auteur 2026-12-13",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/vipfer/animations/idle/opponent/vipfer-idle-opponent.png",
+        "format": "sprite-strip",
+        "mime": "image/png",
+        "frameCount": 25,
+        "frameMs": 100,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-vipfer-ko-opponent-webp-v1",
+      "label": "Vipfer — ko FACE",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "vipfer",
+        "ko",
+        "animated",
+        "opponent",
+        "author-upload"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archive auteur 2026-12-13",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/vipfer/animations/ko/opponent/vipfer-ko-opponent.webp",
+        "format": "animated-image",
+        "mime": "image/webp",
+        "frameCount": 1,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-vipfer-movement-opponent-strip-v1",
+      "label": "Vipfer — mouvement FACE",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "vipfer",
+        "movement",
+        "animated",
+        "opponent",
+        "author-upload"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archive auteur 2026-12-13",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/vipfer/animations/movement/opponent/vipfer-movement-opponent.png",
+        "format": "sprite-strip",
+        "mime": "image/png",
+        "frameCount": 24,
+        "frameMs": 60,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-vipfer-attack-player-strip-v1",
+      "label": "Vipfer — attaque DOS",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "vipfer",
+        "attack",
+        "animated",
+        "player",
+        "author-upload"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archive auteur 2026-12-13",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/vipfer/animations/attack/player/vipfer-attack-player.png",
+        "format": "sprite-strip",
+        "mime": "image/png",
+        "frameCount": 25,
+        "frameMs": 70,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-vipfer-idle-player-strip-v1",
+      "label": "Vipfer — idle DOS",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "vipfer",
+        "idle",
+        "animated",
+        "player",
+        "author-upload"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archive auteur 2026-12-13",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/vipfer/animations/idle/player/vipfer-idle-player.png",
+        "format": "sprite-strip",
+        "mime": "image/png",
+        "frameCount": 25,
+        "frameMs": 100,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-vipfer-ko-player-webp-v1",
+      "label": "Vipfer — ko DOS",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "vipfer",
+        "ko",
+        "animated",
+        "player",
+        "author-upload"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archive auteur 2026-12-13",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/vipfer/animations/ko/player/vipfer-ko-player.webp",
+        "format": "animated-image",
+        "mime": "image/webp",
+        "frameCount": 1,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-vipfer-movement-player-strip-v1",
+      "label": "Vipfer — mouvement DOS",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "vipfer",
+        "movement",
+        "animated",
+        "player",
+        "author-upload"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archive auteur 2026-12-13",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/vipfer/animations/movement/player/vipfer-movement-player.png",
+        "format": "sprite-strip",
+        "mime": "image/png",
+        "frameCount": 24,
+        "frameMs": 60,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-pieuvre-attack-opponent-strip-v1",
+      "label": "Krakenor — attaque FACE",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "pieuvre",
+        "attack",
+        "animated",
+        "opponent",
+        "author-upload"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archive auteur 2026-12-13",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/pieuvre/animations/attack/opponent/pieuvre-attack-opponent.png",
+        "format": "sprite-strip",
+        "mime": "image/png",
+        "frameCount": 25,
+        "frameMs": 50,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-pieuvre-idle-opponent-strip-v1",
+      "label": "Krakenor — idle FACE",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "pieuvre",
+        "idle",
+        "animated",
+        "opponent",
+        "author-upload"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archive auteur 2026-12-13",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/pieuvre/animations/idle/opponent/pieuvre-idle-opponent.png",
+        "format": "sprite-strip",
+        "mime": "image/png",
+        "frameCount": 25,
+        "frameMs": 100,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-pieuvre-ko-opponent-webp-v1",
+      "label": "Krakenor — ko FACE",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "pieuvre",
+        "ko",
+        "animated",
+        "opponent",
+        "author-upload"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archive auteur 2026-12-13",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/pieuvre/animations/ko/opponent/pieuvre-ko-opponent.webp",
+        "format": "animated-image",
+        "mime": "image/webp",
+        "frameCount": 1,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-pieuvre-movement-opponent-strip-v1",
+      "label": "Krakenor — mouvement FACE",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "pieuvre",
+        "movement",
+        "animated",
+        "opponent",
+        "author-upload"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archive auteur 2026-12-13",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/pieuvre/animations/movement/opponent/pieuvre-movement-opponent.png",
+        "format": "sprite-strip",
+        "mime": "image/png",
+        "frameCount": 24,
+        "frameMs": 60,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-pieuvre-attack-player-strip-v1",
+      "label": "Krakenor — attaque DOS",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "pieuvre",
+        "attack",
+        "animated",
+        "player",
+        "author-upload"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archive auteur 2026-12-13",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/pieuvre/animations/attack/player/pieuvre-attack-player.png",
+        "format": "sprite-strip",
+        "mime": "image/png",
+        "frameCount": 25,
+        "frameMs": 50,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-pieuvre-idle-player-strip-v1",
+      "label": "Krakenor — idle DOS",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "pieuvre",
+        "idle",
+        "animated",
+        "player",
+        "author-upload"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archive auteur 2026-12-13",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/pieuvre/animations/idle/player/pieuvre-idle-player.png",
+        "format": "sprite-strip",
+        "mime": "image/png",
+        "frameCount": 25,
+        "frameMs": 100,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-pieuvre-ko-player-webp-v1",
+      "label": "Krakenor — ko DOS",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "pieuvre",
+        "ko",
+        "animated",
+        "player",
+        "author-upload"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archive auteur 2026-12-13",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/pieuvre/animations/ko/player/pieuvre-ko-player.webp",
+        "format": "animated-image",
+        "mime": "image/webp",
+        "frameCount": 1,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-pieuvre-movement-player-strip-v1",
+      "label": "Krakenor — mouvement DOS",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "pieuvre",
+        "movement",
+        "animated",
+        "player",
+        "author-upload"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archive auteur 2026-12-13",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/pieuvre/animations/movement/player/pieuvre-movement-player.png",
+        "format": "sprite-strip",
+        "mime": "image/png",
+        "frameCount": 24,
+        "frameMs": 60,
         "playbackMode": "loop"
       },
       "compatibility": {

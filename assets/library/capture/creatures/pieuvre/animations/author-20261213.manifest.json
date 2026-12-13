@@ -1,0 +1,203 @@
+{
+  "schema": "animation-author-source-v1",
+  "entries": [
+    {
+      "file": "Pieuvre_attaque_face.gif",
+      "sha": "089ef5086ac270292f0b8f5ebfbba120f869ad8a",
+      "action": "attaque",
+      "frames": 25,
+      "ms": 50,
+      "archive": "Pieuvre_Animations_face.zip",
+      "archiveBlob": "4e3517aba55f714cb8e0f622d67c287bbf8b5982",
+      "view": "face",
+      "canvas": [
+        894,
+        428
+      ],
+      "assetId": "pack:capture:creature-pieuvre-attack-opponent-strip-v1",
+      "runtime": {
+        "file": "capture/creatures/pieuvre/animations/attack/opponent/pieuvre-attack-opponent.png",
+        "format": "sprite-strip",
+        "mime": "image/png",
+        "frameCount": 25,
+        "frameMs": 50,
+        "playbackMode": "once"
+      },
+      "runtimeGitBlob": "4cfc60ee550fbafd4dca7b807c762972b54fa162",
+      "firstFrameAlphaHeight": 209
+    },
+    {
+      "file": "Pieuvre_idle_face.gif",
+      "sha": "1aaa03593bfcf1763b0764d35ec41a81fded3b0c",
+      "action": "idle",
+      "frames": 25,
+      "ms": 100,
+      "archive": "Pieuvre_Animations_face.zip",
+      "archiveBlob": "4e3517aba55f714cb8e0f622d67c287bbf8b5982",
+      "view": "face",
+      "canvas": [
+        554,
+        478
+      ],
+      "assetId": "pack:capture:creature-pieuvre-idle-opponent-strip-v1",
+      "runtime": {
+        "file": "capture/creatures/pieuvre/animations/idle/opponent/pieuvre-idle-opponent.png",
+        "format": "sprite-strip",
+        "mime": "image/png",
+        "frameCount": 25,
+        "frameMs": 100,
+        "playbackMode": "loop"
+      },
+      "runtimeGitBlob": "4a2ab5a66ca8c39236e7d92866fac8e43651dda5",
+      "firstFrameAlphaHeight": 362
+    },
+    {
+      "file": "Pieuvre_ko_face.webp",
+      "sha": "c7a4cb3eabbfb6b7bc3c821f3042ab675d45fdc7",
+      "action": "ko",
+      "frames": 25,
+      "ms": 70,
+      "archive": "Pieuvre_Animations_face.zip",
+      "archiveBlob": "4e3517aba55f714cb8e0f622d67c287bbf8b5982",
+      "view": "face",
+      "canvas": [
+        640,
+        512
+      ],
+      "assetId": "pack:capture:creature-pieuvre-ko-opponent-webp-v1",
+      "runtime": {
+        "file": "capture/creatures/pieuvre/animations/ko/opponent/pieuvre-ko-opponent.webp",
+        "format": "animated-image",
+        "mime": "image/webp",
+        "frameCount": 1,
+        "playbackMode": "once"
+      },
+      "runtimeGitBlob": "c7a4cb3eabbfb6b7bc3c821f3042ab675d45fdc7",
+      "firstFrameAlphaHeight": 327
+    },
+    {
+      "file": "Pieuvre_mouvement_face.webp",
+      "sha": "13afd9c17764cfb1fc42f5407eb4023d9f48ebc1",
+      "action": "mouvement",
+      "frames": 24,
+      "ms": 60,
+      "archive": "Pieuvre_Animations_face.zip",
+      "archiveBlob": "4e3517aba55f714cb8e0f622d67c287bbf8b5982",
+      "view": "face",
+      "canvas": [
+        768,
+        512
+      ],
+      "assetId": "pack:capture:creature-pieuvre-movement-opponent-strip-v1",
+      "runtime": {
+        "file": "capture/creatures/pieuvre/animations/movement/opponent/pieuvre-movement-opponent.png",
+        "format": "sprite-strip",
+        "mime": "image/png",
+        "frameCount": 24,
+        "frameMs": 60,
+        "playbackMode": "loop"
+      },
+      "runtimeGitBlob": "afee1977c6e0c7ef32a56d44cd65687227f503db",
+      "firstFrameAlphaHeight": 265
+    },
+    {
+      "file": "Pieuvre_attaque_dos.webp",
+      "sha": "13e965a144ffcfbf3ab5da555658146a2eeecfca",
+      "action": "attaque",
+      "frames": 25,
+      "ms": 50,
+      "archive": "Pieuvre_Animations_dos.zip",
+      "archiveBlob": "d4f5953c809590886ff8a201b10f6bf3472e79a6",
+      "view": "dos",
+      "canvas": [
+        768,
+        512
+      ],
+      "assetId": "pack:capture:creature-pieuvre-attack-player-strip-v1",
+      "runtime": {
+        "file": "capture/creatures/pieuvre/animations/attack/player/pieuvre-attack-player.png",
+        "format": "sprite-strip",
+        "mime": "image/png",
+        "frameCount": 25,
+        "frameMs": 50,
+        "playbackMode": "once"
+      },
+      "runtimeGitBlob": "bdf6675be18ca556f62c991a567ffb98e2a24855",
+      "firstFrameAlphaHeight": 234
+    },
+    {
+      "file": "Pieuvre_idle_dos.webp",
+      "sha": "f39b87e8f8c07a2f0bf488e26254adfb6e8be151",
+      "action": "idle",
+      "frames": 25,
+      "ms": 100,
+      "archive": "Pieuvre_Animations_dos.zip",
+      "archiveBlob": "d4f5953c809590886ff8a201b10f6bf3472e79a6",
+      "view": "dos",
+      "canvas": [
+        512,
+        512
+      ],
+      "assetId": "pack:capture:creature-pieuvre-idle-player-strip-v1",
+      "runtime": {
+        "file": "capture/creatures/pieuvre/animations/idle/player/pieuvre-idle-player.png",
+        "format": "sprite-strip",
+        "mime": "image/png",
+        "frameCount": 25,
+        "frameMs": 100,
+        "playbackMode": "loop"
+      },
+      "runtimeGitBlob": "4b1934612211dea9b51a86d1ac24a07c968e4460",
+      "firstFrameAlphaHeight": 350
+    },
+    {
+      "file": "Pieuvre_ko_dos.webp",
+      "sha": "58e3b5143a7f176f9a36f2a3d11e076f15aa6e0b",
+      "action": "ko",
+      "frames": 25,
+      "ms": 70,
+      "archive": "Pieuvre_Animations_dos.zip",
+      "archiveBlob": "d4f5953c809590886ff8a201b10f6bf3472e79a6",
+      "view": "dos",
+      "canvas": [
+        640,
+        512
+      ],
+      "assetId": "pack:capture:creature-pieuvre-ko-player-webp-v1",
+      "runtime": {
+        "file": "capture/creatures/pieuvre/animations/ko/player/pieuvre-ko-player.webp",
+        "format": "animated-image",
+        "mime": "image/webp",
+        "frameCount": 1,
+        "playbackMode": "once"
+      },
+      "runtimeGitBlob": "58e3b5143a7f176f9a36f2a3d11e076f15aa6e0b",
+      "firstFrameAlphaHeight": 326
+    },
+    {
+      "file": "Pieuvre_mouvement_dos.webp",
+      "sha": "401d22c0fd48ee9f1e5514d9ba3d3f9e575f1245",
+      "action": "mouvement",
+      "frames": 24,
+      "ms": 60,
+      "archive": "Pieuvre_Animations_dos.zip",
+      "archiveBlob": "d4f5953c809590886ff8a201b10f6bf3472e79a6",
+      "view": "dos",
+      "canvas": [
+        768,
+        512
+      ],
+      "assetId": "pack:capture:creature-pieuvre-movement-player-strip-v1",
+      "runtime": {
+        "file": "capture/creatures/pieuvre/animations/movement/player/pieuvre-movement-player.png",
+        "format": "sprite-strip",
+        "mime": "image/png",
+        "frameCount": 24,
+        "frameMs": 60,
+        "playbackMode": "loop"
+      },
+      "runtimeGitBlob": "af00325172faa10c89fc8dfd55ab4e995078a277",
+      "firstFrameAlphaHeight": 260
+    }
+  ]
+}
