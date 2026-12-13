@@ -295,7 +295,7 @@ export function normalizeSkillEffectV1(input) {
     const c=objectValue(value.condition,"SkillEffectV1.condition");
     assertKnownFields(c,new Set(["type","value","values","minimum","invert"]),"SkillEffectV1.condition");
     const type=requiredString(c.type,"condition.type");
-    if(!["sleep","status_kind","status_kind_any","marker"].includes(type))throw new RangeError("Unknown condition type");
+    if(!["sleep","status_kind","status_kind_any","marker","source_status_id"].includes(type))throw new RangeError("Unknown condition type");
     let ref=null,values=null;
     if(type==="status_kind_any"){
       if(c.value!=null)throw new TypeError("status_kind_any uses values");
@@ -314,7 +314,7 @@ export function normalizeSkillEffectV1(input) {
     const minimum=positiveInteger(c.minimum??1,"condition.minimum");
     if(minimum>99)throw new RangeError("Condition max is 99");
     if(c.invert!=null&&typeof c.invert!=="boolean")throw new TypeError("Invalid condition.invert");
-    if(["persistent_zone","scheduled_effect","life_steal"].includes(kind)||isReserveEffectTargetScopeV2(targetScope))
+    if(["persistent_zone","scheduled_effect"].includes(kind)||(kind==="life_steal"&&type!=="source_status_id")||isReserveEffectTargetScopeV2(targetScope))
       throw new RangeError("Conditions apply to immediate active-target effects only");
     output.condition=Object.freeze({type,...(ref===null?{}:{value:ref}),
       ...(values===null?{}:{values}),minimum,...(c.invert===true?{invert:true}:{})});

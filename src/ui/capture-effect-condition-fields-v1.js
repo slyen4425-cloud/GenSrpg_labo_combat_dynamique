@@ -25,6 +25,11 @@ export function appendCaptureEffectConditionFieldsV1({
   option(mode,"sleep","Si la cible est endormie");
   option(mode,"status_kind","Selon le type de statut de la cible");
   option(mode,"marker","Selon un marqueur de la cible");
+  option(mode,"source_status_id","Si le lanceur possède un statut précis");
+  const sourceStatus=document.createElement("input");
+  sourceStatus.type="text";sourceStatus.dataset.skillEffectConditionSourceStatus="true";
+  sourceStatus.placeholder="Identifiant du statut";
+  sourceStatus.value=effect?.condition?.type==="source_status_id"?effect.condition.value:"";
   const status=document.createElement("select");
   status.dataset.skillEffectConditionStatus="true";
   for(const kind of statusKinds)option(status,kind,statusLabel(kind));
@@ -54,14 +59,15 @@ export function appendCaptureEffectConditionFieldsV1({
   const grid=document.createElement("div");
   grid.className="skill-status-config__grid";
   const statusField=field("Type de statut",status);
+  const sourceStatusField=field("ID du statut du lanceur",sourceStatus);
   const markerField=field("Marqueur (liste de la bibliothèque)",marker);
   const minField=field("Au moins X charges",min);
   const invertField=field("Si absent / inverse la condition",invert);
   grid.append(field("Quand appliquer cet effet ?",mode),
-    statusField,markerField,minField,invertField);
+    statusField,sourceStatusField,markerField,minField,invertField);
   const note=document.createElement("small");
   note.className="note";
-  note.textContent="La condition est évaluée sur chaque cible au moment de l’impact. Sommeil reste reconnu même si l’attaque réveille la cible en lui faisant perdre des PV.";
+  note.textContent="La condition est évaluée au moment de l’impact, sur chaque cible ou sur le lanceur selon le choix. Sommeil reste reconnu même si l’attaque réveille la cible en lui faisant perdre des PV.";
   panel.append(summary,grid,note);
   row.append(panel);
   mode.value=effect?.condition?.type??"always";
@@ -70,10 +76,13 @@ export function appendCaptureEffectConditionFieldsV1({
   const sync=()=>{
     const kind=row.querySelector("[data-skill-effect-kind]")?.value;
     const scope=row.querySelector("[data-skill-effect-scope]")?.value;
-    const allowed=!["life_steal","scheduled_effect","persistent_zone"].includes(kind) &&
+    const allowed=!["scheduled_effect","persistent_zone"].includes(kind) &&
       !["all_enemy_reserves","all_ally_reserves"].includes(scope);
     panel.hidden=!allowed;
     if(!allowed)mode.value="always";
+    for(const o of mode.options) o.disabled=kind==="life_steal" && !["always","source_status_id"].includes(o.value);
+    if(kind==="life_steal" && !["always","source_status_id"].includes(mode.value))mode.value="always";
+    sourceStatusField.hidden=mode.value!=="source_status_id";
     statusField.hidden=mode.value!=="status_kind";
     markerField.hidden=mode.value!=="marker";
     minField.hidden=mode.value==="always" || mode.value==="sleep";
@@ -88,7 +97,9 @@ export function appendCaptureEffectConditionFieldsV1({
 export function readCaptureEffectConditionV1(row){
   const mode=row.querySelector("[data-skill-effect-condition-mode]")?.value??"always";
   if(mode==="always")return null;
-  const selected=mode==="status_kind"
+  const selected=mode==="source_status_id"
+    ? row.querySelector("[data-skill-effect-condition-source-status]")?.value.trim()
+    : mode==="status_kind"
     ? row.querySelector("[data-skill-effect-condition-status]")?.value
     : mode==="marker"
       ? row.querySelector("[data-skill-effect-condition-marker]")?.value

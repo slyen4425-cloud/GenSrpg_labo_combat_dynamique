@@ -1,0 +1,76 @@
+name: Import Feralune original media to canonical library
+on:
+  push:
+    branches: [feat/feralune-mythique-20261213]
+    paths:
+      - .github/workflows/import-feralune-native-media.yml
+      - scripts/import-feralune-native-media.py
+      - Feralune_animations_originales.zip
+permissions:
+  contents: write
+concurrency:
+  group: feralune-native-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: combat
+          ref: feat/feralune-mythique-20261213
+      - uses: actions/checkout@v4
+        with:
+          path: canonical
+          ref: global-assets
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - name: Validate source hash, frames, timing, pixel-exact strips and native editor bindings
+        run: |
+          python combat/scripts/import-feralune-native-media.py combat/Feralune_animations_originales.zip canonical combat
+          git -C canonical diff --check
+          git -C combat diff --check
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          c=json.loads(Path("canonical/data/assets/catalog/global-visual-assets.v1.json").read_text())
+          a={x["id"]:x for x in c["assets"]}
+          assert len(a)==len(c["assets"])==c["counts"]["assets"]
+          media=[x for x in a.values() if x["resource"].get("file","").startswith("capture/creatures/feralune/animations/")]
+          assert len(media)==10
+          assert all((Path("canonical/assets/library")/x["resource"]["file"]).is_file() for x in media)
+          v=json.loads(Path("combat/data/capture/showcase/feralune.capture-creature-transfer-v1.json").read_text())["draft"]["presentation"]["visual"]
+          assert v["idle"]["mode"]=="both"
+          for id in [v["idle"]["frontAssetId"],v["idle"]["backAssetId"],*[v[x]["assetId"] for x in ("movement","movementBack","rangedAttack","rangedAttackBack")]]:
+              assert id in a
+          assert v["rangedAttack"]["frameCount"]==7 and v["rangedAttackBack"]["frameCount"]==13
+          print("PASS 10 canonical assets, 6 native bindings, 2 KO originals available in editor")
+          PY
+      - name: Publish only Feralune assets to canonical branch
+        working-directory: canonical
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- assets/library/capture/creatures/feralune/animations data/assets/catalog/global-visual-assets.v1.json
+          git diff --cached --check
+          if ! git diff --cached --quiet; then
+            test "$(git diff --cached --name-only --diff-filter=A | grep -Ec '\.(gif|webp|png)$')" -eq 10
+            git commit -m 'assets(capture): certify Feralune original animations and lossless attack strips'
+            git push origin HEAD:global-assets
+          fi
+          git rev-parse HEAD
+      - name: Save native editor binding to Feralune development branch
+        working-directory: combat
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- data/capture/showcase/feralune.capture-creature-transfer-v1.json
+          git diff --cached --check
+          if ! git diff --cached --quiet; then
+            git commit -m 'capture: bind Feralune original idle movement and attack media with native scales'
+            git push origin HEAD:feat/feralune-mythique-20261213
+          fi
+          git rev-parse HEAD

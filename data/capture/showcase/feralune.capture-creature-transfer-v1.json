@@ -1,0 +1,288 @@
+{
+  "schema": "capture-creature-transfer-v1",
+  "version": 1,
+  "draft": {
+    "schema": "capture-creature-editor-draft-v3",
+    "id": "feralune",
+    "displayName": "Féralune",
+    "description": "Prédateur lunaire de l’Ombre. Sa forme spectrale le rend immatériel, augmente ses dégâts et débloque l’étourdissement et le drain de vie de ses attaques.",
+    "level": 1,
+    "sourceStats": {
+      "force": 0,
+      "agility": 0,
+      "intelligence": 0,
+      "spirit": 0,
+      "endurance": 0,
+      "initiative": 0
+    },
+    "elements": [
+      "shadow"
+    ],
+    "resistances": [
+      {
+        "kind": "element:fire",
+        "value": 0
+      },
+      {
+        "kind": "element:water",
+        "value": 0
+      },
+      {
+        "kind": "element:earth",
+        "value": 0
+      },
+      {
+        "kind": "element:air",
+        "value": 0
+      },
+      {
+        "kind": "element:electric",
+        "value": 0
+      },
+      {
+        "kind": "element:light",
+        "value": -30
+      },
+      {
+        "kind": "element:shadow",
+        "value": 20
+      },
+      {
+        "kind": "element:nature",
+        "value": 0
+      },
+      {
+        "kind": "element:ice",
+        "value": 0
+      },
+      {
+        "kind": "element:poison",
+        "value": 0
+      },
+      {
+        "kind": "element:steel",
+        "value": 0
+      },
+      {
+        "kind": "element:psy",
+        "value": -15
+      },
+      {
+        "kind": "element:spirit",
+        "value": 15
+      }
+    ],
+    "capture": {
+      "capturable": true,
+      "captureRate": 30,
+      "spawnChance": 20,
+      "rarity": "mythic",
+      "spawnTags": [
+        "shadow"
+      ],
+      "evolution": null
+    },
+    "combat": {
+      "maxHp": 150,
+      "maxEnergy": 0,
+      "initialEnergy": 0,
+      "energyChargeAmount": 0,
+      "energyChargeIntervalMs": 0,
+      "movementEnergyPerStep": 0,
+      "chargeTimeModifierPct": 0,
+      "approachTimeModifierPct": 0,
+      "reaction": {
+        "iconAssetId": "pack:capture:icon-reaction-dodge-01",
+        "type": "dodge",
+        "maxCharges": 3,
+        "rechargeMs": 22000,
+        "activeWindowMs": 450,
+        "damageReductionPct": 50
+      }
+    },
+    "skillIds": [
+      "feralune-griffes-croissant",
+      "feralune-hurlement-nocturne",
+      "feralune-pacte-penombre",
+      "feralune-traque-minuit",
+      "feralune-eclipse-sauvage"
+    ],
+    "presentation": {
+      "id": "creature:feralune",
+      "version": 11,
+      "subjectType": "creature",
+      "subjectId": "feralune",
+      "profileId": "biped",
+      "displayScale": 1,
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "viewOverrides": {
+        "player": {
+          "displayScale": 1.35,
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        "opponent": {
+          "displayScale": 1,
+          "position": {
+            "x": 0,
+            "y": 45
+          }
+        }
+      },
+      "transformOrigin": {
+        "x": "50%",
+        "y": "90%"
+      },
+      "visual": {
+        "front": {
+          "assetId": "pack:capture:creature-feralune-opponent-01"
+        },
+        "back": {
+          "assetId": "pack:capture:creature-feralune-player-01"
+        },
+        "icon": {
+          "assetId": "pack:capture:creature-feralune-icon-01"
+        },
+        "idle": {
+          "mode": "both",
+          "frontAssetId": "pack:capture:creature-feralune-idle-opponent-gif-v1",
+          "backAssetId": "pack:capture:creature-feralune-idle-player-gif-v1",
+          "front": {
+            "displayScale": 0.816,
+            "offsetX": 0,
+            "offsetY": 0,
+            "frameSpeedMultiplier": 1
+          },
+          "back": {
+            "displayScale": 0.827,
+            "offsetX": 0,
+            "offsetY": 0,
+            "frameSpeedMultiplier": 1
+          }
+        },
+        "movement": {
+          "assetId": "pack:capture:creature-feralune-movement-opponent-gif-v1",
+          "mode": "sprite",
+          "displayScale": 0.811,
+          "rotationTurns": 0,
+          "frameCount": 1,
+          "transitionMs": 80
+        },
+        "movementBack": {
+          "assetId": "pack:capture:creature-feralune-movement-player-webp-v1",
+          "mode": "sprite",
+          "displayScale": 1.0,
+          "rotationTurns": 0,
+          "frameCount": 1,
+          "transitionMs": 80
+        },
+        "movementScaleByView": {
+          "opponent": 0.811,
+          "player": 1.0
+        },
+        "movementPlayback": {
+          "frameMs": 0,
+          "mode": "loop"
+        },
+        "rangedAttack": {
+          "assetId": "pack:capture:creature-feralune-attack-opponent-strip-v1",
+          "mode": "sprite",
+          "displayScale": 0.842,
+          "rotationTurns": 0,
+          "frameCount": 7,
+          "transitionMs": 80
+        },
+        "rangedAttackBack": {
+          "assetId": "pack:capture:creature-feralune-attack-player-strip-v1",
+          "mode": "sprite",
+          "displayScale": 1.0,
+          "rotationTurns": 0,
+          "frameCount": 13,
+          "transitionMs": 80
+        },
+        "rangedAttackScaleByView": {
+          "opponent": 0.842,
+          "player": 1.0
+        },
+        "rangedAttackPlacement": {
+          "front": {
+            "x": 0,
+            "y": 0
+          },
+          "back": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      "sockets": [
+        {
+          "id": "mouth",
+          "label": "Bouche",
+          "front": {
+            "x": 0.316,
+            "y": 0.346
+          },
+          "back": {
+            "x": 0.681,
+            "y": 0.326
+          }
+        }
+      ],
+      "audio": {}
+    }
+  },
+  "statValues": {
+    "schema": "capture-creature-stat-values-v1",
+    "creatureId": "feralune",
+    "values": {
+      "health": 150,
+      "speed": 25,
+      "physical": 10,
+      "defense": 10,
+      "fire": 0,
+      "water": 0,
+      "earth": 0,
+      "air": 0,
+      "electric": 0,
+      "light": 0,
+      "shadow": 20,
+      "poison": 0,
+      "acier": 0,
+      "nature": 0,
+      "esprit": 0,
+      "glace": 0
+    }
+  },
+  "loadout": {
+    "schema": "capture-active-skill-loadout-v1",
+    "creatureId": "feralune",
+    "slots": [
+      {
+        "id": "slot-1",
+        "skillId": "feralune-griffes-croissant"
+      },
+      {
+        "id": "slot-2",
+        "skillId": "feralune-hurlement-nocturne"
+      },
+      {
+        "id": "slot-3",
+        "skillId": "feralune-pacte-penombre"
+      },
+      {
+        "id": "slot-4",
+        "skillId": "feralune-traque-minuit"
+      },
+      {
+        "id": "slot-ultimate",
+        "skillId": "feralune-eclipse-sauvage"
+      }
+    ]
+  }
+}

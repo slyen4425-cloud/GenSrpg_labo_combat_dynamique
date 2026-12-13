@@ -1,0 +1,155 @@
+{
+  "schema": "capture-skill-transfer-v1",
+  "version": 1,
+  "draft": {
+    "schema": "capture-skill-editor-draft-v1",
+    "id": "feralune-traque-minuit",
+    "description": "Féralune devient immatériel pendant 20 s et inflige 25 % de dégâts supplémentaires pendant cette durée. Coût 4 énergie, recharge 45 s.",
+    "requiredLevel": 15,
+    "usageScopes": [
+      "capture",
+      "combat"
+    ],
+    "definition": {
+      "id": "feralune-traque-minuit",
+      "name": "Forme spectrale",
+      "category": "buff_debuff",
+      "form": "self",
+      "projectileTargeting": "direct",
+      "loadoutSlot": "standard",
+      "element": "shadow",
+      "approachMode": "none",
+      "energyCost": 4,
+      "preparationMs": 0,
+      "travelMs": 0,
+      "recoveryMs": 200,
+      "cooldownMs": 45000,
+      "maxUsesPerCombat": null,
+      "interruptibleDuringPreparation": true,
+      "allowedDistances": [
+        "short",
+        "medium",
+        "long"
+      ],
+      "targetRelations": [
+        "self"
+      ],
+      "targetLocations": [
+        "active"
+      ],
+      "hitPresenceStates": null,
+      "dodgeable": false,
+      "hitsIntangible": false,
+      "activationRequirements": {
+        "mode": "all",
+        "conditions": []
+      },
+      "evasion": {
+        "window": null,
+        "incomingForms": []
+      },
+      "projectileClash": {
+        "power": 0
+      },
+      "reaction": {
+        "blockForms": [],
+        "reflectForms": [],
+        "immuneElements": [],
+        "counterForms": [],
+        "evadeForms": [],
+        "evadeApproaches": []
+      },
+      "effect": {
+        "damage": 0,
+        "heal": 0,
+        "interruptsPreparation": false,
+        "stunMs": 0,
+        "tags": []
+      },
+      "effects": [
+        {
+          "kind": "apply_status",
+          "targetScope": "self",
+          "status": {
+            "id": "feralune-forme-spectrale",
+            "kind": "immunity",
+            "polarity": "beneficial",
+            "durationModel": "time_ms",
+            "durationMs": 20000,
+            "stacking": "refresh",
+            "maxStacks": 1,
+            "tags": [],
+            "label": "Forme spectrale",
+            "domains": [
+              "damage",
+              "negative_status"
+            ],
+            "intangible": true
+          }
+        },
+        {
+          "kind": "apply_status",
+          "targetScope": "self",
+          "status": {
+            "id": "feralune-forme-puissance",
+            "kind": "outgoing_damage_modifier",
+            "polarity": "beneficial",
+            "durationModel": "time_ms",
+            "durationMs": 20000,
+            "stacking": "refresh",
+            "maxStacks": 1,
+            "tags": [],
+            "label": "Puissance spectrale",
+            "modifierPct": 25
+          }
+        }
+      ]
+    },
+    "presentation": {
+      "id": "skill:feralune-traque-minuit",
+      "version": 9,
+      "subjectType": "skill",
+      "subjectId": "feralune-traque-minuit",
+      "visual": {
+        "icon": {
+          "assetId": "pack:capture:icon-skill-silhouette-malefique-01"
+        },
+        "cast": {
+          "assetId": "pack:capture:sprite-shadow-spell-cast-01",
+          "displayScale": 1.5,
+          "displayScaleX": 1,
+          "displayScaleY": 1,
+          "attachment": "source",
+          "anchor": null,
+          "offsetX": 0,
+          "offsetY": 0,
+          "trigger": "preparation-start",
+          "playbackMode": "once",
+          "rotationDeg": 0,
+          "opacity": 1,
+          "layerByView": {
+            "player": "front",
+            "opponent": "front"
+          },
+          "offsetMode": "same"
+        }
+      },
+      "audio": {},
+      "statusVisuals": {
+        "feralune-forme-spectrale": {
+          "mode": "none",
+          "modelOpacity": 0.35
+        }
+      },
+      "feedback": {
+        "glow": null,
+        "impactFlash": null,
+        "cameraShake": null,
+        "projectileTrail": null,
+        "impactBurst": null,
+        "aftermathSmoke": null,
+        "castBurst": null
+      }
+    }
+  }
+}
