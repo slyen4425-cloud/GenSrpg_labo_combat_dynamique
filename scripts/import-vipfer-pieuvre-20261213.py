@@ -65,4 +65,7 @@ for spec in SPEC:
             print("PASS",e["file"],aid)
 assert sum(map(len,manifest.values()))==16
 for slug,entries in manifest.items():save_json(LIB/f"capture/creatures/{slug}/animations/author-20261213.manifest.json",{"schema":"animation-author-source-v1","entries":entries})
+catalog["counts"]["assets"] = len(catalog["assets"])
+for key,kind in [("icons","icon"),("sprites","sprite"),("fx","fx"),("portraits","portrait"),("backgrounds","background")]:
+    catalog["counts"][key] = sum(a["assetType"] == kind for a in catalog["assets"])
 save_json(CAT,catalog)
