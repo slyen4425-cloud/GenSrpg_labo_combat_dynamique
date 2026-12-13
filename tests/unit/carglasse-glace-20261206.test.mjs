@@ -51,3 +51,16 @@ test("Carglasse V2 imports the three approved skills with exact parameters",()=>
  assert.equal(ultimate.effects.find(e=>e.kind==="consume_marker").effects[0].amount,30);
  for(const kind of ["immobilize","stun"])assert.equal(ultimate.effects.find(e=>e.status?.kind===kind).status.durationMs,5000);
 });
+
+// Alpha bounds measured on the certified 512px static images and all 36
+// frames of each 384px strip. Keep the two viewing directions independent.
+test('Carglasse animation scale follows the static model, not the old generic 120 percent idle',()=>{
+ const raw=JSON.parse(read(creatures.find(p=>p.endsWith('/carglasse.capture-creature-transfer-v1.json')))).draft.presentation;
+ const v=raw.visual;
+ assert.equal(v.idle.front.displayScale,.8);assert.equal(v.idle.back.displayScale,.75);
+ assert.equal(v.movement.displayScale,.94);assert.equal(v.movementBack.displayScale,.82);
+ assert.deepEqual(v.movementScaleByView,{player:.82,opponent:.94});
+ assert.equal(v.rangedAttack.displayScale,1.1);assert.equal(v.rangedAttackBack.displayScale,.9);
+ assert.deepEqual(v.rangedAttackScaleByView,{player:.9,opponent:1.1});
+ assert.equal(raw.viewOverrides.player.displayScale,1.5);assert.equal(raw.viewOverrides.opponent.displayScale,.9);
+});

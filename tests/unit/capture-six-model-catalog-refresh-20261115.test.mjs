@@ -2,14 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {GLOBAL_VISUAL_LIBRARY,globalVisualAssetUrl} from "../../src/assets/global-visual-library.js";
-test("one canonical global-assets owner refreshes the Vipfer media revision without breaking earlier published species",()=>{
+test("one canonical global-assets owner refreshes the Feralune media revision without breaking earlier published species",()=>{
  const src=readFileSync(new URL("../../src/assets/global-visual-library.js",import.meta.url),"utf8");
- assert.match(src,/2026-12-13-v75-vipfer-krakenor-media/);
+ assert.match(src,/2026-12-13-v76-feralune-native-media/);
  assert.equal(GLOBAL_VISUAL_LIBRARY.branch,"global-assets");
- assert.equal(GLOBAL_VISUAL_LIBRARY.revision,"2026-12-13-v75-vipfer-krakenor-media");
- assert.match(GLOBAL_VISUAL_LIBRARY.catalogUrl,/global-visual-assets\.v1\.json\?v=2026-12-13-v75-vipfer-krakenor-media$/);
+ assert.equal(GLOBAL_VISUAL_LIBRARY.revision,"2026-12-13-v76-feralune-native-media");
+ assert.match(GLOBAL_VISUAL_LIBRARY.catalogUrl,/global-visual-assets\.v1\.json\?v=2026-12-13-v76-feralune-native-media$/);
  const sprite=globalVisualAssetUrl("capture/creatures/vipfer/runtime/vipfer_face.png");
- assert.ok(sprite.endsWith("?v=2026-12-13-v75-vipfer-krakenor-media"));
+ assert.ok(sprite.endsWith("?v=2026-12-13-v76-feralune-native-media"));
  assert.ok(sprite.includes("/global-assets/assets/library/"));
  const veuveIcon=globalVisualAssetUrl("capture/icons/skills/veuve_jaune/toile-paralysante.webp");
  assert.ok(veuveIcon.includes("/global-assets/assets/library/capture/icons/skills/veuve_jaune/"));
