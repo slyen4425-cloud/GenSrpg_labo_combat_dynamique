@@ -2955,6 +2955,70 @@
         "player"
       ],
       "status": "reviewed"
+    },
+    {
+      "assetId": "gensrpg:sound:vipfer-a399c85e",
+      "label": "Vipfer — attaque FACE/DOS",
+      "category": "vipfer",
+      "format": "wav",
+      "roles": [
+        "release"
+      ],
+      "tags": [
+        "vipfer",
+        "creature",
+        "attack",
+        "shared"
+      ],
+      "status": "reviewed"
+    },
+    {
+      "assetId": "gensrpg:sound:vipfer-4988316e",
+      "label": "Vipfer — idle FACE/DOS",
+      "category": "vipfer",
+      "format": "wav",
+      "roles": [
+        "other"
+      ],
+      "tags": [
+        "vipfer",
+        "creature",
+        "idle",
+        "shared"
+      ],
+      "status": "reviewed"
+    },
+    {
+      "assetId": "gensrpg:sound:pieuvre-b720d9b2",
+      "label": "Krakenor — attaque FACE/DOS",
+      "category": "pieuvre",
+      "format": "wav",
+      "roles": [
+        "release"
+      ],
+      "tags": [
+        "pieuvre",
+        "creature",
+        "attack",
+        "shared"
+      ],
+      "status": "reviewed"
+    },
+    {
+      "assetId": "gensrpg:sound:pieuvre-1214f712",
+      "label": "Krakenor — idle FACE/DOS",
+      "category": "pieuvre",
+      "format": "wav",
+      "roles": [
+        "other"
+      ],
+      "tags": [
+        "pieuvre",
+        "creature",
+        "idle",
+        "shared"
+      ],
+      "status": "reviewed"
     }
   ]
 }

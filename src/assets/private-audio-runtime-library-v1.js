@@ -213,7 +213,11 @@ export const PRIVATE_AUDIO_RUNTIME_ASSET_IDS_V1 =
   "gensrpg:sound:lupacier-908b31d8",
   "gensrpg:sound:lupacier-00989d0a",
   "gensrpg:sound:lupacier-59e3109c",
-  "gensrpg:sound:lupacier-91f1ff17"
+  "gensrpg:sound:lupacier-91f1ff17",
+  "gensrpg:sound:vipfer-a399c85e",
+  "gensrpg:sound:vipfer-4988316e",
+  "gensrpg:sound:pieuvre-b720d9b2",
+  "gensrpg:sound:pieuvre-1214f712"
 ]);
 
 const PRIVATE_AUDIO_RUNTIME_ASSET_ID_SET_V1 =

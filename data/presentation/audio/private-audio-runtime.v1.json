@@ -1,6 +1,6 @@
 {
   "schema": "gensrpg-private-audio-runtime-v1",
-  "count": 209,
+  "count": 213,
   "entries": [
     {
       "assetId": "gensrpg:sound:academie-01fc18a6",
@@ -2502,6 +2502,62 @@
         "player"
       ],
       "runtimeFile": "private-v1/lupacier-91f1ff17.mp3"
+    },
+    {
+      "assetId": "gensrpg:sound:vipfer-a399c85e",
+      "label": "Vipfer — attaque FACE/DOS",
+      "roles": [
+        "release"
+      ],
+      "tags": [
+        "vipfer",
+        "creature",
+        "attack",
+        "shared"
+      ],
+      "runtimeFile": "private-v1/vipfer-a399c85e.mp3"
+    },
+    {
+      "assetId": "gensrpg:sound:vipfer-4988316e",
+      "label": "Vipfer — idle FACE/DOS",
+      "roles": [
+        "other"
+      ],
+      "tags": [
+        "vipfer",
+        "creature",
+        "idle",
+        "shared"
+      ],
+      "runtimeFile": "private-v1/vipfer-4988316e.mp3"
+    },
+    {
+      "assetId": "gensrpg:sound:pieuvre-b720d9b2",
+      "label": "Krakenor — attaque FACE/DOS",
+      "roles": [
+        "release"
+      ],
+      "tags": [
+        "pieuvre",
+        "creature",
+        "attack",
+        "shared"
+      ],
+      "runtimeFile": "private-v1/pieuvre-b720d9b2.mp3"
+    },
+    {
+      "assetId": "gensrpg:sound:pieuvre-1214f712",
+      "label": "Krakenor — idle FACE/DOS",
+      "roles": [
+        "other"
+      ],
+      "tags": [
+        "pieuvre",
+        "creature",
+        "idle",
+        "shared"
+      ],
+      "runtimeFile": "private-v1/pieuvre-1214f712.mp3"
     }
   ]
 }

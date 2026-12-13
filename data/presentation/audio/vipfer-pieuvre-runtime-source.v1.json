@@ -1,0 +1,54 @@
+{
+  "schema": "private-creature-runtime-source-v1",
+  "source": "Private audio CI 49080371031; source SHA-256; encoded media only.",
+  "entries": [
+    {
+      "creature": "vipfer",
+      "event": "attack",
+      "view": "shared",
+      "file": "vipfer_attaque_face.mp3",
+      "sourceSha256": "a399c85e82c27bd53b8833123216a9de05a55852b5b259f44ca5a1657b55cb6e",
+      "runtimeSha256": "673420d96ea1e9c833da0ba019f3c24c6842895b9782bfe3a2100496779b9bab",
+      "bytes": 24548,
+      "assetId": "gensrpg:sound:vipfer-a399c85e",
+      "runtimeFile": "private-v1/vipfer-a399c85e.mp3",
+      "runtimeGitBlob": "ac32f407cfb1bd087edca7d095fc6a59f6e88a74"
+    },
+    {
+      "creature": "vipfer",
+      "event": "idle",
+      "view": "shared",
+      "file": "vipfer_idle_face.mp3",
+      "sourceSha256": "4988316e02ceadcdcc64b0efa50f154ff2a6b4355f05342b445145e3655235d1",
+      "runtimeSha256": "8dcef4f6fb433e53f9dae8a663499839a3c492b85acd44b7a26758207e5439a5",
+      "bytes": 33188,
+      "assetId": "gensrpg:sound:vipfer-4988316e",
+      "runtimeFile": "private-v1/vipfer-4988316e.mp3",
+      "runtimeGitBlob": "e5a8b05d2eb7e1976fbdda0500ed64dbb8495a25"
+    },
+    {
+      "creature": "pieuvre",
+      "event": "attack",
+      "view": "shared",
+      "file": "pieuvre_attaque_face.mp3",
+      "sourceSha256": "b720d9b26960e2c2988f7549035f762abd59e78ccfeed8e52544a63fae54811f",
+      "runtimeSha256": "6c2fe348dba4f90c830ecf55d16d60b41a0a1350396534988f3a2a6e490b5e39",
+      "bytes": 18500,
+      "assetId": "gensrpg:sound:pieuvre-b720d9b2",
+      "runtimeFile": "private-v1/pieuvre-b720d9b2.mp3",
+      "runtimeGitBlob": "2a449641c75b794041b68eae861d8be9f32e2c52"
+    },
+    {
+      "creature": "pieuvre",
+      "event": "idle",
+      "view": "shared",
+      "file": "pieuvre_idle_face.mp3",
+      "sourceSha256": "1214f71289cf9c68829da58c7e38acad10f6519cf1f94c33377ce5c2979ffd78",
+      "runtimeSha256": "066d1b26270c632579c5f6ba324e621067fe32dd742d12f9595eaef71b249868",
+      "bytes": 32612,
+      "assetId": "gensrpg:sound:pieuvre-1214f712",
+      "runtimeFile": "private-v1/pieuvre-1214f712.mp3",
+      "runtimeGitBlob": "42f7e110ca0bedca37b47d02c723ce7a3bae131d"
+    }
+  ]
+}
