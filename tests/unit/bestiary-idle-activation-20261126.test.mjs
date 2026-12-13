@@ -13,7 +13,7 @@ test("every published creature with a certified idle pair has its own FACE and D
  let configured=0,waiting=0;
  for(const path of files){
   const p=read(path).draft.presentation;
-  if(path.endsWith("/Ephemus.capture-creature-transfer-v1.json") || path.endsWith("/feralune.capture-creature-transfer-v1.json")){
+  if(path.endsWith("/Ephemus.capture-creature-transfer-v1.json")){
    // Separate #398 owns the as-yet unpublished Ephemus animation media.
    waiting++;continue;
   }
@@ -22,8 +22,9 @@ test("every published creature with a certified idle pair has its own FACE and D
   const idle=normalized.visual.idle;
   assert.equal(idle.mode,"both",path);
   const calibrated=path.endsWith("/lupacier.capture-creature-transfer-v1.json");
-  assert.equal(idle.front.displayScale,calibrated ? 0.907 : 1.2,path);
-  assert.equal(idle.back.displayScale,calibrated ? 0.933 : 1.2,path);
+  const feralune=path.endsWith("/feralune.capture-creature-transfer-v1.json");
+  assert.equal(idle.front.displayScale,feralune ? 0.816 : calibrated ? 0.907 : 1.2,path);
+  assert.equal(idle.back.displayScale,feralune ? 0.827 : calibrated ? 0.933 : 1.2,path);
   const suffix=["carglasse","Vipfer","crea_mer_3"].some(id=>path.endsWith("/"+id+".capture-creature-transfer-v1.json"))?"strip":"gif";
   assert.equal(idle.frontAssetId,p.visual.front.assetId.replace(/-opponent-(01|v1)$/,"-idle-opponent-"+suffix+"-v1"),path);
   assert.equal(idle.backAssetId,p.visual.back.assetId.replace(/-player-(01|v1)$/,"-idle-player-"+suffix+"-v1"),path);
@@ -34,7 +35,7 @@ test("every published creature with a certified idle pair has its own FACE and D
   assert.deepEqual(normalizeCreaturePresentationBinding(normalized),normalized,path);
   configured++;
  }
- assert.equal(configured,26);assert.equal(ids.size,52);assert.equal(waiting,2);
+ assert.equal(configured,27);assert.equal(ids.size,54);assert.equal(waiting,1);
 });
 
 test("all 24 live cards reconstruct the exact pre-activation Git blobs; no other author fields changed",()=>{

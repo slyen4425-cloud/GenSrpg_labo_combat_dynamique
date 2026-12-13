@@ -35,3 +35,23 @@ test("Feralune is one mythic creature with five native skills, independent icons
  for(const i of [1,2,4])assert.equal(skills[i].presentation.visual.travel.anchor,"mouth");
  assert.equal(c.draft.presentation.sockets[0].id,"mouth");
 });
+
+
+test("Feralune uses exactly its own six native animation slots and original author calibration",()=>{
+ const registry=normalizeCaptureStatRegistryV1(read("data/capture/monster-capture-stat-registry.v1.json"));
+ const {draft}=normalizeCaptureCreatureTransferV1(read(root+"feralune.capture-creature-transfer-v1.json"),registry);
+ const p=draft.presentation,v=p.visual, id=(role,side,format)=>"pack:capture:creature-feralune-"+role+"-"+side+"-"+format+"-v1";
+ assert.equal(v.idle.mode,"both");
+ assert.equal(v.idle.frontAssetId,id("idle","opponent","gif"));assert.equal(v.idle.backAssetId,id("idle","player","gif"));
+ assert.equal(v.idle.front.displayScale,.816);assert.equal(v.idle.back.displayScale,.827);
+ assert.equal(v.movement.assetId,id("movement","opponent","gif"));assert.equal(v.movementBack.assetId,id("movement","player","webp"));
+ assert.equal(v.rangedAttack.assetId,id("attack","opponent","strip"));assert.equal(v.rangedAttackBack.assetId,id("attack","player","strip"));
+ assert.equal(v.movement.frameCount,1);assert.equal(v.movementBack.frameCount,1);
+ assert.equal(v.rangedAttack.frameCount,7);assert.equal(v.rangedAttackBack.frameCount,13);
+ assert.deepEqual(v.movementScaleByView,{opponent:.811,player:1});
+ assert.deepEqual(v.rangedAttackScaleByView,{opponent:.842,player:1});
+ for(const [side,m,a] of [["opponent",v.movement,v.rangedAttack],["player",v.movementBack,v.rangedAttackBack]]){
+  assert.equal(m.displayScale,v.movementScaleByView[side]);assert.equal(a.displayScale,v.rangedAttackScaleByView[side]);
+ }
+ assert.equal(p.viewOverrides.player.displayScale,1.35);assert.equal(p.viewOverrides.opponent.displayScale,1);
+});

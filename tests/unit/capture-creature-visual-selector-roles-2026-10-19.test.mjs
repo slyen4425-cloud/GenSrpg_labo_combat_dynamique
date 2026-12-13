@@ -60,3 +60,15 @@ test("HTML explicitly assigns different UI selectors and import role", () => {
   assert.match(html, /data-creature-ranged-attack-visual data-asset-role="attack"/);
   assert.match(html, /<option value="attack">Animation d’attaque de créature<\/option>/);
 });
+
+
+test("native animated WebP and GIF movement are selectable, but editor-only KO and attack originals are not movement",()=>{
+ for(const mime of ["image/webp","image/gif"]){
+  const movement={...make("original-movement","creature","sprite",["creature","feralune","movement"]),resource:{format:"animated-image",mime,frameCount:1}};
+  assert.equal(captureEditorAssetMatchesRoleV1(movement,"movement"),true);
+  assert.equal(captureEditorAssetMatchesRoleV1(movement,"attack"),false);
+  assert.equal(captureEditorAssetMatchesRoleV1({...movement,compatibility:{uses:["editor"]}},"movement"),false);
+  assert.equal(captureEditorAssetMatchesRoleV1({...movement,tags:["creature","feralune","ko"]},"movement"),false);
+  assert.equal(captureEditorAssetMatchesRoleV1({...movement,resource:{format:"image",mime,frameCount:1}},"movement"),false);
+ }
+});

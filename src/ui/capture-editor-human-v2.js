@@ -8547,7 +8547,7 @@ export function captureEditorAssetMatchesRoleV1(asset, role) {
       asset.assetType === "sprite" &&
       ((Number.isInteger(asset.resource?.frameCount) && asset.resource.frameCount > 1) ||
        (role === "movement" && asset.resource?.format === "animated-image" &&
-        asset.resource?.mime === "image/gif" && asset.compatibility?.uses?.includes("combat")));
+        ["image/gif","image/webp"].includes(asset.resource?.mime) && asset.compatibility?.uses?.includes("combat")));
   }
 
   if (

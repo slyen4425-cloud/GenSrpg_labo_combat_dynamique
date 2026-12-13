@@ -125,6 +125,8 @@ jobs:
           node-version: 22
       - name: Real Chromium Vipfer and Krakenor twelve registered combat animations
         run: node tests/browser/capture-vipfer-pieuvre-media-smoke.mjs
+      - name: Real Chromium Feralune six native animations and eight untouched originals
+        run: node tests/browser/capture-feralune-media-smoke.mjs
       - name: Real Chromium Vipfer author edit save reload without gameplay loss
         run: node tests/browser/vipfer-editor-native-roundtrip-smoke.mjs
       - name: Real Chromium Vipfer five official icons and three six-frame sprites with canonical remote resolution
