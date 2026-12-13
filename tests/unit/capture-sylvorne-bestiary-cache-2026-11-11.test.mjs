@@ -35,7 +35,7 @@ test("official Showcase Bestiary projects Sylvorne with all 3 canonical visuals 
   assert.equal(card.measures.find(s=>s.key==="physical")?.value,0);
 });
 test("public editor and Bestiary explicitly refresh the published Sylvorne module graph",()=>{
-  const token="carglasse-20261206";
+  const token="carglasse-20261206-feralune-20261213";
   const bestiaryHtml=read("examples/dom-demo/bestiary.html");
   const bestiaryEntry=read("examples/dom-demo/bestiary.js");
   const editorHtml=read("examples/dom-demo/capture-editor-v2.html");
