@@ -1,3 +1,11 @@
+# Accès direct aux visuels officiels
+
+**[🐾 Bibliothèque complète des créatures — visuels et animations](https://github.com/slyen4425-cloud/GenSrpg_labo_combat_dynamique/tree/global-assets/assets/library/capture/creatures)**
+
+La branche `global-assets` est l'unique bibliothèque visuelle officielle. `main` porte le moteur, ses tests et les données de gameplay ; `data/capture/showcase` contient des transferts et archives d'auteur, pas un deuxième catalogue visuel. Voir [la charte de la bibliothèque](https://github.com/slyen4425-cloud/GenSrpg_labo_combat_dynamique/blob/global-assets/GLOBAL_ASSET_LIBRARY.md).
+
+---
+
 > # 🚩 [ATELIER DE FABRICATION DES ANIMATIONS — ENTRÉE OFFICIELLE](00_ATELIER_ANIMATIONS_LIRE_EN_PREMIER.md)
 >
 > **Standards : [🐎 CHEVAL](atelier-animations/styles/cheval/README.md) (Raiiven) · [🦍 GORILLE](atelier-animations/styles/gorille/README.md) (Gorice).** [🪶 VOLATILE](atelier-animations/styles/volatile/README.md) (Poule). Références officielles copiées ; prototypes historiques inchangés.
