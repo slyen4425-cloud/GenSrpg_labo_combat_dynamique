@@ -24,7 +24,7 @@ test("Krakenor uses exactly one canonical creature transfer and five active uniq
  assert.equal(c.draft.combat.maxHp,c.statValues.values.health);
  assert.equal(c.draft.resistances.find(x=>x.kind==="element:electric").value,-50);
  assert.equal(c.draft.presentation.profileId,"serpentine");
- assert.deepEqual(Object.keys(c.draft.presentation.visual).sort(),["back","front","icon","idle"]);
+ assert.deepEqual(["back","front","icon","idle"].filter(k=>Object.hasOwn(c.draft.presentation.visual,k)),["back","front","icon","idle"]);
  assert.equal(c.draft.presentation.visual.idle.mode,"both");
  assert.deepEqual([
   c.draft.presentation.visual.front.assetId,
@@ -50,9 +50,9 @@ test("Five unused Nov-9 skill icons are new, unique and not assigned to another 
  assert.deepEqual([...iconOwners.values()].sort(),[...ids].sort());
  assert.ok(icons.every(id=>id.startsWith("pack:capture:icon-skill-")));
 });
-test("Krakenor source defines no fake movement or attack sprite slots",async()=>{
+test("Krakenor uses only real author movement and attack sprite slots",async()=>{
  const p=JSON.parse(await read("data/capture/showcase/crea_mer_3.capture-creature-transfer-v1.json")).draft.presentation;
  for(const key of ["movement","movementBack","rangedAttack","rangedAttackBack","movementPlayback","rangedAttackScaleByView","movementScaleByView"]){
-   assert.equal(Object.hasOwn(p.visual,key),false,key);
+   assert.equal(Object.hasOwn(p.visual,key),true,key);
  }
 });
