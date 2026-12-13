@@ -14,9 +14,9 @@
     "workBranchesAreNotRuntimeSources": true
   },
   "counts": {
-    "assets": 629,
+    "assets": 639,
     "icons": 217,
-    "sprites": 349,
+    "sprites": 359,
     "fx": 2,
     "portraits": 31,
     "backgrounds": 30,
@@ -21307,6 +21307,360 @@
         "uses": [
           "combat",
           "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-feralune-idle-opponent-gif-v1",
+      "label": "Féralune — idle FACE",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "feralune",
+        "idle",
+        "animated",
+        "opponent",
+        "author-upload"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archive auteur 2026-12-11",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/feralune/animations/idle/opponent/feralune-idle-opponent.gif",
+        "format": "animated-image",
+        "mime": "image/gif",
+        "frameCount": 1,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-feralune-idle-player-gif-v1",
+      "label": "Féralune — idle DOS",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "feralune",
+        "idle",
+        "animated",
+        "player",
+        "author-upload"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archive auteur 2026-12-11",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/feralune/animations/idle/player/feralune-idle-player.gif",
+        "format": "animated-image",
+        "mime": "image/gif",
+        "frameCount": 1,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-feralune-movement-opponent-gif-v1",
+      "label": "Féralune — movement FACE",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "feralune",
+        "movement",
+        "animated",
+        "opponent",
+        "author-upload"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archive auteur 2026-12-11",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/feralune/animations/movement/opponent/feralune-movement-opponent.gif",
+        "format": "animated-image",
+        "mime": "image/gif",
+        "frameCount": 1,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-feralune-movement-player-webp-v1",
+      "label": "Féralune — movement DOS",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "feralune",
+        "movement",
+        "animated",
+        "player",
+        "author-upload"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archive auteur 2026-12-11",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/feralune/animations/movement/player/feralune-movement-player.webp",
+        "format": "animated-image",
+        "mime": "image/webp",
+        "frameCount": 1,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-feralune-attack-opponent-webp-v1",
+      "label": "Féralune — attack FACE",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "feralune",
+        "attack",
+        "animated",
+        "opponent",
+        "author-upload"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archive auteur 2026-12-11",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/feralune/animations/attack/opponent/feralune-attack-opponent.webp",
+        "format": "animated-image",
+        "mime": "image/webp",
+        "frameCount": 1,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-feralune-attack-opponent-strip-v1",
+      "label": "Féralune — attack FACE",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "feralune",
+        "attack",
+        "animated",
+        "opponent",
+        "author-upload"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archive auteur 2026-12-11",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/feralune/animations/attack/opponent/feralune-attack-opponent-strip.png",
+        "format": "sprite-strip",
+        "mime": "image/png",
+        "frameCount": 7,
+        "playbackMode": "once",
+        "frameMs": 110
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-feralune-attack-player-webp-v1",
+      "label": "Féralune — attack DOS",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "feralune",
+        "attack",
+        "animated",
+        "player",
+        "author-upload"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archive auteur 2026-12-11",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/feralune/animations/attack/player/feralune-attack-player.webp",
+        "format": "animated-image",
+        "mime": "image/webp",
+        "frameCount": 1,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-feralune-attack-player-strip-v1",
+      "label": "Féralune — attack DOS",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "feralune",
+        "attack",
+        "animated",
+        "player",
+        "author-upload"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archive auteur 2026-12-11",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/feralune/animations/attack/player/feralune-attack-player-strip.png",
+        "format": "sprite-strip",
+        "mime": "image/png",
+        "frameCount": 13,
+        "playbackMode": "once",
+        "frameMs": 80
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-feralune-ko-opponent-gif-v1",
+      "label": "Féralune — ko FACE",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "feralune",
+        "ko",
+        "animated",
+        "opponent",
+        "author-upload"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archive auteur 2026-12-11",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/feralune/animations/ko/opponent/feralune-ko-opponent.gif",
+        "format": "animated-image",
+        "mime": "image/gif",
+        "frameCount": 1,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-feralune-ko-player-gif-v1",
+      "label": "Féralune — ko DOS",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "feralune",
+        "ko",
+        "animated",
+        "player",
+        "author-upload"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSRPG / archive auteur 2026-12-11",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/feralune/animations/ko/player/feralune-ko-player.gif",
+        "format": "animated-image",
+        "mime": "image/gif",
+        "frameCount": 1,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
           "editor"
         ]
       }
