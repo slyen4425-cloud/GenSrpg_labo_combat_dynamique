@@ -52,3 +52,9 @@ Les prochains styles seront ajoutés ici, **sans réécrire ni altérer les réf
 ### Intégrité
 
 Exécuter `python3 scripts/verify-animation-production-raiiven.py` à la racine. Vérifie la présence et l'identité Git exacte des 10 références, les dimensions PNG et l'ordre des copies. Pour le gorille : `python3 scripts/verify-animation-production-gorice.py` (nécessite Pillow) ; contrôle des 16 copies, 4 atlas et 4 previews animées. Le contrôle visuel/artistique reste distinct.
+
+## Références auteur 13 décembre 2026
+
+- [Serpent — Vipfer (8 animations)](styles/serpent/README.md)
+- [Céphalopode — Krakenor (8 animations)](styles/cephalopode/README.md)
+- [Volant et humanoïde loup — 5 WebP et 14 sources Blender](https://github.com/slyen4425-cloud/GensRPG-Atelier-Animation/tree/4c9d490b9f8df871b2d9581b88b9354618c94ac4/references). Sources de fabrication, pas une seconde bibliothèque runtime.

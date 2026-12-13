@@ -148,8 +148,8 @@
         },
         "idle": {
           "mode": "both",
-          "frontAssetId": "pack:capture:creature-pieuvre-idle-opponent-gif-v1",
-          "backAssetId": "pack:capture:creature-pieuvre-idle-player-gif-v1",
+          "frontAssetId": "pack:capture:creature-pieuvre-idle-opponent-strip-v1",
+          "backAssetId": "pack:capture:creature-pieuvre-idle-player-strip-v1",
           "front": {
             "displayScale": 1.2,
             "offsetX": 0,
@@ -162,6 +162,60 @@
             "offsetY": 0,
             "frameSpeedMultiplier": 1
           }
+        },
+        "movement": {
+          "assetId": "pack:capture:creature-pieuvre-movement-opponent-strip-v1",
+          "mode": "sprite",
+          "displayScale": 1.639,
+          "rotationTurns": 0,
+          "frameCount": 24,
+          "transitionMs": 80
+        },
+        "movementBack": {
+          "assetId": "pack:capture:creature-pieuvre-movement-player-strip-v1",
+          "mode": "sprite",
+          "displayScale": 1.615,
+          "rotationTurns": 0,
+          "frameCount": 24,
+          "transitionMs": 80
+        },
+        "movementScaleByView": {
+          "player": 1.615,
+          "opponent": 1.639
+        },
+        "movementPlayback": {
+          "frameMs": 0,
+          "mode": "loop"
+        },
+        "rangedAttack": {
+          "assetId": "pack:capture:creature-pieuvre-attack-opponent-strip-v1",
+          "mode": "sprite",
+          "displayScale": 2.078,
+          "rotationTurns": 0,
+          "frameCount": 25,
+          "transitionMs": 80
+        },
+        "rangedAttackBack": {
+          "assetId": "pack:capture:creature-pieuvre-attack-player-strip-v1",
+          "mode": "sprite",
+          "displayScale": 1.795,
+          "rotationTurns": 0,
+          "frameCount": 25,
+          "transitionMs": 80
+        },
+        "rangedAttackPlacement": {
+          "front": {
+            "x": 0,
+            "y": 0
+          },
+          "back": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        "rangedAttackScaleByView": {
+          "player": 1.795,
+          "opponent": 2.078
         }
       },
       "sockets": [
@@ -202,7 +256,12 @@
           }
         }
       ],
-      "audio": {}
+      "audio": {
+        "attack": {
+          "assetId": "gensrpg:sound:pieuvre-b720d9b2",
+          "volume": 1
+        }
+      }
     }
   },
   "statValues": {

@@ -1,0 +1,129 @@
+{
+  "schema": "animation-reference-v1",
+  "creature": "Vipfer",
+  "morphology": "serpent",
+  "status": "author-deposited",
+  "archiveCommit": "747964cad781a509d99c789c656674df63374c10",
+  "sources": [
+    {
+      "file": "Vipfer_attaque_face.gif",
+      "archive": "Vipfer_Animations_face.zip",
+      "archiveBlob": "6f837c35b77361be6b67f45a6d56ed57f02387af",
+      "gitBlob": "57004e704fc79d8bdf100cf9827f390a1f7ef429",
+      "action": "attaque",
+      "view": "face",
+      "canvas": [
+        706,
+        368
+      ],
+      "frameCount": 25,
+      "frameMs": 70,
+      "playbackMode": "once"
+    },
+    {
+      "file": "Vipfer_idle_face.gif",
+      "archive": "Vipfer_Animations_face.zip",
+      "archiveBlob": "6f837c35b77361be6b67f45a6d56ed57f02387af",
+      "gitBlob": "a8eef612e5e9c4f08c2a734cd00d9242e2452512",
+      "action": "idle",
+      "view": "face",
+      "canvas": [
+        680,
+        416
+      ],
+      "frameCount": 25,
+      "frameMs": 100,
+      "playbackMode": "loop"
+    },
+    {
+      "file": "Vipfer_ko_face.webp",
+      "archive": "Vipfer_Animations_face.zip",
+      "archiveBlob": "6f837c35b77361be6b67f45a6d56ed57f02387af",
+      "gitBlob": "36c54206970dda80aa5606bf006691e8705e824d",
+      "action": "ko",
+      "view": "face",
+      "canvas": [
+        640,
+        512
+      ],
+      "frameCount": 25,
+      "frameMs": 70,
+      "playbackMode": "hold-last"
+    },
+    {
+      "file": "Vipfer_mouvement_face.webp",
+      "archive": "Vipfer_Animations_face.zip",
+      "archiveBlob": "6f837c35b77361be6b67f45a6d56ed57f02387af",
+      "gitBlob": "518aac0d8008eb37c60c9e50d245c0bba04fc5da",
+      "action": "mouvement",
+      "view": "face",
+      "canvas": [
+        640,
+        512
+      ],
+      "frameCount": 24,
+      "frameMs": 60,
+      "playbackMode": "loop"
+    },
+    {
+      "file": "Vipfer_attaque_dos.webp",
+      "archive": "Vipfer_Animations_dos.zip",
+      "archiveBlob": "0ede89f72c5632ba74734940125a57825b093a43",
+      "gitBlob": "f1ea4423c9786ee9a7b78a7dc029bf2477c1d138",
+      "action": "attaque",
+      "view": "dos",
+      "canvas": [
+        640,
+        512
+      ],
+      "frameCount": 25,
+      "frameMs": 70,
+      "playbackMode": "once"
+    },
+    {
+      "file": "Vipfer_idle_dos.webp",
+      "archive": "Vipfer_Animations_dos.zip",
+      "archiveBlob": "0ede89f72c5632ba74734940125a57825b093a43",
+      "gitBlob": "30d288cae4096b417551c25d55d2e053e1b71f18",
+      "action": "idle",
+      "view": "dos",
+      "canvas": [
+        640,
+        512
+      ],
+      "frameCount": 25,
+      "frameMs": 100,
+      "playbackMode": "loop"
+    },
+    {
+      "file": "Vipfer_ko_dos.webp",
+      "archive": "Vipfer_Animations_dos.zip",
+      "archiveBlob": "0ede89f72c5632ba74734940125a57825b093a43",
+      "gitBlob": "8a67212600190eaf9be7eaf90c561e4f654b3253",
+      "action": "ko",
+      "view": "dos",
+      "canvas": [
+        640,
+        512
+      ],
+      "frameCount": 25,
+      "frameMs": 70,
+      "playbackMode": "hold-last"
+    },
+    {
+      "file": "Vipfer_mouvement_dos.webp",
+      "archive": "Vipfer_Animations_dos.zip",
+      "archiveBlob": "0ede89f72c5632ba74734940125a57825b093a43",
+      "gitBlob": "a76c346e8ff5b363109f78fc2957ad6f15cc9467",
+      "action": "mouvement",
+      "view": "dos",
+      "canvas": [
+        640,
+        512
+      ],
+      "frameCount": 24,
+      "frameMs": 60,
+      "playbackMode": "loop"
+    }
+  ]
+}

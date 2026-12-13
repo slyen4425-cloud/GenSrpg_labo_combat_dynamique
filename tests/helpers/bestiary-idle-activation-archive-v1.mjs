@@ -39,6 +39,22 @@ export function beforeBestiaryIdleActivationBytesV1(raw) {
   const [version,sha,newline]=prior;
   const p=record.draft.presentation;
   assert.equal(p.version,11);
+  // Reverse only the later, explicitly authorized 13 Dec media migration.
+  // The original immutable Git hash below still checks every other field.
+  if (["Vipfer","crea_mer_3"].includes(record.draft.id)) {
+    const slug=record.draft.id==="Vipfer"?"vipfer":"pieuvre";
+    assert.equal(p.visual.idle.frontAssetId,`pack:capture:creature-${slug}-idle-opponent-strip-v1`);
+    assert.equal(p.visual.idle.backAssetId,`pack:capture:creature-${slug}-idle-player-strip-v1`);
+    for (const [key,role,side] of [["movement","movement","opponent"],["movementBack","movement","player"],["rangedAttack","attack","opponent"],["rangedAttackBack","attack","player"]]) {
+      assert.equal(p.visual[key].assetId,`pack:capture:creature-${slug}-${role}-${side}-strip-v1`);
+      delete p.visual[key];
+    }
+    for (const key of ["movementScaleByView","movementPlayback","rangedAttackPlacement","rangedAttackScaleByView"]) delete p.visual[key];
+    assert.deepEqual(p.audio.attack,{assetId:record.draft.id==="Vipfer"?"gensrpg:sound:vipfer-a399c85e":"gensrpg:sound:pieuvre-b720d9b2",volume:1});
+    delete p.audio.attack;
+    p.visual.idle.frontAssetId=p.visual.idle.frontAssetId.replace("-strip-v1","-gif-v1");
+    p.visual.idle.backAssetId=p.visual.idle.backAssetId.replace("-strip-v1","-gif-v1");
+  }
   const idle=p.visual.idle;
   assert.equal(idle.mode,"both");
   assert.equal(idle.front.displayScale,1.2);

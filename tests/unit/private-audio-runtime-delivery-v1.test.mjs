@@ -16,8 +16,8 @@ test("every private runtime audio manifest entry has a physically delivered MP3"
     await readFile(manifestUrl, "utf8")
   );
 
-  assert.equal(manifest.count, 209);
-  assert.equal(manifest.entries.length, 209);
+  assert.equal(manifest.count, 213);
+  assert.equal(manifest.entries.length, 213);
 
   const missing = [];
 

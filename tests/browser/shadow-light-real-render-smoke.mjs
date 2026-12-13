@@ -1,7 +1,10 @@
 // Real Chromium regression of the actual mounted 2.5D arena shadow painter.
 import { createServer } from "node:http";
 import { spawn, spawnSync } from "node:child_process";
-import { readFile } from "node:fs/promises";
+import { readFile, mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
 import { extname, resolve, sep } from "node:path";
 import { once } from "node:events";
 
@@ -45,46 +48,82 @@ function browserBinary() {
   throw new Error("Chrome/Chromium required for real shadow-light smoke");
 }
 
+// Use a real-time Chromium session, not --dump-dom with virtual time.
+// Virtual time advances JS timers without guaranteeing compositor/rAF frames.
+// CDP only reads the fixture's final result; it never drives the contact
+// sensor, advances animations, or simulates a collision.
+const profile = await mkdtemp(join(tmpdir(), "shadow-light-chrome-"));
+let browser, socket;
+const errors = [];
+let exitCode = null;
+const deadline = Date.now() + 50000;
+async function until(fn, description) {
+  while (Date.now() < deadline) {
+    if (exitCode !== null) throw Error("Chromium exited "+exitCode+": "+Buffer.concat(errors).toString().slice(-1400));
+    const value = await fn();
+    if (value) return value;
+    await delay(50);
+  }
+  throw Error("Chromium smoke timed out: "+description);
+}
 try {
   const url = "http://127.0.0.1:" + server.address().port +
     "/tests/browser/shadow-light-fixture.html";
-  const browser = spawn(browserBinary(), [
+  browser = spawn(browserBinary(), [
     "--headless=new", "--no-sandbox", "--disable-gpu",
     "--disable-dev-shm-usage", "--disable-background-networking",
-    // Headless CI may throttle the native rAF scheduler while advancing
-    // virtual JS timers: 66 real alpha snapshots, zero rAF callbacks.
-    // Keep real Chromium paint/WAAPI frames active for the unchanged
-    // non-faked alpha-mask/contact test; never relax its collision assertion.
     "--disable-background-timer-throttling", "--disable-renderer-backgrounding",
     "--disable-backgrounding-occluded-windows",
-    "--no-first-run", "--disable-extensions", "--virtual-time-budget=12000",
-    "--dump-dom", url
-  ], { stdio: ["ignore", "pipe", "pipe"] });
-  const chunks = [], errors = [];
-  browser.stdout.on("data", buffer => chunks.push(buffer));
+    "--no-first-run", "--disable-extensions",
+    "--remote-debugging-port=0", "--user-data-dir="+profile,
+    url
+  ], { stdio: ["ignore", "ignore", "pipe"] });
   browser.stderr.on("data", buffer => errors.push(buffer));
-  const exitCode = await Promise.race([
-    once(browser, "close").then(([code]) => code),
-    new Promise((_, reject) => {
-      const timeout = setTimeout(() => {
-        browser.kill("SIGKILL");
-        reject(new Error("Chromium smoke timed out after 50 seconds"));
-      }, 50000);
-      timeout.unref();
-      browser.once("close", () => clearTimeout(timeout));
-    })
-  ]);
-  if (exitCode !== 0) {
-    throw new Error("Chromium exited " + exitCode + ": " +
-      Buffer.concat(errors).toString("utf8").slice(-1400));
+  browser.on("exit", code => { exitCode=code ?? -1; });
+  const port = await until(async () => {
+    try { return (await readFile(join(profile,"DevToolsActivePort"),"utf8")).split("\n")[0]; }
+    catch (e) { if(e.code!=="ENOENT") throw e; return null; }
+  }, "DevTools port");
+  const target = await until(async () => {
+    const response = await fetch("http://127.0.0.1:"+port+"/json/list",{signal:AbortSignal.timeout(2000)}).catch(()=>null);
+    if (!response?.ok) return null;
+    return (await response.json()).find(t=>t.type==="page"&&t.url===url);
+  }, "fixture target");
+  socket = new WebSocket(target.webSocketDebuggerUrl);
+  await new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>reject(Error("DevTools connection timeout")),5000);
+    socket.addEventListener("open",()=>{clearTimeout(timer);resolve();},{once:true});
+    socket.addEventListener("error",()=>{clearTimeout(timer);reject(Error("DevTools connection failed"));},{once:true});
+  });
+  let sequence=0;
+  async function evaluate(expression) {
+    const id=++sequence;
+    return new Promise((resolve,reject)=>{
+      const timer=setTimeout(()=>{socket.removeEventListener("message",onMessage);reject(Error("DevTools evaluation timeout"));},3000);
+      function onMessage(event) {
+        const reply=JSON.parse(event.data);
+        if(reply.id!==id)return;
+        clearTimeout(timer);
+        socket.removeEventListener("message",onMessage);
+        if(reply.error||reply.result?.exceptionDetails)reject(Error(JSON.stringify(reply.error??reply.result.exceptionDetails)));
+        else resolve(reply.result?.result?.value);
+      }
+      socket.addEventListener("message",onMessage);
+      socket.send(JSON.stringify({id,method:"Runtime.evaluate",params:{expression,returnByValue:true}}));
+    });
   }
-  const dom = Buffer.concat(chunks).toString("utf8");
-  const probe = dom.match(/data-shadow-probe="([^"]+)"/)?.[1] ?? "missing";
+  const probe = await until(()=>evaluate("document.body?.dataset.shadowProbe || null"),"fixture result");
   if (probe !== "ok:silhouette:flight:direction:contact:restore:editor") {
-    throw new Error("Real DOM mask/light/flying controls failed: " + probe +
-      "; html tail=" + dom.slice(-1600));
+    throw Error("Real DOM mask/light/flying controls failed: "+probe);
   }
   console.log("Real Chrome shadow lighting: alpha projected and flying contact, standalone direction/restore, Capture editor injection without preview console.");
 } finally {
+  socket?.close();
+  if (browser && exitCode===null) {
+    const closed=once(browser,"close");
+    browser.kill("SIGKILL");
+    await closed;
+  }
   server.close();
+  await rm(profile,{recursive:true,force:true,maxRetries:3,retryDelay:100});
 }

@@ -212,8 +212,9 @@ const server = createServer(async (req, res) => {
               selectCreature(id);
               const idleFace=q("[data-creature-idle-front-visual]");
               const idleBack=q("[data-creature-idle-back-visual]");
-              const expectedFace=face.value.replace(/-opponent-(01|v1)$/,"-idle-opponent-gif-v1");
-              const expectedBack=back.value.replace(/-player-(01|v1)$/,"-idle-player-gif-v1");
+              const suffix=["Vipfer","crea_mer_3"].includes(id)?"strip":"gif";
+              const expectedFace=face.value.replace(/-opponent-(01|v1)$/,"-idle-opponent-"+suffix+"-v1");
+              const expectedBack=back.value.replace(/-player-(01|v1)$/,"-idle-player-"+suffix+"-v1");
               if(q("[data-creature-idle-mode]")?.value!=="both" ||
                 idleFace?.value!==expectedFace || idleBack?.value!==expectedBack ||
                 ![...idleFace.options].some(o=>o.value===expectedFace) ||

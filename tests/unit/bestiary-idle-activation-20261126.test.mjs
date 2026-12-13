@@ -24,7 +24,7 @@ test("every published creature with a certified idle pair has its own FACE and D
   const calibrated=path.endsWith("/lupacier.capture-creature-transfer-v1.json");
   assert.equal(idle.front.displayScale,calibrated ? 0.907 : 1.2,path);
   assert.equal(idle.back.displayScale,calibrated ? 0.933 : 1.2,path);
-  const suffix=path.endsWith("/carglasse.capture-creature-transfer-v1.json")?"strip":"gif";
+  const suffix=["carglasse","Vipfer","crea_mer_3"].some(id=>path.endsWith("/"+id+".capture-creature-transfer-v1.json"))?"strip":"gif";
   assert.equal(idle.frontAssetId,p.visual.front.assetId.replace(/-opponent-(01|v1)$/,"-idle-opponent-"+suffix+"-v1"),path);
   assert.equal(idle.backAssetId,p.visual.back.assetId.replace(/-player-(01|v1)$/,"-idle-player-"+suffix+"-v1"),path);
   for(const id of [idle.frontAssetId,idle.backAssetId]){

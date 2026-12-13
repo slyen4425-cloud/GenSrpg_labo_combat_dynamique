@@ -1,0 +1,25 @@
+name: Vipfer and Krakenor source reference integrity
+on:
+  push:
+    paths:
+      - 'atelier-animations/**'
+      - 'Vipfer_Animations_*.zip'
+      - 'Pieuvre_Animations_*.zip'
+      - '.github/workflows/animation-production-vipfer-pieuvre-integrity.yml'
+  pull_request:
+    paths:
+      - 'atelier-animations/**'
+      - 'Vipfer_Animations_*.zip'
+      - 'Pieuvre_Animations_*.zip'
+      - '.github/workflows/animation-production-vipfer-pieuvre-integrity.yml'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow==11.3.0
+      - run: python atelier-animations/extract-author-reference-frames.py serpent vipfer
+      - run: python atelier-animations/extract-author-reference-frames.py cephalopode pieuvre

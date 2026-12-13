@@ -1,0 +1,3 @@
+# Raccord médias Vipfer / Krakenor — 13 décembre 2026
+
+Source unique : global-assets 4bb92c835857b2c8e06868821fd5b3b03ff4666d. 12 strips PNG RGBA 512 et 4 KO WebP exacts (éditeur uniquement : contrat KO runtime absent, comme Carglasse). Attaque 25 frames, 70 ms Vipfer / 50 ms Krakenor, mouvement 24 × 60 ms, idle 25 × 100 ms. Alignement des hauteurs non transparentes de la première frame sur l'idle, par vue ; validation visuelle en jeu encore nécessaire. Aucune modification des stats, compétences, identités ou sockets. Les 4 MP3 proviennent de l'encodage privé vérifié, attaque partagée face/dos, idle disponible en bibliothèque sans boucle sonore automatique. Références et sources Blender indexées, archives d'origine conservées.
