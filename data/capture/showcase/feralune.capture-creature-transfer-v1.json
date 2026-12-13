@@ -149,9 +149,75 @@
           "assetId": "pack:capture:creature-feralune-icon-01"
         },
         "idle": {
-          "mode": "engine",
-          "frontAssetId": null,
-          "backAssetId": null
+          "mode": "both",
+          "frontAssetId": "pack:capture:creature-feralune-idle-opponent-gif-v1",
+          "backAssetId": "pack:capture:creature-feralune-idle-player-gif-v1",
+          "front": {
+            "displayScale": 0.816,
+            "offsetX": 0,
+            "offsetY": 0,
+            "frameSpeedMultiplier": 1
+          },
+          "back": {
+            "displayScale": 0.827,
+            "offsetX": 0,
+            "offsetY": 0,
+            "frameSpeedMultiplier": 1
+          }
+        },
+        "movement": {
+          "assetId": "pack:capture:creature-feralune-movement-opponent-gif-v1",
+          "mode": "sprite",
+          "displayScale": 0.811,
+          "rotationTurns": 0,
+          "frameCount": 1,
+          "transitionMs": 80
+        },
+        "movementBack": {
+          "assetId": "pack:capture:creature-feralune-movement-player-webp-v1",
+          "mode": "sprite",
+          "displayScale": 1.0,
+          "rotationTurns": 0,
+          "frameCount": 1,
+          "transitionMs": 80
+        },
+        "movementScaleByView": {
+          "opponent": 0.811,
+          "player": 1.0
+        },
+        "movementPlayback": {
+          "frameMs": 0,
+          "mode": "loop"
+        },
+        "rangedAttack": {
+          "assetId": "pack:capture:creature-feralune-attack-opponent-strip-v1",
+          "mode": "sprite",
+          "displayScale": 0.842,
+          "rotationTurns": 0,
+          "frameCount": 7,
+          "transitionMs": 80
+        },
+        "rangedAttackBack": {
+          "assetId": "pack:capture:creature-feralune-attack-player-strip-v1",
+          "mode": "sprite",
+          "displayScale": 1.0,
+          "rotationTurns": 0,
+          "frameCount": 13,
+          "transitionMs": 80
+        },
+        "rangedAttackScaleByView": {
+          "opponent": 0.842,
+          "player": 1.0
+        },
+        "rangedAttackPlacement": {
+          "front": {
+            "x": 0,
+            "y": 0
+          },
+          "back": {
+            "x": 0,
+            "y": 0
+          }
         }
       },
       "sockets": [
