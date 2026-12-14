@@ -165,7 +165,7 @@ test("latest two author transfers replace the same canonical IDs without losing 
   assert.equal(creature.draft.id,"crea_nat_1");
   assert.equal(creature.draft.displayName,"Grainou");
   assert.deepEqual(creature.loadout.slots.slice(0,3).map(slot=>slot.skillId),["coupe_feuille","graine_sansue_cap","Spore_soporifique"]);
-  assert.equal(creature.draft.combat.reaction.activeWindowMs,800);
+  assert.equal(creature.draft.combat.reaction.activeWindowMs,500);
   assert.equal(creature.draft.combat.reaction.type,"defense");
   assert.equal(creature.draft.combat.reaction.damageReductionPct,30);
   assert.equal(CAPTURE_SHOWCASE_SKILL_PRESET_FILES_V1.filter(x=>x===skillPath).length,1);

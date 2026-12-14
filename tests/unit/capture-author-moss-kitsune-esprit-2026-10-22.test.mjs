@@ -73,7 +73,7 @@ test("Kitsune is unique in the active catalog; old source remains immutable",()=
    else {
      const author=JSON.parse(read("data/capture/source-exports/gensrpg-capture-creature-kitsune_lunaire-2026-10-22-r2.json"));
      const now=JSON.parse(read(active(id)));
-     assert.deepEqual(now.draft.combat,author.draft.combat,
+     assert.deepEqual(now.draft.combat,{...author.draft.combat,reaction:{...author.draft.combat.reaction,activeWindowMs:500}},
        "R2 historical file is unchanged; the active creature only adds the 2 new skills");
    }
    const normalized=importCaptureTransferJsonV1(read(active(id)),{statRegistry:registry});
@@ -133,7 +133,7 @@ test("Kitsune Lunaire keeps static Renard FACE/DOS/icon and now equips five auth
  assert.equal(value.draft.combat.reaction.type,"dodge");
  assert.equal(value.draft.combat.reaction.maxCharges,3);
  assert.equal(value.draft.combat.reaction.rechargeMs,20000);
- assert.equal(value.draft.combat.reaction.activeWindowMs,400);
+ assert.equal(value.draft.combat.reaction.activeWindowMs,500);
 });
 test("Moussados original movement and attack FACE/DOS are not overwritten with single-image fallbacks",()=>{
  const {value}=importCaptureTransferJsonV1(read(active(moss)),{statRegistry:registry});

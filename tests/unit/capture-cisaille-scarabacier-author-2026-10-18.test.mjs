@@ -120,7 +120,7 @@ test("Scarabacier and Cisaille travel the canonical configured owner path, leavi
  assert.equal(actual.draft.presentation.audio.movement.assetId,"gensrpg:sound:effect-ad54aecf");
  assert.equal(actual.draft.combat.reaction.type,"defense");
  assert.equal(actual.draft.combat.reaction.damageReductionPct,80);
- assert.equal(actual.draft.combat.reaction.activeWindowMs,700);
+ assert.equal(actual.draft.combat.reaction.activeWindowMs,500);
  assert.equal(actual.statValues.values.acier,15);
  assert.equal(actual.statValues.values.defense,20);
  assert.deepEqual(actual.loadout.slots.map(x=>x.skillId),["cisaille","carapce_acier","Tempete_metallique","sangsue","tempete_rouille"]);

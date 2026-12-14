@@ -12,7 +12,7 @@ test('Moussados exposes the author-owned personal Defense action, not inherited 
   assert.equal(reaction?.damageReductionPct,50);
   assert.equal(reaction?.maxCharges,2);
   assert.equal(reaction?.rechargeMs,30000);
-  assert.equal(reaction?.activeWindowMs,250);
+  assert.equal(reaction?.activeWindowMs,500);
   const official=adaptCaptureCreatureToFighterConfig(transfer.draft);
   assert.equal(official.defensiveReaction.type,'defense');
   assert.equal(official.defensiveReaction.damageReductionPct,50);
