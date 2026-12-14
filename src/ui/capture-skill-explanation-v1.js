@@ -164,6 +164,13 @@ function statusSentence(effect){
       (status.onEvent.consume?" puis la marque disparaît":""))];
   }
   const result=statusStory(effect.status);
+  const movingTick=effect.status.activationCondition==="moving" &&
+    ["damage_over_time","heal_over_time"].includes(effect.status.kind);
+  // A conditional tick is not a continuous damage/healing promise.
+  if(movingTick && effect.targetScope==="target")
+    return result.map((line,i)=>i===0?finish(line.replace(/\.$/,"")+" uniquement si la cible se déplace"):line);
+  if(movingTick)
+    result[0]=finish(result[0].replace(/\.$/,"")+" uniquement pendant les déplacements de la créature affectée");
   if(effect.targetScope==="self") {
     // The caster is the recipient. Harmful periodic effects must never
     // read like attacks on the selected enemy, regardless of the skill form.
