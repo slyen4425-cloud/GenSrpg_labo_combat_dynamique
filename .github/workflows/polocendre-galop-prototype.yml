@@ -18,15 +18,16 @@ jobs:
       - name: Install Blender and Pillow
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y blender python3-pil
+          sudo apt-get install -y blender python3-pil python3-numpy
           blender --version
+          blender -b --python-use-system-env --python-exit-code 1 --python-expr "import numpy; print('NumPy', numpy.__version__)"
       - name: Render official face and back textures
         run: |
           set -eux
           mkdir -p /tmp/polocendre-source preview
           for view in face dos; do
             /usr/bin/python3 -c "from PIL import Image; Image.open('assets/library/capture/creatures/cheval-de-feu/runtime/${view}.webp').convert('RGBA').save('/tmp/polocendre-source/${view}.png')"
-            blender -b -t 4 --python-exit-code 1 --python scripts/polocendre_galop_blender.py -- "$view" "/tmp/polocendre-source/$view.png" "preview/$view"
+            blender -b -t 4 --python-use-system-env --python-exit-code 1 --python scripts/polocendre_galop_blender.py -- "$view" "/tmp/polocendre-source/$view.png" "preview/$view"
           done
       - name: Encode and validate transparent looping previews
         run: |
