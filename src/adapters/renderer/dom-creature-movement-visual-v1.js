@@ -3,7 +3,7 @@
 import { applySpriteVisual,fxAuthorPixelsV1 } from "./dom-skill-fx.js";
 import {composeCreatureMovementPoseV1} from "./dom-keyframes.js";
 
-export function createDomCreatureMovementVisualV1({ motion, image, collisionModel }) {
+export function createDomCreatureMovementVisualV1({ motion, image, collisionModel, onAppearanceChange = () => {} }) {
   if (!motion || !image || !collisionModel) throw new TypeError("motion/image/collisionModel required");
   let active = null;
   let sourceUrl = null;
@@ -70,6 +70,7 @@ export function createDomCreatureMovementVisualV1({ motion, image, collisionMode
     image.style.transform = originalTransform;
     image.style.transition = originalTransition;
     collisionModel.setPresentationScale(1);
+    if(record.shadowPublished)onAppearanceChange(null);
     if (record.swapped && sourceUrl && image.src !== sourceUrl) {
       collisionModel.clear();
       image.src = sourceUrl;
@@ -141,14 +142,21 @@ export function createDomCreatureMovementVisualV1({ motion, image, collisionMode
       // rather than leaving the original body as an invisible hit box.
       record.swapped = true;
       collisionModel.clear();
+      let accepted=false;
       const onLoad = () => {
-        if (active === record) {
-          if (!collisionModel.refreshFromImage()) cancel();
+        if (active !== record || accepted) return;
+        if (!collisionModel.refreshFromImage()) { cancel(); return; }
+        accepted=true;
+        const mask=collisionModel.opaqueMask;
+        if(mask) {
+          record.shadowPublished=true;
+          onAppearanceChange({mask,visual});
         }
       };
       image.addEventListener("load", onLoad, { once: true });
       image.src = frame.maskSource;
       if (image.complete && image.naturalWidth > 0) onLoad();
+      if(active!==record)return;
 
       // Both a single PNG and a sprite-strip use the SAME animated shell.
       // Status tint is rendered inside it so the color follows its rotation.

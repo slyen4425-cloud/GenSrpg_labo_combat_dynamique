@@ -64,7 +64,7 @@ test("Human Creature Draft V3 retains optional V4 movement presentation and lega
   assert.deepEqual(changed.combat,baseline.combat);
   assert.deepEqual(changed.presentation.sockets,baseline.presentation.sockets);
 });
-function fixture() {
+function fixture(onAppearanceChange) {
   const listeners=[];
   const document={
     createElement(tag) {
@@ -85,9 +85,9 @@ function fixture() {
   image.addEventListener=(type,handler)=>{listeners.push(handler)};
   Object.defineProperty(image,"src",{get(){return this._src||""},set(value){this._src=value;for(const l of listeners.splice(0))l()}});
   const motion={ownerDocument:document,append(el){this.node=el}};
-  const collision={scale:1,clears:0,refreshes:0,
+  const collision={opaqueMask:{width:1,height:1,opaque:new Uint8Array([1])},scale:1,clears:0,refreshes:0,
     setPresentationScale(v){this.scale=v},clear(){this.clears++},refreshFromImage(){this.refreshes++;return true}};
-  return {image,motion,collision,visual:createDomCreatureMovementVisualV1({motion,image,collisionModel:collision})};
+  return {image,motion,collision,visual:createDomCreatureMovementVisualV1({motion,image,collisionModel:collision,onAppearanceChange})};
 }
 async function flush(){await Promise.resolve();await Promise.resolve();await Promise.resolve()}
 test("real image silhouette replaces collision image during roll, then cancels and restores",async()=>{
@@ -164,4 +164,18 @@ test("V4 presentation survives the real Capture export-to-native visual source a
  assert.equal(roller.movementFx.mode,"roll");
  assert.equal(normal.movementFx,null);
  assert.equal(roller.runtimePreview.player,"https://example.test/front.png");
+});
+
+test("accepted animated mask and settings reach the existing shadow owner once and restore on cancellation",async()=>{
+ const events=[],f=fixture(value=>events.push(value));f.image.src="https://assets.test/normal.png";
+ const moving={url:"https://assets.test/atlas.png",mode:"sprite",frameCount:20,displayScale:1.2,offsetX:12,offsetY:-6};
+ f.visual.prepare(moving,"https://assets.test/normal.png");
+ const handle=f.visual.play(moving,700);
+ await flush();
+ assert.equal(events.length,1);
+ assert.equal(events[0].mask,f.collision.opaqueMask);
+ assert.equal(events[0].visual,moving);
+ handle.cancel();handle.cancel();
+ assert.deepEqual(events,[{mask:f.collision.opaqueMask,visual:moving},null]);
+ f.visual.dispose();
 });
