@@ -249,7 +249,7 @@ test("Ephemus and Veldra equip five native skills without losing approved visual
     assert.equal(statValues.values[expected.special], expected.specialValue);
     assert.equal(draft.combat.reaction.maxCharges, expected.charges);
     assert.equal(draft.combat.reaction.rechargeMs, expected.rechargeMs);
-    assert.equal(draft.combat.reaction.activeWindowMs, expected.windowMs);
+    assert.equal(draft.combat.reaction.activeWindowMs, 500);
     assert.equal(draft.presentation.profileId, "flying");
     assert.equal(draft.presentation.subjectId, expected.id);
     assert.equal(draft.presentation.id, "creature:" + expected.id);

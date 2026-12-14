@@ -96,7 +96,7 @@
         "type": "defense",
         "maxCharges": 5,
         "rechargeMs": 30000,
-        "activeWindowMs": 400,
+        "activeWindowMs": 500,
         "damageReductionPct": 50
       }
     },

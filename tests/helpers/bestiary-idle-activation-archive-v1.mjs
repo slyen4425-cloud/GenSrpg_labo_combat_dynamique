@@ -2,6 +2,7 @@
 // Combat main dcb464e5bd0f24e1eeeafcc8995822f601e5fd10.
 // No second runtime authority or replacement of immutable author archives.
 import assert from "node:assert/strict";
+import {beforeReactionCalibrationV1} from "./showcase-reaction-calibration-20261214.mjs";
 import {createHash} from "node:crypto";
 
 const baseline=new Map([
@@ -33,9 +34,10 @@ const baseline=new Map([
 
 export function beforeBestiaryIdleActivationBytesV1(raw) {
   const bytes=Buffer.from(raw);
-  const record=JSON.parse(bytes.toString("utf8"));
+  let record=JSON.parse(bytes.toString("utf8"));
   const prior=baseline.get(record?.draft?.id);
   if(!prior || record.schema!=="capture-creature-transfer-v1") return bytes;
+  record=beforeReactionCalibrationV1(record);
   const [version,sha,newline]=prior;
   const p=record.draft.presentation;
   assert.equal(p.version,11);

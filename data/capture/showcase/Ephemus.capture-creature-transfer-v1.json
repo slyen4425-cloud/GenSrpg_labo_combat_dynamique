@@ -95,7 +95,7 @@
         "type": "dodge",
         "maxCharges": 4,
         "rechargeMs": 30000,
-        "activeWindowMs": 600,
+        "activeWindowMs": 500,
         "damageReductionPct": 50
       }
     },
@@ -146,6 +146,13 @@
         },
         "icon": {
           "assetId": "pack:capture:creature-ephemus-icon-01"
+        },
+        "dodge": {
+          "assetId": "pack:capture:sprite-teleportation-1",
+          "displayScale": 1,
+          "durationMs": 500,
+          "offsetX": 0,
+          "offsetY": 0
         }
       },
       "sockets": [

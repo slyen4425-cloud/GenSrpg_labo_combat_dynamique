@@ -32,7 +32,7 @@ test("published Venombre keeps immutable 24 Oct provenance and uses the exact ne
 
 test("Venombre 25 Oct export changes only author-selected ultimate vs 24 Oct archive",()=>{
   const historical=parse(archived);
-  assert.deepEqual(latest.draft.combat,historical.draft.combat);
+  assert.deepEqual(latest.draft.combat,{...historical.draft.combat,reaction:{...historical.draft.combat.reaction,activeWindowMs:500}});
   assert.equal(latest.loadout.slots.at(-1).skillId,"cap_poison_atk_7");
 });
 
@@ -55,7 +55,7 @@ test("author's 4 exact positions and five loadout slots are preserved",()=>{
 test("all other combat stats, resistance, visuals and authored skill library remain unchanged",()=>{
   const previous=parse(original);
   // The 2023 export used the old quadruped default before the author explicitly approved 'biped'.
-  assert.deepEqual(latest.draft.combat,previous.draft.combat);
+  assert.deepEqual(latest.draft.combat,{...previous.draft.combat,reaction:{...previous.draft.combat.reaction,activeWindowMs:500}});
   assert.deepEqual(latest.statValues,previous.statValues);
 });
 

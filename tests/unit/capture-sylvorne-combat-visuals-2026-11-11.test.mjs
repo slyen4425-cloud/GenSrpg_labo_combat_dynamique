@@ -40,6 +40,7 @@ test("Sylvorne: real Showcase -> editor combat export -> native visual adapter -
   for(const id of ["pack:capture:creature-sylvorne-idle-player-gif-v1","pack:capture:creature-sylvorne-idle-opponent-gif-v1"]){
     assets.push({id,mediaType:"image",assetType:"animated-image",category:"creature",resource:{file:id+".gif",mime:"image/gif",frameCount:1}});
   }
+  assets.push({"id":"pack:capture:sprite-teleportation-1","mediaType":"image","resource":{"manifest":"capture/sprites/skills/teleportation_1/sprite_skill_teleportation_1_sequence.json","format":"image-sequence"}});
   const profile=JSON.parse(await read("data/profiles/massive.profile.json"));
   const native=adaptCaptureExportToNativeVisualSourceV1({
     exported,assetCatalog:{assets},profiles:[profile],assetUrlForFile:globalVisualAssetUrl
