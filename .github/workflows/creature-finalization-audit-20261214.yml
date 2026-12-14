@@ -1,0 +1,34 @@
+name: Creature finalization read-only audit
+on:
+  push:
+    branches:
+      - work/creature-finalization-audit-20261214
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            data/capture/showcase
+            scripts/audit-creature-finalization-20261214.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: bd4dd5e53da7b16ead7d076ef33e90a603927e2d
+          path: certified-visuals
+          sparse-checkout: |
+            data/assets/catalog/global-visual-assets.v1.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/audit-creature-finalization-20261214.mjs certified-visuals/data/assets/catalog/global-visual-assets.v1.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: creature-finalization-read-only-audit
+          path: audit-output/
+          retention-days: 30
