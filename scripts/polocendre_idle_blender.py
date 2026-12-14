@@ -16,7 +16,7 @@ sc = bpy.context.scene
 # not screen L/R; the four legs are independently anchored for an idle.
 if view=="face":
     points = {
-        "root":((260,300),(260,250)), "thorax":((265,285),(200,228)),
+        "root":((260,300),(260,250)), "thorax":((268,293),(268,320)),
         "neck":((205,230),(151,137)), "head":((151,137),(119,174)),
         "mane_low":((205,217),(232,151)), "mane_high":((232,151),(172,45)),
         "tail_base":((353,230),(400,221)), "tail_tip":((400,221),(449,277)),
@@ -27,7 +27,7 @@ if view=="face":
     }
 else:
     points = {
-        "root":((255,300),(255,250)), "thorax":((265,285),(322,231)),
+        "root":((255,300),(255,250)), "thorax":((322,268),(322,300)),
         "neck":((320,231),(340,125)), "head":((340,125),(365,148)),
         "mane_low":((310,217),(282,147)), "mane_high":((282,147),(311,46)),
         "tail_base":((204,227),(148,249)), "tail_tip":((148,249),(79,350)),
@@ -56,7 +56,7 @@ for b in arm.bones:
     if hasattr(b,"color"):
         b.color.palette="THEME04" if "_L_" in b.name else "THEME01" if "_R_" in b.name else "THEME03" if b.name.startswith("tail") else "DEFAULT"
 # Original raster mapped 1:1 onto fine mesh. No redrawing, no color change.
-N=64
+N=128
 verts=[xyz((i*512/N,j*512/N)) for j in range(N+1) for i in range(N+1)]
 faces=[]
 for j in range(N):
@@ -82,33 +82,37 @@ def dist(p,a,b):
     return math.hypot(p[0]-a[0]-dx*t,p[1]-a[1]-dy*t)
 def smooth(a,b,x):
     t=max(0,min(1,(x-a)/(b-a)));return t*t*(3-2*t)
-names=[n for n in points if n!="root"]
+# V2: explicit painted anatomical zones, not proximity to bones.
+# All armor, facial features, legs and hooves have exactly zero animated
+# influence. Only the exposed abdominal soft tissue and free flame tips move.
+def oval(x,y,cx,cy,rx,ry):
+    d=math.hypot((x-cx)/rx,(y-cy)/ry)
+    return 1-smooth(.20,1,d)
 groups={n:obj.vertex_groups.new(name=n) for n in points}
 for idx in range(len(verts)):
     x=(idx%(N+1))*512/N;y=(idx//(N+1))*512/N
-    w={}
-    for n in names:
-        d=dist((x,y),*points[n])
-        isleg=n.startswith(("front_","hind_"))
-        sig=26 if isleg else 43 if n=="thorax" else 30
-        v=math.exp(-0.5*(d/sig)**2)
-        if isleg: v*=smooth(255,330,y)
-        elif n.startswith("tail"):
-            v*=smooth(325,390,x) if view=="face" else (1-smooth(125,215,x))
-        elif n.startswith("mane"):
-            v*=1-smooth(205,265,y)
-        elif n in ("head","neck"):
-            v*=1-smooth(215,285,y)
-        elif n=="thorax": v*=1-smooth(325,400,y)
-        w[n]=v
-    # Lower legs and hoof pixels remain absolutely still. Root blend also
-    # suppresses accidental motion outside head, body and tail.
-    if y>=390:
-        w={n:v for n,v in w.items() if n.startswith(("front_","hind_"))}
-    w["root"]=0.07+0.35*smooth(340,410,y)
-    top=sorted(w,key=w.get,reverse=True)[:4];total=sum(w[n] for n in top)
-    for n in top:
-        if w[n]>0:groups[n].add([idx],w[n]/total,"REPLACE")
+    if view=="face":
+        belly=oval(x,y,273,302,47,37)*(1-smooth(298,330,x))*smooth(265,286,y)
+        crown=oval(x,y,177,49,92,40)*(1-smooth(77,98,y))
+        mane=oval(x,y,237,120,39,76)*smooth(197,218,x)*(1-smooth(171,191,y))
+        tail=smooth(370,411,x)*oval(x,y,426,243,79,80)
+        tip=smooth(413,450,x)
+    else:
+        belly=oval(x,y,321,277,36,39)*smooth(250,268,y)*(1-smooth(336,356,x))
+        crown=oval(x,y,297,57,79,47)*(1-smooth(324,344,x))
+        mane=oval(x,y,268,131,56,70)*(1-smooth(307,332,x))*(1-smooth(166,185,y))
+        tail=(1-smooth(125,181,x))*oval(x,y,105,279,105,118)
+        tip=1-smooth(76,132,x)
+    # Face, plates and legs are root-bound. Independent mane bones only
+    # affect free flame lobes, not the skull. The tail has its own chain.
+    if y>345: belly=0
+    w={"thorax":belly,"mane_high":crown,"mane_low":mane*(1-crown),
+       "tail_base":tail*(1-tip),"tail_tip":tail*tip}
+    total=sum(w.values())
+    if total>1: w={n:v/total for n,v in w.items()}
+    w["root"]=max(0,1-sum(w.values()))
+    for n,v in w.items():
+        if v>1e-7:groups[n].add([idx],v,"REPLACE")
 mod=obj.modifiers.new("Anatomical armature","ARMATURE");mod.object=rig;mod.use_deform_preserve_volume=False
 # 16 poses, 120ms each; frame 17 equals frame 1 but isn't exported.
 F=16
@@ -120,18 +124,24 @@ for f in range(1,F+2):
     wave=math.sin(t)
     for b in rig.pose.bones:
         n=b.name
-        a={"neck":0.012*wave,"head":-0.017*math.sin(t+.3),
-           "mane_low":.025*math.sin(t-.5),"mane_high":.038*math.sin(t-1),
-           "tail_base":.028*math.sin(t-.6),"tail_tip":.045*math.sin(t-1.2)}.get(n,0)
+        # No head/neck rotation and no scaling of the plate-bearing body.
+        a={"mane_low":.017*math.sin(t-.5),"mane_high":.026*math.sin(t-1),
+           "tail_base":.016*math.sin(t-.6),"tail_tip":.038*math.sin(t-1.2)}.get(n,0)
         if view=="dos":a=-a
         zrot(b,a)
-        b.scale=(1+.012*wave,1+.006*wave,1) if n=="thorax" else (1,1,1)
+        b.scale=(1,1,1)
+        # Breathing: a local downward abdominal expansion, 0 to 4 pixels,
+        # smoothly released over the cycle; fixed surrounding vertices.
+        breath=(1-math.cos(t))/2
+        world_delta=Vector((0,-4.0*breath/256,0)) if n=="thorax" else Vector((0,0,0))
+        b.location=b.bone.matrix_local.to_3x3().inverted()@world_delta
+        b.keyframe_insert(data_path="location",frame=f)
         b.keyframe_insert(data_path="rotation_quaternion",frame=f)
         b.keyframe_insert(data_path="scale",frame=f)
 # Orthographic camera matching source pixels.
 cam_data=bpy.data.cameras.new("Sprite camera");cam_data.type="ORTHO";cam_data.ortho_scale=2
 cam=bpy.data.objects.new("Sprite camera",cam_data);sc.collection.objects.link(cam);cam.location=(0,0,5);sc.camera=cam
-sc.render.engine="CYCLES";sc.cycles.samples=4;sc.cycles.use_denoising=False
+sc.render.engine="CYCLES";sc.cycles.samples=16;sc.cycles.use_denoising=False
 sc.render.resolution_x=sc.render.resolution_y=512;sc.render.resolution_percentage=100
 sc.render.film_transparent=True;sc.render.image_settings.file_format="PNG";sc.render.image_settings.color_mode="RGBA"
 sc.view_settings.view_transform="Standard";sc.view_settings.look="None";sc.view_settings.exposure=0;sc.view_settings.gamma=1
@@ -141,4 +151,4 @@ sc.render.filepath=str(out/"frame_")
 bpy.ops.wm.save_as_mainfile(filepath=str(out/("polocendre_idle_"+view+".blend")))
 for f in range(1,F+1):
     sc.frame_set(f);sc.render.filepath=str(out/("frame_%03d.png"%f));bpy.ops.render.render(write_still=True)
-print("DONE",view)
+print("DONE V2",view)
