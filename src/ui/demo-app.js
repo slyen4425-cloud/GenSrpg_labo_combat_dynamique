@@ -5,7 +5,7 @@ import { createProfileRegistry } from "../core/profiles/profile-registry.js";
 import { createDomActorRenderer } from "../adapters/renderer/dom-actor-renderer.js";
 import { createDomCreatureMovementVisualV1 } from "../adapters/renderer/dom-creature-movement-visual-v1.js";
 import {
-  groundShadowLayoutFromOpaqueMaskV2
+  groundShadowLayoutFromOpaqueMaskV2,projectGroundShadowAppearanceV1
 } from "../adapters/renderer/dom-ground-shadow-v2.js";
 import {
   normalizeArenaShadowLightV1,
@@ -25,6 +25,7 @@ import { planLocomotionCueFx } from "../core/fx/locomotion-fx-plan.js";
 import { playDomBurrowTerrainFxV2 } from "../adapters/renderer/dom-burrow-terrain-fx-v2.js";
 import {defaultBurrowSpritesV1} from "../assets/burrow-terrain-builtins-v1.js";
 import { globalVisualAssetUrl } from "../assets/global-visual-library.js";
+import {fxAuthorPixelsV1} from "../adapters/renderer/dom-skill-fx.js";
 
 // All authored visual settings use one reference: a 400 CSS-px high arena.
 // PC, smartphone, 1v1 and 2v2 share the same size and offset projection.
@@ -1352,7 +1353,7 @@ function createSlot({
       image
     });
   const movementAppearance = createDomCreatureMovementVisualV1({
-    motion, image, collisionModel
+    motion, image, collisionModel,onAppearanceChange:syncAppearanceShadow
   });
 
   let meta = null;
@@ -1363,9 +1364,47 @@ function createSlot({
   let imageLoadToken = 0;
   let lastShadowLayout = null;
   let silhouetteMaskUrl = null;
+  let restingShadow=null,activeShadow=null,shadowByMask=new WeakMap();
+
+  // Cache only presentation geometry for each collision-owned first-frame
+  // mask. No new image loader, collision model, or per-frame timer.
+  function syncAppearanceShadow(appearance) {
+    if(!restingShadow)return;
+    if(appearance===null)activeShadow=null;
+    else {
+      let shape=shadowByMask.get(appearance.mask);
+      if(!shape){
+        const profileShadow={
+          ...(profiles.get(actor.profile).presentation?.shadow??{}),
+          offsetXPct:meta.shadowOffset?.x??0,offsetYPct:meta.shadowOffset?.y??0
+        };
+        shape={layout:groundShadowLayoutFromOpaqueMaskV2(appearance.mask,profileShadow),
+          url:shadowSilhouetteUrlFromOpaqueMaskV1(appearance.mask)};
+        shadowByMask.set(appearance.mask,shape);
+      }
+      activeShadow={...shape,visual:appearance.visual};
+    }
+    applyShadowLight();
+  }
 
   function applyShadowLight(light = getArenaLight()) {
-    if (!lastShadowLayout) return;
+    if (!restingShadow) return;
+    if(activeShadow){
+      const arena=motion.closest?.("[data-combat-arena]")??null;
+      const width=motion.clientWidth||motion.offsetWidth||0;
+      const height=motion.clientHeight||motion.offsetHeight||0;
+      lastShadowLayout=projectGroundShadowAppearanceV1(activeShadow.layout,{
+        scale:Number(activeShadow.visual.displayScale)||1,
+        xPct:width?100*fxAuthorPixelsV1(arena,activeShadow.visual.offsetX)/width:0,
+        yPct:height?100*fxAuthorPixelsV1(arena,activeShadow.visual.offsetY)/height:0
+      });
+      silhouetteMaskUrl=activeShadow.url;
+    }else{
+      lastShadowLayout=restingShadow.layout;
+      silhouetteMaskUrl=restingShadow.url;
+    }
+    shadowElement.dataset.shadowFootprint=lastShadowLayout.opaqueWidthRatio.toFixed(3);
+    shadowElement.dataset.shadowAppearance=activeShadow?"sprite":"base";
     const settings = normalizeArenaShadowLightV1(light);
     const profile = profiles.get(actor.profile);
     // Morphology is defined only by the active profile, never inferred again
@@ -1397,6 +1436,7 @@ function createSlot({
     slotContainer.style?.setProperty?.("--shadow-light-flatten", String(projection.flatten));
     slotContainer.style?.setProperty?.("--shadow-light-blur", projection.blurPx.toFixed(2) + "px");
     slotContainer.style?.setProperty?.("--shadow-light-mask", silhouetteMaskUrl ?? "none");
+    slotContainer.style?.setProperty?.("--shadow-appearance-scale",String(lastShadowLayout.appearanceScale??1));
   }
 
   function rebuildActor(asset) {
@@ -1443,6 +1483,7 @@ function createSlot({
     collisionModel.clear();
     lastShadowLayout = null;
     silhouetteMaskUrl = null;
+    restingShadow=null;activeShadow=null;shadowByMask=new WeakMap();
     image.hidden = true;
     shadowElement.style.visibility = "hidden";
     slotContainer.dataset.visibleCollisionReady = "false";
@@ -1484,6 +1525,7 @@ function createSlot({
       );
       lastShadowLayout = layout;
       silhouetteMaskUrl = shadowSilhouetteUrlFromOpaqueMaskV1(opaqueMask);
+      restingShadow={layout,url:silhouetteMaskUrl};
       shadowElement.dataset.shadowFootprint = layout.opaqueWidthRatio.toFixed(3);
       applyShadowLight();
       settled = true;

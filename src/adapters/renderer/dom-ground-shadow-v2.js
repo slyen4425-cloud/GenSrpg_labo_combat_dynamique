@@ -314,3 +314,26 @@ export function groundShadowLayoutFromOpaqueMaskV2(
     opaqueWidthRatio: geometry.opaqueWidthRatio
   });
 }
+
+
+// The active shell is scaled around the center of the same image frame.
+// Keep the original alpha pivot for the silhouette's shear; translate that
+// pivot to its new location, not the entire shadow by a second actor scale.
+// Authored shadow X/Y remain independent adjustments in frame percentages.
+export function projectGroundShadowAppearanceV1(layout,{scale=1,xPct=0,yPct=0}={}) {
+  if(!Number.isFinite(scale)||scale<=0||!Number.isFinite(xPct)||!Number.isFinite(yPct))
+    throw new RangeError("Invalid shadow appearance geometry");
+  const x=Number(layout.offsetXPct??0),y=Number(layout.offsetYPct??0);
+  const contactY=layout.contactYPct??(100-layout.bottomPct-layout.heightPct/2);
+  return Object.freeze({...layout,
+    widthPct:layout.widthPct*scale,
+    heightPct:layout.heightPct*scale,
+    centerXPct:50+(layout.centerXPct-x-50)*scale+x+xPct,
+    bottomPct:50+(layout.bottomPct+y-50)*scale-y-yPct,
+    // These shifts are used ONLY by the projected silhouette. The ellipse
+    // uses centerXPct/bottomPct above, so no duplicate manual offset.
+    offsetXPct:x+xPct+(scale-1)*(layout.contactXPct-50),
+    offsetYPct:y+yPct+(scale-1)*(contactY-50),
+    appearanceScale:scale
+  });
+}
