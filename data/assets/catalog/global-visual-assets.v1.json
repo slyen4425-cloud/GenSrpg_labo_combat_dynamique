@@ -14,9 +14,9 @@
     "workBranchesAreNotRuntimeSources": true
   },
   "counts": {
-    "assets": 639,
+    "assets": 645,
     "icons": 217,
-    "sprites": 359,
+    "sprites": 365,
     "fx": 2,
     "portraits": 31,
     "backgrounds": 30,
@@ -21661,6 +21661,214 @@
       },
       "compatibility": {
         "uses": [
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-veldra-idle-opponent-release-v2",
+      "label": "Veldra V2 - idle opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "veldra",
+        "idle",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/veldra/release-v2/idle-opponent.gif",
+        "format": "animated-image",
+        "mime": "image/gif",
+        "frameCount": 1,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-veldra-idle-player-release-v2",
+      "label": "Veldra V2 - idle player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "veldra",
+        "idle",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/veldra/release-v2/idle-player.webp",
+        "format": "animated-image",
+        "mime": "image/webp",
+        "frameCount": 1,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-veldra-movement-opponent-release-v2",
+      "label": "Veldra V2 - movement opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "veldra",
+        "movement",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/veldra/release-v2/movement-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 11,
+        "frameMs": 117,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-veldra-movement-player-release-v2",
+      "label": "Veldra V2 - movement player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "veldra",
+        "movement",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/veldra/release-v2/movement-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 9,
+        "frameMs": 90,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-veldra-attack-opponent-release-v2",
+      "label": "Veldra V2 - attack opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "veldra",
+        "attack",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/veldra/release-v2/attack-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 25,
+        "frameMs": 68,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-veldra-attack-player-release-v2",
+      "label": "Veldra V2 - attack player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "veldra",
+        "attack",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/veldra/release-v2/attack-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 16,
+        "frameMs": 77,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
           "editor"
         ]
       }
