@@ -17,7 +17,7 @@ sc = bpy.context.scene
 if view=="face":
     points = {
         "root":((260,300),(260,250)), "thorax":((268,293),(268,320)),
-        "neck":((205,230),(151,137)), "head":((151,137),(119,174)),
+        "shoulder_idle":((218,228),(218,264)), "neck":((205,230),(151,137)), "head":((151,137),(119,174)),
         "mane_low":((205,217),(232,151)), "mane_high":((232,151),(172,45)),
         "tail_base":((353,222),(400,221)), "tail_tip":((400,221),(449,277)),
         "front_R_upper":((118,270),(111,336)), "front_R_lower":((111,336),(87,416)), "front_R_hoof":((87,416),(87,456)),
@@ -28,7 +28,7 @@ if view=="face":
 else:
     points = {
         "root":((255,300),(255,250)), "thorax":((322,268),(322,300)),
-        "neck":((320,231),(340,125)), "head":((340,125),(365,148)),
+        "shoulder_idle":((372,225),(372,259)), "neck":((320,231),(340,125)), "head":((340,125),(365,148)),
         "mane_low":((310,217),(282,147)), "mane_high":((282,147),(311,46)),
         "tail_base":((204,219),(148,249)), "tail_tip":((148,249),(79,350)),
         "hind_L_upper":((174,269),(148,346)), "hind_L_lower":((148,346),(139,427)), "hind_L_hoof":((139,427),(137,470)),
@@ -115,11 +115,23 @@ def regions(x,y):
         tailfire=oval(x,y,92,310,52,79)*(1-smooth(111,157,x))
     flame=max(crown,mane)*(1-earlock(x,y))
     return belly if y<=345 else 0,tail,tip,flame,tailfire
+# V6: rigid translation of a small shoulder patch; feather in adjacent fur.
+# Keep the entire abdominal, head, flame and hoof regions unchanged.
+def shoulder_weight(x,y):
+    if view=="face":
+        w=rectmask(x,y,190,204,238,249,18)
+        w*=1-smooth(252,265,y)
+    else:
+        w=rectmask(x,y,354,205,384,242,14)
+        w*=1-smooth(249,261,y)
+    belly,tail,tip,flame,tailfire=regions(x,y)
+    if max(belly,tail,flame,tailfire)>1e-7:return 0
+    return w
 groups={n:obj.vertex_groups.new(name=n) for n in points}
 for idx in range(len(verts)):
     x=(idx%(N+1))*512/N;y=(idx//(N+1))*512/N
     belly,tail,tip,flame,tailfire=regions(x,y)
-    w={"thorax":belly,"tail_base":tail*(1-tip),"tail_tip":tail*tip}
+    w={"thorax":belly,"tail_base":tail*(1-tip),"tail_tip":tail*tip,"shoulder_idle":shoulder_weight(x,y)}
     total=sum(w.values())
     if total>1: w={n:v/total for n,v in w.items()}
     w["root"]=max(0,1-sum(w.values()))
@@ -171,10 +183,38 @@ for f in range(1,F+2):
         # smoothly released over the cycle; fixed surrounding vertices.
         breath=(1-math.cos(t))/2
         world_delta=Vector((0,-4.0*breath/256,0)) if n=="thorax" else Vector((0,0,0))
+        if n=="shoulder_idle":
+            # 0.65 px total vertical travel; no root translation.
+            world_delta=Vector((0,0.65*(1-math.cos(t-.22))/2/256,0))
         b.location=b.bone.matrix_local.to_3x3().inverted()@world_delta
         b.keyframe_insert(data_path="location",frame=f)
         b.keyframe_insert(data_path="rotation_quaternion",frame=f)
         b.keyframe_insert(data_path="scale",frame=f)
+# Verify actual evaluated displacement, not just intended keyframe values.
+# Compare the mesh with and without the additional shoulder bone movement,
+# at every exported pose, keeping abdominal and fire animation identical.
+def evaluated_coords():
+    bpy.context.view_layer.update()
+    ob=obj.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    return [v.co.copy() for v in ob.data.vertices]
+peak=0.0
+for f in range(1,F+1):
+    sc.frame_set(f)
+    pose=rig.pose.bones["shoulder_idle"]
+    saved=pose.location.copy()
+    active=evaluated_coords()
+    pose.location=(0,0,0)
+    baseline=evaluated_coords()
+    pose.location=saved
+    for i,(a,b) in enumerate(zip(active,baseline)):
+        displacement=(a-b).length*256
+        peak=max(peak,displacement)
+        x=(i%(N+1))*512/N;y=(i//(N+1))*512/N
+        if shoulder_weight(x,y)==0:
+            assert displacement<0.015, ("unexpected spill",view,f,i,displacement)
+    assert max((a-b).length*256 for a,b in zip(active,baseline))<0.70
+assert peak>0.4, ("shoulder not moving",view,peak)
+print("V6 shoulder evaluated peak pixels",view,peak)
 # Orthographic camera matching source pixels.
 cam_data=bpy.data.cameras.new("Sprite camera");cam_data.type="ORTHO";cam_data.ortho_scale=2
 cam=bpy.data.objects.new("Sprite camera",cam_data);sc.collection.objects.link(cam);cam.location=(0,0,5);sc.camera=cam
@@ -188,4 +228,4 @@ sc.render.filepath=str(out/"frame_")
 bpy.ops.wm.save_as_mainfile(filepath=str(out/("polocendre_idle_"+view+".blend")))
 for f in range(1,F+1):
     sc.frame_set(f);sc.render.filepath=str(out/("frame_%03d.png"%f));bpy.ops.render.render(write_still=True)
-print("DONE V5",view)
+print("DONE V6",view)
