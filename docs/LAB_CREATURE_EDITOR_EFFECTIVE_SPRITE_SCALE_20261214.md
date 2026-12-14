@@ -1,0 +1,3 @@
+# Réglages des sprites — premier lot #442 (NON GREEN)
+
+Base Combat main 2cb940443fb1a0f62e187b1c964f50f32508c784. L'éditeur projette les multiplicateurs historiques vers leur taille effective par vue, puis convertit la saisie effective au contrat historique lors de la sauvegarde. Aucun changement de modèle, d'asset, de collision ni de scale enregistré au simple chargement. Les tailles de secours sont inactives avec un idle animé, le mode Moteur les rend de nouveau accessibles. Les offsets généraux restent communs ; synchronisation de l'ombre avec le sprite actif et indépendance complète des positions font l'objet de la suite. Tests numériques sur les six calibrations Carglasse, CI et vrai navigateur nécessaires avant GREEN. Aucun changement du Hub.

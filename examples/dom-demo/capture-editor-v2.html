@@ -407,10 +407,10 @@
               <label>Idle — DOS (joueur)
                 <select data-creature-idle-back-visual data-asset-role="idle"><option value="">Même animation que face si définie</option></select>
               </label>
-              <label>Taille idle FACE (×)
+              <label>Taille réelle idle FACE (×)
                 <input data-creature-idle-front-scale type="number" min="0.25" max="8" step="0.05" value="1">
               </label>
-              <label>Taille idle DOS (×)
+              <label>Taille réelle idle DOS (×)
                 <input data-creature-idle-back-scale type="number" min="0.25" max="8" step="0.05" value="1">
               </label>
               <label>Décalage X idle FACE
@@ -456,10 +456,10 @@
             <label hidden>Taille de base (compatibilité)
               <input type="number" min="0.1" max="8" step="0.05" value="1" data-creature-movement-scale>
             </label>
-            <label>Taille DÉPLACEMENT — joueur / dos
+            <label>Taille réelle DÉPLACEMENT — joueur / dos
               <input type="number" min="0.1" max="8" step="0.05" value="1" data-creature-movement-player-scale>
             </label>
-            <label>Taille DÉPLACEMENT — adversaire / face
+            <label>Taille réelle DÉPLACEMENT — adversaire / face
               <input type="number" min="0.1" max="8" step="0.05" value="1" data-creature-movement-opponent-scale>
             </label>
             <label>Vitesse du sprite : millisecondes par frame (0 = auto)
@@ -521,10 +521,10 @@
             <label hidden>Taille de base (compatibilité)
               <input type="number" min="0.1" max="8" step="0.05" value="1" data-creature-ranged-attack-scale>
             </label>
-            <label>Taille ATTAQUE — joueur / dos
+            <label>Taille réelle ATTAQUE — joueur / dos
               <input type="number" min="0.1" max="8" step="0.05" value="1" data-creature-ranged-attack-player-scale>
             </label>
-            <label>Taille ATTAQUE — adversaire / face
+            <label>Taille réelle ATTAQUE — adversaire / face
               <input type="number" min="0.1" max="8" step="0.05" value="1" data-creature-ranged-attack-opponent-scale>
             </label>
             <label>Nombre de frames (1 pour image fixe)
@@ -617,7 +617,7 @@
           Ce réglage est indépendant du profil Bipède / Quadrupède / Volant. Négatif = plus rapide, positif = plus lent. Il agit sur les déplacements au sol, aériens et souterrains sans modifier le temps auteur de la capacité.
         </p>
 
-        <label>Taille en combat <strong data-creature-scale-value>1.00×</strong>
+        <label>Taille image fixe / secours <strong data-creature-scale-value>1.00×</strong>
           <input
             data-creature-display-scale
             type="number"
@@ -635,7 +635,7 @@
           <label>Décalage Y — joueur (px)<input type="number" step="5" value="0" data-creature-player-y></label>
           <label>Décalage Y — adversaire (px)<input type="number" step="5" value="0" data-creature-opponent-y></label>
         </div>
-        <p class="note">Sans personnalisation, les deux vues utilisent la taille commune. Les réglages par vue ajustent les images face/dos ; la perspective des déplacements reste automatique.</p>
+        <p class="note">Les tailles des sprites animés affichent leur taille réelle dans Animations. Les tailles de l'image fixe sont désactivées lorsque l'animation au repos est utilisée ; passe temporairement en mode Moteur pour régler l'image de secours. Les positions générales restent communes aux apparences. La perspective des déplacements reste automatique.</p>
         <fieldset data-creature-shadow-adjustment>
           <legend>Position de l'ombre — ajustement manuel facultatif</legend>
           <p class="note">Par défaut 0 / 0 : placement automatique. Pour une queue plus basse que les pattes, décale uniquement l’ombre sans déplacer la créature ni modifier les collisions. X positif = droite ; Y positif = bas. Unité : % du cadre de l'image, commun aux vues face/dos.</p>
