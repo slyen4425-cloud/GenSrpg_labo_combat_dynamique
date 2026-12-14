@@ -858,7 +858,7 @@ const server = createServer(async (req, res) => {
                  get("creature-reaction-type")?.value!=="defense" ||
                  get("creature-reaction-charges")?.value!=="5" ||
                  get("creature-reaction-recharge")?.value!=="20" ||
-                 get("creature-reaction-window")?.value!=="0.8" ||
+                 get("creature-reaction-window")?.value!=="0.5" ||
                  get("creature-reaction-reduction")?.value!=="30" ||
                  get("creature-dodge-fx")?.value!=="pack:capture:sprite-fleur-defense-01" ||
                  get("creature-dodge-duration")?.value!=="1800")
