@@ -1,0 +1,53 @@
+name: Polocendre Blender idle prototype
+on:
+  push:
+    branches:
+      - atelier/polocendre-idle-rig-blender-20261214
+    paths:
+      - scripts/polocendre_idle_blender.py
+      - .github/workflows/polocendre-idle-prototype.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender and Pillow
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-pil
+          blender --version
+      - name: Render official face and back textures
+        run: |
+          set -eux
+          mkdir -p /tmp/polocendre-source preview
+          for view in face dos; do
+            /usr/bin/python3 -c "from PIL import Image; Image.open('assets/library/capture/creatures/cheval-de-feu/runtime/${view}.webp').convert('RGBA').save('/tmp/polocendre-source/${view}.png')"
+            blender -b -t 4 --python-exit-code 1 --python scripts/polocendre_idle_blender.py -- "$view" "/tmp/polocendre-source/$view.png" "preview/$view"
+          done
+      - name: Encode and validate transparent looping previews
+        run: |
+          /usr/bin/python3 - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          for view in ('face','dos'):
+              p=Path('preview')/view
+              frames=[Image.open(f).convert('RGBA') for f in sorted(p.glob('frame_*.png'))]
+              assert len(frames)==16
+              assert all(f.size==(512,512) and f.getchannel('A').getextrema()==(0,255) for f in frames)
+              assert len({f.tobytes() for f in frames})>8
+              out=p/f'polocendre_idle_{view}.webp'
+              frames[0].save(out,save_all=True,append_images=frames[1:],duration=120,loop=0,lossless=True,method=4)
+              check=Image.open(out)
+              assert check.n_frames==16
+              frames[0].save(p/f'polocendre_idle_{view}.gif',save_all=True,append_images=frames[1:],duration=120,loop=0,disposal=2)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: polocendre-blender-idle-preview
+          path: preview/
+          retention-days: 7
+          if-no-files-found: error
