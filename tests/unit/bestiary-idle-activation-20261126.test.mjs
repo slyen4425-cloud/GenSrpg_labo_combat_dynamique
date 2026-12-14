@@ -27,8 +27,13 @@ test("every published creature with a certified idle pair has its own FACE and D
   assert.equal(idle.front.displayScale,feralune ? 0.816 : carglasse ? 0.8 : lupacier ? 0.907 : 1.2,path);
   assert.equal(idle.back.displayScale,feralune ? 0.827 : carglasse ? 0.75 : lupacier ? 0.933 : 1.2,path);
   const suffix=["carglasse","Vipfer","crea_mer_3"].some(id=>path.endsWith("/"+id+".capture-creature-transfer-v1.json"))?"strip":"gif";
+  if(path.endsWith("/Veldra_crea.capture-creature-transfer-v1.json")){
+   assert.equal(idle.frontAssetId,"pack:capture:creature-veldra-idle-opponent-release-v2");
+   assert.equal(idle.backAssetId,"pack:capture:creature-veldra-idle-player-release-v2");
+  }else{
   assert.equal(idle.frontAssetId,p.visual.front.assetId.replace(/-opponent-(01|v1)$/,"-idle-opponent-"+suffix+"-v1"),path);
   assert.equal(idle.backAssetId,p.visual.back.assetId.replace(/-player-(01|v1)$/,"-idle-player-"+suffix+"-v1"),path);
+  }
   for(const id of [idle.frontAssetId,idle.backAssetId]){
    assert.ok(id.includes("-idle-"),path);
    assert.ok(!ids.has(id),"shared or duplicate idle "+id);ids.add(id);

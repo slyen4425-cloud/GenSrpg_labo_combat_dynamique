@@ -55,6 +55,21 @@ export function beforeBestiaryIdleActivationBytesV1(raw) {
     p.visual.idle.frontAssetId=p.visual.idle.frontAssetId.replace("-strip-v1","-gif-v1");
     p.visual.idle.backAssetId=p.visual.idle.backAssetId.replace("-strip-v1","-gif-v1");
   }
+  if(record.draft.id==="Veldra_crea"&&p.visual.idle.frontAssetId.endsWith("-release-v2")){
+    assert.equal(p.visual.idle.frontAssetId,"pack:capture:creature-veldra-idle-opponent-release-v2");
+    assert.equal(p.visual.idle.backAssetId,"pack:capture:creature-veldra-idle-player-release-v2");
+    for(const [key,role,side,n] of [["movement","movement","opponent",11],["movementBack","movement","player",9],["rangedAttack","attack","opponent",25],["rangedAttackBack","attack","player",16]]){
+      assert.deepEqual(p.visual[key],{assetId:"pack:capture:creature-veldra-"+role+"-"+side+"-release-v2",mode:"sprite",displayScale:1.2,rotationTurns:0,frameCount:n,transitionMs:80});
+      delete p.visual[key];
+    }
+    assert.deepEqual(p.visual.movementScaleByView,{opponent:1.2,player:1.2});
+    assert.deepEqual(p.visual.rangedAttackScaleByView,{opponent:1.2,player:1.2});
+    assert.deepEqual(p.visual.movementPlayback,{frameMs:0,mode:"loop"});
+    assert.deepEqual(p.visual.rangedAttackPlacement,{front:{x:0,y:0},back:{x:0,y:0}});
+    for(const key of ["movementScaleByView","movementPlayback","rangedAttackPlacement","rangedAttackScaleByView"])delete p.visual[key];
+    p.visual.idle.frontAssetId="pack:capture:creature-veldra-idle-opponent-gif-v1";
+    p.visual.idle.backAssetId="pack:capture:creature-veldra-idle-player-gif-v1";
+  }
   const idle=p.visual.idle;
   assert.equal(idle.mode,"both");
   assert.equal(idle.front.displayScale,1.2);

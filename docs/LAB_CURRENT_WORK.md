@@ -1,3 +1,6 @@
+# 2026-12-14 — Veldra V2 Release bindings (NON GREEN)
+Base 1386719f, lot visuel uniquement. Hub #844 run 49337704537 : 6/6 natif et Chromium, CORS direct impossible, transport canonique Pages en cours de certification. Catalogue global-assets #447. Six slots de la fiche existante et URL physique du seul site de distribution pour cette Release. Conserver anciennes images, échelles et positions de base, stats/compétences, sockets et sauvegardes. Scale 1,2 provisoire pour nouvelles animations, recette face/dos obligatoire. KO et audio non activés. Ne pas fusionner avant publication média et preuve HTTPS ; pas de double stockage.
+
 # 2026-12-11 — Réconciliation du lot ancrages (CI à recertifier)
 - Autorisation auteur de réconcilier/publier. CI Combat 48656465137 et assets 48656464833 SUCCESS sur 0c464441. Capture avant/après disponible (16461705380). Historique Lupacier préservé; intégration Exploration/PWA après certification du candidat réconcilié.
 
