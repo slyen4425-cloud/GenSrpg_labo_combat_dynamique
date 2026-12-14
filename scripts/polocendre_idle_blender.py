@@ -88,31 +88,66 @@ def smooth(a,b,x):
 def oval(x,y,cx,cy,rx,ry):
     d=math.hypot((x-cx)/rx,(y-cy)/ry)
     return 1-smooth(.20,1,d)
+# V3: preserve the V2 abdominal rig and tail swing, but remove mane
+# rotation. Fire uses local periodic traveling-wave shape keys, separate
+# from anatomy. Explicit ear exclusion includes a fixed safety margin.
+def rectmask(x,y,x0,y0,x1,y1,feather=10):
+    d=math.hypot(max(x0-x,0,x-x1),max(y0-y,0,y-y1))
+    return 1-smooth(0,feather,d)
+def earlock(x,y):
+    if view=="face":
+        return max(rectmask(x,y,89,51,119,102),rectmask(x,y,145,48,178,101))
+    return max(rectmask(x,y,273,44,309,89),rectmask(x,y,354,35,389,93))
+def regions(x,y):
+    if view=="face":
+        belly=oval(x,y,273,302,47,37)*(1-smooth(298,330,x))*smooth(265,286,y)
+        crown=oval(x,y,174,42,92,42)*(1-smooth(67,89,y))
+        mane=oval(x,y,238,119,48,78)*smooth(190,219,x)*(1-smooth(171,191,y))
+        tail=smooth(370,411,x)*oval(x,y,426,243,79,80)
+        tip=smooth(413,450,x)
+        tailfire=oval(x,y,442,254,36,49)*smooth(400,426,x)
+    else:
+        belly=oval(x,y,321,277,36,39)*smooth(250,268,y)*(1-smooth(336,356,x))
+        crown=oval(x,y,310,47,81,44)*(1-smooth(339,355,x))
+        mane=oval(x,y,262,123,54,76)*(1-smooth(305,326,x))*(1-smooth(166,185,y))
+        tail=(1-smooth(125,181,x))*oval(x,y,105,279,105,118)
+        tip=1-smooth(76,132,x)
+        tailfire=oval(x,y,92,310,52,79)*(1-smooth(111,157,x))
+    flame=max(crown,mane)*(1-earlock(x,y))
+    return belly if y<=345 else 0,tail,tip,flame,tailfire
 groups={n:obj.vertex_groups.new(name=n) for n in points}
 for idx in range(len(verts)):
     x=(idx%(N+1))*512/N;y=(idx//(N+1))*512/N
-    if view=="face":
-        belly=oval(x,y,273,302,47,37)*(1-smooth(298,330,x))*smooth(265,286,y)
-        crown=oval(x,y,177,49,92,40)*(1-smooth(77,98,y))
-        mane=oval(x,y,237,120,39,76)*smooth(197,218,x)*(1-smooth(171,191,y))
-        tail=smooth(370,411,x)*oval(x,y,426,243,79,80)
-        tip=smooth(413,450,x)
-    else:
-        belly=oval(x,y,321,277,36,39)*smooth(250,268,y)*(1-smooth(336,356,x))
-        crown=oval(x,y,297,57,79,47)*(1-smooth(324,344,x))
-        mane=oval(x,y,268,131,56,70)*(1-smooth(307,332,x))*(1-smooth(166,185,y))
-        tail=(1-smooth(125,181,x))*oval(x,y,105,279,105,118)
-        tip=1-smooth(76,132,x)
-    # Face, plates and legs are root-bound. Independent mane bones only
-    # affect free flame lobes, not the skull. The tail has its own chain.
-    if y>345: belly=0
-    w={"thorax":belly,"mane_high":crown,"mane_low":mane*(1-crown),
-       "tail_base":tail*(1-tip),"tail_tip":tail*tip}
+    belly,tail,tip,flame,tailfire=regions(x,y)
+    w={"thorax":belly,"tail_base":tail*(1-tip),"tail_tip":tail*tip}
     total=sum(w.values())
     if total>1: w={n:v/total for n,v in w.items()}
     w["root"]=max(0,1-sum(w.values()))
     for n,v in w.items():
         if v>1e-7:groups[n].add([idx],v,"REPLACE")
+# Two independent spatial frequencies and temporal harmonics. Their
+# phases advance upwards along the flame, not around an anatomical pivot.
+# The separate sine/cosine basis keeps the loop analytically seamless.
+obj.shape_key_add(name="Basis")
+firekeys=[]
+for harmonic,ax,ay,wavelength in ((2,3.8,2.4,65),(3,1.9,1.4,41)):
+    for phase in ("sin","cos"):
+        key=obj.shape_key_add(name=f"Fire upward H{harmonic} {phase}")
+        key.slider_min=-1;key.slider_max=1
+        for idx,v in enumerate(verts):
+            x=(idx%(N+1))*512/N;y=(idx//(N+1))*512/N
+            _,_,_,flame,tailfire=regions(x,y)
+            mask=flame+0.75*tailfire
+            if mask<1e-7:continue
+            # y increases downwards: phase t + ky travels upwards.
+            p=2*math.pi*y/wavelength+0.032*x
+            q=p+1.15
+            # sin(t+p)=sin(t)cos(p)+cos(t)sin(p)
+            basis=math.cos if phase=="sin" else math.sin
+            dx=ax*mask*basis(p)
+            dy=ay*mask*basis(q)
+            key.data[idx].co=Vector(v)+Vector((dx/256,-dy/256,0))
+        firekeys.append((key,harmonic,phase))
 mod=obj.modifiers.new("Anatomical armature","ARMATURE");mod.object=rig;mod.use_deform_preserve_volume=False
 # 16 poses, 120ms each; frame 17 equals frame 1 but isn't exported.
 F=16
@@ -122,11 +157,13 @@ def zrot(b,angle):
 for f in range(1,F+2):
     t=2*math.pi*(f-1)/F
     wave=math.sin(t)
+    for key,harmonic,phase in firekeys:
+        key.value=(math.sin if phase=="sin" else math.cos)(harmonic*t)
+        key.keyframe_insert(data_path="value",frame=f)
     for b in rig.pose.bones:
         n=b.name
         # No head/neck rotation and no scaling of the plate-bearing body.
-        a={"mane_low":.017*math.sin(t-.5),"mane_high":.026*math.sin(t-1),
-           "tail_base":.016*math.sin(t-.6),"tail_tip":.038*math.sin(t-1.2)}.get(n,0)
+        a={"tail_base":.016*math.sin(t-.6),"tail_tip":.038*math.sin(t-1.2)}.get(n,0)
         if view=="dos":a=-a
         zrot(b,a)
         b.scale=(1,1,1)
@@ -151,4 +188,4 @@ sc.render.filepath=str(out/"frame_")
 bpy.ops.wm.save_as_mainfile(filepath=str(out/("polocendre_idle_"+view+".blend")))
 for f in range(1,F+1):
     sc.frame_set(f);sc.render.filepath=str(out/("frame_%03d.png"%f));bpy.ops.render.render(write_still=True)
-print("DONE V2",view)
+print("DONE V3",view)
