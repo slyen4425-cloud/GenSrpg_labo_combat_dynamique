@@ -147,3 +147,17 @@ test("existing unavoidable-attack detail survives special target notes",()=>{
   assert.ok(s.includes("Peut aussi toucher les créatures en vol."));
   assert.ok(s.includes("Cette attaque ne peut pas être esquivée."));
 });
+
+test("Brume cristalline describes the moving-only damage ticks",()=>{
+ const d=readSkill("carglasse-brume-cristalline");
+ const text=sentences(describeCaptureSkillV1(d));
+ assert.match(text,/3 dégâts de Glace toutes les 0,5 secondes pendant 8 secondes uniquement si la cible se déplace/);
+ const status=d.effects.find(e=>e.status?.kind==="damage_over_time").status;
+ assert.equal(status.tickIntervalMs,500);
+ assert.equal(status.durationMs,8000);
+ assert.equal(status.activationCondition,"moving");
+ const ordinary={...d,effects:d.effects.map(e=>e.status?.kind==="damage_over_time"?{...e,status:{...e.status,activationCondition:"always"}}:e)};
+ // Remove the condition rather than relying on any editor-only label.
+ delete ordinary.effects.find(e=>e.status?.kind==="damage_over_time").status.activationCondition;
+ assert.doesNotMatch(sentences(describeCaptureSkillV1(ordinary)),/uniquement si la cible se déplace/);
+});

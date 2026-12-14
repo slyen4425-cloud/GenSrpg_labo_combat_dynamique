@@ -4,7 +4,7 @@
   "draft": {
     "schema": "capture-skill-editor-draft-v1",
     "id": "carglasse-brume-cristalline",
-    "description": "8 dégâts Glace, une Fracture de givre et 3 dégâts Glace toutes les 0,5 s de déplacement pendant 8 s, sans ralentissement.",
+    "description": "Inflige 8 dégâts Glace et une Fracture de givre. Pendant 8 s, la cible subit 3 dégâts Glace toutes les 0,5 s uniquement si elle se déplace. Aucun ralentissement.",
     "requiredLevel": 5,
     "usageScopes": [
       "capture",
@@ -113,10 +113,10 @@
       "subjectId": "carglasse-brume-cristalline",
       "visual": {
         "icon": {
-          "assetId": "pack:capture:icon-skill-gelee-parasitaire-01"
+          "assetId": "pack:capture:icon-skill-brouillard-givrant-01"
         },
         "cast": {
-          "assetId": "pack:capture:sprite-frost-bolt-cast-01",
+          "assetId": "pack:capture:sprite-boule-de-neige-cast-01",
           "displayScale": 1.1,
           "displayScaleX": 1,
           "displayScaleY": 1,

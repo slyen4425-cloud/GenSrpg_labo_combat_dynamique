@@ -33,7 +33,7 @@ test("Carglasse is discoverable, Ice-only, with five independent native skills a
 });
 
 
-test("Carglasse V2 imports the three approved skills with exact parameters",()=>{
+test("Carglasse imports the approved skills with revised 500 ms polar shell",()=>{
  const get=id=>load(skills.find(p=>p.endsWith("/carglasse-"+id+".capture-skill-transfer-v1.json"))).value.draft.definition;
  const brume=get("brume-cristalline");
  const dot=brume.effects.find(e=>e.status?.kind==="damage_over_time").status;
@@ -43,9 +43,9 @@ test("Carglasse V2 imports the three approved skills with exact parameters",()=>
  const shell=get("carapace-polaire");
  assert.equal(shell.energyCost,4);assert.equal(shell.cooldownMs,3000);
  const immune=shell.effects.find(e=>e.status?.kind==="immunity").status;
- assert.deepEqual(immune.domains,["damage"]);assert.equal(immune.durationMs,2000);
+ assert.deepEqual(immune.domains,["damage"]);assert.equal(immune.durationMs,500);
  const lock=shell.effects.find(e=>e.status?.kind==="silence").status;
- assert.equal(lock.durationMs,2000);assert.equal(lock.silenceScope,"offensive");
+ assert.equal(lock.durationMs,500);assert.equal(lock.silenceScope,"offensive");
  const ultimate=get("hiver-absolu");
  assert.equal(ultimate.effects.find(e=>e.kind==="damage").amount,42);
  assert.equal(ultimate.effects.find(e=>e.kind==="consume_marker").effects[0].amount,30);
@@ -63,4 +63,11 @@ test('Carglasse animation scale follows the static model, not the old generic 12
  assert.equal(v.rangedAttack.displayScale,1.1);assert.equal(v.rangedAttackBack.displayScale,.9);
  assert.deepEqual(v.rangedAttackScaleByView,{player:.9,opponent:1.1});
  assert.equal(raw.viewOverrides.player.displayScale,1.5);assert.equal(raw.viewOverrides.opponent.displayScale,.9);
+});
+
+test("Brume uses the existing author-selected frost fog icon and snowball cast",()=>{
+ const file=skills.find(p=>p.endsWith("/carglasse-brume-cristalline.capture-skill-transfer-v1.json"));
+ const v=load(file).value.draft.presentation.visual;
+ assert.equal(v.icon.assetId,"pack:capture:icon-skill-brouillard-givrant-01");
+ assert.equal(v.cast.assetId,"pack:capture:sprite-boule-de-neige-cast-01");
 });
