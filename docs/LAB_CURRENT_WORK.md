@@ -1,3 +1,6 @@
+# 2026-12-14 — Finalisation créatures, lot réactions (NON GREEN)
+Base 1386719f, checkpoint/lab-start-20261214-creature-finalization-reactions, work/creature-finalization-reactions-20261214. 28 fiches Showcase : fenêtre active 500ms, compléter les FX absents via Téléportation 1 déjà canonique, conserver les charges/recharges/réduction et FX auteur. Aucun changement de compétence, média, scale, moteur KO ni sauvegarde personnelle. Preuves exactes des blobs historiques, CI navigateur et recette utilisateur requises. Audit tailles, KO, modèles et équilibrage en lots séparés.
+
 # 2026-12-11 — Réconciliation du lot ancrages (CI à recertifier)
 - Autorisation auteur de réconcilier/publier. CI Combat 48656465137 et assets 48656464833 SUCCESS sur 0c464441. Capture avant/après disponible (16461705380). Historique Lupacier préservé; intégration Exploration/PWA après certification du candidat réconcilié.
 

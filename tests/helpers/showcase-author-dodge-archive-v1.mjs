@@ -10,7 +10,8 @@ export function withoutNewDefaultDodgeV1(record) {
  const combat=record?.draft?.combat;
  assert.ok(combat && typeof combat==="object");
  const {reaction,...historicalCombat}=combat;
- assert.deepEqual(reaction,CAPTURE_CREATURE_DEFENSIVE_REACTION_DEFAULT_V1,
+ assert.ok([250,500].includes(reaction?.activeWindowMs),"known historical or calibrated window");
+ assert.deepEqual(reaction,{...CAPTURE_CREATURE_DEFENSIVE_REACTION_DEFAULT_V1,activeWindowMs:reaction.activeWindowMs},
   "only the approved standard Dodge addition may differ from the archived author transfer");
  return {...record,draft:{...record.draft,combat:historicalCombat}};
 }
