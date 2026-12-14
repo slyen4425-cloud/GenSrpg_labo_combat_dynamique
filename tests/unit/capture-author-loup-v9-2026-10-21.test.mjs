@@ -73,7 +73,7 @@ test("same native renderer source projects DOS player and FACE opponent, attack 
     ],creatures:[actorCreature],skills:[],rosters:[],
     presentation:{creatures:{[p.id]:p}},metadata:{}
   };
-  const catalog={assets:[...Object.values(ids).map(id=>({id,resource:{file:id+".webp",frameCount:12}})),
+  const catalog={assets:[{"id":"pack:capture:sprite-teleportation-1","mediaType":"image","resource":{"manifest":"capture/sprites/skills/teleportation_1/sprite_skill_teleportation_1_sequence.json","format":"image-sequence"}},...Object.values(ids).map(id=>({id,resource:{file:id+".webp",frameCount:12}})),
     ...["pack:capture:creature-loup-volcanique-idle-player-gif-v1","pack:capture:creature-loup-volcanique-idle-opponent-gif-v1"].map(id=>({id,mediaType:"image",resource:{file:id+".gif",mime:"image/gif",frameCount:1}}))]};
   const visual=adaptCaptureExportToNativeVisualSourceV1({
     exported,assetCatalog:catalog,
@@ -86,6 +86,9 @@ test("same native renderer source projects DOS player and FACE opponent, attack 
   assert.equal(creatureRangedAppearanceForViewV1(visual,"opponent").assetId,ids.rangedAttack);
   assert.equal(creatureMovementAppearanceForViewV1(visual,"player").displayScale,1.3);
   assert.equal(creatureMovementAppearanceForViewV1(visual,"opponent").displayScale,1.2);
+  assert.equal(visual.dodgeFx.frames.length,8);
+  assert.equal(visual.dodgeFx.durationMs,500);
+  assert.ok(visual.dodgeFx.frames[7].endsWith('sprite_skill_teleportation_1_08.svg'));
   assert.equal(visual.idleMode,"both");
   assert.equal(visual.idleFxByView.player.assetId,"pack:capture:creature-loup-volcanique-idle-player-gif-v1");
   assert.equal(visual.idleFxByView.opponent.assetId,"pack:capture:creature-loup-volcanique-idle-opponent-gif-v1");

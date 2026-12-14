@@ -58,7 +58,7 @@ test("Scarabacier author preset and immutable historical archive remain unique",
  assert.equal(active.draft.level,1);
  assert.equal(active.draft.combat.reaction.type,"defense");
  assert.equal(active.draft.combat.reaction.damageReductionPct,80);
- assert.equal(active.draft.combat.reaction.activeWindowMs,700);
+ assert.equal(active.draft.combat.reaction.activeWindowMs,500);
  assert.equal(active.draft.combat.approachTimeModifierPct,25);
  assert.equal(active.statValues.values.health,190);
  assert.equal(active.statValues.values.defense,20);

@@ -36,7 +36,7 @@ test("every published Showcase creature has an explicit combat-owned defensive a
 test("six legacy entries explicitly receive the existing standard Dodge contract",()=>{
  for(const id of legacyIds)
   assert.deepEqual(byId.get(id).draft.combat.reaction,
-   CAPTURE_CREATURE_DEFENSIVE_REACTION_DEFAULT_V1,id);
+   {...CAPTURE_CREATURE_DEFENSIVE_REACTION_DEFAULT_V1,activeWindowMs:500},id);
 });
 test("preconfigured Defense and Dodge remain author-owned, not overwritten by fallback",()=>{
  for(const id of defenseIds)assert.equal(byId.get(id).draft.combat.reaction.type,"defense",id);

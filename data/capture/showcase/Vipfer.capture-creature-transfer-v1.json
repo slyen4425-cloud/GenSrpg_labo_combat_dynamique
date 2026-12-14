@@ -96,7 +96,7 @@
         "type": "dodge",
         "maxCharges": 5,
         "rechargeMs": 15000,
-        "activeWindowMs": 900,
+        "activeWindowMs": 500,
         "damageReductionPct": 50
       }
     },
@@ -218,6 +218,13 @@
         "rangedAttackScaleByView": {
           "player": 1.2,
           "opponent": 1.341
+        },
+        "dodge": {
+          "assetId": "pack:capture:sprite-teleportation-1",
+          "displayScale": 1,
+          "durationMs": 500,
+          "offsetX": 0,
+          "offsetY": 0
         }
       },
       "sockets": [

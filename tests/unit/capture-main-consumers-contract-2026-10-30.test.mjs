@@ -5,7 +5,7 @@ import {mountCaptureCombatPreviewV1} from "../../src/ui/capture-combat-preview-v
 
 const creature=JSON.parse(readFileSync(new URL("../../data/capture/showcase/crea_mossback.capture-creature-transfer-v1.json",import.meta.url),"utf8"));
 test("official main Moussado has exactly the approved defensive reaction",()=>{
- assert.deepEqual(creature.draft.combat.reaction,{type:"defense",maxCharges:2,rechargeMs:30000,activeWindowMs:250,damageReductionPct:50});
+ assert.deepEqual(creature.draft.combat.reaction,{type:"defense",maxCharges:2,rechargeMs:30000,activeWindowMs:500,damageReductionPct:50});
  assert.equal(creature.loadout.slots[1].skillId,"lib_earth_guard");
 });
 test("embedded Battle host delegates to native Lab owner and disposes exactly once",async()=>{

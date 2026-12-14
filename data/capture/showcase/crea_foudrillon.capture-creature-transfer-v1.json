@@ -97,7 +97,7 @@
         "type": "dodge",
         "maxCharges": 2,
         "rechargeMs": 30000,
-        "activeWindowMs": 250,
+        "activeWindowMs": 500,
         "damageReductionPct": 50
       }
     },

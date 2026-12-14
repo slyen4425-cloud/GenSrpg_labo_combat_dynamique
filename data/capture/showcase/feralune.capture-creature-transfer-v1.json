@@ -96,7 +96,7 @@
         "type": "dodge",
         "maxCharges": 3,
         "rechargeMs": 22000,
-        "activeWindowMs": 450,
+        "activeWindowMs": 500,
         "damageReductionPct": 50
       }
     },
@@ -176,14 +176,14 @@
         "movementBack": {
           "assetId": "pack:capture:creature-feralune-movement-player-webp-v1",
           "mode": "sprite",
-          "displayScale": 1.0,
+          "displayScale": 1,
           "rotationTurns": 0,
           "frameCount": 1,
           "transitionMs": 80
         },
         "movementScaleByView": {
           "opponent": 0.811,
-          "player": 1.0
+          "player": 1
         },
         "movementPlayback": {
           "frameMs": 0,
@@ -200,14 +200,14 @@
         "rangedAttackBack": {
           "assetId": "pack:capture:creature-feralune-attack-player-strip-v1",
           "mode": "sprite",
-          "displayScale": 1.0,
+          "displayScale": 1,
           "rotationTurns": 0,
           "frameCount": 13,
           "transitionMs": 80
         },
         "rangedAttackScaleByView": {
           "opponent": 0.842,
-          "player": 1.0
+          "player": 1
         },
         "rangedAttackPlacement": {
           "front": {
@@ -218,6 +218,13 @@
             "x": 0,
             "y": 0
           }
+        },
+        "dodge": {
+          "assetId": "pack:capture:sprite-teleportation-1",
+          "displayScale": 1,
+          "durationMs": 500,
+          "offsetX": 0,
+          "offsetY": 0
         }
       },
       "sockets": [

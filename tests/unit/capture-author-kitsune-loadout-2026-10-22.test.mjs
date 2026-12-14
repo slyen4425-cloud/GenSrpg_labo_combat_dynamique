@@ -18,7 +18,7 @@ test("Kitsune R2 active author JSON equals new inactive archive without duplicat
  const previous=JSON.parse(read(archiveNew)),updated=JSON.parse(read(path));
  const reconstructed={...updated,draft:{...updated.draft,skillIds:previous.draft.skillIds},loadout:previous.loadout};
  assert.equal(reconstructed.draft.id,previous.draft.id);
- assert.deepEqual(reconstructed.draft.combat,previous.draft.combat);
+ assert.deepEqual(reconstructed.draft.combat,{...previous.draft.combat,reaction:{...previous.draft.combat.reaction,activeWindowMs:500}});
  assert.deepEqual(reconstructed.draft.capture,previous.draft.capture);
  assert.ok(read(archiveOld)!==read(archiveNew),"original Kitsune R1 must remain archived immutably");
  assert.equal(CAPTURE_SHOWCASE_CREATURE_PRESET_FILES_V1.includes(archiveNew),false);
@@ -51,6 +51,6 @@ test("Kitsune R2 updates only explicitly authored view overrides and slots, pres
  assert.equal(visual.viewOverrides.opponent.displayScale,.7);
  assert.equal(next.draft.presentation.profileId,old.profileId);
  assert.deepEqual(next.statValues,previous.statValues);
- assert.deepEqual(next.draft.combat,previous.draft.combat);
+ assert.deepEqual(next.draft.combat,{...previous.draft.combat,reaction:{...previous.draft.combat.reaction,activeWindowMs:500}});
  assert.deepEqual(next.draft.capture,previous.draft.capture);
 });

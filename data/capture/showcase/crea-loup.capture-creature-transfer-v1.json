@@ -94,7 +94,7 @@
         "type": "dodge",
         "maxCharges": 2,
         "rechargeMs": 30000,
-        "activeWindowMs": 250,
+        "activeWindowMs": 500,
         "damageReductionPct": 50
       }
     },
@@ -217,6 +217,13 @@
             "offsetY": 0,
             "frameSpeedMultiplier": 1
           }
+        },
+        "dodge": {
+          "assetId": "pack:capture:sprite-teleportation-1",
+          "displayScale": 1,
+          "durationMs": 500,
+          "offsetX": 0,
+          "offsetY": 0
         }
       },
       "sockets": [
