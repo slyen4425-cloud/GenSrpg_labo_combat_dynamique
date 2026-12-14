@@ -139,6 +139,24 @@ export function adaptCaptureExportToNativeVisualSourceV1({
     }
 
     const resource = asset.resource ?? {};
+    // The existing Teleportation 1 asset is a sequence, not a strip.
+    // Preserve its canonical ID and resolve its original eight SVG frames.
+    if (slot.assetId === "pack:capture:sprite-teleportation-1" &&
+        resource.format === "image-sequence" &&
+        resource.manifest === "capture/sprites/skills/teleportation_1/sprite_skill_teleportation_1_sequence.json") {
+      const base = resource.manifest.slice(0, resource.manifest.lastIndexOf("/") + 1);
+      const frames = Object.freeze(["frames/sprite_skill_teleportation_1_01.svg","frames/sprite_skill_teleportation_1_02.svg","frames/sprite_skill_teleportation_1_03.svg","frames/sprite_skill_teleportation_1_04.svg","frames/sprite_skill_teleportation_1_05.svg","frames/sprite_skill_teleportation_1_06.svg","frames/sprite_skill_teleportation_1_07.svg","frames/sprite_skill_teleportation_1_08.svg"].map(file => resolveAssetFile(base + file)));
+      if (frames.some(url => typeof url !== "string" || !url.trim())) {
+        throw new TypeError("Invalid Teleportation 1 frame URL");
+      }
+      return Object.freeze({
+        assetId: slot.assetId, url: frames[0], frames,
+        frameCount: frames.length, frameMs: 42, format: resource.format,
+        displayScale: slot.displayScale,
+        ...(slot.durationMs === undefined ? {} : { durationMs: slot.durationMs }),
+        offsetX: slot.offsetX, offsetY: slot.offsetY
+      });
+    }
     const frameCount = Math.max(
       1,
       Math.floor(
