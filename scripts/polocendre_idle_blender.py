@@ -19,7 +19,7 @@ if view=="face":
         "root":((260,300),(260,250)), "thorax":((268,293),(268,320)),
         "neck":((205,230),(151,137)), "head":((151,137),(119,174)),
         "mane_low":((205,217),(232,151)), "mane_high":((232,151),(172,45)),
-        "tail_base":((353,211),(400,221)), "tail_tip":((400,221),(449,277)),
+        "tail_base":((353,222),(400,221)), "tail_tip":((400,221),(449,277)),
         "front_R_upper":((118,270),(111,336)), "front_R_lower":((111,336),(87,416)), "front_R_hoof":((87,416),(87,456)),
         "front_L_upper":((207,270),(200,345)), "front_L_lower":((200,345),(186,431)), "front_L_hoof":((186,431),(186,470)),
         "hind_R_upper":((296,282),(283,342)), "hind_R_lower":((283,342),(277,407)), "hind_R_hoof":((277,407),(267,447)),
@@ -30,7 +30,7 @@ else:
         "root":((255,300),(255,250)), "thorax":((322,268),(322,300)),
         "neck":((320,231),(340,125)), "head":((340,125),(365,148)),
         "mane_low":((310,217),(282,147)), "mane_high":((282,147),(311,46)),
-        "tail_base":((198,208),(148,249)), "tail_tip":((148,249),(79,350)),
+        "tail_base":((204,219),(148,249)), "tail_tip":((148,249),(79,350)),
         "hind_L_upper":((174,269),(148,346)), "hind_L_lower":((148,346),(139,427)), "hind_L_hoof":((139,427),(137,470)),
         "hind_R_upper":((250,276),(243,354)), "hind_R_lower":((243,354),(252,443)), "hind_R_hoof":((252,443),(252,483)),
         "front_L_upper":((304,274),(296,352)), "front_L_lower":((296,352),(294,416)), "front_L_hoof":((294,416),(293,448)),
@@ -103,15 +103,15 @@ def regions(x,y):
         belly=oval(x,y,273,302,47,37)*(1-smooth(298,330,x))*smooth(265,286,y)
         crown=oval(x,y,174,42,92,42)*(1-smooth(67,89,y))
         mane=oval(x,y,238,119,48,78)*smooth(190,219,x)*(1-smooth(171,191,y))
-        tail=smooth(355,391,x)*oval(x,y,410,238,88,87)*(1-smooth(285,305,y))
-        tip=smooth(408,450,x)
+        tail=smooth(370,411,x)*oval(x,y,426,243,79,80)
+        tip=smooth(413,450,x)
         tailfire=oval(x,y,442,254,36,49)*smooth(400,426,x)
     else:
         belly=oval(x,y,321,277,36,39)*smooth(250,268,y)*(1-smooth(336,356,x))
         crown=oval(x,y,310,47,81,44)*(1-smooth(339,355,x))
         mane=oval(x,y,262,123,54,76)*(1-smooth(305,326,x))*(1-smooth(166,185,y))
-        tail=(1-smooth(151,192,x))*oval(x,y,122,267,125,133)*(1-smooth(367,390,y))
-        tip=1-smooth(80,141,x)
+        tail=(1-smooth(125,181,x))*oval(x,y,105,279,105,118)
+        tip=1-smooth(76,132,x)
         tailfire=oval(x,y,92,310,52,79)*(1-smooth(111,157,x))
     flame=max(crown,mane)*(1-earlock(x,y))
     return belly if y<=345 else 0,tail,tip,flame,tailfire
@@ -129,18 +129,6 @@ for idx in range(len(verts)):
 # phases advance upwards along the flame, not around an anatomical pivot.
 # The separate sine/cosine basis keeps the loop analytically seamless.
 obj.shape_key_add(name="Basis")
-# V4: translate the rigid upper anatomy together, not scale or shear it.
-# Feather only through the lower leg fur, with the original hoof positions
-# and all pixels at/below y=397 held exactly at their rest coordinates.
-bodykey=obj.shape_key_add(name="Whole body subtle vertical weight shift")
-bodykey.slider_min=-1;bodykey.slider_max=1
-for idx,v in enumerate(verts):
-    x=(idx%(N+1))*512/N;y=(idx//(N+1))*512/N
-    _,tail,_,_,_=regions(x,y)
-    influence=1-smooth(357,397,y)
-    # Free tail follows the upper body, including its hanging flame tips.
-    influence=max(influence,tail*(1-smooth(382,397,y)))
-    bodykey.data[idx].co=Vector(v)+Vector((0,1.8*influence/256,0))
 firekeys=[]
 for harmonic,ax,ay,wavelength in ((2,3.8,2.4,65),(3,1.9,1.4,41)):
     for phase in ("sin","cos"):
@@ -169,15 +157,13 @@ def zrot(b,angle):
 for f in range(1,F+2):
     t=2*math.pi*(f-1)/F
     wave=math.sin(t)
-    bodykey.value=(1-math.cos(t))/2
-    bodykey.keyframe_insert(data_path="value",frame=f)
     for key,harmonic,phase in firekeys:
         key.value=(math.sin if phase=="sin" else math.cos)(harmonic*t)
         key.keyframe_insert(data_path="value",frame=f)
     for b in rig.pose.bones:
         n=b.name
         # No head/neck rotation and no scaling of the plate-bearing body.
-        a={"tail_base":.025+.034*math.sin(t-.45),"tail_tip":.008+.050*math.sin(t-1.15)}.get(n,0)
+        a={"tail_base":.020*math.sin(t-.6),"tail_tip":.046*math.sin(t-1.2)}.get(n,0)
         if view=="dos":a=-a
         zrot(b,a)
         b.scale=(1,1,1)
@@ -202,4 +188,4 @@ sc.render.filepath=str(out/"frame_")
 bpy.ops.wm.save_as_mainfile(filepath=str(out/("polocendre_idle_"+view+".blend")))
 for f in range(1,F+1):
     sc.frame_set(f);sc.render.filepath=str(out/("frame_%03d.png"%f));bpy.ops.render.render(write_still=True)
-print("DONE V4",view)
+print("DONE V5",view)
