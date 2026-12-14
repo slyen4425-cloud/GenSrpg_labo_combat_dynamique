@@ -127,11 +127,22 @@ def shoulder_weight(x,y):
     belly,tail,tip,flame,tailfire=regions(x,y)
     if max(belly,tail,flame,tailfire)>1e-7:return 0
     return w
+# V7: coherent rigid head translation. Face and ears share the same
+# transform, feather only at the neck/mane boundary.
+def head_weight(x,y):
+    if view=="face":
+        w=rectmask(x,y,88,53,175,185,20)*(1-smooth(185,211,y))
+    else:
+        w=rectmask(x,y,275,39,386,154,20)*(1-smooth(154,194,y))
+    w=max(w,earlock(x,y))
+    belly,tail,tip,flame,tailfire=regions(x,y)
+    if max(belly,tail,tailfire,shoulder_weight(x,y))>1e-7:return 0
+    return w
 groups={n:obj.vertex_groups.new(name=n) for n in points}
 for idx in range(len(verts)):
     x=(idx%(N+1))*512/N;y=(idx//(N+1))*512/N
     belly,tail,tip,flame,tailfire=regions(x,y)
-    w={"thorax":belly,"tail_base":tail*(1-tip),"tail_tip":tail*tip,"shoulder_idle":shoulder_weight(x,y)}
+    w={"thorax":belly,"tail_base":tail*(1-tip),"tail_tip":tail*tip,"shoulder_idle":shoulder_weight(x,y),"head":head_weight(x,y)}
     total=sum(w.values())
     if total>1: w={n:v/total for n,v in w.items()}
     w["root"]=max(0,1-sum(w.values()))
@@ -186,6 +197,11 @@ for f in range(1,F+2):
         if n=="shoulder_idle":
             # 0.65 px total vertical travel; no root translation.
             world_delta=Vector((0,0.65*(1-math.cos(t-.22))/2/256,0))
+        if n=="head":
+            # 1.1 px peak-to-peak vertical movement, slight lateral drift.
+            # No rotation, scaling or independent ear motion.
+            h=math.sin(t-.55)
+            world_delta=Vector((.12*math.sin(t-.9)/256,.55*h/256,0))
         b.location=b.bone.matrix_local.to_3x3().inverted()@world_delta
         b.keyframe_insert(data_path="location",frame=f)
         b.keyframe_insert(data_path="rotation_quaternion",frame=f)
@@ -215,6 +231,25 @@ for f in range(1,F+1):
     assert max((a-b).length*256 for a,b in zip(active,baseline))<0.70
 assert peak>0.4, ("shoulder not moving",view,peak)
 print("V6 shoulder evaluated peak pixels",view,peak)
+# Check head isolation and actual peak displacement, not just keyframe values.
+head_peak=0.0
+for f in range(1,F+1):
+    sc.frame_set(f)
+    pose=rig.pose.bones["head"]
+    saved=pose.location.copy()
+    active=evaluated_coords()
+    pose.location=(0,0,0)
+    baseline=evaluated_coords()
+    pose.location=saved
+    for i,(a,b) in enumerate(zip(active,baseline)):
+        displacement=(a-b).length*256
+        head_peak=max(head_peak,displacement)
+        x=(i%(N+1))*512/N;y=(i//(N+1))*512/N
+        if head_weight(x,y)==0:
+            assert displacement<0.015, ("head spill",view,f,i,displacement)
+    assert max((a-b).length*256 for a,b in zip(active,baseline))<0.60
+assert head_peak>0.4, ("head not moving",view,head_peak)
+print("V7 head evaluated peak pixels",view,head_peak)
 # Orthographic camera matching source pixels.
 cam_data=bpy.data.cameras.new("Sprite camera");cam_data.type="ORTHO";cam_data.ortho_scale=2
 cam=bpy.data.objects.new("Sprite camera",cam_data);sc.collection.objects.link(cam);cam.location=(0,0,5);sc.camera=cam
@@ -228,4 +263,4 @@ sc.render.filepath=str(out/"frame_")
 bpy.ops.wm.save_as_mainfile(filepath=str(out/("polocendre_idle_"+view+".blend")))
 for f in range(1,F+1):
     sc.frame_set(f);sc.render.filepath=str(out/("frame_%03d.png"%f));bpy.ops.render.render(write_still=True)
-print("DONE V6",view)
+print("DONE V7",view)
