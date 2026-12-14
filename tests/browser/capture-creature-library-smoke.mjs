@@ -219,8 +219,8 @@ const server = createServer(async (req, res) => {
                 idleFace?.value!==expectedFace || idleBack?.value!==expectedBack ||
                 ![...idleFace.options].some(o=>o.value===expectedFace) ||
                 ![...idleBack.options].some(o=>o.value===expectedBack) ||
-                Number(q("[data-creature-idle-front-scale]")?.value)!==1.2 ||
-                Number(q("[data-creature-idle-back-scale]")?.value)!==1.2)
+                Math.abs(Number(q("[data-creature-idle-front-scale]")?.value)-1.2*Number(q(q("[data-creature-custom-views]").checked?"[data-creature-opponent-scale]":"[data-creature-display-scale]").value))>1e-10 ||
+                Math.abs(Number(q("[data-creature-idle-back-scale]")?.value)-1.2*Number(q(q("[data-creature-custom-views]").checked?"[data-creature-player-scale]":"[data-creature-display-scale]").value))>1e-10)
                 throw Error("idle configuration not projected for "+id);
             }
             selectCreature("crea_sylvorne");
@@ -577,6 +577,13 @@ const server = createServer(async (req, res) => {
               change(lib,"crea-loup");
               if(get("[data-creature-name]")?.value!=="Loup volcanique")
                 throw Error("real authored Loup not opened");
+              if(!get("[data-creature-display-scale]").disabled ||
+                 !get("[data-creature-player-scale]").disabled || !get("[data-creature-opponent-scale]").disabled)
+                throw Error("animated idle still exposes competing base scales");
+              change(get("[data-creature-idle-mode]"),"engine");
+              if(get("[data-creature-player-scale]").disabled || get("[data-creature-opponent-scale]").disabled)
+                throw Error("static fallback scales not editable in engine mode");
+              change(get("[data-creature-idle-mode]"),"both");
               change(face,choices[0]);
               change(back,choices[1]);
               change(get("[data-creature-movement-mode]"),"sprite");
@@ -607,8 +614,8 @@ const server = createServer(async (req, res) => {
               if(p?.version!==11 || p.visual.movement?.assetId!==choices[0] ||
                  p.visual.movementBack?.assetId!==choices[1] ||
                  p.visual.movementPlayback?.frameMs!==80 ||
-                 p.visual.movementScaleByView?.player!==1.3 ||
-                 p.visual.movementScaleByView?.opponent!==0.9)
+                 Math.abs(p.visual.movementScaleByView?.player*(p.viewOverrides?.player?.displayScale??p.displayScale)-1.3)>1e-10 ||
+                 Math.abs(p.visual.movementScaleByView?.opponent*(p.viewOverrides?.opponent?.displayScale??p.displayScale)-0.9)>1e-10)
                 throw Error("real exported movement FACE/DOS not persisted: "+JSON.stringify({version:p?.version,face:p?.visual?.movement?.assetId,back:p?.visual?.movementBack?.assetId,frameMs:p?.visual?.movementPlayback?.frameMs,scales:p?.visual?.movementScaleByView,expected:choices.slice(0,2)}));
               const idle=p.visual.idle;
               if(idle?.mode!=="both" ||
