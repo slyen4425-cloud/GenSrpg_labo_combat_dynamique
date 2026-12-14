@@ -17,7 +17,7 @@ sc = bpy.context.scene
 if view=="face":
     points = {
         "root":((260,300),(260,250)), "thorax":((268,293),(268,320)),
-        "shoulder_idle":((218,228),(218,264)), "neck":((205,230),(151,137)), "head":((151,137),(119,174)),
+        "chest_breath":((143,218),(143,263)), "shoulder_idle":((218,228),(218,264)), "neck":((205,230),(151,137)), "head":((151,137),(119,174)),
         "mane_low":((205,217),(232,151)), "mane_high":((232,151),(172,45)),
         "tail_base":((353,222),(400,221)), "tail_tip":((400,221),(449,277)),
         "front_R_upper":((118,270),(111,336)), "front_R_lower":((111,336),(87,416)), "front_R_hoof":((87,416),(87,456)),
@@ -28,7 +28,7 @@ if view=="face":
 else:
     points = {
         "root":((255,300),(255,250)), "thorax":((322,268),(322,300)),
-        "shoulder_idle":((372,225),(372,259)), "neck":((320,231),(340,125)), "head":((340,125),(365,148)),
+        "chest_breath":((368,270),(368,295)), "shoulder_idle":((372,225),(372,259)), "neck":((320,231),(340,125)), "head":((340,125),(365,148)),
         "mane_low":((310,217),(282,147)), "mane_high":((282,147),(311,46)),
         "tail_base":((204,219),(148,249)), "tail_tip":((148,249),(79,350)),
         "hind_L_upper":((174,269),(148,346)), "hind_L_lower":((148,346),(139,427)), "hind_L_hoof":((139,427),(137,470)),
@@ -103,14 +103,14 @@ def regions(x,y):
         belly=oval(x,y,273,302,47,37)*(1-smooth(298,330,x))*smooth(265,286,y)
         crown=oval(x,y,174,42,92,42)*(1-smooth(67,89,y))
         mane=oval(x,y,238,119,48,78)*smooth(190,219,x)*(1-smooth(171,191,y))
-        tail=smooth(370,411,x)*oval(x,y,426,243,79,80)
+        tail=smooth(357,390,x)*oval(x,y,426,238,88,84)*(1-smooth(285,305,y))
         tip=smooth(413,450,x)
         tailfire=oval(x,y,442,254,36,49)*smooth(400,426,x)
     else:
         belly=oval(x,y,321,277,36,39)*smooth(250,268,y)*(1-smooth(336,356,x))
         crown=oval(x,y,310,47,81,44)*(1-smooth(339,355,x))
         mane=oval(x,y,262,123,54,76)*(1-smooth(305,326,x))*(1-smooth(166,185,y))
-        tail=(1-smooth(125,181,x))*oval(x,y,105,279,105,118)
+        tail=(1-smooth(138,181,x))*oval(x,y,113,280,112,123)*(1-smooth(367,390,y))
         tip=1-smooth(76,132,x)
         tailfire=oval(x,y,92,310,52,79)*(1-smooth(111,157,x))
     flame=max(crown,mane)*(1-earlock(x,y))
@@ -138,11 +138,22 @@ def head_weight(x,y):
     belly,tail,tip,flame,tailfire=regions(x,y)
     if max(belly,tail,tailfire,shoulder_weight(x,y))>1e-7:return 0
     return w
+# V8: expand exposed chest fur only, synchronized with the original belly.
+# Do not displace a plate, the head, or any previously animated anatomy.
+def chest_weight(x,y):
+    if view=="face":
+        w=oval(x,y,132,244,48,54)*(1-smooth(166,185,x))*smooth(185,205,y)
+    else:
+        # Chest is mostly occluded in this view; only its exposed side.
+        w=oval(x,y,374,282,17,26)*smooth(257,271,y)
+    belly,tail,tip,flame,tailfire=regions(x,y)
+    if max(belly,tail,flame,tailfire,shoulder_weight(x,y),head_weight(x,y))>1e-7:return 0
+    return w
 groups={n:obj.vertex_groups.new(name=n) for n in points}
 for idx in range(len(verts)):
     x=(idx%(N+1))*512/N;y=(idx//(N+1))*512/N
     belly,tail,tip,flame,tailfire=regions(x,y)
-    w={"thorax":belly,"tail_base":tail*(1-tip),"tail_tip":tail*tip,"shoulder_idle":shoulder_weight(x,y),"head":head_weight(x,y)}
+    w={"thorax":belly,"tail_base":tail*(1-tip),"tail_tip":tail*tip,"shoulder_idle":shoulder_weight(x,y),"head":head_weight(x,y),"chest_breath":chest_weight(x,y)}
     total=sum(w.values())
     if total>1: w={n:v/total for n,v in w.items()}
     w["root"]=max(0,1-sum(w.values()))
@@ -151,11 +162,11 @@ for idx in range(len(verts)):
 # Two independent spatial frequencies and temporal harmonics. Their
 # phases advance upwards along the flame, not around an anatomical pivot.
 # The separate sine/cosine basis keeps the loop analytically seamless.
-obj.shape_key_add(name="Basis")
+obj.shape_key_add(name="Basis",from_mix=False)
 firekeys=[]
 for harmonic,ax,ay,wavelength in ((2,3.8,2.4,65),(3,1.9,1.4,41)):
     for phase in ("sin","cos"):
-        key=obj.shape_key_add(name=f"Fire upward H{harmonic} {phase}")
+        key=obj.shape_key_add(name=f"Fire upward H{harmonic} {phase}",from_mix=False)
         key.slider_min=-1;key.slider_max=1
         for idx,v in enumerate(verts):
             x=(idx%(N+1))*512/N;y=(idx//(N+1))*512/N
@@ -171,6 +182,28 @@ for harmonic,ax,ay,wavelength in ((2,3.8,2.4,65),(3,1.9,1.4,41)):
             dy=ay*mask*basis(q)
             key.data[idx].co=Vector(v)+Vector((dx/256,-dy/256,0))
         firekeys.append((key,harmonic,phase))
+# Wind flutter only over exposed ankle fur, with roots and hoof edges fixed.
+# Separate phase at each leg; no global body displacement.
+furzones=([(104,406,34,22,386,425),(198,410,35,23,386,432),(285,402,30,18,384,420),(402,406,42,23,384,428)]
+          if view=="face" else [(142,412,38,25,388,437),(247,424,41,23,396,447),(296,404,28,17,385,421),(367,413,39,22,390,431)])
+def fur_weights(x,y):
+    return [oval(x,y,cx,cy,rx,ry)*smooth(lo,lo+9,y)*(1-smooth(hi-8,hi,y))
+            for cx,cy,rx,ry,lo,hi in furzones]
+furkeys=[]
+for harmonic,amp in ((2,1.25),(3,.55)):
+    for phase in ("sin","cos"):
+        key=obj.shape_key_add(name=f"Ankle fur wind H{harmonic} {phase}",from_mix=False)
+        key.slider_min=-1;key.slider_max=1
+        for idx,v in enumerate(verts):
+            x=(idx%(N+1))*512/N;y=(idx//(N+1))*512/N
+            dx=dy=0
+            for j,w in enumerate(fur_weights(x,y)):
+                p=.13*y+.054*x+j*1.6
+                basis=math.cos if phase=="sin" else math.sin
+                dx+=amp*w*basis(p)
+                dy+=.48*amp*w*basis(p+1.1)
+            key.data[idx].co=Vector(v)+Vector((dx/256,-dy/256,0))
+        furkeys.append((key,harmonic,phase))
 mod=obj.modifiers.new("Anatomical armature","ARMATURE");mod.object=rig;mod.use_deform_preserve_volume=False
 # 16 poses, 120ms each; frame 17 equals frame 1 but isn't exported.
 F=16
@@ -180,13 +213,13 @@ def zrot(b,angle):
 for f in range(1,F+2):
     t=2*math.pi*(f-1)/F
     wave=math.sin(t)
-    for key,harmonic,phase in firekeys:
+    for key,harmonic,phase in firekeys+furkeys:
         key.value=(math.sin if phase=="sin" else math.cos)(harmonic*t)
         key.keyframe_insert(data_path="value",frame=f)
     for b in rig.pose.bones:
         n=b.name
         # No head/neck rotation and no scaling of the plate-bearing body.
-        a={"tail_base":.020*math.sin(t-.6),"tail_tip":.046*math.sin(t-1.2)}.get(n,0)
+        a={"tail_base":.065*math.sin(t-.6),"tail_tip":.035*math.sin(t-1.2)}.get(n,0)
         if view=="dos":a=-a
         zrot(b,a)
         b.scale=(1,1,1)
@@ -194,6 +227,10 @@ for f in range(1,F+2):
         # smoothly released over the cycle; fixed surrounding vertices.
         breath=(1-math.cos(t))/2
         world_delta=Vector((0,-4.0*breath/256,0)) if n=="thorax" else Vector((0,0,0))
+        if n=="chest_breath":
+            # Outward chest expansion, not a vertical bounce.
+            direction=-1 if view=="face" else 1
+            world_delta=Vector((direction*2.7*breath/256,-.75*breath/256,0))
         if n=="shoulder_idle":
             # 0.65 px total vertical travel; no root translation.
             world_delta=Vector((0,0.65*(1-math.cos(t-.22))/2/256,0))
@@ -250,6 +287,40 @@ for f in range(1,F+1):
     assert max((a-b).length*256 for a,b in zip(active,baseline))<0.60
 assert head_peak>0.4, ("head not moving",view,head_peak)
 print("V7 head evaluated peak pixels",view,head_peak)
+# V8 actual evaluated chest motion must stay local and not erase belly motion.
+chest_peak=0.0
+tail_peak=0.0
+for f in range(1,F+1):
+    sc.frame_set(f)
+    pose=rig.pose.bones["chest_breath"]
+    saved=pose.location.copy()
+    active=evaluated_coords()
+    pose.location=(0,0,0)
+    baseline=evaluated_coords()
+    pose.location=saved
+    for i,(a,b) in enumerate(zip(active,baseline)):
+        displacement=(a-b).length*256
+        chest_peak=max(chest_peak,displacement)
+        x=(i%(N+1))*512/N;y=(i//(N+1))*512/N
+        if chest_weight(x,y)==0:
+            assert displacement<0.015, ("chest spill",view,f,i,displacement)
+    assert max((a-b).length*256 for a,b in zip(active,baseline))<2.85
+    # Tail swing checked independently of its flame waves.
+    bones=[rig.pose.bones[n] for n in ("tail_base","tail_tip")]
+    saved=[b.rotation_quaternion.copy() for b in bones]
+    active=evaluated_coords()
+    for b in bones:b.rotation_quaternion=Quaternion((1,0,0,0))
+    baseline=evaluated_coords()
+    for b,q in zip(bones,saved):b.rotation_quaternion=q
+    for i,(a,b) in enumerate(zip(active,baseline)):
+        d=(a-b).length*256
+        tail_peak=max(tail_peak,d)
+        x=(i%(N+1))*512/N;y=(i//(N+1))*512/N
+        if regions(x,y)[1]==0:
+            assert d<.015,("tail spill",view,f,i,d)
+assert chest_peak>0.8,("chest not moving",view,chest_peak)
+assert 2.0<tail_peak<15.0,("tail amplitude",view,tail_peak)
+print("V8 measured chest / tail peak px",view,chest_peak,tail_peak)
 # Orthographic camera matching source pixels.
 cam_data=bpy.data.cameras.new("Sprite camera");cam_data.type="ORTHO";cam_data.ortho_scale=2
 cam=bpy.data.objects.new("Sprite camera",cam_data);sc.collection.objects.link(cam);cam.location=(0,0,5);sc.camera=cam
@@ -263,4 +334,4 @@ sc.render.filepath=str(out/"frame_")
 bpy.ops.wm.save_as_mainfile(filepath=str(out/("polocendre_idle_"+view+".blend")))
 for f in range(1,F+1):
     sc.frame_set(f);sc.render.filepath=str(out/("frame_%03d.png"%f));bpy.ops.render.render(write_still=True)
-print("DONE V7",view)
+print("DONE V8",view)
