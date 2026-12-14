@@ -4464,6 +4464,27 @@ export function captureCreatureEditorVisualSlotForSettingsV1(visual, role) {
   throw new RangeError("Unknown creature animation appearance role: " + role);
 }
 
+// Editor-only projection: the runtime contract still stores relative scales.
+// Existing authored records keep their exact visual sizes and no migration
+// of their saved definitions or the combat geometry is required.
+export function captureCreatureSpriteScaleForEditorV1(relative, base, hasSprite=true) {
+  return hasSprite ? Number((relative*base).toPrecision(14)) : relative;
+}
+export function captureCreatureSpriteScaleFromEditorV1(absolute, base, hasSprite=true) {
+  if(!hasSprite)return absolute;
+  if(!Number.isFinite(base)||base<=0)throw new RangeError("Taille de base invalide");
+  return Number((absolute/base).toPrecision(14));
+}
+function captureCreatureEditorBaseScaleV1(root,view) {
+  return numericValue(root,one(root,"[data-creature-custom-views]").checked
+    ? "[data-creature-"+view+"-scale]" : "[data-creature-display-scale]");
+}
+function captureCreatureEditorHasSpriteV1(root,role) {
+  const selectors=role==="idle"?["idle-front-visual","idle-back-visual"]:
+    role==="movement"?["movement-visual","movement-back-visual"]:
+      ["ranged-attack-visual","ranged-attack-back-visual"];
+  return selectors.some(key=>Boolean(selectedValue(root,"[data-creature-"+key+"]")));
+}
 function writeCreatureRecordFields(
   root,
   record,
@@ -4475,6 +4496,12 @@ function writeCreatureRecordFields(
   const presentation = draft.presentation;
   const movementEditorSlot = captureCreatureEditorVisualSlotForSettingsV1(presentation?.visual, "movement");
   const attackEditorSlot = captureCreatureEditorVisualSlotForSettingsV1(presentation?.visual, "attack");
+  const v=presentation?.visual;
+  const spriteSize=(relative,view,hasSprite)=>captureCreatureSpriteScaleForEditorV1(
+    relative,presentation?.viewOverrides?.[view]?.displayScale??presentation?.displayScale??1,hasSprite);
+  const hasIdle=Boolean(v?.idle?.frontAssetId||v?.idle?.backAssetId);
+  const hasMovement=Boolean(movementEditorSlot);
+  const hasAttack=Boolean(attackEditorSlot);
   one(root, "[data-creature-custom-views]").checked = Boolean(
     presentation?.viewOverrides && Object.keys(presentation.viewOverrides).length
   );
@@ -4550,11 +4577,11 @@ function writeCreatureRecordFields(
     ["[data-creature-idle-mode]", presentation?.visual?.idle?.mode ?? "engine"],
     ["[data-creature-idle-front-visual]", presentation?.visual?.idle?.frontAssetId ?? ""],
     ["[data-creature-idle-back-visual]", presentation?.visual?.idle?.backAssetId ?? ""],
-    ["[data-creature-idle-front-scale]", presentation?.visual?.idle?.front?.displayScale ?? 1],
+    ["[data-creature-idle-front-scale]", spriteSize(v?.idle?.front?.displayScale??1,"opponent",hasIdle)],
     ["[data-creature-idle-front-offset-x]", presentation?.visual?.idle?.front?.offsetX ?? 0],
     ["[data-creature-idle-front-offset-y]", presentation?.visual?.idle?.front?.offsetY ?? 0],
     ["[data-creature-idle-front-speed]", presentation?.visual?.idle?.front?.frameSpeedMultiplier ?? 1],
-    ["[data-creature-idle-back-scale]", presentation?.visual?.idle?.back?.displayScale ?? 1],
+    ["[data-creature-idle-back-scale]", spriteSize(v?.idle?.back?.displayScale??1,"player",hasIdle)],
     ["[data-creature-idle-back-offset-x]", presentation?.visual?.idle?.back?.offsetX ?? 0],
     ["[data-creature-idle-back-offset-y]", presentation?.visual?.idle?.back?.offsetY ?? 0],
     ["[data-creature-idle-back-speed]", presentation?.visual?.idle?.back?.frameSpeedMultiplier ?? 1],
@@ -4562,8 +4589,8 @@ function writeCreatureRecordFields(
     ["[data-creature-movement-back-visual]", presentation?.visual?.movementBack?.assetId ?? ""],
     ["[data-creature-movement-mode]", movementEditorSlot?.mode ?? "roll"],
     ["[data-creature-movement-scale]", movementEditorSlot?.displayScale ?? 1],
-    ["[data-creature-movement-player-scale]", presentation?.visual?.movementScaleByView?.player ?? movementEditorSlot?.displayScale ?? 1],
-    ["[data-creature-movement-opponent-scale]", presentation?.visual?.movementScaleByView?.opponent ?? movementEditorSlot?.displayScale ?? 1],
+    ["[data-creature-movement-player-scale]", spriteSize(v?.movementScaleByView?.player??movementEditorSlot?.displayScale??1,"player",hasMovement)],
+    ["[data-creature-movement-opponent-scale]", spriteSize(v?.movementScaleByView?.opponent??movementEditorSlot?.displayScale??1,"opponent",hasMovement)],
     ["[data-creature-movement-frame-ms]", presentation?.visual?.movementPlayback?.frameMs ?? 0],
     ["[data-creature-movement-playback]", presentation?.visual?.movementPlayback?.mode ?? "loop"],
     ["[data-creature-movement-turns]", movementEditorSlot?.rotationTurns ?? 3],
@@ -4577,8 +4604,8 @@ function writeCreatureRecordFields(
     ["[data-creature-ranged-back-offset-y]", presentation?.visual?.rangedAttackPlacement?.back?.y ?? 0],
     ["[data-creature-ranged-attack-mode]", attackEditorSlot?.mode ?? "sprite"],
     ["[data-creature-ranged-attack-scale]", attackEditorSlot?.displayScale ?? 1],
-    ["[data-creature-ranged-attack-player-scale]", presentation?.visual?.rangedAttackScaleByView?.player ?? attackEditorSlot?.displayScale ?? 1],
-    ["[data-creature-ranged-attack-opponent-scale]", presentation?.visual?.rangedAttackScaleByView?.opponent ?? attackEditorSlot?.displayScale ?? 1],
+    ["[data-creature-ranged-attack-player-scale]", spriteSize(v?.rangedAttackScaleByView?.player??attackEditorSlot?.displayScale??1,"player",hasAttack)],
+    ["[data-creature-ranged-attack-opponent-scale]", spriteSize(v?.rangedAttackScaleByView?.opponent??attackEditorSlot?.displayScale??1,"opponent",hasAttack)],
     ["[data-creature-ranged-attack-turns]", attackEditorSlot?.rotationTurns ?? 0],
     ["[data-creature-ranged-attack-frames]", attackEditorSlot?.frameCount ?? 1],
     ["[data-creature-ranged-attack-transition]", attackEditorSlot?.transitionMs ?? 80],
@@ -9633,6 +9660,9 @@ async function hydrateAssetCatalog(root, listen, creatorVisualAssets = null) {
       scale.toFixed(2) + "×";
 
     const custom = one(root, "[data-creature-custom-views]").checked;
+    const idleActive=["gif","both"].includes(selectedValue(root,"[data-creature-idle-mode]")) &&
+      captureCreatureEditorHasSpriteV1(root,"idle");
+    scaleInput.disabled=custom||idleActive;
     one(root, "[data-creature-view-settings]").hidden = !custom;
     for (const [view, images] of [
       ["opponent", [frontImage]],
@@ -9641,7 +9671,7 @@ async function hydrateAssetCatalog(root, listen, creatorVisualAssets = null) {
       const viewScale = one(root, "[data-creature-" + view + "-scale]");
       if (!custom) viewScale.value = String(scale);
       for (const axis of ["scale", "x", "y"]) {
-        one(root, "[data-creature-" + view + "-" + axis + "]").disabled = !custom;
+        one(root, "[data-creature-" + view + "-" + axis + "]").disabled = !custom||(axis==="scale"&&idleActive);
       }
       const resolvedScale = custom ? Number(viewScale.value) || scale : scale;
       const x = custom ? numericValue(root, "[data-creature-" + view + "-x]") : 0;
@@ -9650,6 +9680,18 @@ async function hydrateAssetCatalog(root, listen, creatorVisualAssets = null) {
         image.style.transform = `translate(${x}px, ${y}px) scale(${resolvedScale})`;
       }
     }
+    // The fields show effective size; preserve the relative contract bounds.
+    for(const [role,key,view,min] of [
+      ["idle","idle-front-scale","opponent",0.25],["idle","idle-back-scale","player",0.25],
+      ["movement","movement-player-scale","player",0.1],["movement","movement-opponent-scale","opponent",0.1],
+      ["attack","ranged-attack-player-scale","player",0.1],["attack","ranged-attack-opponent-scale","opponent",0.1]
+    ]){
+      const input=one(root,"[data-creature-"+key+"]");
+      const factor=captureCreatureEditorHasSpriteV1(root,role)?captureCreatureEditorBaseScaleV1(root,view):1;
+      input.min=String(Number((min*factor).toPrecision(14)));
+      input.max=String(Number((8*factor).toPrecision(14)));
+      input.step="any";
+    }
     // Keep the existing socket-editing reference frame separate from combat placement.
     for (const image of [socketFrontImage, socketBackImage]) {
       image.style.transform = `scale(${scale})`;
@@ -9657,6 +9699,8 @@ async function hydrateAssetCatalog(root, listen, creatorVisualAssets = null) {
   }
 
   listen(one(root, "[data-creature-custom-views]"), "change", syncScalePreview);
+  for(const key of ["idle-mode","idle-front-visual","idle-back-visual","movement-visual","movement-back-visual","ranged-attack-visual","ranged-attack-back-visual"])
+    listen(one(root,"[data-creature-"+key+"]"),"change",syncScalePreview);
   for (const view of ["player", "opponent"]) {
     for (const axis of ["scale", "x", "y"]) {
       listen(one(root, "[data-creature-" + view + "-" + axis + "]"), "input", syncScalePreview);
@@ -9939,6 +9983,9 @@ function readCreatureFields(
     root,
     "[data-element]:checked"
   );
+  const spriteScale=(selector,view,role)=>captureCreatureSpriteScaleFromEditorV1(
+    numericValue(root,selector),captureCreatureEditorBaseScaleV1(root,view),
+    captureCreatureEditorHasSpriteV1(root,role));
 
   const resistances = {};
   for (const input of root.querySelectorAll("[data-resistance]")) {
@@ -10069,13 +10116,13 @@ function readCreatureFields(
       idleFrontAssetId: selectedValue(root, "[data-creature-idle-front-visual]"),
       idleBackAssetId: selectedValue(root, "[data-creature-idle-back-visual]"),
       idleFront: {
-        displayScale: numericValue(root, "[data-creature-idle-front-scale]"),
+        displayScale: spriteScale("[data-creature-idle-front-scale]","opponent","idle"),
         offsetX: numericValue(root, "[data-creature-idle-front-offset-x]"),
         offsetY: numericValue(root, "[data-creature-idle-front-offset-y]"),
         frameSpeedMultiplier: numericValue(root, "[data-creature-idle-front-speed]")
       },
       idleBack: {
-        displayScale: numericValue(root, "[data-creature-idle-back-scale]"),
+        displayScale: spriteScale("[data-creature-idle-back-scale]","player","idle"),
         offsetX: numericValue(root, "[data-creature-idle-back-offset-x]"),
         offsetY: numericValue(root, "[data-creature-idle-back-offset-y]"),
         frameSpeedMultiplier: numericValue(root, "[data-creature-idle-back-speed]")
@@ -10084,8 +10131,8 @@ function readCreatureFields(
       movementBackAssetId: selectedValue(root, "[data-creature-movement-back-visual]"),
       movementMode: selectedValue(root, "[data-creature-movement-mode]"),
       movementDisplayScale: numericValue(root, "[data-creature-movement-scale]"),
-      movementPlayerScale: numericValue(root, "[data-creature-movement-player-scale]"),
-      movementOpponentScale: numericValue(root, "[data-creature-movement-opponent-scale]"),
+      movementPlayerScale: spriteScale("[data-creature-movement-player-scale]","player","movement"),
+      movementOpponentScale: spriteScale("[data-creature-movement-opponent-scale]","opponent","movement"),
       movementFrameMs: numericValue(root, "[data-creature-movement-frame-ms]"),
       movementPlaybackMode: selectedValue(root, "[data-creature-movement-playback]"),
       movementRotationTurns: numericValue(root, "[data-creature-movement-turns]"),
@@ -10099,8 +10146,8 @@ function readCreatureFields(
       rangedAttackBackOffsetY: numericValue(root, "[data-creature-ranged-back-offset-y]"),
       rangedAttackMode: selectedValue(root, "[data-creature-ranged-attack-mode]"),
       rangedAttackDisplayScale: numericValue(root, "[data-creature-ranged-attack-scale]"),
-      rangedAttackPlayerScale: numericValue(root, "[data-creature-ranged-attack-player-scale]"),
-      rangedAttackOpponentScale: numericValue(root, "[data-creature-ranged-attack-opponent-scale]"),
+      rangedAttackPlayerScale: spriteScale("[data-creature-ranged-attack-player-scale]","player","attack"),
+      rangedAttackOpponentScale: spriteScale("[data-creature-ranged-attack-opponent-scale]","opponent","attack"),
       rangedAttackRotationTurns: numericValue(root, "[data-creature-ranged-attack-turns]"),
       rangedAttackFrameCount: numericValue(root, "[data-creature-ranged-attack-frames]"),
       rangedAttackTransitionMs: numericValue(root, "[data-creature-ranged-attack-transition]")
