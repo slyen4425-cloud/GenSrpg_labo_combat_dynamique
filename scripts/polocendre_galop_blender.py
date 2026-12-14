@@ -395,7 +395,7 @@ for f in range(1,F+2):
             dx=stride*(2*u-1);lift=(59 if n.startswith("front") else 51)*math.sin(math.pi*s)**1.55
             toe=direction*.42*math.sin(math.pi*s)
         world_target=a0+Vector((direction*dx,(-direction)*.34*dx-lift))
-        world_target.y=min(world_target.y,465-(points[n+"_hoof"][1][1]-points[n+"_hoof"][0][1]))
+        world_target.y=min(world_target.y,500-(points[n+"_hoof"][1][1]-points[n+"_hoof"][0][1]))
         target=root+rotate(world_target-root-delta,-pitch)
         d=target-h;d0=d.length;unit=d.normalized()
         dlen=max(abs(l1-l2)+.5,min(l1+l2-.8,d0))
