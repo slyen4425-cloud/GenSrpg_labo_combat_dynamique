@@ -22,3 +22,13 @@ test('Both new creature paths resolve to the one published library; old paths un
  }
  assert.ok(globalVisualAssetUrl('capture/creatures/braisombre/runtime/old.webp').startsWith('https://raw.githubusercontent.com/'));
 });
+
+test('V2 scale follows first-frame silhouette instead of obsolete sprite dimensions',()=>{
+ const read=id=>JSON.parse(readFileSync(new URL('../../data/capture/showcase/'+id+'.capture-creature-transfer-v1.json',import.meta.url))).draft.presentation.visual;
+ const dragon=read('crea_dracendre'),moss=read('crea_mossback');
+ assert.deepEqual(dragon.movementScaleByView,{player:1.2,opponent:1.2});
+ assert.deepEqual(dragon.rangedAttackScaleByView,{player:1.16,opponent:1.16});
+ assert.deepEqual(moss.movementScaleByView,{player:1.02,opponent:1.01});
+ assert.equal(moss.idle.front.displayScale,1);assert.equal(moss.idle.back.displayScale,1);
+ assert.deepEqual(moss.rangedAttackScaleByView,{player:1,opponent:1.4});
+});

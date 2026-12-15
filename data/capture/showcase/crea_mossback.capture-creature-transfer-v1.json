@@ -175,8 +175,8 @@
           "transitionMs": 80
         },
         "movementScaleByView": {
-          "player": 1.1,
-          "opponent": 1.4
+          "player": 1.02,
+          "opponent": 1.01
         },
         "rangedAttackScaleByView": {
           "player": 1,
@@ -199,13 +199,13 @@
           "frontAssetId": "pack:capture:creature-golem-moussu-idle-opponent-gif-v1",
           "backAssetId": "pack:capture:creature-golem-moussu-idle-player-gif-v1",
           "front": {
-            "displayScale": 1.2,
+            "displayScale": 1,
             "offsetX": 0,
             "offsetY": 0,
             "frameSpeedMultiplier": 1
           },
           "back": {
-            "displayScale": 1.2,
+            "displayScale": 1,
             "offsetX": 0,
             "offsetY": 0,
             "frameSpeedMultiplier": 1

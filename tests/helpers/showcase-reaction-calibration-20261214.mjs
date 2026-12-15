@@ -182,6 +182,10 @@ export function beforeReactionCalibrationV1(record) {
   // Reverse only the verified Release V2 frame metadata; historical byte checks remain intact.
   if (["crea_dracendre","crea_mossback"].includes(restored.draft.id) && p.visual.movement.frameCount>1) {
     const dragon=restored.draft.id==="crea_dracendre";
+    assert.deepEqual(p.visual.movementScaleByView,dragon?{player:1.2,opponent:1.2}:{player:1.02,opponent:1.01});
+    p.visual.movementScaleByView=dragon?{player:1.7,opponent:1.7}:{player:1.1,opponent:1.4};
+    if(dragon){assert.deepEqual(p.visual.rangedAttackScaleByView,{player:1.16,opponent:1.16});p.visual.rangedAttackScaleByView={player:1.2,opponent:1.6};}
+    else{assert.equal(p.visual.idle.front.displayScale,1);assert.equal(p.visual.idle.back.displayScale,1);p.visual.idle.front.displayScale=1.2;p.visual.idle.back.displayScale=1.2;}
     for (const key of dragon?["movement","movementBack","rangedAttack","rangedAttackBack"]:["movement","movementBack"]) {
       const slot=p.visual[key];
       assert.equal(slot.frameCount,dragon?24:32);

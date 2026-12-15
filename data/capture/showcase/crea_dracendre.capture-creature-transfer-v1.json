@@ -192,12 +192,12 @@
           "transitionMs": 80
         },
         "movementScaleByView": {
-          "player": 1.7,
-          "opponent": 1.7
+          "player": 1.2,
+          "opponent": 1.2
         },
         "rangedAttackScaleByView": {
-          "player": 1.2,
-          "opponent": 1.6
+          "player": 1.16,
+          "opponent": 1.16
         },
         "movementPlayback": {
           "frameMs": 0,

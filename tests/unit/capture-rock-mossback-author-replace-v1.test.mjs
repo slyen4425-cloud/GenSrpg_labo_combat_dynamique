@@ -53,7 +53,7 @@ test("Moussados author JSON is exact, unique, imports views without changing sta
   assert.equal(original.draft.combat.reaction,undefined,"historical author source must stay immutable");
   assert.equal(revised.draft.combat.reaction.type,"defense");
   assert.equal(revised.draft.capture.rarity,"rare");
-  assert.deepEqual(revised.draft.presentation.visual.movementScaleByView,{player:1.1,opponent:1.4});
+  assert.deepEqual(revised.draft.presentation.visual.movementScaleByView,{player:1.02,opponent:1.01});
   assert.deepEqual(revised.draft.presentation.visual.rangedAttackScaleByView,{player:1,opponent:1.4});
   assert.equal(revised.statValues.values.glace,0);
   // Prove that only author-approved changes differ from the historical V9 record.
