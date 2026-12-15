@@ -13,19 +13,20 @@ export function createDomCreatureMovementVisualV1({ motion, image, collisionMode
   // Reuse the native frame-player from dom-skill-fx, not a second idle engine.
   const decodedGifByUrl = new Map();
   function gifFrames(visual) {
-    if(!visual?.animatedGif || Number(visual.frameSpeedMultiplier??1)===1)
+    const mime=visual?.animatedImageMime==="image/webp" ? "image/webp" : visual?.animatedGif ? "image/gif" : null;
+    if(!mime || Number(visual.frameSpeedMultiplier??1)===1)
       return Promise.resolve(null);
-    const url=String(visual.url);
-    if(decodedGifByUrl.has(url)) return decodedGifByUrl.get(url);
+    const url=String(visual.url),key=mime+":"+url;
+    if(decodedGifByUrl.has(key)) return decodedGifByUrl.get(key);
     const promise=(async()=>{
       const win=image.ownerDocument.defaultView;
       if(!win?.ImageDecoder || !win?.fetch ||
-        !(await win.ImageDecoder.isTypeSupported?.("image/gif"))) return null;
+        !(await win.ImageDecoder.isTypeSupported?.(mime))) return null;
       let decoder=null;
       try {
         const response=await win.fetch(url);
         if(!response.ok) return null;
-        decoder=new win.ImageDecoder({data:await response.arrayBuffer(),type:"image/gif"});
+        decoder=new win.ImageDecoder({data:await response.arrayBuffer(),type:mime});
         await decoder.tracks.ready;
         const count=decoder.tracks.selectedTrack?.frameCount ?? 0;
         if(!Number.isInteger(count) || count<2 || count>72) return null;
@@ -48,10 +49,10 @@ export function createDomCreatureMovementVisualV1({ motion, image, collisionMode
         }
         return Object.freeze({frames:Object.freeze(frames),
           frameDurationsMs:Object.freeze(durations)});
-      } catch { return null; } // Keep original native GIF if WebCodecs is unavailable.
+      } catch { return null; } // Keep original native animated image if WebCodecs is unavailable.
       finally { decoder?.close?.(); }
     })();
-    decodedGifByUrl.set(url,promise);
+    decodedGifByUrl.set(key,promise);
     return promise;
   }
   let disposed = false;
@@ -187,13 +188,13 @@ export function createDomCreatureMovementVisualV1({ motion, image, collisionMode
       },duration);
       // A genuine GIF with its native timing is a single image, not a strip.
       // Preserve source proportions; don't animate its background coordinates.
-      if(visual.animatedGif && !decodedGif) {
+      if((visual.animatedGif || visual.animatedImageMime==="image/webp") && !decodedGif) {
         sprite.style.backgroundSize="contain";
         sprite.style.backgroundRepeat="no-repeat";
         sprite.style.backgroundPosition="center";
         sprite.style.animationName="none";
       }
-      if(visual.animatedGif && visual.frameSpeedMultiplier!==1 && !decodedGif)
+      if((visual.animatedGif || visual.animatedImageMime==="image/webp") && visual.frameSpeedMultiplier!==1 && !decodedGif)
         shell.dataset.idleSpeedFallback="native";
       record.frame = playback;
       // Keep the fighter's actual motion transform, collision owner and

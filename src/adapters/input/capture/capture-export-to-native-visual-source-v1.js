@@ -242,6 +242,7 @@ export function adaptCaptureExportToNativeVisualSourceV1({
       frameMs:Math.max(20,Number(resource.frameMs) || 83),
       playbackMode:"loop",
       animatedGif:resource.mime==="image/gif",
+      ...(resource.format==="animated-image" && resource.mime==="image/webp" ? {animatedImageMime:"image/webp"} : {}),
       displayScale:settings?.displayScale ?? 1,
       offsetX:settings?.offsetX ?? 0,offsetY:settings?.offsetY ?? 0,
       frameSpeedMultiplier:settings?.frameSpeedMultiplier ?? 1,
