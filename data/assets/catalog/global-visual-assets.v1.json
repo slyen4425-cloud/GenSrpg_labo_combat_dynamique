@@ -1048,7 +1048,7 @@
     },
     {
       "id": "pack:capture:creature-braisombre-opponent-01",
-      "label": "Braisombre — opponent",
+      "label": "Dracendre V2 — model opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -1065,9 +1065,8 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/braisombre/runtime/braisombre_opponent.webp",
-        "mime": "image/webp",
-        "revision": "validated-v9"
+        "file": "capture/creatures/braisombre/release-v2/model-opponent.webp",
+        "mime": "image/webp"
       },
       "compatibility": {
         "uses": [
@@ -1075,12 +1074,11 @@
           "capture",
           "editor"
         ]
-      },
-      "validationSource": "checkpoint/lab-dragon-back-fx-layer-v9-green-2026-09-26"
+      }
     },
     {
       "id": "pack:capture:creature-braisombre-player-01",
-      "label": "Braisombre — player",
+      "label": "Dracendre V2 — model player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -1097,9 +1095,8 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/braisombre/runtime/braisombre_player.webp",
-        "mime": "image/webp",
-        "revision": "validated-v9"
+        "file": "capture/creatures/braisombre/release-v2/model-player.webp",
+        "mime": "image/webp"
       },
       "compatibility": {
         "uses": [
@@ -1107,8 +1104,7 @@
           "capture",
           "editor"
         ]
-      },
-      "validationSource": "checkpoint/lab-dragon-back-fx-layer-v9-green-2026-09-26"
+      }
     },
     {
       "id": "pack:capture:creature-maraileron-icon-01",
@@ -2181,7 +2177,7 @@
     },
     {
       "id": "pack:capture:creature-golem-moussu-opponent-01",
-      "label": "Golem moussu — opponent",
+      "label": "Moussados V2 — model opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -2201,7 +2197,7 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/golem_moussu/runtime/golem_moussu_opponent.webp",
+        "file": "capture/creatures/golem-moussu/release-v2/model-opponent.webp",
         "mime": "image/webp"
       },
       "compatibility": {
@@ -2214,7 +2210,7 @@
     },
     {
       "id": "pack:capture:creature-golem-moussu-player-01",
-      "label": "Golem moussu — player",
+      "label": "Moussados V2 — model player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -2234,7 +2230,7 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/golem_moussu/runtime/golem_moussu_player.webp",
+        "file": "capture/creatures/golem-moussu/release-v2/model-player.webp",
         "mime": "image/webp"
       },
       "compatibility": {
@@ -6523,7 +6519,7 @@
     },
     {
       "id": "pack:capture:creature-golem-moussu-movement-face-12-v1",
-      "label": "Golem moussu — course face (12 frames)",
+      "label": "Moussados V2 — movement opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -6540,15 +6536,15 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSrpG / animations visuelles approuvées 2026-10-21",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/golem_moussu/animations/movement/face/atlases/golem_moussu_movement_face_12_atlas.webp",
+        "file": "capture/creatures/golem-moussu/release-v2/movement-opponent-strip.webp",
         "format": "sprite-strip",
         "mime": "image/webp",
-        "frameCount": 12,
-        "frameMs": 85,
+        "frameCount": 32,
+        "frameMs": 40,
         "playbackMode": "loop"
       },
       "compatibility": {
@@ -6599,7 +6595,7 @@
     },
     {
       "id": "pack:capture:creature-golem-moussu-movement-dos-12-v1",
-      "label": "Golem moussu — mouvement dos (12 frames)",
+      "label": "Moussados V2 — movement player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -6617,15 +6613,15 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSrpG / validation visuelle 2026-10-21",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/golem_moussu/animations/movement/dos/atlases/golem_moussu_movement_dos_12_atlas.webp",
+        "file": "capture/creatures/golem-moussu/release-v2/movement-player-strip.webp",
         "format": "sprite-strip",
         "mime": "image/webp",
-        "frameCount": 12,
-        "frameMs": 90,
+        "frameCount": 32,
+        "frameMs": 40,
         "playbackMode": "loop"
       },
       "compatibility": {
@@ -6937,7 +6933,7 @@
     },
     {
       "id": "pack:capture:creature-braisombre-movement-face-12-v1",
-      "label": "Braisombre — vol / déplacement face (12 frames)",
+      "label": "Dracendre V2 — movement opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -6956,15 +6952,15 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSrpG / sprites auteur 2026-10-22",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/braisombre/animations/movement/face/atlases/braisombre_flight_face_12_atlas.webp",
+        "file": "capture/creatures/braisombre/release-v2/movement-opponent-strip.webp",
         "format": "sprite-strip",
         "mime": "image/webp",
-        "frameCount": 12,
-        "frameMs": 90,
+        "frameCount": 24,
+        "frameMs": 40,
         "playbackMode": "loop"
       },
       "compatibility": {
@@ -6977,7 +6973,7 @@
     },
     {
       "id": "pack:capture:creature-braisombre-attack-face-12-v1",
-      "label": "Braisombre — attaque face (12 frames)",
+      "label": "Dracendre V2 — attack opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -6994,15 +6990,15 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSrpG / sprites auteur 2026-10-22",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/braisombre/animations/attack/face/atlases/braisombre_attack_face_12_atlas.webp",
+        "file": "capture/creatures/braisombre/release-v2/attack-opponent-strip.webp",
         "format": "sprite-strip",
         "mime": "image/webp",
-        "frameCount": 12,
-        "frameMs": 100,
+        "frameCount": 24,
+        "frameMs": 40,
         "playbackMode": "once"
       },
       "compatibility": {
@@ -7175,7 +7171,7 @@
     },
     {
       "id": "pack:capture:creature-braisombre-movement-dos-12-v1",
-      "label": "Braisombre — vol / déplacement dos (12 frames)",
+      "label": "Dracendre V2 — movement player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -7194,15 +7190,15 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSrpG / sprites auteur 2026-10-22",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/braisombre/animations/movement/dos/atlases/braisombre_flight_dos_12_atlas.webp",
+        "file": "capture/creatures/braisombre/release-v2/movement-player-strip.webp",
         "format": "sprite-strip",
         "mime": "image/webp",
-        "frameCount": 12,
-        "frameMs": 90,
+        "frameCount": 24,
+        "frameMs": 40,
         "playbackMode": "loop"
       },
       "compatibility": {
@@ -7215,7 +7211,7 @@
     },
     {
       "id": "pack:capture:creature-braisombre-attack-dos-12-v1",
-      "label": "Braisombre — attaque dos (12 frames)",
+      "label": "Dracendre V2 — attack player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -7232,15 +7228,15 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSrpG / sprites auteur 2026-10-22",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/braisombre/animations/attack/dos/atlases/braisombre_attack_dos_12_atlas.webp",
+        "file": "capture/creatures/braisombre/release-v2/attack-player-strip.webp",
         "format": "sprite-strip",
         "mime": "image/webp",
-        "frameCount": 12,
-        "frameMs": 100,
+        "frameCount": 24,
+        "frameMs": 40,
         "playbackMode": "once"
       },
       "compatibility": {
@@ -18195,7 +18191,7 @@
     },
     {
       "id": "pack:capture:creature-golem-moussu-idle-opponent-gif-v1",
-      "label": "Moussados — idle FACE (GIF)",
+      "label": "Moussados V2 — idle opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -18209,13 +18205,13 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / Rigby2D",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/golem_moussu/animations/idle/opponent/moussados_idle_face.gif",
+        "file": "capture/creatures/golem-moussu/release-v2/idle-opponent.webp",
         "format": "animated-image",
-        "mime": "image/gif",
+        "mime": "image/webp",
         "frameCount": 1,
         "playbackMode": "loop"
       },
@@ -18229,7 +18225,7 @@
     },
     {
       "id": "pack:capture:creature-golem-moussu-idle-player-gif-v1",
-      "label": "Moussados — idle DOS (GIF)",
+      "label": "Moussados V2 — idle player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -18243,13 +18239,13 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / Rigby2D",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/golem_moussu/animations/idle/player/moussados_idle_dos.gif",
+        "file": "capture/creatures/golem-moussu/release-v2/idle-player.webp",
         "format": "animated-image",
-        "mime": "image/gif",
+        "mime": "image/webp",
         "frameCount": 1,
         "playbackMode": "loop"
       },
@@ -18807,7 +18803,7 @@
     },
     {
       "id": "pack:capture:creature-braisombre-idle-opponent-gif-v1",
-      "label": "Dracendre — idle FACE (GIF)",
+      "label": "Dracendre V2 — idle opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -18823,13 +18819,13 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / Rigby2D",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/braisombre/animations/idle/opponent/braisombre_idle_face.gif",
+        "file": "capture/creatures/braisombre/release-v2/idle-opponent.webp",
         "format": "animated-image",
-        "mime": "image/gif",
+        "mime": "image/webp",
         "frameCount": 1,
         "playbackMode": "loop"
       },
@@ -18843,7 +18839,7 @@
     },
     {
       "id": "pack:capture:creature-braisombre-idle-player-gif-v1",
-      "label": "Dracendre — idle DOS (GIF)",
+      "label": "Dracendre V2 — idle player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -18859,13 +18855,13 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / Rigby2D",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/braisombre/animations/idle/player/braisombre_idle_dos.gif",
+        "file": "capture/creatures/braisombre/release-v2/idle-player.webp",
         "format": "animated-image",
-        "mime": "image/gif",
+        "mime": "image/webp",
         "frameCount": 1,
         "playbackMode": "loop"
       },
