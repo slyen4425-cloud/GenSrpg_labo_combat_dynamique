@@ -266,7 +266,7 @@ export function adaptCaptureExportToNativeVisualSourceV1({
     // Keep scale close to the visible idle; the authored fall replaces the
     // old procedural rotation. Dracendre's KO starts in the ground pose.
     const idle=idleFxForView(binding,view);
-    return Object.freeze({assetId:asset.id,url:assetUrl(asset.id),mode:"sprite",frameCount:r.frameCount,frameMs:r.frameMs,playbackMode:"hold-last",displayScale:idle?.displayScale??1,rotationTurns:0,transitionMs:0,offsetX:idle?.offsetX??0,offsetY:idle?.offsetY??0});
+    return Object.freeze({assetId:asset.id,url:assetUrl(asset.id),mode:"sprite",frameCount:r.frameCount,frameMs:r.frameMs,playbackMode:"hold-last",equalFrameIntervals:true,displayScale:idle?.displayScale??1,rotationTurns:0,transitionMs:0,offsetX:idle?.offsetX??0,offsetY:idle?.offsetY??0});
   }
 
   function rangedAttackFxFor(binding, view = "front") {

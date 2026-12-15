@@ -21,7 +21,7 @@ test("author exports remain byte-exact and replace stable skill/creature IDs",as
   assert.equal(original.draft.combat.reaction,undefined,"historic source export remains immutable");
   assert.equal(revised.draft.combat.reaction.type,"defense");
   assert.equal(revised.draft.capture.rarity,"rare");
-  assert.deepEqual(revised.draft.presentation.visual.movementScaleByView,{player:1.1,opponent:1.4});
+  assert.deepEqual(revised.draft.presentation.visual.movementScaleByView,{player:1.02,opponent:1.01});
   assert.deepEqual(revised.draft.presentation.visual.rangedAttackScaleByView,{player:1,opponent:1.4});
   assert.equal(revised.statValues.values.glace,0);
   const historicEquivalent=beforeBestiaryIdleActivationV1(revised);

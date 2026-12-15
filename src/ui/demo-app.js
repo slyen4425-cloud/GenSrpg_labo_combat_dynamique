@@ -1,7 +1,6 @@
-import { createAnimationPlan } from "../core/animation/animation-plan.js";
 import { normalizeCombatVisualEvent } from "../contracts/combat-visual-event.js";
 import { normalizeVisualActor } from "../contracts/visual-actor.js";
-import { planAnimation } from "../core/animation/plan-animation.js?v=ground-approach-steps-20261105";
+import { planAnimation,planAuthoredCreatureKoV1 } from "../core/animation/plan-animation.js?v=ground-approach-steps-20261105";
 import { createProfileRegistry } from "../core/profiles/profile-registry.js";
 import { createDomActorRenderer } from "../adapters/renderer/dom-actor-renderer.js";
 import { createDomCreatureMovementVisualV1 } from "../adapters/renderer/dom-creature-movement-visual-v1.js";
@@ -758,7 +757,8 @@ export async function mountCombatDemo({
       // then runs its exact duration instead of the procedural paper fall.
       const koVisual=type==="ko"?slot.meta.koFxByView?.[slot.view]:null;
       if(koVisual?.url){
-        const duration=koVisual.frameCount*koVisual.frameMs;
+        const authored=planAuthoredCreatureKoV1({actor:slot.actor,visual:koVisual});
+        const duration=authored.segments[0].durationMs;
         const appearance=slot.playMovementAppearance(koVisual,duration,slot.view==="player"?1:-1);
         let timer;
         const timeout=new Promise(resolve=>{timer=setTimeout(()=>resolve(false),1500);});
@@ -766,7 +766,6 @@ export async function mountCombatDemo({
           clearTimeout(timer);
           if(disposed||!slot.visible){appearance?.cancel?.();return {status:"cancelled"};}
           if(!ready){appearance?.cancel?.();return slot.renderer.play(plan).finished;}
-          const authored=createAnimationPlan({actorId:slot.actor.id,eventType:"ko",restoreBaseState:false,segments:[{label:"authored-ko",durationMs:duration,easing:"linear",opacity:1}]});
           return slot.renderer.play(authored).finished.then(result=>{
             if(result?.status!=="finished")appearance?.cancel?.();
             return result;

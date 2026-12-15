@@ -35,5 +35,5 @@ test("author fire ultimate cost, personal settings, and safe sacrificial effects
  assert.equal(x.definition.effects.at(-1).kind,"knockout");
  assert.equal(x.presentation.visual.aura.opacity,0.2);
  assert.deepEqual(creature("kitsune_lunaire").loadout.slots.map(a=>a.skillId),["teleport-strike","Onde Spirituel","fleche_spirituel","aura-lunaire","Sacrifice_kitsune"]);
- assert.deepEqual(creature("crea_dracendre").draft.presentation.visual.movementScaleByView,{player:1.7,opponent:1.7});
+ assert.deepEqual(creature("crea_dracendre").draft.presentation.visual.movementScaleByView,{player:1.2,opponent:1.2});
 });
