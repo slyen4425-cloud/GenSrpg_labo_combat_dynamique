@@ -57,6 +57,7 @@ export function createDomCreatureMovementVisualV1({ motion, image, collisionMode
   }
   let disposed = false;
   const originalOpacity = image.style.opacity;
+  const originalVisibility = image.style.visibility;
   const originalTransform = image.style.transform;
   const originalTransition = image.style.transition;
 
@@ -69,6 +70,7 @@ export function createDomCreatureMovementVisualV1({ motion, image, collisionMode
     record.frame?.frameAnimation?.cancel?.();
     record.node?.remove?.();
     image.style.opacity = originalOpacity;
+    image.style.visibility = originalVisibility;
     image.style.transform = originalTransform;
     image.style.transition = originalTransition;
     collisionModel.setPresentationScale(1);
@@ -137,7 +139,8 @@ export function createDomCreatureMovementVisualV1({ motion, image, collisionMode
     active = record;
     const duration = Math.max(1, Number(durationMs) || 1);
     Promise.resolve(preparedByUrl.get(preparedKey(visual))?.ready).then(async frame => {
-      if (disposed || active !== record || !frame) { resolveReady(false); return; }
+      if (disposed || active !== record) { resolveReady(false); return; }
+      if (!frame) { cancel(); return; }
       const decodedGif=await gifFrames(visual);
       if (disposed || active !== record) { resolveReady(false); return; }
       const transition = Number(visual.transitionMs) || 0;
@@ -182,7 +185,10 @@ export function createDomCreatureMovementVisualV1({ motion, image, collisionMode
       motion.append(shell);
       record.node = shell;
       record.tintMaskUrl = frame.maskSource;
+      // Collision retains the hidden image; only the appearance shell is painted.
+      // Visibility prevents other opacity transitions/status effects revealing the old body.
       image.style.opacity = "0";
+      image.style.visibility = "hidden";
       const playback = applySpriteVisual(sprite, {
         ...visual,
         ...(decodedGif ? {frames:decodedGif.frames,
