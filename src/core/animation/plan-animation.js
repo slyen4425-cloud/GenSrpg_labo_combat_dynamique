@@ -969,3 +969,11 @@ export function planAnimation({ event, actor, profile }) {
       throw new RangeError(`No V1 animation planner for event type: ${event.type}`);
   }
 }
+
+// Authored KO poses already contain the complete fall. Core owns the neutral
+// timeline and its exact length; UI merely selects the asset and renderer.
+export function planAuthoredCreatureKoV1({actor,visual}) {
+ const n=Number(visual?.frameCount),ms=Number(visual?.frameMs);
+ if(!Number.isSafeInteger(n)||n<2||!Number.isFinite(ms)||ms<=0||n*ms>30000)throw new RangeError("Invalid authored KO timing");
+ return createAnimationPlan({actorId:actor.id,eventType:"ko",restoreBaseState:false,segments:[{label:"authored-ko",durationMs:n*ms,easing:"linear",opacity:1}]});
+}

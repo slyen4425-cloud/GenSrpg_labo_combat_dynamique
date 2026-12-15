@@ -171,8 +171,8 @@
           "assetId": "pack:capture:creature-braisombre-movement-face-12-v1",
           "mode": "sprite",
           "displayScale": 1,
-          "rotationTurns": 3,
-          "frameCount": 1,
+          "rotationTurns": 0,
+          "frameCount": 24,
           "transitionMs": 80
         },
         "rangedAttack": {
@@ -180,7 +180,7 @@
           "mode": "sprite",
           "displayScale": 1,
           "rotationTurns": 0,
-          "frameCount": 1,
+          "frameCount": 24,
           "transitionMs": 80
         },
         "rangedAttackBack": {
@@ -188,16 +188,16 @@
           "mode": "sprite",
           "displayScale": 1,
           "rotationTurns": 0,
-          "frameCount": 1,
+          "frameCount": 24,
           "transitionMs": 80
         },
         "movementScaleByView": {
-          "player": 1.7,
-          "opponent": 1.7
+          "player": 1.2,
+          "opponent": 1.2
         },
         "rangedAttackScaleByView": {
-          "player": 1.2,
-          "opponent": 1.6
+          "player": 1.16,
+          "opponent": 1.16
         },
         "movementPlayback": {
           "frameMs": 0,
@@ -207,8 +207,8 @@
           "assetId": "pack:capture:creature-braisombre-movement-dos-12-v1",
           "mode": "sprite",
           "displayScale": 1,
-          "rotationTurns": 3,
-          "frameCount": 1,
+          "rotationTurns": 0,
+          "frameCount": 24,
           "transitionMs": 80
         },
         "idle": {

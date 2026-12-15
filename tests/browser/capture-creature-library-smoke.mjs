@@ -219,8 +219,8 @@ const server = createServer(async (req, res) => {
                 idleFace?.value!==expectedFace || idleBack?.value!==expectedBack ||
                 ![...idleFace.options].some(o=>o.value===expectedFace) ||
                 ![...idleBack.options].some(o=>o.value===expectedBack) ||
-                Math.abs(Number(q("[data-creature-idle-front-scale]")?.value)-1.2*Number(q(q("[data-creature-custom-views]").checked?"[data-creature-opponent-scale]":"[data-creature-display-scale]").value))>1e-10 ||
-                Math.abs(Number(q("[data-creature-idle-back-scale]")?.value)-1.2*Number(q(q("[data-creature-custom-views]").checked?"[data-creature-player-scale]":"[data-creature-display-scale]").value))>1e-10)
+                Math.abs(Number(q("[data-creature-idle-front-scale]")?.value)-(id==="crea_mossback"?1:1.2)*Number(q(q("[data-creature-custom-views]").checked?"[data-creature-opponent-scale]":"[data-creature-display-scale]").value))>1e-10 ||
+                Math.abs(Number(q("[data-creature-idle-back-scale]")?.value)-(id==="crea_mossback"?1:1.2)*Number(q(q("[data-creature-custom-views]").checked?"[data-creature-player-scale]":"[data-creature-display-scale]").value))>1e-10)
                 throw Error("idle configuration not projected for "+id);
             }
             selectCreature("crea_sylvorne");

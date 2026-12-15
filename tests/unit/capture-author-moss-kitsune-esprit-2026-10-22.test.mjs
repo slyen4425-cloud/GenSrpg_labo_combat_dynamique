@@ -57,7 +57,7 @@ test("Kitsune is unique in the active catalog; old source remains immutable",()=
      assert.equal(original.draft.combat.reaction,undefined,"immutable 2026-10-22 source remains unmodified");
      assert.equal(current.draft.combat.reaction.type,"defense");
      assert.equal(current.draft.capture.rarity,"rare");
-     assert.deepEqual(current.draft.presentation.visual.movementScaleByView,{player:1.1,opponent:1.4});
+     assert.deepEqual(current.draft.presentation.visual.movementScaleByView,{player:1.02,opponent:1.01});
      assert.deepEqual(current.draft.presentation.visual.rangedAttackScaleByView,{player:1,opponent:1.4});
      assert.equal(current.statValues.values.glace,0);
      const originalEquivalent=beforeBestiaryIdleActivationV1(current);
@@ -84,7 +84,7 @@ test("Kitsune is unique in the active catalog; old source remains immutable",()=
    assert.equal(normalized.value.statValues.values.esprit,0);
  }
 });
-test("Moussados V9 uses four distinct official 12-frame movement/attack assets FACE and DOS",()=>{
+test("Moussados retains four distinct directional movement/attack asset IDs",()=>{
  const {value}=importCaptureTransferJsonV1(read(active(moss)),{statRegistry:registry});
  const p=value.draft.presentation,visual=p.visual;
  assert.equal(value.draft.displayName,"Moussados");

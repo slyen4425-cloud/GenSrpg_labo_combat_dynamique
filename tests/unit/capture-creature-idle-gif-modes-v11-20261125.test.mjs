@@ -173,3 +173,13 @@ test("authored unequal GIF delays retain their exact ratios when changing playba
    (end-weighted.boundaries[i])*weighted.totalMs/speed);
  assert.deepEqual(durations.map(Math.round),[50,450]);
 });
+
+ test("animated WebP uses the existing idle decoder and preserves GIF compatibility",()=>{
+ const adapter=readFileSync(new URL("../../src/adapters/input/capture/capture-export-to-native-visual-source-v1.js",import.meta.url),"utf8");
+ const renderer=readFileSync(new URL("../../src/adapters/renderer/dom-creature-movement-visual-v1.js",import.meta.url),"utf8");
+ assert.ok(adapter.includes('animatedImageMime:"image/webp"'));
+ assert.ok(renderer.includes('visual?.animatedImageMime==="image/webp"'));
+ assert.ok(renderer.includes('isTypeSupported?.(mime)'));
+ assert.ok(renderer.includes('type:mime'));
+ assert.ok(renderer.includes('decodedGifByUrl.set(key,promise)'));
+ });

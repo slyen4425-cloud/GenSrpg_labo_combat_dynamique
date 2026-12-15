@@ -336,7 +336,7 @@ export function applySpriteVisual(node, visual, durationMs, animate = defaultAni
   node.style.animationDuration = `${duration}ms`;
   if (delayMs > 0) node.style.animationDelay = `${delayMs}ms`;
   node.style.animationTimingFunction =
-    frameCount > 1 && playbackMode === "loop"
+    frameCount > 1 && (playbackMode === "loop" || (playbackMode === "hold-last" && visual.equalFrameIntervals === true))
       ? `steps(${frameCount}, jump-none)`
       : `steps(${Math.max(1, frameCount - 1)}, end)`;
   node.style.animationIterationCount =

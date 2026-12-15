@@ -179,6 +179,21 @@ export function beforeReactionCalibrationV1(record) {
  assert.equal(draft.combat.reaction.activeWindowMs,500,"calibrated active reaction");
  const restored=JSON.parse(JSON.stringify(record));
  const p=restored.draft.presentation;
+  // Reverse only the verified Release V2 frame metadata; historical byte checks remain intact.
+  if (["crea_dracendre","crea_mossback"].includes(restored.draft.id) && p.visual.movement.frameCount>1) {
+    const dragon=restored.draft.id==="crea_dracendre";
+    assert.deepEqual(p.visual.movementScaleByView,dragon?{player:1.2,opponent:1.2}:{player:1.02,opponent:1.01});
+    p.visual.movementScaleByView=dragon?{player:1.7,opponent:1.7}:{player:1.1,opponent:1.4};
+    if(dragon){assert.deepEqual(p.visual.rangedAttackScaleByView,{player:1.16,opponent:1.16});p.visual.rangedAttackScaleByView={player:1.2,opponent:1.6};}
+    else{assert.equal(p.visual.idle.front.displayScale,1);assert.equal(p.visual.idle.back.displayScale,1);p.visual.idle.front.displayScale=1.2;p.visual.idle.back.displayScale=1.2;}
+    for (const key of dragon?["movement","movementBack","rangedAttack","rangedAttackBack"]:["movement","movementBack"]) {
+      const slot=p.visual[key];
+      assert.equal(slot.frameCount,dragon?24:32);
+      assert.equal(slot.rotationTurns,0);
+      slot.frameCount=1;
+      slot.rotationTurns=key.startsWith("movement")?3:0;
+    }
+  }
   if(restored.draft.id==="Veldra_crea"&&p.visual.idle.frontAssetId.endsWith("-release-v2")){
     assert.equal(p.visual.idle.frontAssetId,"pack:capture:creature-veldra-idle-opponent-release-v2");
     assert.equal(p.visual.idle.backAssetId,"pack:capture:creature-veldra-idle-player-release-v2");

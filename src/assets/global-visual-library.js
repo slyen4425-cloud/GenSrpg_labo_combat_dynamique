@@ -22,9 +22,9 @@ export function globalVisualAssetUrl(relativePath) {
   // A Release-backed file is physically staged exactly once by the canonical
   // Pages publisher; the catalogue still owns its stable ID and logical path.
   // Never try raw Git for these new media (no binaries committed there).
-  if (relativePath.startsWith("capture/creatures/veldra/release-v2/")) {
-    if (!/^capture\/creatures\/veldra\/release-v2\/[a-z0-9.-]+$/.test(relativePath))
-      throw new TypeError("Invalid Veldra release media path");
+  if (/^capture\/creatures\/(veldra|braisombre|golem-moussu)\/release-v2\//.test(relativePath)) {
+    if (!/^capture\/creatures\/(veldra|braisombre|golem-moussu)\/release-v2\/[a-z0-9.-]+$/.test(relativePath))
+      throw new TypeError("Invalid creature release media path");
     return new URL(relativePath,"https://slyen4425-cloud.github.io/Zombicide-40k/preview/capture-v2-pr225/vendor/exploration-lab/capture-assets/assets/library/").href;
   }
   const url = new URL(relativePath, GLOBAL_VISUAL_LIBRARY.baseUrl);
