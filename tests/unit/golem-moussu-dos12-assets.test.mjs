@@ -1,3 +1,4 @@
+import {archivedCreatureResource} from '../helpers/dracendre-moussados-v2-archive.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -45,11 +46,11 @@ for (const [action, ms, playbackMode, approval, status] of [
     assert.equal(m.playbackMode, playbackMode);
     assert.equal(m.frames.length, 12);
     assert.equal(m.sourceArchiveSha256, sourceSHA);
-    assert.equal(asset.resource.frameCount, 12);
-    assert.equal(asset.resource.frameMs, ms);
-    assert.equal(asset.resource.playbackMode, playbackMode);
-    assert.equal(asset.resource.format, 'sprite-strip');
-    assert.equal(asset.resource.file,
+    assert.equal(archivedCreatureResource(asset).frameCount, 12);
+    assert.equal(archivedCreatureResource(asset).frameMs, ms);
+    assert.equal(archivedCreatureResource(asset).playbackMode, playbackMode);
+    assert.equal(archivedCreatureResource(asset).format, 'sprite-strip');
+    assert.equal(archivedCreatureResource(asset).file,
       'capture/creatures/golem_moussu/animations/' + action + '/dos/' + m.atlas.file);
 
     const frameHashes = new Set();
@@ -90,19 +91,19 @@ test('Golem moussu dos12 : tous les modèles officiels et vues face conservés',
     const id = 'pack:capture:creature-golem-moussu-' + side + '-01';
     const item = catalog.assets.find(x => x.id === id);
     assert.ok(item,id);
-    assert.match(item.resource.file,/^capture\/creatures\/golem_moussu\/runtime\//);
-    assert.ok(read('assets/library/' + item.resource.file).length > 1000);
+    assert.match(archivedCreatureResource(item).file,/^capture\/creatures\/golem_moussu\/runtime\//);
+    assert.ok(read('assets/library/' + archivedCreatureResource(item).file).length > 1000);
   }
   for (const action of ['movement','attack']) {
     const id = 'pack:capture:creature-golem-moussu-' + action + '-face-12-v1';
     const asset = catalog.assets.find(x => x.id === id);
     assert.ok(asset,id);
-    assert.ok(read('assets/library/' + asset.resource.file).length > 1000);
+    assert.ok(read('assets/library/' + archivedCreatureResource(asset).file).length > 1000);
   }
   for (const action of ['movement','attack']) for (const view of ['face','dos']) {
     const id = 'pack:capture:creature-loup-volcanique-' + action + '-' + view + '-12-v1';
     const asset = catalog.assets.find(x => x.id === id);
     assert.ok(asset,id);
-    assert.ok(read('assets/library/' + asset.resource.file).length > 1000);
+    assert.ok(read('assets/library/' + archivedCreatureResource(asset).file).length > 1000);
   }
 });

@@ -1,3 +1,4 @@
+import {archivedCreatureResource} from '../helpers/dracendre-moussados-v2-archive.mjs';
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
@@ -20,12 +21,12 @@ test("canonical Dracendre idles are only two original transparent Rigby2D GIFs a
    const id=`pack:capture:creature-braisombre-idle-${role}-gif-v1`;
    const entry=catalog.assets.find(x=>x.id===id);
    assert.ok(entry,id);
-   assert.equal(entry.resource.file,`capture/creatures/braisombre/animations/idle/${role}/braisombre_idle_${side}.gif`);
-   assert.equal(entry.resource.mime,"image/gif");
-   assert.equal(entry.resource.format,"animated-image");
-   assert.equal(entry.resource.playbackMode,"loop");
+   assert.equal(archivedCreatureResource(entry).file,`capture/creatures/braisombre/animations/idle/${role}/braisombre_idle_${side}.gif`);
+   assert.equal(archivedCreatureResource(entry).mime,"image/gif");
+   assert.equal(archivedCreatureResource(entry).format,"animated-image");
+   assert.equal(archivedCreatureResource(entry).playbackMode,"loop");
    assert.ok(entry.tags.includes("idle")&&entry.compatibility.uses.includes("editor"));
-   const data=bytes("assets/library/"+entry.resource.file);
+   const data=bytes("assets/library/"+archivedCreatureResource(entry).file);
    assert.equal(data.subarray(0,6).toString("ascii"),"GIF89a");
    assert.equal(data.readUInt16LE(6),512);
    assert.equal(data.readUInt16LE(8),512);

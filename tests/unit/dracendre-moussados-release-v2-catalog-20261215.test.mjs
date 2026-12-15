@@ -159,5 +159,5 @@ test('Dracendre and Moussados replace 14 stable IDs without parallel active reso
  assert.equal(cat.counts.assets,cat.assets.length);
  for(const row of expected)assert.deepEqual(cat.assets.find(a=>a.id===row.id)?.resource,row.resource);
  assert.ok(retired.every(file=>!cat.assets.some(a=>a.resource.file===file)));
- assert.equal(cat.assets.filter(a=>/^capture\\/creatures\\/(braisombre|golem-moussu)\\/release-v2\\//.test(a.resource.file)).length,14);
+ assert.equal(cat.assets.filter(a=>a.resource?.file?.startsWith('capture/creatures/braisombre/release-v2/')||a.resource?.file?.startsWith('capture/creatures/golem-moussu/release-v2/')).length,14);
 });

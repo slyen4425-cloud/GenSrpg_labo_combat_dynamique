@@ -1,3 +1,4 @@
+import {archivedCreatureResource} from '../helpers/dracendre-moussados-v2-archive.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -35,11 +36,11 @@ for (const [action, ms, mode] of [['movement', 85, 'loop'], ['attack', 100, 'onc
     assert.equal(m.frameMs, ms);
     assert.equal(m.playbackMode, mode);
     assert.equal(m.frames.length, 12);
-    assert.equal(asset.resource.frameCount, 12);
-    assert.equal(asset.resource.frameMs, ms);
-    assert.equal(asset.resource.playbackMode, mode);
-    assert.equal(asset.resource.format, 'sprite-strip');
-    assert.equal(asset.resource.file, 'capture/creatures/golem_moussu/animations/' + action + '/face/' + m.atlas.file);
+    assert.equal(archivedCreatureResource(asset).frameCount, 12);
+    assert.equal(archivedCreatureResource(asset).frameMs, ms);
+    assert.equal(archivedCreatureResource(asset).playbackMode, mode);
+    assert.equal(archivedCreatureResource(asset).format, 'sprite-strip');
+    assert.equal(archivedCreatureResource(asset).file, 'capture/creatures/golem_moussu/animations/' + action + '/face/' + m.atlas.file);
     const hashes = new Set();
     m.frames.forEach((f, i) => {
       assert.equal(f.index, i);
@@ -75,13 +76,13 @@ test('Golem runtime images and existing wolf animations are retained', () => {
   for (const side of ['opponent', 'player', 'icon']) {
     const asset = catalog.assets.find(x => x.id === 'pack:capture:creature-golem-moussu-' + side + '-01');
     assert.ok(asset, side);
-    assert.match(asset.resource.file, /^capture\/creatures\/golem_moussu\/runtime\//);
-    assert.ok(read('assets/library/' + asset.resource.file).length > 1000);
+    assert.match(archivedCreatureResource(asset).file, /^capture\/creatures\/golem_moussu\/runtime\//);
+    assert.ok(read('assets/library/' + archivedCreatureResource(asset).file).length > 1000);
   }
   for (const action of ['movement','attack']) for (const view of ['face','dos']) {
     const id = 'pack:capture:creature-loup-volcanique-' + action + '-' + view + '-12-v1';
     const asset = catalog.assets.find(x => x.id === id);
     assert.ok(asset, id);
-    assert.ok(read('assets/library/' + asset.resource.file).length > 1000);
+    assert.ok(read('assets/library/' + archivedCreatureResource(asset).file).length > 1000);
   }
 });
