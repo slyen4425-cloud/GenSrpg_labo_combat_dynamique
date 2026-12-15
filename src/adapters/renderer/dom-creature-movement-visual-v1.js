@@ -64,6 +64,7 @@ export function createDomCreatureMovementVisualV1({ motion, image, collisionMode
     if (!active) return;
     const record = active;
     active = null;
+    record.resolveReady?.(false);
     record.spin?.cancel?.();
     record.frame?.frameAnimation?.cancel?.();
     record.node?.remove?.();
@@ -130,12 +131,15 @@ export function createDomCreatureMovementVisualV1({ motion, image, collisionMode
     if (active) cancel();
     if (!preparedByUrl.has(preparedKey(visual))) preload(visual);
     const record = { node: null, spin: null, frame: null, swapped: false, tintMaskUrl: null };
+    let resolveReady;
+    const ready=new Promise(resolve=>{resolveReady=resolve;});
+    record.resolveReady=resolveReady;
     active = record;
     const duration = Math.max(1, Number(durationMs) || 1);
     Promise.resolve(preparedByUrl.get(preparedKey(visual))?.ready).then(async frame => {
-      if (disposed || active !== record || !frame) return;
+      if (disposed || active !== record || !frame) { resolveReady(false); return; }
       const decodedGif=await gifFrames(visual);
-      if (disposed || active !== record) return;
+      if (disposed || active !== record) { resolveReady(false); return; }
       const transition = Number(visual.transitionMs) || 0;
       image.style.transition = transition ? "opacity " + transition + "ms ease" : "";
       collisionModel.setPresentationScale(Number(visual.displayScale) || 1);
@@ -157,7 +161,7 @@ export function createDomCreatureMovementVisualV1({ motion, image, collisionMode
       image.addEventListener("load", onLoad, { once: true });
       image.src = frame.maskSource;
       if (image.complete && image.naturalWidth > 0) onLoad();
-      if(active!==record)return;
+      if(active!==record){resolveReady(false);return;}
 
       // Both a single PNG and a sprite-strip use the SAME animated shell.
       // Status tint is rendered inside it so the color follows its rotation.
@@ -206,6 +210,7 @@ export function createDomCreatureMovementVisualV1({ motion, image, collisionMode
         arena,visual,authorPixels:fxAuthorPixelsV1
       });
       shell.style.transform = poseScale;
+      resolveReady(true);
       if (visual.mode === "roll" && visual.rotationTurns > 0) {
         record.spin = shell.animate([
           { transform: poseScale + " rotate(0deg)" },
@@ -215,6 +220,7 @@ export function createDomCreatureMovementVisualV1({ motion, image, collisionMode
       }
     }).catch(() => { if (active === record) cancel(); });
     return Object.freeze({
+      ready,
       cancel() { if (active === record) cancel(); }
     });
   }

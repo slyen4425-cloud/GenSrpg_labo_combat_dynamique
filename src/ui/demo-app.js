@@ -1,3 +1,4 @@
+import { createAnimationPlan } from "../core/animation/animation-plan.js";
 import { normalizeCombatVisualEvent } from "../contracts/combat-visual-event.js";
 import { normalizeVisualActor } from "../contracts/visual-actor.js";
 import { planAnimation } from "../core/animation/plan-animation.js?v=ground-approach-steps-20261105";
@@ -752,6 +753,26 @@ export async function mountCombatDemo({
         actor: slot.actor,
         profile: profiles.get(slot.actor.profile)
       });
+
+      // The existing KO lifecycle waits for the authored sprite to be ready,
+      // then runs its exact duration instead of the procedural paper fall.
+      const koVisual=type==="ko"?slot.meta.koFxByView?.[slot.view]:null;
+      if(koVisual?.url){
+        const duration=koVisual.frameCount*koVisual.frameMs;
+        const appearance=slot.playMovementAppearance(koVisual,duration,slot.view==="player"?1:-1);
+        let timer;
+        const timeout=new Promise(resolve=>{timer=setTimeout(()=>resolve(false),1500);});
+        return Promise.race([appearance?.ready??Promise.resolve(false),timeout]).then(ready=>{
+          clearTimeout(timer);
+          if(disposed||!slot.visible){appearance?.cancel?.();return {status:"cancelled"};}
+          if(!ready){appearance?.cancel?.();return slot.renderer.play(plan).finished;}
+          const authored=createAnimationPlan({actorId:slot.actor.id,eventType:"ko",restoreBaseState:false,segments:[{label:"authored-ko",durationMs:duration,easing:"linear",opacity:1}]});
+          return slot.renderer.play(authored).finished.then(result=>{
+            if(result?.status!=="finished")appearance?.cancel?.();
+            return result;
+          });
+        }).catch(error=>{clearTimeout(timer);appearance?.cancel?.();throw error;});
+      }
 
       // The slot's real camera view chooses the pose. A V5 single-sprite
       // creature continues using its original rangedAttackFx for both sides.
@@ -1570,7 +1591,8 @@ function createSlot({
       runtimeUrl,
       meta.rangedAttackFx ?? null,
       meta.rangedAttackBackFx ?? null,
-      meta.idleFxByView?.[view] ?? null
+      meta.idleFxByView?.[view] ?? null,
+      meta.koFxByView?.[view] ?? null
     );
     // The actor/profile must exist before a cached image may fire onload.
     // A late callback from an older sprite cannot become a second owner.
