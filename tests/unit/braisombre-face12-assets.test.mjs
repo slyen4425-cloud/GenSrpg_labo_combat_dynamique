@@ -1,3 +1,4 @@
+import {archivedCreatureResource} from '../helpers/dracendre-moussados-v2-archive.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -36,12 +37,12 @@ for(const [action,ms,mode] of [['movement',90,'loop'],['attack',100,'once']]){
     assert.equal(manifest.frameMs,ms);
     assert.equal(manifest.playbackMode,mode);
     assert.equal(manifest.frames.length,12);
-    assert.equal(asset.resource.file,
+    assert.equal(archivedCreatureResource(asset).file,
       'capture/creatures/braisombre/animations/'+action+'/face/'+manifest.atlas.file);
-    assert.equal(asset.resource.frameCount,12);
-    assert.equal(asset.resource.frameMs,ms);
-    assert.equal(asset.resource.playbackMode,mode);
-    assert.equal(asset.resource.format,'sprite-strip');
+    assert.equal(archivedCreatureResource(asset).frameCount,12);
+    assert.equal(archivedCreatureResource(asset).frameMs,ms);
+    assert.equal(archivedCreatureResource(asset).playbackMode,mode);
+    assert.equal(archivedCreatureResource(asset).format,'sprite-strip');
     const hashes=new Set();
     manifest.frames.forEach((f,i)=>{
       assert.equal(f.index,i);
@@ -76,8 +77,8 @@ test('Braisombre: runtime officiel non remplacé, Golem et Loup présents',()=>{
   for(const side of ['player','opponent','icon']){
     const a=catalog.assets.find(a=>a.id==='pack:capture:creature-braisombre-'+side+'-01');
     assert.ok(a,side);
-    assert.match(a.resource.file,/^capture\/creatures\/braisombre\/runtime\//);
-    assert.ok(bytes('assets/library/'+a.resource.file).length>1024);
+    assert.match(archivedCreatureResource(a).file,/^capture\/creatures\/braisombre\/runtime\//);
+    assert.ok(bytes('assets/library/'+archivedCreatureResource(a).file).length>1024);
   }
   for(const creature of ['golem-moussu','loup-volcanique'])
     for(const action of ['movement','attack'])
@@ -85,6 +86,6 @@ test('Braisombre: runtime officiel non remplacé, Golem et Loup présents',()=>{
         const id='pack:capture:creature-'+creature+'-'+action+'-'+view+'-12-v1';
         const a=catalog.assets.find(a=>a.id===id);
         assert.ok(a,id);
-        assert.ok(bytes('assets/library/'+a.resource.file).length>1024);
+        assert.ok(bytes('assets/library/'+archivedCreatureResource(a).file).length>1024);
       }
 });

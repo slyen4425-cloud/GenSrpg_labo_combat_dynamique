@@ -1,3 +1,4 @@
+import {archivedCreatureResource} from '../helpers/dracendre-moussados-v2-archive.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -49,7 +50,7 @@ for(const [action,ms,mode,motion,src] of [
  assert.equal(sha(base+m.atlas.file),m.atlas.sha256);
  assert.equal(m.atlas.frameWidth,384);assert.equal(m.atlas.frameHeight,384);
  assert.equal(m.atlas.frameCount,12);
- assert.equal(assets[0].resource.file,'capture/creatures/braisombre/animations/'+action+'/dos/'+m.atlas.file);
+ assert.equal(archivedCreatureResource(assets[0]).file,'capture/creatures/braisombre/animations/'+action+'/dos/'+m.atlas.file);
  assert.match(read(base+m.previews.gif).toString('ascii',0,6),/^GIF8[79]a$/);
  assert.equal(read(base+m.previews.webp).toString('ascii',0,4),'RIFF');
  assert.equal(read(base+m.previews.planche).subarray(0,8).toString('hex'),'89504e470d0a1a0a');
@@ -58,17 +59,17 @@ for(const [action,ms,mode,motion,src] of [
 test('Face and runtime and other species intact',()=>{
  for(const action of ['movement','attack']){
  const a=c.assets.find(a=>a.id==='pack:capture:creature-braisombre-'+action+'-face-12-v1');
- assert.ok(a);assert.ok(read('assets/library/'+a.resource.file).length>1024);
+ assert.ok(a);assert.ok(read('assets/library/'+archivedCreatureResource(a).file).length>1024);
  }
  for(const side of ['player','opponent','icon']){
  const a=c.assets.find(a=>a.id==='pack:capture:creature-braisombre-'+side+'-01');
- assert.ok(a);assert.match(a.resource.file,/^capture\/creatures\/braisombre\/runtime\//);
+ assert.ok(a);assert.match(archivedCreatureResource(a).file,/^capture\/creatures\/braisombre\/runtime\//);
  }
  for(const creature of ['golem-moussu','loup-volcanique'])
  for(const action of ['movement','attack'])
  for(const view of ['face','dos']){
  const id='pack:capture:creature-'+creature+'-'+action+'-'+view+'-12-v1';
  const a=c.assets.find(a=>a.id===id);assert.ok(a,id);
- assert.ok(read('assets/library/'+a.resource.file).length>1024);
+ assert.ok(read('assets/library/'+archivedCreatureResource(a).file).length>1024);
  }
 });
