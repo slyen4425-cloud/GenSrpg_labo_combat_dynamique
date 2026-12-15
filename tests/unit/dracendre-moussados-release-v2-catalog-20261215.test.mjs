@@ -159,5 +159,150 @@ test('Dracendre and Moussados replace 14 stable IDs without parallel active reso
  assert.equal(cat.counts.assets,cat.assets.length);
  for(const row of expected)assert.deepEqual(cat.assets.find(a=>a.id===row.id)?.resource,row.resource);
  assert.ok(retired.every(file=>!cat.assets.some(a=>a.resource.file===file)));
- assert.equal(cat.assets.filter(a=>a.resource?.file?.startsWith('capture/creatures/braisombre/release-v2/')||a.resource?.file?.startsWith('capture/creatures/golem-moussu/release-v2/')).length,14);
+ assert.equal(cat.assets.filter(a=>a.resource?.file?.startsWith('capture/creatures/braisombre/release-v2/')||a.resource?.file?.startsWith('capture/creatures/golem-moussu/release-v2/')).length,18);
+});
+
+test('Four directional KO resources are canonical, once only and retain the last real frame',()=>{
+ for(const row of [
+  {
+    "id": "pack:capture:creature-braisombre-ko-player-release-v2",
+    "label": "Dracendre V2 — ko player",
+    "assetType": "sprite",
+    "mediaType": "image",
+    "category": "creature",
+    "tags": [
+      "capture",
+      "creature",
+      "braisombre",
+      "ko",
+      "animated",
+      "player"
+    ],
+    "source": {
+      "scope": "pack",
+      "packId": "capture",
+      "author": "GenSrpG",
+      "license": "project-internal"
+    },
+    "resource": {
+      "file": "capture/creatures/braisombre/release-v2/ko-player-strip.webp",
+      "format": "sprite-strip",
+      "mime": "image/webp",
+      "frameCount": 32,
+      "frameMs": 50,
+      "playbackMode": "hold-last"
+    },
+    "compatibility": {
+      "uses": [
+        "combat",
+        "capture"
+      ]
+    }
+  },
+  {
+    "id": "pack:capture:creature-braisombre-ko-opponent-release-v2",
+    "label": "Dracendre V2 — ko opponent",
+    "assetType": "sprite",
+    "mediaType": "image",
+    "category": "creature",
+    "tags": [
+      "capture",
+      "creature",
+      "braisombre",
+      "ko",
+      "animated",
+      "opponent"
+    ],
+    "source": {
+      "scope": "pack",
+      "packId": "capture",
+      "author": "GenSrpG",
+      "license": "project-internal"
+    },
+    "resource": {
+      "file": "capture/creatures/braisombre/release-v2/ko-opponent-strip.webp",
+      "format": "sprite-strip",
+      "mime": "image/webp",
+      "frameCount": 32,
+      "frameMs": 50,
+      "playbackMode": "hold-last"
+    },
+    "compatibility": {
+      "uses": [
+        "combat",
+        "capture"
+      ]
+    }
+  },
+  {
+    "id": "pack:capture:creature-golem-moussu-ko-player-release-v2",
+    "label": "Moussados V2 — ko player",
+    "assetType": "sprite",
+    "mediaType": "image",
+    "category": "creature",
+    "tags": [
+      "capture",
+      "creature",
+      "golem-moussu",
+      "ko",
+      "animated",
+      "player"
+    ],
+    "source": {
+      "scope": "pack",
+      "packId": "capture",
+      "author": "GenSrpG",
+      "license": "project-internal"
+    },
+    "resource": {
+      "file": "capture/creatures/golem-moussu/release-v2/ko-player-strip.webp",
+      "format": "sprite-strip",
+      "mime": "image/webp",
+      "frameCount": 36,
+      "frameMs": 45,
+      "playbackMode": "hold-last"
+    },
+    "compatibility": {
+      "uses": [
+        "combat",
+        "capture"
+      ]
+    }
+  },
+  {
+    "id": "pack:capture:creature-golem-moussu-ko-opponent-release-v2",
+    "label": "Moussados V2 — ko opponent",
+    "assetType": "sprite",
+    "mediaType": "image",
+    "category": "creature",
+    "tags": [
+      "capture",
+      "creature",
+      "golem-moussu",
+      "ko",
+      "animated",
+      "opponent"
+    ],
+    "source": {
+      "scope": "pack",
+      "packId": "capture",
+      "author": "GenSrpG",
+      "license": "project-internal"
+    },
+    "resource": {
+      "file": "capture/creatures/golem-moussu/release-v2/ko-opponent-strip.webp",
+      "format": "sprite-strip",
+      "mime": "image/webp",
+      "frameCount": 36,
+      "frameMs": 45,
+      "playbackMode": "hold-last"
+    },
+    "compatibility": {
+      "uses": [
+        "combat",
+        "capture"
+      ]
+    }
+  }
+])assert.deepEqual(cat.assets.find(a=>a.id===row.id),row);
 });
