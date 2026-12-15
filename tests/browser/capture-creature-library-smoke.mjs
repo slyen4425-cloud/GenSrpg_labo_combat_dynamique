@@ -188,8 +188,8 @@ const server = createServer(async (req, res) => {
             };
             selectCreature("crea_sylvorne");
             const expected=[
-              [face,"pack:capture:creature-sylvorne-opponent-01",q("[data-preview-front]"),"sylvorne_face.png"],
-              [back,"pack:capture:creature-sylvorne-player-01",q("[data-preview-back]"),"sylvorne_dos.png"],
+              [face,"pack:capture:creature-sylvorne-opponent-01",q("[data-socket-front-preview]"),"sylvorne_face.png"],
+              [back,"pack:capture:creature-sylvorne-player-01",q("[data-socket-back-preview]"),"sylvorne_dos.png"],
               [icon,"pack:capture:creature-sylvorne-icon-01",q("[data-preview-icon]"),"sylvorne_icone.png"]
             ];
             const check=()=>{
@@ -202,6 +202,20 @@ const server = createServer(async (req, res) => {
               }
             };
             check();
+            // The authored references still exist for sockets and fallback, but
+            // the live thumbnails must exclusively follow the configured idle.
+            const mode=q("[data-creature-idle-mode]");
+            const setIdleMode=value=>{mode.value=value;mode.dispatchEvent(new Event("change",{bubbles:true}));};
+            setIdleMode("engine");
+            for(const [select,preview,file] of [[face,q("[data-preview-front]"),"sylvorne_face.png"],[back,q("[data-preview-back]"),"sylvorne_dos.png"]]){
+              if(select.disabled||preview.dataset.idlePreview!=="false"||!preview.src.includes(file))
+                throw Error("fixed fallback not restored in engine mode: "+file);
+            }
+            setIdleMode("both");
+            for(const [select,preview,file] of [[face,q("[data-preview-front]"),"sylvorne_face.png"],[back,q("[data-preview-back]"),"sylvorne_dos.png"]]){
+              if(!select.disabled||preview.dataset.idlePreview!=="true"||preview.src.includes(file))
+                throw Error("idle mode still paints fixed reference: "+file);
+            }
             selectCreature("crea-loup");
             selectCreature("crea_sylvorne");
             check();
@@ -222,6 +236,13 @@ const server = createServer(async (req, res) => {
                 Math.abs(Number(q("[data-creature-idle-front-scale]")?.value)-(id==="crea_mossback"?1:1.2)*Number(q(q("[data-creature-custom-views]").checked?"[data-creature-opponent-scale]":"[data-creature-display-scale]").value))>1e-10 ||
                 Math.abs(Number(q("[data-creature-idle-back-scale]")?.value)-(id==="crea_mossback"?1:1.2)*Number(q(q("[data-creature-custom-views]").checked?"[data-creature-player-scale]":"[data-creature-display-scale]").value))>1e-10)
                 throw Error("idle configuration not projected for "+id);
+              if(!face.disabled||!back.disabled)
+                throw Error("fixed selectors remain enabled under idle: "+id);
+              for(const preview of [q("[data-preview-front]"),q("[data-preview-back]")]){
+                if(preview.dataset.idlePreview!=="true"||
+                  (suffix==="strip"?preview.hasAttribute("src"):!preview.getAttribute("src")))
+                  throw Error("idle preview not exclusive: "+id);
+              }
             }
             selectCreature("crea_sylvorne");
             check();
@@ -2123,8 +2144,8 @@ const server = createServer(async (req, res) => {
           void(async()=>{
             const delay=ms=>new Promise(r=>setTimeout(r,ms));
             const specs=[
-              ["[data-creature-front-select]","pack:capture:creature-sylvorne-opponent-01","[data-preview-front]","sylvorne_face.png"],
-              ["[data-creature-back-select]","pack:capture:creature-sylvorne-player-01","[data-preview-back]","sylvorne_dos.png"],
+              ["[data-creature-front-select]","pack:capture:creature-sylvorne-opponent-01","[data-socket-front-preview]","sylvorne_face.png"],
+              ["[data-creature-back-select]","pack:capture:creature-sylvorne-player-01","[data-socket-back-preview]","sylvorne_dos.png"],
               ["[data-creature-icon-select]","pack:capture:creature-sylvorne-icon-01","[data-preview-icon]","sylvorne_icone.png"]
             ];
             try {
@@ -2154,7 +2175,7 @@ const server = createServer(async (req, res) => {
                 const image=document.querySelector(imageSelector);
                 if(select.value!==id)throw Error("lost authored menu selection: "+selector);
                 if(!image?.src.includes(filename)||image.dataset.empty!=="false")
-                  throw Error("missing live creature preview: "+filename);
+                  throw Error("missing authored fallback/socket reference: "+filename);
               }
               document.body.dataset.sylvorneEditorMediaProbe="ok:face:back:icon:restored";
             }catch(error){
