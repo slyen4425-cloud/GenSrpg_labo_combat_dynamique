@@ -213,8 +213,8 @@ const server = createServer(async (req, res) => {
               const idleFace=q("[data-creature-idle-front-visual]");
               const idleBack=q("[data-creature-idle-back-visual]");
               const suffix=["Vipfer","crea_mer_3"].includes(id)?"strip":"gif";
-              const expectedFace=face.value.replace(/-opponent-(01|v1)$/,"-idle-opponent-"+suffix+"-v1");
-              const expectedBack=back.value.replace(/-player-(01|v1)$/,"-idle-player-"+suffix+"-v1");
+              const expectedFace=id==="Veldra_crea"?"pack:capture:creature-veldra-idle-opponent-release-v2":face.value.replace(/-opponent-(01|v1)$/,"-idle-opponent-"+suffix+"-v1");
+              const expectedBack=id==="Veldra_crea"?"pack:capture:creature-veldra-idle-player-release-v2":back.value.replace(/-player-(01|v1)$/,"-idle-player-"+suffix+"-v1");
               if(q("[data-creature-idle-mode]")?.value!=="both" ||
                 idleFace?.value!==expectedFace || idleBack?.value!==expectedBack ||
                 ![...idleFace.options].some(o=>o.value===expectedFace) ||

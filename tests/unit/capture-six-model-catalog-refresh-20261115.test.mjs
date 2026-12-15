@@ -20,5 +20,13 @@ test("one canonical global-assets owner refreshes the Feralune media revision wi
  const ephemusIcon=globalVisualAssetUrl("capture/icons/skills/ephemus/ephemus-poussiere-oubli.webp");
  assert.ok(ephemusIcon.includes("/global-assets/assets/library/capture/icons/skills/ephemus/"));
  assert.ok(ephemusIcon.endsWith("?v="+GLOBAL_VISUAL_LIBRARY.revision));
- assert.doesNotMatch(src,/Zombicide-40k|gh-pages/);
+ // Only the six Release-backed resources may use the official Hub transport.
+ assert.doesNotMatch(GLOBAL_VISUAL_LIBRARY.catalogUrl,/Zombicide-40k|gh-pages/);
+ assert.doesNotMatch(GLOBAL_VISUAL_LIBRARY.baseUrl,/Zombicide-40k|gh-pages/);
+ const releasePath="capture/creatures/veldra/release-v2/idle-opponent.gif";
+ assert.equal(globalVisualAssetUrl(releasePath),
+   "https://slyen4425-cloud.github.io/Zombicide-40k/preview/capture-v2-pr225/vendor/exploration-lab/capture-assets/assets/library/"+releasePath);
+ for(const legacy of [sprite,veuveIcon,veuveWall,ephemusIcon])
+   assert.doesNotMatch(legacy,/Zombicide-40k|gh-pages/);
+ assert.throws(()=>globalVisualAssetUrl("capture/creatures/veldra/release-v2/../legacy.webp"),/Invalid/);
 });

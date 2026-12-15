@@ -149,8 +149,8 @@
         },
         "idle": {
           "mode": "both",
-          "frontAssetId": "pack:capture:creature-veldra-idle-opponent-gif-v1",
-          "backAssetId": "pack:capture:creature-veldra-idle-player-gif-v1",
+          "frontAssetId": "pack:capture:creature-veldra-idle-opponent-release-v2",
+          "backAssetId": "pack:capture:creature-veldra-idle-player-release-v2",
           "front": {
             "displayScale": 1.2,
             "offsetX": 0,
@@ -170,6 +170,60 @@
           "durationMs": 500,
           "offsetX": 0,
           "offsetY": 0
+        },
+        "movement": {
+          "assetId": "pack:capture:creature-veldra-movement-opponent-release-v2",
+          "mode": "sprite",
+          "displayScale": 1.2,
+          "rotationTurns": 0,
+          "frameCount": 11,
+          "transitionMs": 80
+        },
+        "movementBack": {
+          "assetId": "pack:capture:creature-veldra-movement-player-release-v2",
+          "mode": "sprite",
+          "displayScale": 1.2,
+          "rotationTurns": 0,
+          "frameCount": 9,
+          "transitionMs": 80
+        },
+        "movementScaleByView": {
+          "opponent": 1.2,
+          "player": 1.2
+        },
+        "movementPlayback": {
+          "frameMs": 0,
+          "mode": "loop"
+        },
+        "rangedAttack": {
+          "assetId": "pack:capture:creature-veldra-attack-opponent-release-v2",
+          "mode": "sprite",
+          "displayScale": 1.2,
+          "rotationTurns": 0,
+          "frameCount": 25,
+          "transitionMs": 80
+        },
+        "rangedAttackBack": {
+          "assetId": "pack:capture:creature-veldra-attack-player-release-v2",
+          "mode": "sprite",
+          "displayScale": 1.2,
+          "rotationTurns": 0,
+          "frameCount": 16,
+          "transitionMs": 80
+        },
+        "rangedAttackScaleByView": {
+          "opponent": 1.2,
+          "player": 1.2
+        },
+        "rangedAttackPlacement": {
+          "front": {
+            "x": 0,
+            "y": 0
+          },
+          "back": {
+            "x": 0,
+            "y": 0
+          }
         }
       },
       "sockets": [
