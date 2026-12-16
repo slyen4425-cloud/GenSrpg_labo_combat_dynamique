@@ -1,0 +1,28 @@
+name: Carglasse idle browser regression
+on:
+  pull_request:
+    paths:
+      - 'src/assets/creature-idle-preview-v1.js'
+      - 'src/adapters/renderer/dom-creature-movement-visual-v1.js'
+      - 'src/ui/capture-editor-human-v2.js'
+      - 'src/ui/demo-app.js'
+      - 'tests/browser/capture-carglasse-media-smoke.mjs'
+      - '.github/workflows/carglasse-idle-browser.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'src/assets/creature-idle-preview-v1.js'
+      - 'src/adapters/renderer/dom-creature-movement-visual-v1.js'
+      - 'tests/browser/capture-carglasse-media-smoke.mjs'
+      - '.github/workflows/carglasse-idle-browser.yml'
+permissions:
+  contents: read
+jobs:
+  carglasse-idle-browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/browser/capture-carglasse-media-smoke.mjs
