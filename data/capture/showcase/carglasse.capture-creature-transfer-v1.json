@@ -92,12 +92,12 @@
       "chargeTimeModifierPct": 0,
       "approachTimeModifierPct": 10,
       "reaction": {
+        "iconAssetId": "pack:capture:icon-reaction-dodge-01",
         "type": "dodge",
         "maxCharges": 3,
         "rechargeMs": 30000,
         "activeWindowMs": 500,
-        "damageReductionPct": 50,
-        "iconAssetId": "pack:capture:icon-reaction-dodge-01"
+        "damageReductionPct": 50
       }
     },
     "skillIds": [
@@ -148,22 +148,12 @@
         "icon": {
           "assetId": "pack:capture:creature-carglasse-icon-01"
         },
-        "idle": {
-          "mode": "both",
-          "frontAssetId": "pack:capture:creature-carglasse-idle-opponent-strip-v1",
-          "backAssetId": "pack:capture:creature-carglasse-idle-player-strip-v1",
-          "front": {
-            "displayScale": 0.8,
-            "offsetX": 0,
-            "offsetY": 0,
-            "frameSpeedMultiplier": 1
-          },
-          "back": {
-            "displayScale": 0.75,
-            "offsetX": 0,
-            "offsetY": 0,
-            "frameSpeedMultiplier": 1
-          }
+        "dodge": {
+          "assetId": "pack:capture:sprite-teleportation-1",
+          "displayScale": 1,
+          "durationMs": 500,
+          "offsetX": 0,
+          "offsetY": 0
         },
         "movement": {
           "assetId": "pack:capture:creature-carglasse-movement-opponent-strip-v1",
@@ -172,22 +162,6 @@
           "rotationTurns": 0,
           "frameCount": 36,
           "transitionMs": 80
-        },
-        "movementBack": {
-          "assetId": "pack:capture:creature-carglasse-movement-player-strip-v1",
-          "mode": "sprite",
-          "displayScale": 0.82,
-          "rotationTurns": 0,
-          "frameCount": 36,
-          "transitionMs": 80
-        },
-        "movementScaleByView": {
-          "player": 0.82,
-          "opponent": 0.94
-        },
-        "movementPlayback": {
-          "frameMs": 0,
-          "mode": "loop"
         },
         "rangedAttack": {
           "assetId": "pack:capture:creature-carglasse-attack-opponent-strip-v1",
@@ -200,31 +174,47 @@
         "rangedAttackBack": {
           "assetId": "pack:capture:creature-carglasse-attack-player-strip-v1",
           "mode": "sprite",
-          "displayScale": 0.9,
+          "displayScale": 1.1,
           "rotationTurns": 0,
           "frameCount": 36,
           "transitionMs": 80
         },
-        "rangedAttackPlacement": {
-          "front": {
-            "x": 0,
-            "y": 0
-          },
-          "back": {
-            "x": 0,
-            "y": 0
-          }
+        "movementScaleByView": {
+          "player": 0.82,
+          "opponent": 0.94
         },
         "rangedAttackScaleByView": {
           "player": 0.9,
           "opponent": 1.1
         },
-        "dodge": {
-          "assetId": "pack:capture:sprite-teleportation-1",
-          "displayScale": 1,
-          "durationMs": 500,
-          "offsetX": 0,
-          "offsetY": 0
+        "movementPlayback": {
+          "frameMs": 0,
+          "mode": "loop"
+        },
+        "movementBack": {
+          "assetId": "pack:capture:creature-carglasse-movement-player-strip-v1",
+          "mode": "sprite",
+          "displayScale": 0.94,
+          "rotationTurns": 0,
+          "frameCount": 36,
+          "transitionMs": 80
+        },
+        "idle": {
+          "mode": "both",
+          "frontAssetId": "pack:capture:creature-carglasse-idle-opponent-strip-v1",
+          "backAssetId": "pack:capture:creature-carglasse-idle-player-strip-v1",
+          "front": {
+            "displayScale": 0.8,
+            "offsetX": 0,
+            "offsetY": 0,
+            "frameSpeedMultiplier": 0.6
+          },
+          "back": {
+            "displayScale": 0.75,
+            "offsetX": 0,
+            "offsetY": 0,
+            "frameSpeedMultiplier": 0.6
+          }
         }
       },
       "sockets": [],
