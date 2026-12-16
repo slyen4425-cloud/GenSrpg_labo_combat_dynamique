@@ -1,4 +1,4 @@
-import {creatureIdleAssetIdForViewV1,isNativeCreatureIdlePreviewV1} from "../assets/creature-idle-preview-v1.js";
+import {creatureIdleAssetIdForViewV1,isNativeCreatureIdlePreviewV1,playCreatureIdleStripV1} from "../assets/creature-idle-preview-v1.js";
 import {appendCaptureEffectConditionFieldsV1,readCaptureEffectConditionV1} from "./capture-effect-condition-fields-v1.js";
 import {captureDecoySettingsFromDefinitionV1,captureDecoyEffectsFromEditorV1,
   stampedeTravelMsV1,stampedeDirectDamageFromEffectsV1} from "./capture-editor-illusion-herd-v1.js";
@@ -9415,8 +9415,7 @@ async function hydrateAssetCatalog(root, listen, creatorVisualAssets = null) {
   captureMarkerRefreshReferenceChoicesV1(root);
   root.dispatchEvent(new Event("capture-visual-assets-changed"));
 
-  function previewAsset(assetId, image) {
-    const asset = byId.get(assetId);
+  function previewUrl(asset) {
     const runtimeUrl =
       asset?.resource?.runtimeUrl;
     const file = asset?.resource?.file;
@@ -9429,6 +9428,11 @@ async function hydrateAssetCatalog(root, listen, creatorVisualAssets = null) {
           ? globalVisualAssetUrl(file)
           : null;
 
+    return url;
+  }
+  function previewAsset(assetId, image) {
+    const asset=byId.get(assetId);
+    const url=previewUrl(asset);
     if (!url) {
       image.removeAttribute("src");
       image.dataset.empty = "true";
@@ -9480,6 +9484,48 @@ async function hydrateAssetCatalog(root, listen, creatorVisualAssets = null) {
     backAssetId: one(root,"[data-creature-idle-back-visual]")
   };
   const failedIdleByImage = new WeakMap();
+  const stripPreviews = new WeakMap();
+  function stopStripPreview(image) {
+    const record=stripPreviews.get(image);
+    if (!record) return;
+    stripPreviews.delete(image);
+    record.player?.cancel();
+    record.canvas.remove();
+    image.style.display=record.display;
+  }
+  function showStripPreview(image, asset, speed) {
+    const existing=stripPreviews.get(image);
+    const url=previewUrl(asset);
+    if(existing?.url===url && existing.speed===speed) return;
+    stopStripPreview(image);
+    const canvas=image.ownerDocument.createElement("canvas");
+    const style=image.ownerDocument.defaultView.getComputedStyle(image);
+    Object.assign(canvas.style,{
+      width:parseFloat(style.width)>0?style.width:"100%",height:parseFloat(style.height)>0?style.height:"auto",objectFit:"contain",
+      maxWidth:"100%",transform:image.style.transform,transformOrigin:style.transformOrigin
+    });
+    canvas.setAttribute("role","img");
+    canvas.setAttribute("aria-label",asset.label||asset.id);
+    const record={canvas,url,speed,display:image.style.display};
+    stripPreviews.set(image,record);
+    image.removeAttribute("src");
+    image.style.display="none";
+    image.dataset.empty="false";
+    image.after(canvas);
+    const source=image.ownerDocument.createElement("img");
+    function fail() {
+      if(stripPreviews.get(image)!==record) return;
+      failedIdleByImage.set(image,asset.id);
+      syncCreatureViewPreviews();
+    }
+    source.onload=()=>{
+      if(stripPreviews.get(image)!==record || !canvas.isConnected) return;
+      try { record.player=playCreatureIdleStripV1(canvas,source,{...asset.resource,frameSpeedMultiplier:speed}); }
+      catch { fail(); }
+    };
+    source.onerror=fail;
+    if(url)source.src=url;else fail();
+  }
   function syncCreatureViewPreviews() {
     const idle = Object.fromEntries(Object.entries(idleSelects).map(([k,select])=>[k,select.value]));
     for (const [view, fixed, image] of [
@@ -9495,13 +9541,13 @@ async function hydrateAssetCatalog(root, listen, creatorVisualAssets = null) {
       const label=image.parentElement?.querySelector("span");
       const side=view==="player"?"Dos":"Face";
       image.dataset.idlePreview=active&&!failed?"true":"false";
-      if(active&&!failed&&!isNativeCreatureIdlePreviewV1(asset)) {
-        // A strip cannot be previewed as an img without showing every frame.
-        // Never show the old fixed model as if it were the active idle.
-        image.removeAttribute("src");image.dataset.empty="true";
-        if(label)label.textContent=side+" — idle actif (test combat)";
+      if(active&&!failed&&!isNativeCreatureIdlePreviewV1(asset) && Number(asset.resource?.frameCount)>1) {
+        const speed=numericValue(root,`[data-creature-idle-${view==="player"?"back":"front"}-speed]`)||1;
+        if(label)label.textContent=side+" — idle";
+        showStripPreview(image,asset,speed);
         continue;
       }
+      stopStripPreview(image);
       previewAsset(active&&!failed?idleId:fixed.value,image);
       if(label)label.textContent=side+(active&&!failed?" — idle":failed?" — secours":"");
     }
@@ -9511,6 +9557,7 @@ async function hydrateAssetCatalog(root, listen, creatorVisualAssets = null) {
     preview(select,socket);
   }
   for(const select of Object.values(idleSelects))listen(select,"change",syncCreatureViewPreviews);
+  for(const side of ["front","back"])listen(one(root,`[data-creature-idle-${side}-speed]`),"input",syncCreatureViewPreviews);
   for(const [image,view] of [[frontImage,"opponent"],[backImage,"player"]]){
     listen(image,"error",()=>{
       if(image.dataset.idlePreview!=="true")return;
@@ -9725,6 +9772,8 @@ async function hydrateAssetCatalog(root, listen, creatorVisualAssets = null) {
         const sy=idlePreview ? y+numericValue(root,`[data-creature-idle-${side}-offset-y]`) : y;
         const size=idlePreview ? (numericValue(root,`[data-creature-idle-${side}-scale]`)||resolvedScale) : resolvedScale;
         image.style.transform = `translate(${sx}px, ${sy}px) scale(${size})`;
+        const strip=stripPreviews.get(image);
+        if(strip)strip.canvas.style.transform=image.style.transform;
       }
     }
     // The fields show effective size; preserve the relative contract bounds.

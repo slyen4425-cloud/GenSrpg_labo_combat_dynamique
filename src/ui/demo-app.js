@@ -523,7 +523,7 @@ export async function mountCombatDemo({
     const idleVisual=slot.meta?.idleFxByView?.[slot.view] ?? null;
     const useSprite=(idleMode==="gif" || idleMode==="both") && Boolean(idleVisual?.url);
     if(useSprite) {
-      slot.playMovementAppearance(idleVisual,1200,1);
+      slot.playMovementAppearance(idleVisual,1200,1,true);
     } else {
       slot.cancelMovementAppearance();
     }

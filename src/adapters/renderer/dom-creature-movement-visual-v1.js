@@ -1,6 +1,7 @@
 // One temporary appearance per active creature slot; locomotion and contact
 // remain owned by Animation Core and Visible Model Collision respectively.
 import { applySpriteVisual,fxAuthorPixelsV1 } from "./dom-skill-fx.js";
+import {playCreatureIdleStripV1} from "../../assets/creature-idle-preview-v1.js";
 import {composeCreatureMovementPoseV1} from "./dom-keyframes.js";
 
 export function createDomCreatureMovementVisualV1({ motion, image, collisionModel, onAppearanceChange = () => {} }) {
@@ -30,6 +31,9 @@ export function createDomCreatureMovementVisualV1({ motion, image, collisionMode
         await decoder.tracks.ready;
         const count=decoder.tracks.selectedTrack?.frameCount ?? 0;
         if(!Number.isInteger(count) || count<2 || count>72) return null;
+        sprite.className += " skill-fx--sprite";
+        sprite.dataset.assetId=visual.assetId??"";
+        if(visual.recolor) sprite.style.filter=`hue-rotate(${visual.recolor.hueRotateDeg}deg) saturate(${visual.recolor.saturationPct}%)`;
         const canvas=image.ownerDocument.createElement("canvas");
         const ctx=canvas.getContext("2d");
         if(!ctx) return null;
@@ -116,7 +120,7 @@ export function createDomCreatureMovementVisualV1({ motion, image, collisionMode
             ctx.drawImage(source, 0, 0, canvas.width, canvas.height, 0, 0, canvas.width, canvas.height);
             maskSource = canvas.toDataURL("image/png");
           }
-          resolve({ maskSource, count });
+          resolve({ maskSource, count, source });
         } catch {
           resolve(null); // Fail closed: never show a shape with a wrong collision mask.
         }
@@ -128,14 +132,17 @@ export function createDomCreatureMovementVisualV1({ motion, image, collisionMode
     if (source.complete && source.naturalWidth > 0) source.onload?.();
   }
 
-  function play(visual, durationMs, direction = 1) {
+  function play(visual, durationMs, direction = 1, idle = false) {
     if (disposed || !visual?.url || !sourceUrl) return null;
+    if (idle && active?.idleVisual === visual) return active.handle;
     if (active) cancel();
     if (!preparedByUrl.has(preparedKey(visual))) preload(visual);
     const record = { node: null, spin: null, frame: null, swapped: false, tintMaskUrl: null };
     let resolveReady;
     const ready=new Promise(resolve=>{resolveReady=resolve;});
     record.resolveReady=resolveReady;
+    record.idleVisual=idle ? visual : null;
+    record.handle=Object.freeze({ready,cancel() { if (active === record) cancel(); }});
     active = record;
     const duration = Math.max(1, Number(durationMs) || 1);
     Promise.resolve(preparedByUrl.get(preparedKey(visual))?.ready).then(async frame => {
@@ -189,7 +196,15 @@ export function createDomCreatureMovementVisualV1({ motion, image, collisionMode
       // Visibility prevents other opacity transitions/status effects revealing the old body.
       image.style.opacity = "0";
       image.style.visibility = "hidden";
-      const playback = applySpriteVisual(sprite, {
+      let playback;
+      if (idle && frame.count > 1 && !decodedGif) {
+        const canvas=image.ownerDocument.createElement("canvas");
+        Object.assign(canvas.style,{width:"100%",height:"100%",display:"block"});
+        sprite.append(canvas);
+        const player=playCreatureIdleStripV1(canvas,frame.source,visual);
+        playback={frameAnimation:player};
+        sprite.dataset.idleStripCanvas="true";
+      } else playback = applySpriteVisual(sprite, {
         ...visual,
         ...(decodedGif ? {frames:decodedGif.frames,
           frameDurationsMs:decodedGif.frameDurationsMs}:{}),
@@ -225,10 +240,7 @@ export function createDomCreatureMovementVisualV1({ motion, image, collisionMode
         Promise.resolve(record.spin.finished).catch(() => {});
       }
     }).catch(() => { if (active === record) cancel(); });
-    return Object.freeze({
-      ready,
-      cancel() { if (active === record) cancel(); }
-    });
+    return record.handle;
   }
 
   return Object.freeze({
