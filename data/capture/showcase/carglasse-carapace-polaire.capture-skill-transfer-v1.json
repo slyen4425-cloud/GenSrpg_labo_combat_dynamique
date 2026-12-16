@@ -37,6 +37,7 @@
       "targetLocations": [
         "active"
       ],
+      "hitPresenceStates": null,
       "dodgeable": false,
       "hitsIntangible": false,
       "activationRequirements": {
@@ -61,8 +62,8 @@
       "effect": {
         "damage": 0,
         "heal": 0,
-        "stunMs": 0,
         "interruptsPreparation": false,
+        "stunMs": 0,
         "tags": []
       },
       "effects": [
@@ -81,21 +82,6 @@
             "domains": [
               "damage"
             ]
-          }
-        },
-        {
-          "kind": "apply_status",
-          "targetScope": "self",
-          "status": {
-            "id": "carglasse-carapace-silence",
-            "kind": "silence",
-            "polarity": "detrimental",
-            "durationModel": "time_ms",
-            "durationMs": 500,
-            "stacking": "refresh",
-            "maxStacks": 1,
-            "tags": [],
-            "silenceScope": "offensive"
           }
         }
       ]
@@ -130,7 +116,31 @@
         }
       },
       "audio": {},
-      "statusVisuals": {}
+      "statusVisuals": {
+        "carglasse-carapace-immunite": {
+          "mode": "sprite",
+          "modelOpacity": 0.8,
+          "tintBlinkEnabled": false,
+          "tintBlinkPeriodMs": 600,
+          "tintColor": "#9b59d0",
+          "tintOpacity": 0.35,
+          "sprite": {
+            "assetId": "pack:capture:sprite-boule-de-neige-projectile-01",
+            "displayScale": 1.5,
+            "opacity": 0.3,
+            "offsetMode": "same"
+          }
+        }
+      },
+      "feedback": {
+        "glow": null,
+        "impactFlash": null,
+        "cameraShake": null,
+        "projectileTrail": null,
+        "impactBurst": null,
+        "aftermathSmoke": null,
+        "castBurst": null
+      }
     }
   }
 }
