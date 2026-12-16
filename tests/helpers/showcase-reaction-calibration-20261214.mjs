@@ -210,6 +210,17 @@ export function beforeReactionCalibrationV1(record) {
     p.visual.idle.backAssetId="pack:capture:creature-veldra-idle-player-gif-v1";
   }
 
+  // Reverse only the explicitly authorized Voltige V3 visual migration.
+  if(restored.draft.id==="crea_voltik"){
+    for(const [key,role,side] of [["movement","movement","face"],["movementBack","movement","dos"],["rangedAttack","attack","face"],["rangedAttackBack","attack","dos"]]){
+      assert.deepEqual(p.visual[key],{assetId:`pack:capture:creature-voltige-${role}-${side}-v3`,mode:"sprite",displayScale:1,rotationTurns:0,frameCount:24,transitionMs:80});
+      delete p.visual[key];
+    }
+    assert.deepEqual(p.visual.movementScaleByView,{player:1.2,opponent:1.2});
+    assert.deepEqual(p.visual.rangedAttackScaleByView,{player:1.2,opponent:1.2});
+    assert.deepEqual(p.visual.movementPlayback,{frameMs:0,mode:"loop"});
+    for(const key of ["movementScaleByView","rangedAttackScaleByView","movementPlayback"])delete p.visual[key];
+  }
  restored.draft.combat.reaction.activeWindowMs=window;
  if(added){
   assert.deepEqual(visual.dodge,defaultReactionFxV1,"only the new standard FX may differ");
