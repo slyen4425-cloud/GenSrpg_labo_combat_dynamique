@@ -1,8 +1,8 @@
-import {CAPTURE_SHOWCASE_CREATURE_PRESET_FILES_V1 as CREATURE_FILES} from "../../src/catalogs/capture-showcase-creature-presets-v1.js?v=carglasse-20261206-feralune-20261213";
-import {CAPTURE_SHOWCASE_SKILL_PRESET_FILES_V1 as SKILL_FILES} from "../../src/catalogs/capture-showcase-skill-presets-v1.js?v=carglasse-20261206-feralune-20261213";
+import {CAPTURE_SHOWCASE_CREATURE_PRESET_FILES_V1 as CREATURE_FILES} from "../../src/catalogs/capture-showcase-creature-presets-v1.js?v=carglasse-20261206-feralune-20261213-idle-exclusive-20261215";
+import {CAPTURE_SHOWCASE_SKILL_PRESET_FILES_V1 as SKILL_FILES} from "../../src/catalogs/capture-showcase-skill-presets-v1.js?v=carglasse-20261206-feralune-20261213-idle-exclusive-20261215";
 import {createCaptureUniverseDatabaseStoreV1} from "../../src/contracts/capture-universe-database-store-v1.js";
-import {GLOBAL_VISUAL_LIBRARY,globalVisualAssetUrl} from "../../src/assets/global-visual-library.js?v=carglasse-20261206-feralune-20261213";
-import {captureBestiaryCardsV1,bestiaryElementLabelV1} from "../../src/ui/capture-bestiary-cards-v1.js?v=-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-self-periodic-prose-20261102-veldra-relay-20261117-official-lore-v1-ephemus-prose-slow20-20261118";
+import {GLOBAL_VISUAL_LIBRARY,globalVisualAssetUrl} from "../../src/assets/global-visual-library.js?v=carglasse-20261206-feralune-20261213-idle-exclusive-20261215";
+import {captureBestiaryCardsV1,bestiaryElementLabelV1} from "../../src/ui/capture-bestiary-cards-v1.js?v=-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-self-periodic-prose-20261102-veldra-relay-20261117-official-lore-v1-ephemus-prose-slow20-20261118-idle-exclusive-20261215";
 
 const root=document.querySelector("[data-bestiary]");
 if(!root)throw new Error("Bestiaire : conteneur manquant");
@@ -137,13 +137,20 @@ function renderProfile(){
   elements.name.textContent=card.name;
   elements.elements.replaceChildren(...card.elements.map(key=>
     element("span","element-pill",bestiaryElementLabelV1(key))));
-  // Only front portrait is rendered. The registered rear image is never read here.
-  const img=picture(card.portrait,"Vue de face de "+card.name);
+  // Native idle replaces the fixed portrait on the same DOM surface.
+  const img=picture(card.idlePortrait??card.portrait,"Vue de face de "+card.name);
   img.loading="eager";
+  let usingIdle=Boolean(card.idlePortrait);
   img.addEventListener("error",()=>{
+    if(elements.portrait.firstElementChild!==img)return; // a stale route cannot replace another profile
+    if(usingIdle){
+      usingIdle=false;
+      img.src=globalVisualAssetUrl(card.portrait.file);
+      return;
+    }
     elements.portrait.replaceChildren(element("p","empty","Portrait momentanément indisponible."));
     setStatus("Image de face indisponible pour "+card.name+". Vérifie le média publié.",true);
-  },{once:true});
+  });
   elements.portrait.replaceChildren(img);
   elements.description.textContent=card.description||"Description non renseignée.";
   const facts=[];

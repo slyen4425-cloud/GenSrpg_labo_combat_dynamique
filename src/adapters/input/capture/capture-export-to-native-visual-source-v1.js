@@ -1,3 +1,4 @@
+import {creatureIdleAssetIdForViewV1} from "../../../assets/creature-idle-preview-v1.js";
 import {
   normalizeCaptureCombatExportV1
 } from "../../../contracts/capture-combat-export-v1.js";
@@ -226,10 +227,7 @@ export function adaptCaptureExportToNativeVisualSourceV1({
 
   function idleFxForView(binding,view) {
     const idle=binding.version >= 11 ? binding.visual?.idle : null;
-    if (!idle || idle.mode === "engine") return null;
-    const id=view === "player"
-      ? (idle.backAssetId ?? idle.frontAssetId)
-      : (idle.frontAssetId ?? idle.backAssetId);
+    const id=creatureIdleAssetIdForViewV1(idle,view);
     if (!id) return null;
     const asset=assetById.get(id);
     if (!asset || asset.mediaType !== "image") throw new RangeError("unknown idle image: "+id);

@@ -1,3 +1,4 @@
+import {creatureIdleAssetIdForViewV1,isNativeCreatureIdlePreviewV1} from "../assets/creature-idle-preview-v1.js";
 import {appendCaptureEffectConditionFieldsV1,readCaptureEffectConditionV1} from "./capture-effect-condition-fields-v1.js";
 import {captureDecoySettingsFromDefinitionV1,captureDecoyEffectsFromEditorV1,
   stampedeTravelMsV1,stampedeDirectDamageFromEffectsV1} from "./capture-editor-illusion-herd-v1.js";
@@ -79,7 +80,7 @@ import {captureUiPublishedStatIconV1} from "../assets/capture-ui-stat-icon-bindi
 import {
   GLOBAL_VISUAL_LIBRARY,
   globalVisualAssetUrl
-} from "../assets/global-visual-library.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213";
+} from "../assets/global-visual-library.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215";
 import { captureReactionIconAssetIdV1 } from "../assets/capture-reaction-icon-presets-v1.js";
 import {
   capturePortableNativeSkillDraftsV1
@@ -124,11 +125,11 @@ import {
 } from "../catalogs/capture-showcase-creature-movement-audio-v1.js";
 import {
   CAPTURE_SHOWCASE_CREATURE_PRESET_FILES_V1
-} from "../catalogs/capture-showcase-creature-presets-v1.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213";
+} from "../catalogs/capture-showcase-creature-presets-v1.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215";
 import {
   CAPTURE_SHOWCASE_SKILL_PRESET_FILES_V1,
   CAPTURE_SHOWCASE_RETIRED_NATIVE_SKILL_IDS_V1
-} from "../catalogs/capture-showcase-skill-presets-v1.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213";
+} from "../catalogs/capture-showcase-skill-presets-v1.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215";
 import {
   CAPTURE_FX_STARTER_PROFILES_V1,
   captureFxStarterProfileByIdV1,
@@ -9414,8 +9415,8 @@ async function hydrateAssetCatalog(root, listen, creatorVisualAssets = null) {
   captureMarkerRefreshReferenceChoicesV1(root);
   root.dispatchEvent(new Event("capture-visual-assets-changed"));
 
-  function preview(select, image) {
-    const asset = byId.get(select.value);
+  function previewAsset(assetId, image) {
+    const asset = byId.get(assetId);
     const runtimeUrl =
       asset?.resource?.runtimeUrl;
     const file = asset?.resource?.file;
@@ -9434,10 +9435,11 @@ async function hydrateAssetCatalog(root, listen, creatorVisualAssets = null) {
       return;
     }
 
-    image.src = url;
+    if (image.getAttribute("src") !== url) image.src = url;
     image.alt = asset.label || asset.id;
     image.dataset.empty = "false";
   }
+  function preview(select, image) { previewAsset(select.value,image); }
 
   const frontSelect = one(
     root,
@@ -9470,18 +9472,58 @@ async function hydrateAssetCatalog(root, listen, creatorVisualAssets = null) {
     }
   }
 
-  for (const [select, images] of [
-    [frontSelect, [frontImage, socketFrontImage]],
-    [backSelect, [backImage, socketBackImage]],
-    [iconSelect, [iconImage]]
-  ]) {
-    listen(
-      select,
-      "change",
-      () => syncPreviews(select, images)
-    );
-    syncPreviews(select, images);
+  // The main thumbnail uses exactly one source. Keep the static reference
+  // separately for socket authoring and for a failed/missing idle only.
+  const idleSelects = {
+    mode: one(root,"[data-creature-idle-mode]"),
+    frontAssetId: one(root,"[data-creature-idle-front-visual]"),
+    backAssetId: one(root,"[data-creature-idle-back-visual]")
+  };
+  const failedIdleByImage = new WeakMap();
+  function syncCreatureViewPreviews() {
+    const idle = Object.fromEntries(Object.entries(idleSelects).map(([k,select])=>[k,select.value]));
+    for (const [view, fixed, image] of [
+      ["opponent",frontSelect,frontImage],["player",backSelect,backImage]
+    ]) {
+      const idleId=creatureIdleAssetIdForViewV1(idle,view);
+      const asset=byId.get(idleId);
+      const active=Boolean(asset);
+      if(failedIdleByImage.get(image)!==idleId)failedIdleByImage.delete(image);
+      const failed=active && failedIdleByImage.get(image)===idleId;
+      fixed.disabled=active;
+      fixed.title=active ? "Image fixe de secours : désactiver l’idle pour la modifier." : "";
+      const label=image.parentElement?.querySelector("span");
+      const side=view==="player"?"Dos":"Face";
+      image.dataset.idlePreview=active&&!failed?"true":"false";
+      if(active&&!failed&&!isNativeCreatureIdlePreviewV1(asset)) {
+        // A strip cannot be previewed as an img without showing every frame.
+        // Never show the old fixed model as if it were the active idle.
+        image.removeAttribute("src");image.dataset.empty="true";
+        if(label)label.textContent=side+" — idle actif (test combat)";
+        continue;
+      }
+      previewAsset(active&&!failed?idleId:fixed.value,image);
+      if(label)label.textContent=side+(active&&!failed?" — idle":failed?" — secours":"");
+    }
   }
+  for(const [select,socket] of [[frontSelect,socketFrontImage],[backSelect,socketBackImage]]) {
+    listen(select,"change",()=>{preview(select,socket);syncCreatureViewPreviews();});
+    preview(select,socket);
+  }
+  for(const select of Object.values(idleSelects))listen(select,"change",syncCreatureViewPreviews);
+  for(const [image,view] of [[frontImage,"opponent"],[backImage,"player"]]){
+    listen(image,"error",()=>{
+      if(image.dataset.idlePreview!=="true")return;
+      const idle=Object.fromEntries(Object.entries(idleSelects).map(([k,select])=>[k,select.value]));
+      const idleId=creatureIdleAssetIdForViewV1(idle,view);
+      if(idleId)failedIdleByImage.set(image,idleId);
+      syncCreatureViewPreviews();
+    });
+  }
+  listen(root,"capture-visual-assets-changed",syncCreatureViewPreviews);
+  listen(iconSelect,"change",()=>syncPreviews(iconSelect,[iconImage]));
+  syncPreviews(iconSelect,[iconImage]);
+  syncCreatureViewPreviews();
 
   function refreshCreatorAssetLists() {
     EDITOR_VISUAL_ASSETS_BY_ROOT.set(
@@ -9677,7 +9719,12 @@ async function hydrateAssetCatalog(root, listen, creatorVisualAssets = null) {
       const x = custom ? numericValue(root, "[data-creature-" + view + "-x]") : 0;
       const y = custom ? numericValue(root, "[data-creature-" + view + "-y]") : 0;
       for (const image of images) {
-        image.style.transform = `translate(${x}px, ${y}px) scale(${resolvedScale})`;
+        const side=view === "player" ? "back" : "front";
+        const idlePreview=image.dataset.idlePreview === "true";
+        const sx=idlePreview ? x+numericValue(root,`[data-creature-idle-${side}-offset-x]`) : x;
+        const sy=idlePreview ? y+numericValue(root,`[data-creature-idle-${side}-offset-y]`) : y;
+        const size=idlePreview ? (numericValue(root,`[data-creature-idle-${side}-scale]`)||resolvedScale) : resolvedScale;
+        image.style.transform = `translate(${sx}px, ${sy}px) scale(${size})`;
       }
     }
     // The fields show effective size; preserve the relative contract bounds.
@@ -9699,6 +9746,9 @@ async function hydrateAssetCatalog(root, listen, creatorVisualAssets = null) {
   }
 
   listen(one(root, "[data-creature-custom-views]"), "change", syncScalePreview);
+  for(const side of ["front","back"])
+    for(const key of ["scale","offset-x","offset-y"])
+      listen(one(root,`[data-creature-idle-${side}-${key}]`),"input",syncScalePreview);
   for(const key of ["idle-mode","idle-front-visual","idle-back-visual","movement-visual","movement-back-visual","ranged-attack-visual","ranged-attack-back-visual"])
     listen(one(root,"[data-creature-"+key+"]"),"change",syncScalePreview);
   for (const view of ["player", "opponent"]) {

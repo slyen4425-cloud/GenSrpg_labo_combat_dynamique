@@ -179,3 +179,20 @@ test("accepted animated mask and settings reach the existing shadow owner once a
  assert.deepEqual(events,[{mask:f.collision.opaqueMask,visual:moving},null]);
  f.visual.dispose();
 });
+
+ test("only the animated appearance is painted until cancelled; opacity changes cannot reveal the fixed body",async()=>{
+  const f=fixture();f.image.src="https://assets.test/normal.png";
+  const originalVisibility=f.image.style.visibility; f.image.style.opacity="1";
+  const idle={url:"https://assets.test/idle.webp",animatedImageMime:"image/webp",frameCount:1,playbackMode:"loop",displayScale:1};
+  f.visual.prepare(idle,f.image.src);
+  const h=f.visual.play(idle,1200,1);
+  assert.equal(await h.ready,true);
+  assert.equal(f.image.style.visibility,"hidden");
+  assert.equal(f.motion.node.dataset.creatureMovementVisual,"true");
+  f.image.style.opacity="1";
+  assert.equal(f.image.style.visibility,"hidden");
+  h.cancel();
+  assert.equal(f.motion.node.removed,true);
+  assert.equal(f.image.style.visibility,originalVisibility);
+  assert.equal(f.image.src,"https://assets.test/normal.png");
+ });

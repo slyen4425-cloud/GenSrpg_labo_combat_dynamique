@@ -1,3 +1,4 @@
+import {creatureIdleAssetIdForViewV1,isNativeCreatureIdlePreviewV1} from "../assets/creature-idle-preview-v1.js";
 import {normalizeCaptureActiveSkillLoadoutV1} from "../contracts/capture-active-skill-loadout-v1.js";
 import {projectCaptureOwnedCombatPreviewV1} from "./capture-owned-combat-preview-v1.js";
 import {captureStatEffectSummaryV1} from "./capture-stat-effect-summary-v1.js";
@@ -134,6 +135,11 @@ export function captureBestiaryCardsV1({
     if(ownedActor!==null&&id!==ownedActor.speciesId)continue;
     const visual = draft?.presentation?.visual;
     const portrait = readyVisual(assets, visual?.front);
+    const idleAsset=assets.get(creatureIdleAssetIdForViewV1(visual?.idle,"opponent"));
+    const idleFile=idleAsset?.resource?.file;
+    const idlePortrait=isNativeCreatureIdlePreviewV1(idleAsset) &&
+      typeof idleFile==="string" && /^(capture|core)\/[\w./-]+\.(gif|webp)$/i.test(idleFile) &&
+      !idleFile.includes("../") ? Object.freeze({assetId:idleAsset.id,file:idleFile}) : null;
     // Readiness checks all three authored views, never displays the back.
     const backReady = Boolean(readyVisual(assets, visual?.back));
     const icon = readyVisual(assets, visual?.icon, "icon");
@@ -191,7 +197,7 @@ export function captureBestiaryCardsV1({
       level:statNumber(draft.level),
       elements:Object.freeze((Array.isArray(draft.elements) ? draft.elements : [])
         .filter(v => typeof v === "string" && v.trim())),
-      portrait, icon,
+      portrait, icon, ...(idlePortrait?{idlePortrait}:{}),
       measures:Object.freeze(measures.map(Object.freeze)),
       resistances:Object.freeze(resistances.map(Object.freeze)),
       skills:Object.freeze(slots),
