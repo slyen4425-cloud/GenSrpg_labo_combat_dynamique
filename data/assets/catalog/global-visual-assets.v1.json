@@ -14,9 +14,9 @@
     "workBranchesAreNotRuntimeSources": true
   },
   "counts": {
-    "assets": 649,
+    "assets": 655,
     "icons": 217,
-    "sprites": 369,
+    "sprites": 375,
     "fx": 2,
     "portraits": 31,
     "backgrounds": 30,
@@ -2685,7 +2685,7 @@
     },
     {
       "id": "pack:capture:creature-voltige-opponent-01",
-      "label": "Voltige — opponent",
+      "label": "Voltige V3 — model opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -2706,7 +2706,7 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/voltige/runtime/voltige_opponent.webp",
+        "file": "capture/creatures/voltige/release-v3/model-opponent.webp",
         "mime": "image/webp"
       },
       "compatibility": {
@@ -2719,7 +2719,7 @@
     },
     {
       "id": "pack:capture:creature-voltige-player-01",
-      "label": "Voltige — player",
+      "label": "Voltige V3 — model player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -2740,8 +2740,8 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/voltige/runtime/voltige_player.png",
-        "mime": "image/png"
+        "file": "capture/creatures/voltige/release-v3/model-player.webp",
+        "mime": "image/webp"
       },
       "compatibility": {
         "uses": [
@@ -18599,7 +18599,7 @@
     },
     {
       "id": "pack:capture:creature-voltige-idle-opponent-gif-v1",
-      "label": "Voltige — idle FACE (GIF)",
+      "label": "Voltige V3 — idle opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -18613,13 +18613,13 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / Rigby2D",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/voltige/animations/idle/opponent/voltige_idle_face.gif",
+        "file": "capture/creatures/voltige/release-v3/idle-opponent.webp",
+        "mime": "image/webp",
         "format": "animated-image",
-        "mime": "image/gif",
         "frameCount": 1,
         "playbackMode": "loop"
       },
@@ -18633,7 +18633,7 @@
     },
     {
       "id": "pack:capture:creature-voltige-idle-player-gif-v1",
-      "label": "Voltige — idle DOS (GIF)",
+      "label": "Voltige V3 — idle player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -18647,13 +18647,13 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / Rigby2D",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/voltige/animations/idle/player/voltige_idle_dos.gif",
+        "file": "capture/creatures/voltige/release-v3/idle-player.webp",
+        "mime": "image/webp",
         "format": "animated-image",
-        "mime": "image/gif",
         "frameCount": 1,
         "playbackMode": "loop"
       },
@@ -22000,6 +22000,216 @@
         "mime": "image/webp",
         "frameCount": 36,
         "frameMs": 45,
+        "playbackMode": "hold-last"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-voltige-movement-dos-v3",
+      "label": "Voltige V3 — movement player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "voltige",
+        "movement",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/voltige/release-v3/movement-player-strip.webp",
+        "mime": "image/webp",
+        "format": "sprite-strip",
+        "frameCount": 24,
+        "frameMs": 30,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-voltige-attack-dos-v3",
+      "label": "Voltige V3 — attack player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "voltige",
+        "attack",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/voltige/release-v3/attack-player-strip.webp",
+        "mime": "image/webp",
+        "format": "sprite-strip",
+        "frameCount": 24,
+        "frameMs": 40,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-voltige-ko-player-release-v2",
+      "label": "Voltige V3 — ko player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "voltige",
+        "ko",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/voltige/release-v3/ko-player-strip.webp",
+        "mime": "image/webp",
+        "format": "sprite-strip",
+        "frameCount": 32,
+        "frameMs": 50,
+        "playbackMode": "hold-last"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-voltige-movement-face-v3",
+      "label": "Voltige V3 — movement opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "voltige",
+        "movement",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/voltige/release-v3/movement-opponent-strip.webp",
+        "mime": "image/webp",
+        "format": "sprite-strip",
+        "frameCount": 24,
+        "frameMs": 30,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-voltige-attack-face-v3",
+      "label": "Voltige V3 — attack opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "voltige",
+        "attack",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/voltige/release-v3/attack-opponent-strip.webp",
+        "mime": "image/webp",
+        "format": "sprite-strip",
+        "frameCount": 24,
+        "frameMs": 40,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-voltige-ko-opponent-release-v2",
+      "label": "Voltige V3 — ko opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "voltige",
+        "ko",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/voltige/release-v3/ko-opponent-strip.webp",
+        "mime": "image/webp",
+        "format": "sprite-strip",
+        "frameCount": 32,
+        "frameMs": 50,
         "playbackMode": "hold-last"
       },
       "compatibility": {
