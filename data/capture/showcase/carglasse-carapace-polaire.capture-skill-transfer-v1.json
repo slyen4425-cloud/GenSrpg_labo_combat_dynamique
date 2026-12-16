@@ -4,7 +4,7 @@
   "draft": {
     "schema": "capture-skill-editor-draft-v1",
     "id": "carglasse-carapace-polaire",
-    "description": "Annule tous les dégâts pendant 0,5 s et empêche les attaques pendant cette durée. Coût 4 énergie, recharge 3 s.",
+    "description": "Annule tous les dégâts pendant 0,75 s. Les attaques restent possibles pendant cette durée. Coût 4 énergie, recharge 3 s.",
     "requiredLevel": 10,
     "usageScopes": [
       "capture",
@@ -75,7 +75,7 @@
             "kind": "immunity",
             "polarity": "beneficial",
             "durationModel": "time_ms",
-            "durationMs": 500,
+            "durationMs": 750,
             "stacking": "refresh",
             "maxStacks": 1,
             "tags": [],

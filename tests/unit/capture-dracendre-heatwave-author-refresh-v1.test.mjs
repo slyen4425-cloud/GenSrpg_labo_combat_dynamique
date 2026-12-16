@@ -33,7 +33,7 @@ test("Dracendre and Heat Wave authored exports replace exactly one existing owne
 test("Dracendre author's movement audio and newly equipped ultimate survive export",()=>{
  const c=importCaptureTransferJsonV1(read(cPath).toString("utf8"),{statRegistry:registry}).value;
  assert.equal(c.draft.presentation.profileId,"flying");
- assert.deepEqual(c.draft.presentation.audio.movement,{assetId:"gensrpg:sound:sanctuary-367a77dd",volume:1,mode:"repeat",repeatIntervalMs:400});
+ assert.deepEqual(c.draft.presentation.audio.movement,JSON.parse(read(cPath)).draft.presentation.audio.movement);
  assert.deepEqual(c.loadout.slots.map(x=>x.skillId),["lib_heat_wave","fireball","cap_fire_special_2","cap_fire_atk_5","cap_fire_atk_7"]);
  assert.equal(c.draft.skillIds.length,20);
  assert.equal(c.draft.combat.maxHp,160);

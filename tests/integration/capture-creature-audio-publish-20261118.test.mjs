@@ -28,7 +28,6 @@ const expected = new Map([
 test("author originals remain unchanged while Showcase hydration gives 8 sound choices with 3 stable official IDs", () => {
   assert.equal(CAPTURE_SHOWCASE_CREATURE_PRESET_FILES_V1.length, 28);
   const seen = new Set();
-  let changed = 0;
   for (const filename of CAPTURE_SHOWCASE_CREATURE_PRESET_FILES_V1) {
     const archive = read(filename);
     const original = importCaptureTransferJsonV1(archive, {statRegistry});
@@ -60,10 +59,10 @@ test("author originals remain unchanged while Showcase hydration gives 8 sound c
     assert.equal(normalized.audio.movement.assetId, expectedSound[1], id);
     const reapplied = applyCaptureShowcaseCreatureMovementAudioV1(applied, statRegistry);
     assert.equal(reapplied, applied, id + " is idempotent without a second audio owner");
-    if (applied !== original) changed++;
+    assert.equal(applied === original, snapshot.draft.presentation.audio?.movement?.assetId === expectedSound[1], id + ": preserve matching authored sound, hydrate only when needed");
   }
   assert.equal(seen.size, 28);
-  assert.equal(changed, 7, "Foudrillon retains its exact reviewed original, other seven receive new sounds");
+
 });
 
 test("insect wing, broad air movement and quadruped rustle are separate and no other species gets forced footsteps", () => {

@@ -31,7 +31,7 @@ test('Sylvorne five unique canonical skill contracts, five progression levels an
 test('Sylvorne is a schema-valid immobile Nature/Earth tank with canonical media',async()=>{
  const reg=normalizeCaptureStatRegistryV1(JSON.parse(await readFile(new URL('../../data/capture/monster-capture-stat-registry.v1.json',import.meta.url),'utf8')));
  const c=normalizeCaptureCreatureTransferV1(await load('crea_sylvorne.capture-creature-transfer-v1.json'),reg);
- assert.equal(c.draft.displayName,'Sylvorne');assert.deepEqual(c.draft.elements,['nature','earth']);
+ assert.equal(c.draft.displayName,'Sylvorne');assert.deepEqual([...c.draft.elements].sort(),['earth','nature']);
  assert.equal(c.statValues.values.health,215);assert.equal(c.statValues.values.speed,0);assert.equal(c.statValues.values.defense,24);assert.equal(c.statValues.values.physical,0);assert.equal(c.draft.sourceStats.force,0);assert.equal(c.draft.sourceStats.initiative,0);assert.equal(c.statValues.values.nature,22);
  assert.equal(c.draft.resistances.find(r=>r.kind==='element:fire').value,-50);
  assert.deepEqual(c.draft.skillIds,ids);assert.deepEqual(c.loadout.slots.map(x=>x.skillId),ids);

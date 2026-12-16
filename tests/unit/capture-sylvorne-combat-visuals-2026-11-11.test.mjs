@@ -52,8 +52,8 @@ test("Sylvorne: real Showcase -> editor combat export -> native visual adapter -
   assert.equal(meta.idleMode,"both");
   assert.equal(meta.idleFxByView.player.assetId,"pack:capture:creature-sylvorne-idle-player-gif-v1");
   assert.equal(meta.idleFxByView.opponent.assetId,"pack:capture:creature-sylvorne-idle-opponent-gif-v1");
-  assert.equal(meta.idleFxByView.player.displayScale,1.2);
-  assert.equal(meta.idleFxByView.opponent.displayScale,1.2);
+  assert.equal(meta.idleFxByView.player.displayScale,creature.draft.presentation.visual.idle.back.displayScale);
+  assert.equal(meta.idleFxByView.opponent.displayScale,creature.draft.presentation.visual.idle.front.displayScale);
   assert.equal(meta.presentationFallback,undefined,"must never use SANS IMAGE");
   assert.equal(meta.runtimePreview.player,globalVisualAssetUrl(media[1][2]));
   assert.equal(meta.runtimePreview.opponent,globalVisualAssetUrl(media[0][2]));

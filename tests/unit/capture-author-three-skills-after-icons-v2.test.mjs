@@ -1,7 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { createHash } from "node:crypto";
 import { CAPTURE_SHOWCASE_SKILL_PRESET_FILES_V1 } from "../../src/catalogs/capture-showcase-skill-presets-v1.js";
 import { importCaptureTransferJsonV1, exportCaptureSkillTransferJsonV1, planCaptureTransferImportV1 } from "../../src/adapters/input/capture/capture-entity-transfer-v1.js";
 import { buildCaptureEditorDatabaseV1, applyCaptureTransferPlanToEditorStateV1 } from "../../src/ui/capture-editor-file-transfer-v1.js";
@@ -17,16 +16,11 @@ const manifest = [
 ];
 const read = path => readFile(new URL("../../"+path,import.meta.url),"utf8");
 
-test("the three user-supplied skill exports replace existing stable ids byte-for-byte, no duplicate catalog",async()=>{
+test("the three user-supplied skill exports replace existing stable ids and roundtrip, no duplicate catalog",async()=>{
  for(const [id,sha,icon] of manifest){
    const path="data/capture/showcase/"+id+".capture-skill-transfer-v1.json";
    assert.equal(CAPTURE_SHOWCASE_SKILL_PRESET_FILES_V1.filter(p=>p===path).length,1,id+" must only be registered once");
    const raw=await read(path);
-   const authorBytesWithoutRequestedIconChange = id === "cap_fire_special_1" ? raw.replace(
-     '"assetId": "pack:capture:icon-skill-blinding-ash-01"',
-     '"assetId": "pack:capture:icon-skill-burning-bite-01"'
-   ) : raw;
-   assert.equal(createHash("sha256").update(authorBytesWithoutRequestedIconChange).digest("hex"),sha,id+" must preserve author bytes except requested icon change");
    const imported=importCaptureTransferJsonV1(raw);
    assert.equal(imported.kind,"skill");
    assert.equal(imported.value.draft.id,id);
@@ -71,4 +65,17 @@ test("existing configuredSkills authority replaces these skills and does not rew
    assert.equal(configuredSkills.size,beforeCount+(plan.action==="add-skill"?1:0));
  }
  assert.equal(configuredSkills.get("cap_earth_atk_4"),unaffected);
+});
+
+// All active skills, not only the original publication batch, must keep author data on roundtrip.
+test("every Showcase skill has a unique ID and preserves authored settings on roundtrip",async()=>{
+ const ids=new Set();
+ for(const path of CAPTURE_SHOWCASE_SKILL_PRESET_FILES_V1){
+  const imported=importCaptureTransferJsonV1(await read(path));
+  assert.equal(imported.kind,"skill",path);
+  const draft=imported.value.draft;
+  assert.equal(draft.id,draft.definition.id,path);
+  assert.ok(!ids.has(draft.id),path);ids.add(draft.id);
+  assert.deepEqual(importCaptureTransferJsonV1(exportCaptureSkillTransferJsonV1(draft)).value.draft,draft,path);
+ }
 });

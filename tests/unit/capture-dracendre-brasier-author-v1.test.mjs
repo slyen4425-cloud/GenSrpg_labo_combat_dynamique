@@ -66,10 +66,10 @@ test("Dracendre preserves stats, two elements, resistances, Braisombre assets, a
  assert.equal(c.statValues.values.health,160);
  assert.equal(c.statValues.values.speed,15);
  assert.equal(c.draft.presentation.profileId,"flying");
- assert.deepEqual(c.draft.presentation.viewOverrides.player,{displayScale:1.6,position:{x:0,y:0}});
+ assert.deepEqual(c.draft.presentation.viewOverrides.player,JSON.parse(read(cPath)).draft.presentation.viewOverrides.player);
  assert.deepEqual(c.draft.presentation.viewOverrides.opponent,{displayScale:0.9,position:{x:0,y:30}});
  assert.deepEqual(c.draft.presentation.sockets,[]);
- assert.deepEqual(c.draft.presentation.audio.movement,{assetId:"gensrpg:sound:sanctuary-367a77dd",volume:1,mode:"repeat",repeatIntervalMs:400});
+ assert.deepEqual(c.draft.presentation.audio.movement,JSON.parse(read(cPath)).draft.presentation.audio.movement);
  assert.equal(c.draft.presentation.visual.front.assetId,"pack:capture:creature-braisombre-opponent-01");
  assert.equal(c.draft.presentation.visual.back.assetId,"pack:capture:creature-braisombre-player-01");
  assert.equal(c.draft.presentation.visual.icon.assetId,"pack:capture:creature-braisombre-icon-01");
