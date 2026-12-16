@@ -16,3 +16,38 @@ export function isNativeCreatureIdlePreviewV1(asset) {
     (r.mime === "image/gif" ||
       (r.mime === "image/webp" && r.format === "animated-image")));
 }
+
+/** A strip is sampled into a frame-sized CPU canvas, never painted as a huge
+ * CSS texture. Both the appearance editor and combat use this exact clock. */
+export function playCreatureIdleStripV1(canvas, source, resource) {
+  const count = Math.floor(Number(resource.frameCount));
+  const width = source.naturalWidth / count, height = source.naturalHeight;
+  if (!Number.isInteger(count) || count < 2 || !Number.isInteger(width) || width < 1 || height < 1)
+    throw new Error("Invalid idle strip geometry");
+  const ctx = canvas.getContext("2d", {willReadFrequently:true});
+  if (!ctx) throw new Error("Idle canvas unavailable");
+  canvas.width = width;
+  canvas.height = height;
+  const win = canvas.ownerDocument.defaultView;
+  const frameMs = (Number(resource.frameMs) > 0 ? Number(resource.frameMs) : 100) /
+    Math.max(0.25, Math.min(4, Number(resource.frameSpeedMultiplier) || 1));
+  let start = null, previous = -1, request = null, stopped = false;
+  function paint(index) {
+    if (previous === index) return;
+    ctx.globalCompositeOperation = "copy";
+    ctx.drawImage(source, index * width, 0, width, height, 0, 0, width, height);
+    previous = index;
+  }
+  function tick(now) {
+    if (stopped || !canvas.isConnected) return;
+    if (start === null) start = now;
+    paint(Math.floor((now-start)/frameMs) % count);
+    request = win.requestAnimationFrame(tick);
+  }
+  paint(0);
+  request = win.requestAnimationFrame(tick);
+  return Object.freeze({cancel() {
+    stopped = true;
+    if (request !== null) win.cancelAnimationFrame(request);
+  }});
+}
