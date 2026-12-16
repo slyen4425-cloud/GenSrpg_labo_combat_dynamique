@@ -16,8 +16,8 @@
       "initiative": 0
     },
     "elements": [
-      "nature",
-      "earth"
+      "earth",
+      "nature"
     ],
     "resistances": [
       {
@@ -77,9 +77,10 @@
       "capturable": true,
       "captureRate": 25,
       "spawnChance": 6,
+      "rarity": "rare",
       "spawnTags": [
-        "nature",
-        "earth"
+        "earth",
+        "nature"
       ],
       "evolution": null
     },
@@ -148,6 +149,13 @@
         "icon": {
           "assetId": "pack:capture:creature-sylvorne-icon-01"
         },
+        "dodge": {
+          "assetId": "pack:capture:sprite-teleportation-1",
+          "displayScale": 1,
+          "durationMs": 500,
+          "offsetX": 0,
+          "offsetY": 0
+        },
         "idle": {
           "mode": "both",
           "frontAssetId": "pack:capture:creature-sylvorne-idle-opponent-gif-v1",
@@ -159,18 +167,11 @@
             "frameSpeedMultiplier": 1
           },
           "back": {
-            "displayScale": 1.2,
+            "displayScale": 1.0625,
             "offsetX": 0,
             "offsetY": 0,
             "frameSpeedMultiplier": 1
           }
-        },
-        "dodge": {
-          "assetId": "pack:capture:sprite-teleportation-1",
-          "displayScale": 1,
-          "durationMs": 500,
-          "offsetX": 0,
-          "offsetY": 0
         }
       },
       "sockets": [
@@ -197,6 +198,18 @@
             "x": 0.58,
             "y": 0.2
           }
+        },
+        {
+          "id": "mouth",
+          "label": "Bouche",
+          "front": {
+            "x": 0.374960347128531,
+            "y": 0.5691502902076313
+          },
+          "back": {
+            "x": 0.6397505538570476,
+            "y": 0.5662674071529102
+          }
         }
       ],
       "audio": {}
@@ -220,7 +233,8 @@
       "poison": 0,
       "acier": 0,
       "nature": 22,
-      "esprit": 8
+      "esprit": 8,
+      "glace": 0
     }
   },
   "loadout": {

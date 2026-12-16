@@ -158,6 +158,12 @@ const server = createServer(async (req, res) => {
     if (pathname.endsWith("/capture-editor-v2.html") &&
         new URL(req.url, "http://localhost").searchParams.has("verify-sylvorne-editor-asset-autolink")) {
       const html=contents.toString("utf8");
+      const configuredIds=["crea_nat_1","crea_mossback","crea_tox_2","kitsune_lunaire","crea-loup","gorice","crea_crys_2","crea_maraileron","crea_ailevent","crea_voltik","crea_dracendre","crea_foudrillon","crea_lumilo","crea_ombre_2","crea_scar_2","crea_mer_3","crea_sylvorne","crea_selachombre","crea_vyrame","veuve-jaune","raiiven","Vipfer","polocendre","Veldra_crea"];
+      // Expected values come from the authoritative transfer, independently of the editor DOM.
+      const authoredIdle=Object.fromEntries(await Promise.all(configuredIds.map(async id=>{
+        const record=JSON.parse(await readFile(resolve(root,"data/capture/showcase/"+id+".capture-creature-transfer-v1.json"),"utf8"));
+        return [id,record.draft.presentation.visual.idle];
+      })));
       const probe=`<script>
       document.addEventListener("DOMContentLoaded",()=>{
         let attempts=0;
@@ -221,20 +227,20 @@ const server = createServer(async (req, res) => {
             check();
             // Exercise the native editor and its live canonical asset chooser for
             // each published card, not an injected second catalog or mock GIF.
-            const configuredIds=["crea_nat_1","crea_mossback","crea_tox_2","kitsune_lunaire","crea-loup","gorice","crea_crys_2","crea_maraileron","crea_ailevent","crea_voltik","crea_dracendre","crea_foudrillon","crea_lumilo","crea_ombre_2","crea_scar_2","crea_mer_3","crea_sylvorne","crea_selachombre","crea_vyrame","veuve-jaune","raiiven","Vipfer","polocendre","Veldra_crea"];
-            for(const id of configuredIds){
+            const authoredIdle=${JSON.stringify(authoredIdle)};
+            for(const [id,expectedIdle] of Object.entries(authoredIdle)){
               selectCreature(id);
               const idleFace=q("[data-creature-idle-front-visual]");
               const idleBack=q("[data-creature-idle-back-visual]");
-              const suffix=["Vipfer","crea_mer_3"].includes(id)?"strip":"gif";
-              const expectedFace=id==="Veldra_crea"?"pack:capture:creature-veldra-idle-opponent-release-v2":face.value.replace(/-opponent-(01|v1)$/,"-idle-opponent-"+suffix+"-v1");
-              const expectedBack=id==="Veldra_crea"?"pack:capture:creature-veldra-idle-player-release-v2":back.value.replace(/-player-(01|v1)$/,"-idle-player-"+suffix+"-v1");
-              if(q("[data-creature-idle-mode]")?.value!=="both" ||
+              const expectedFace=expectedIdle.frontAssetId;
+              const expectedBack=expectedIdle.backAssetId;
+              const suffix=expectedFace.includes("-strip-")?"strip":"gif";
+              if(q("[data-creature-idle-mode]")?.value!==expectedIdle.mode ||
                 idleFace?.value!==expectedFace || idleBack?.value!==expectedBack ||
                 ![...idleFace.options].some(o=>o.value===expectedFace) ||
                 ![...idleBack.options].some(o=>o.value===expectedBack) ||
-                Math.abs(Number(q("[data-creature-idle-front-scale]")?.value)-(id==="crea_mossback"?1:1.2)*Number(q(q("[data-creature-custom-views]").checked?"[data-creature-opponent-scale]":"[data-creature-display-scale]").value))>1e-10 ||
-                Math.abs(Number(q("[data-creature-idle-back-scale]")?.value)-(id==="crea_mossback"?1:1.2)*Number(q(q("[data-creature-custom-views]").checked?"[data-creature-player-scale]":"[data-creature-display-scale]").value))>1e-10)
+                Math.abs(Number(q("[data-creature-idle-front-scale]")?.value)-expectedIdle.front.displayScale*Number(q(q("[data-creature-custom-views]").checked?"[data-creature-opponent-scale]":"[data-creature-display-scale]").value))>1e-10 ||
+                Math.abs(Number(q("[data-creature-idle-back-scale]")?.value)-expectedIdle.back.displayScale*Number(q(q("[data-creature-custom-views]").checked?"[data-creature-player-scale]":"[data-creature-display-scale]").value))>1e-10)
                 throw Error("idle configuration not projected for "+id);
               if(!face.disabled||!back.disabled)
                 throw Error("fixed selectors remain enabled under idle: "+id);

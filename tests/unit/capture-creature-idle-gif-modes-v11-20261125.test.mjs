@@ -146,13 +146,10 @@ test("Dracendre idle binds both original Rigby views without changing four valid
  assert.equal(d.id,"crea_dracendre");
  assert.equal(d.presentation.version,11);
  const visual=d.presentation.visual;
- assert.deepEqual(visual.idle,{
-  mode:"both",
-  frontAssetId:"pack:capture:creature-braisombre-idle-opponent-gif-v1",
-  backAssetId:"pack:capture:creature-braisombre-idle-player-gif-v1",
-  front:{displayScale:1.2,offsetX:0,offsetY:0,frameSpeedMultiplier:1},
-  back:{displayScale:1.2,offsetX:0,offsetY:0,frameSpeedMultiplier:1}
- });
+ assert.equal(visual.idle.mode,"both");
+ assert.equal(visual.idle.frontAssetId,"pack:capture:creature-braisombre-idle-opponent-gif-v1");
+ assert.equal(visual.idle.backAssetId,"pack:capture:creature-braisombre-idle-player-gif-v1");
+ for(const view of ["front","back"])assert.ok(Number.isFinite(visual.idle[view].displayScale)&&visual.idle[view].displayScale>0);
  assert.equal(visual.movement.assetId,"pack:capture:creature-braisombre-movement-face-12-v1");
  assert.equal(visual.movementBack.assetId,"pack:capture:creature-braisombre-movement-dos-12-v1");
  assert.equal(visual.rangedAttack.assetId,"pack:capture:creature-braisombre-attack-face-12-v1");

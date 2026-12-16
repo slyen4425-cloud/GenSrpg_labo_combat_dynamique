@@ -77,6 +77,7 @@
       "capturable": true,
       "captureRate": 24,
       "spawnChance": 5,
+      "rarity": "rare",
       "spawnTags": [
         "fire",
         "air"
@@ -142,7 +143,7 @@
           "displayScale": 1.6,
           "position": {
             "x": 0,
-            "y": 0
+            "y": -25
           }
         },
         "opponent": {
@@ -166,6 +167,13 @@
         },
         "icon": {
           "assetId": "pack:capture:creature-braisombre-icon-01"
+        },
+        "dodge": {
+          "assetId": "pack:capture:sprite-teleportation-1",
+          "displayScale": 1,
+          "durationMs": 500,
+          "offsetX": 0,
+          "offsetY": 0
         },
         "movement": {
           "assetId": "pack:capture:creature-braisombre-movement-face-12-v1",
@@ -192,12 +200,12 @@
           "transitionMs": 80
         },
         "movementScaleByView": {
-          "player": 1.2,
-          "opponent": 1.2
+          "player": 1.6875,
+          "opponent": 1.2222222222222
         },
         "rangedAttackScaleByView": {
-          "player": 1.16,
-          "opponent": 1.16
+          "player": 1.6875,
+          "opponent": 1.3333333333333
         },
         "movementPlayback": {
           "frameMs": 0,
@@ -216,34 +224,29 @@
           "frontAssetId": "pack:capture:creature-braisombre-idle-opponent-gif-v1",
           "backAssetId": "pack:capture:creature-braisombre-idle-player-gif-v1",
           "front": {
-            "displayScale": 1.2,
+            "displayScale": 2,
             "offsetX": 0,
             "offsetY": 0,
             "frameSpeedMultiplier": 1
           },
           "back": {
-            "displayScale": 1.2,
+            "displayScale": 2.4375,
             "offsetX": 0,
             "offsetY": 0,
             "frameSpeedMultiplier": 1
           }
-        },
-        "dodge": {
-          "assetId": "pack:capture:sprite-teleportation-1",
-          "displayScale": 1,
-          "durationMs": 500,
-          "offsetX": 0,
-          "offsetY": 0
         }
       },
       "sockets": [],
       "audio": {
         "movement": {
-          "assetId": "gensrpg:sound:sanctuary-367a77dd",
-          "volume": 1,
-          "mode": "repeat",
-          "repeatIntervalMs": 400
+          "assetId": "gensrpg:sound:genrpg-pack2-9320854b",
+          "volume": 1
         }
+      },
+      "shadowOffset": {
+        "x": 0,
+        "y": 10
       }
     }
   },
@@ -265,7 +268,8 @@
       "poison": 0,
       "acier": 0,
       "nature": 0,
-      "esprit": 0
+      "esprit": 0,
+      "glace": 0
     }
   },
   "loadout": {

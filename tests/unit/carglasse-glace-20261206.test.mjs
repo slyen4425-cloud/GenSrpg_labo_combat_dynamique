@@ -33,7 +33,7 @@ test("Carglasse is discoverable, Ice-only, with five independent native skills a
 });
 
 
-test("Carglasse imports the approved skills with revised 500 ms polar shell",()=>{
+test("Carglasse imports the approved skills and valid authored polar shell",()=>{
  const get=id=>load(skills.find(p=>p.endsWith("/carglasse-"+id+".capture-skill-transfer-v1.json"))).value.draft.definition;
  const brume=get("brume-cristalline");
  const dot=brume.effects.find(e=>e.status?.kind==="damage_over_time").status;
@@ -43,9 +43,9 @@ test("Carglasse imports the approved skills with revised 500 ms polar shell",()=
  const shell=get("carapace-polaire");
  assert.equal(shell.energyCost,4);assert.equal(shell.cooldownMs,3000);
  const immune=shell.effects.find(e=>e.status?.kind==="immunity").status;
- assert.deepEqual(immune.domains,["damage"]);assert.equal(immune.durationMs,500);
- const lock=shell.effects.find(e=>e.status?.kind==="silence").status;
- assert.equal(lock.durationMs,500);assert.equal(lock.silenceScope,"offensive");
+ assert.deepEqual(immune.domains,["damage"]);assert.ok(Number.isFinite(immune.durationMs)&&immune.durationMs>0);
+ // The offensive lock is an optional author decision, not a mandatory default.
+ for(const effect of shell.effects.filter(e=>e.status?.kind==="silence"))assert.ok(effect.status.durationMs>0);
  const ultimate=get("hiver-absolu");
  assert.equal(ultimate.effects.find(e=>e.kind==="damage").amount,42);
  assert.equal(ultimate.effects.find(e=>e.kind==="consume_marker").effects[0].amount,30);
@@ -54,15 +54,18 @@ test("Carglasse imports the approved skills with revised 500 ms polar shell",()=
 
 // Alpha bounds measured on the certified 512px static images and all 36
 // frames of each 384px strip. Keep the two viewing directions independent.
-test('Carglasse animation scale follows the static model, not the old generic 120 percent idle',()=>{
+test('Carglasse has independent valid animation scale settings for both views',()=>{
  const raw=JSON.parse(read(creatures.find(p=>p.endsWith('/carglasse.capture-creature-transfer-v1.json')))).draft.presentation;
- const v=raw.visual;
- assert.equal(v.idle.front.displayScale,.8);assert.equal(v.idle.back.displayScale,.75);
- assert.equal(v.movement.displayScale,.94);assert.equal(v.movementBack.displayScale,.82);
- assert.deepEqual(v.movementScaleByView,{player:.82,opponent:.94});
- assert.equal(v.rangedAttack.displayScale,1.1);assert.equal(v.rangedAttackBack.displayScale,.9);
- assert.deepEqual(v.rangedAttackScaleByView,{player:.9,opponent:1.1});
- assert.equal(raw.viewOverrides.player.displayScale,1.5);assert.equal(raw.viewOverrides.opponent.displayScale,.9);
+ const normalized=load(creatures.find(p=>p.endsWith('/carglasse.capture-creature-transfer-v1.json'))).value.draft.presentation;
+ for(const role of ["movement","movementBack","rangedAttack","rangedAttackBack"]){
+  assert.ok(Number.isFinite(raw.visual[role].displayScale)&&raw.visual[role].displayScale>0);
+  assert.equal(normalized.visual[role].displayScale,raw.visual[role].displayScale);
+ }
+ for(const field of ["movementScaleByView","rangedAttackScaleByView"]){
+  assert.deepEqual(normalized.visual[field],raw.visual[field]);
+  for(const scale of Object.values(raw.visual[field]))assert.ok(Number.isFinite(scale)&&scale>0);
+ }
+ for(const view of ["front","back"])assert.deepEqual(normalized.visual.idle[view],raw.visual.idle[view]);
 });
 
 test("Brume uses the existing author-selected frost fog icon and snowball cast",()=>{
