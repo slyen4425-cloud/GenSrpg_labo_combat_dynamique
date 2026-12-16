@@ -48,11 +48,27 @@ try{
   const img=new Image();img.src=s.url;await img.decode();
   if(img.naturalWidth!==s.width||img.naturalHeight!==s.height)throw Error("Wrong decoded size "+s.key+" "+img.naturalWidth+"x"+img.naturalHeight);
   const visual={url:s.url,mode:"sprite",displayScale:1,rotationTurns:0,frameCount:s.count,frameMs:s.frameMs,playbackMode:s.playbackMode,animatedGif:s.count===1,frameSpeedMultiplier:1};
-  owner.prepare(visual,normal);owner.play(visual,3000);
+  owner.prepare(visual,normal);const idle=s.key.startsWith("idle-");
+  const handle=owner.play(visual,3000,1,idle);
   const sprite=await wait(()=>motion.querySelector("[data-creature-movement-visual] .skill-fx"));
+  if(idle){
+   const canvas=sprite.querySelector("canvas");
+   if(!canvas||canvas.width!==384||canvas.height!==384)throw Error("Wrong idle canvas "+s.key);
+   const ctx=canvas.getContext("2d");
+   if(!ctx.getImageData(0,0,384,384).data.some((v,i)=>i%4===3&&v>0))throw Error("Blank idle "+s.key);
+   const check=document.createElement("canvas");check.width=384;check.height=384;
+   const pixels=check.getContext("2d",{willReadFrequently:true});
+   for(let frame=0;frame<s.count;frame++){
+    pixels.globalCompositeOperation="copy";
+    pixels.drawImage(img,frame*384,0,384,384,0,0,384,384);
+    if(!pixels.getImageData(0,0,384,384).data.some((v,i)=>i%4===3&&v>0))throw Error("Blank source frame "+s.key+" "+frame);
+   }
+   if(owner.play(visual,3000,1,true)!==handle)throw Error("Idle restart "+s.key);
+  } else {
   if(!sprite.style.backgroundImage.includes(s.url))throw Error("Wrong visible source "+s.key);
   if(!sprite.style.backgroundSize.includes("3600%"))throw Error("Wrong strip geometry "+s.key+" "+sprite.style.backgroundSize);
   if(!sprite.getAnimations().length)throw Error("No running frame animation "+s.key);
+  }
   owner.cancel();
   if(motion.querySelector("[data-creature-movement-visual]"))throw Error("Appearance not released "+s.key);
  }
