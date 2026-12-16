@@ -2706,7 +2706,7 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/voltige/release-v2/model-opponent.webp",
+        "file": "capture/creatures/voltige/release-v3/model-opponent.webp",
         "mime": "image/webp"
       },
       "compatibility": {
@@ -2740,7 +2740,7 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/voltige/release-v2/model-player.webp",
+        "file": "capture/creatures/voltige/release-v3/model-player.webp",
         "mime": "image/webp"
       },
       "compatibility": {
@@ -18617,9 +18617,9 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/voltige/release-v2/idle-opponent.webp",
-        "format": "animated-image",
+        "file": "capture/creatures/voltige/release-v3/idle-opponent.webp",
         "mime": "image/webp",
+        "format": "animated-image",
         "frameCount": 1,
         "playbackMode": "loop"
       },
@@ -18651,9 +18651,9 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/voltige/release-v2/idle-player.webp",
-        "format": "animated-image",
+        "file": "capture/creatures/voltige/release-v3/idle-player.webp",
         "mime": "image/webp",
+        "format": "animated-image",
         "frameCount": 1,
         "playbackMode": "loop"
       },
@@ -22030,9 +22030,9 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/voltige/release-v2/movement-player-strip.webp",
-        "format": "sprite-strip",
+        "file": "capture/creatures/voltige/release-v3/movement-player-strip.webp",
         "mime": "image/webp",
+        "format": "sprite-strip",
         "frameCount": 24,
         "frameMs": 30,
         "playbackMode": "loop"
@@ -22065,9 +22065,9 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/voltige/release-v2/attack-player-strip.webp",
-        "format": "sprite-strip",
+        "file": "capture/creatures/voltige/release-v3/attack-player-strip.webp",
         "mime": "image/webp",
+        "format": "sprite-strip",
         "frameCount": 24,
         "frameMs": 40,
         "playbackMode": "once"
@@ -22100,9 +22100,9 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/voltige/release-v2/ko-player-strip.webp",
-        "format": "sprite-strip",
+        "file": "capture/creatures/voltige/release-v3/ko-player-strip.webp",
         "mime": "image/webp",
+        "format": "sprite-strip",
         "frameCount": 32,
         "frameMs": 50,
         "playbackMode": "hold-last"
@@ -22135,9 +22135,9 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/voltige/release-v2/movement-opponent-strip.webp",
-        "format": "sprite-strip",
+        "file": "capture/creatures/voltige/release-v3/movement-opponent-strip.webp",
         "mime": "image/webp",
+        "format": "sprite-strip",
         "frameCount": 24,
         "frameMs": 30,
         "playbackMode": "loop"
@@ -22170,9 +22170,9 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/voltige/release-v2/attack-opponent-strip.webp",
-        "format": "sprite-strip",
+        "file": "capture/creatures/voltige/release-v3/attack-opponent-strip.webp",
         "mime": "image/webp",
+        "format": "sprite-strip",
         "frameCount": 24,
         "frameMs": 40,
         "playbackMode": "once"
@@ -22205,9 +22205,9 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/voltige/release-v2/ko-opponent-strip.webp",
-        "format": "sprite-strip",
+        "file": "capture/creatures/voltige/release-v3/ko-opponent-strip.webp",
         "mime": "image/webp",
+        "format": "sprite-strip",
         "frameCount": 32,
         "frameMs": 50,
         "playbackMode": "hold-last"
