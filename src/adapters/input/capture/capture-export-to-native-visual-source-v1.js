@@ -253,7 +253,7 @@ export function adaptCaptureExportToNativeVisualSourceV1({
   function koFxForView(binding,view) {
     const modelId=(view==="player"?binding.visual?.back:binding.visual?.front)?.assetId;
     const modelFile=assetById.get(modelId)?.resource?.file;
-    if(typeof modelFile!=="string" || !/^capture\/creatures\/[a-z0-9-]+\/release-v2\/model-(player|opponent)\.webp$/.test(modelFile))return null;
+    if(typeof modelFile!=="string" || !/^capture\/creatures\/[a-z0-9-]+\/release-v[23]\/model-(player|opponent)\.webp$/.test(modelFile))return null;
     if(!modelFile.endsWith("/model-"+view+".webp"))return null;
     const file=modelFile.replace("/model-"+view+".webp","/ko-"+view+"-strip.webp");
     const rows=assetCatalog.assets.filter(a=>a.resource?.file===file && a.tags?.includes("ko") && a.tags?.includes(view) && a.compatibility?.uses?.includes("combat"));
