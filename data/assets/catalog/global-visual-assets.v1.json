@@ -17715,7 +17715,7 @@
     },
     {
       "id": "pack:capture:creature-cheval-de-feu-idle-opponent-gif-v1",
-      "label": "Polocendre — idle FACE (GIF)",
+      "label": "Polocendre V8 — idle opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -17729,13 +17729,13 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / Rigby2D",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/cheval-de-feu/animations/idle/opponent/polocendre_idle_face.gif",
+        "file": "capture/creatures/cheval-de-feu/release-v8/idle-opponent.webp",
+        "mime": "image/webp",
         "format": "animated-image",
-        "mime": "image/gif",
         "frameCount": 1,
         "playbackMode": "loop"
       },
@@ -17749,7 +17749,7 @@
     },
     {
       "id": "pack:capture:creature-cheval-de-feu-idle-player-gif-v1",
-      "label": "Polocendre — idle DOS (GIF)",
+      "label": "Polocendre V8 — idle player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -17763,13 +17763,13 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / Rigby2D",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/cheval-de-feu/animations/idle/player/polocendre_idle_dos.gif",
+        "file": "capture/creatures/cheval-de-feu/release-v8/idle-player.webp",
+        "mime": "image/webp",
         "format": "animated-image",
-        "mime": "image/gif",
         "frameCount": 1,
         "playbackMode": "loop"
       },
