@@ -183,6 +183,50 @@
           "durationMs": 500,
           "offsetX": 0,
           "offsetY": 0
+        },
+        "movement": {
+          "assetId": "pack:capture:creature-voltige-movement-face-v3",
+          "mode": "sprite",
+          "displayScale": 1,
+          "rotationTurns": 0,
+          "frameCount": 24,
+          "transitionMs": 80
+        },
+        "movementBack": {
+          "assetId": "pack:capture:creature-voltige-movement-dos-v3",
+          "mode": "sprite",
+          "displayScale": 1,
+          "rotationTurns": 0,
+          "frameCount": 24,
+          "transitionMs": 80
+        },
+        "rangedAttack": {
+          "assetId": "pack:capture:creature-voltige-attack-face-v3",
+          "mode": "sprite",
+          "displayScale": 1,
+          "rotationTurns": 0,
+          "frameCount": 24,
+          "transitionMs": 80
+        },
+        "rangedAttackBack": {
+          "assetId": "pack:capture:creature-voltige-attack-dos-v3",
+          "mode": "sprite",
+          "displayScale": 1,
+          "rotationTurns": 0,
+          "frameCount": 24,
+          "transitionMs": 80
+        },
+        "movementScaleByView": {
+          "player": 1.2,
+          "opponent": 1.2
+        },
+        "rangedAttackScaleByView": {
+          "player": 1.2,
+          "opponent": 1.2
+        },
+        "movementPlayback": {
+          "frameMs": 0,
+          "mode": "loop"
         }
       },
       "sockets": [
