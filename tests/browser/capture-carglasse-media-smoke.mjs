@@ -7,7 +7,7 @@ import {resolve,sep,extname} from "node:path";
 import {spawn,spawnSync} from "node:child_process";
 import {once} from "node:events";
 const root=process.cwd();
-const origin="https://raw.githubusercontent.com/slyen4425-cloud/GenSrpg_labo_combat_dynamique/548a1d12cf8b4907bc954069d398b66ffcc18bd7/";
+const origin="https://raw.githubusercontent.com/slyen4425-cloud/GenSrpg_labo_combat_dynamique/ce557bd3d6bd2433edfdfcf72d10c988dd52e32f/";
 function official(path){
  const r=spawnSync("curl",["--fail","--location","--silent","--show-error","--retry","2","--max-time","45",origin+path],{maxBuffer:24*1024*1024,timeout:100000});
  if(r.status!==0)throw Error("Missing official media "+path+" "+r.stderr);
