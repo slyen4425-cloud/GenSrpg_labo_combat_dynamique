@@ -48,7 +48,16 @@ export function createCaptureReferenceElementFiltersV1({
   function apply(select,filter,state) {
     const selected=select.value;
     const selectedElement=filter.value;
+    // The automatic KO choice is a live projection of the selected model.
+    // Rebuilding the filtered options must not restore its stale placeholder.
+    const liveKoLabel=select.dataset.koView
+      ? [...select.options].find(option=>option.value==="")?.textContent
+      : undefined;
     const nodes=state.original.map(node=>node.cloneNode(true));
+    if(liveKoLabel!==undefined){
+      const automatic=optionsFrom(nodes).find(option=>option.value==="");
+      if(automatic)automatic.textContent=liveKoLabel;
+    }
     const keep=option=>{
       if (!option.value) return true;
       const elements=idsFor(state.kind,option.value);

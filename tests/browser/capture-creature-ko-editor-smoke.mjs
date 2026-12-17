@@ -24,6 +24,17 @@ try{
  check(![...front.options].some(o=>o.value===backId)&&![...back.options].some(o=>o.value===faceId),"inverted KO camera");
  change(library,"crea_voltik");
  check(front.options[0].textContent.includes("Voltige")&&back.options[0].textContent.includes("Voltige"),"automatic existing KO not displayed");
+ for(const select of [front,back]){
+   const filter=select.previousElementSibling;
+   check(filter?.matches("[data-reference-element-filter]"),"KO element filter missing");
+   const element=[...filter.options].find(o=>o.value)?.value;
+   if(element){
+     change(filter,element);
+     check(select.options[0].textContent.includes("Voltige"),"element filter erased automatic KO label");
+     change(filter,"");
+     check(select.options[0].textContent.includes("Voltige"),"clearing element filter erased automatic KO label");
+   }
+ }
  for(const side of ["front","back"]){
    const button=one("[data-creature-ko-"+side+"-play]"),canvas=one("[data-creature-ko-"+side+"-preview]");
    check(!button.disabled,"automatic KO not previewable");

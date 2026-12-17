@@ -1,4 +1,3 @@
-import {withoutNewDefaultDodgeV1,originalCreatureBytesBeforeDodgeV1} from "../helpers/showcase-author-dodge-archive-v1.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
@@ -13,23 +12,29 @@ import {CAPTURE_SHOWCASE_SKILL_PRESET_FILES_V1 as skills} from "../../src/catalo
 const path="data/capture/showcase/crea_voltik.capture-creature-transfer-v1.json";
 const source=()=>readFileSync(new URL("../../"+path,import.meta.url));
 const registry=normalizeCaptureStatRegistryV1(JSON.parse(readFileSync(new URL("../../data/capture/monster-capture-stat-registry.v1.json",import.meta.url),"utf8")));
-const expected="27a57678225ce2ed0f1a0ae270b59a2bcd48ccca79af59e96b84aba09e6c4fd6";
+const expected="2604a305f422e92cc86cd4b877533c0cb42db8e48a34476db8f742a60b384726";
 
-test("RED before transfer replacement: Voltige V4 is byte-identical to the authored 5458-byte export",()=>{
- const b=originalCreatureBytesBeforeDodgeV1(source());
- assert.equal(b.byteLength,5458);
+test("Voltige December 17 transfer is byte-identical to the authored 7811-byte export",()=>{
+ const b=source();
+ assert.equal(b.byteLength,7811);
  assert.equal(createHash("sha256").update(b).digest("hex"),expected);
  assert.equal(JSON.parse(b.toString("utf8")).draft.id,"crea_voltik");
  assert.equal(creatures.filter(p=>p===path).length,1);
 });
-test("Voltige V4 equips dodge and Surcharge ultimate without discarding the character and authored sockets",()=>{
+test("Voltige December 17 equips dodge and Surcharge ultimate without discarding the character and authored sockets",()=>{
  const d=JSON.parse(source().toString("utf8"));
  assert.equal(d.draft.skillIds.length,15);
  assert.equal(d.draft.skillIds.filter(x=>x==="dodge").length,1);
  assert.deepEqual(d.loadout.slots.map(x=>x.skillId),[
    "teleport-strike","lib_static_bite","lib_chain_lightning","dodge","cap_electric_special_2"
  ]);
- assert.equal(d.draft.presentation.profileId,"biped");
+ assert.equal(d.draft.presentation.profileId,"quadruped");
+ assert.equal(d.draft.capture.rarity,"rare");
+ assert.equal(d.draft.presentation.visual.idle.front.displayScale,1.4285714285714);
+ assert.equal(d.draft.presentation.visual.idle.back.displayScale,1.6666666666667);
+ assert.deepEqual(d.draft.presentation.visual.movementScaleByView,{player:1.6666666666667,opponent:1.4285714285714});
+ assert.deepEqual(d.draft.presentation.visual.rangedAttackScaleByView,{player:1.6666666666667,opponent:1.4285714285714});
+ assert.deepEqual(d.draft.presentation.sockets[0],{id:"mouth",label:"Bouche",front:{x:0.2682323679108554,y:0.3920080384386527},back:{x:0.7151294697901699,y:0.32334958044649637}});
  assert.equal(d.draft.presentation.displayScale,1.08);
  assert.equal(d.draft.presentation.viewOverrides.player.displayScale,0.9);
  assert.equal(d.draft.presentation.viewOverrides.opponent.displayScale,0.7);

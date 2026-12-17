@@ -36,7 +36,7 @@ test("Voltige preserves the full exported creature, stats, sockets and *planned*
  assert.equal(record.draft.id,"crea_voltik");
  assert.equal(record.draft.displayName,"Voltige");
  assert.equal(record.draft.level,1);
- assert.equal(record.draft.presentation.profileId,"biped");
+ assert.equal(record.draft.presentation.profileId,"quadruped");
  assert.equal(record.draft.presentation.displayScale,1.08);
  assert.equal(record.draft.presentation.viewOverrides.player.displayScale,0.9);
  assert.equal(record.draft.presentation.viewOverrides.opponent.displayScale,0.7);
@@ -106,7 +106,7 @@ test("canonical startup maps replace both pre-existing ids and keep the other 10
  assert.equal(configuredCreatures.size,originalSize);
  assert.equal(configuredSkills.size,originalSkillSize);
  assert.equal(configuredCreatures.get("crea_voltik").statValues.values.health,120);
- assert.equal(configuredCreatures.get("crea_voltik").draft.presentation.profileId,"biped");
+ assert.equal(configuredCreatures.get("crea_voltik").draft.presentation.profileId,"quadruped");
  assert.equal(configuredSkills.get("lib_static_bite").definition.effects[1].status.onStackThreshold.count,3);
  assert.notDeepEqual(configuredCreatures.get("crea_voltik"),before);
  assert.notDeepEqual(configuredSkills.get("lib_static_bite"),oldSkill);
