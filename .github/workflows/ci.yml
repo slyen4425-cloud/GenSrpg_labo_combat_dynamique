@@ -39,6 +39,8 @@ jobs:
         run: node tests/browser/capture-channel-mine-editor-smoke.mjs
       - name: Real Chromium creature library startup smoke
         run: node tests/browser/capture-creature-library-smoke.mjs
+      - name: Real Chromium Voltige KO face/dos preview and save
+        run: node tests/browser/capture-creature-ko-editor-smoke.mjs
       - name: Real Chromium main Adventure author deep-link to skills and combat
         run: node tests/browser/capture-author-tab-deeplink-smoke.mjs
       - name: Real Chromium underground skill stages visible and editable on library load

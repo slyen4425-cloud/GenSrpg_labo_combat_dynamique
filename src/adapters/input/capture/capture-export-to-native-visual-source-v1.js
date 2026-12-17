@@ -1,3 +1,4 @@
+import {resolveCreatureKoAssetV1} from "../../../assets/creature-ko-visual-v1.js";
 import {creatureIdleAssetIdForViewV1} from "../../../assets/creature-idle-preview-v1.js";
 import {
   normalizeCaptureCombatExportV1
@@ -251,20 +252,14 @@ export function adaptCaptureExportToNativeVisualSourceV1({
   // A KO belongs to the selected canonical model and camera view. No new
   // creature registry, no use of editor-only historical KO assets.
   function koFxForView(binding,view) {
-    const modelId=(view==="player"?binding.visual?.back:binding.visual?.front)?.assetId;
-    const modelFile=assetById.get(modelId)?.resource?.file;
-    if(typeof modelFile!=="string" || !/^capture\/creatures\/[a-z0-9-]+\/release-v[23]\/model-(player|opponent)\.webp$/.test(modelFile))return null;
-    if(!modelFile.endsWith("/model-"+view+".webp"))return null;
-    const file=modelFile.replace("/model-"+view+".webp","/ko-"+view+"-strip.webp");
-    const rows=assetCatalog.assets.filter(a=>a.resource?.file===file && a.tags?.includes("ko") && a.tags?.includes(view) && a.compatibility?.uses?.includes("combat"));
-    if(rows.length===0)return null;
-    if(rows.length!==1)throw new RangeError("duplicate canonical KO: "+file);
-    const asset=rows[0],r=asset.resource;
-    if(r.format!=="sprite-strip"||r.mime!=="image/webp"||r.playbackMode!=="hold-last"||!Number.isInteger(r.frameCount)||r.frameCount<2||!(r.frameMs>0))throw new RangeError("invalid canonical KO: "+file);
-    // Keep scale close to the visible idle; the authored fall replaces the
-    // old procedural rotation. Dracendre's KO starts in the ground pose.
+    const asset=resolveCreatureKoAssetV1(binding,view,assetCatalog.assets);
+    if(!asset)return null;
+    const r=asset.resource;
+    const settings=binding.visual?.ko?.[view==="player"?"back":"front"];
     const idle=idleFxForView(binding,view);
-    return Object.freeze({assetId:asset.id,url:assetUrl(asset.id),mode:"sprite",frameCount:r.frameCount,frameMs:r.frameMs,playbackMode:"hold-last",equalFrameIntervals:true,displayScale:idle?.displayScale??1,rotationTurns:0,transitionMs:0,offsetX:idle?.offsetX??0,offsetY:idle?.offsetY??0});
+    // Keep the existing authored KO lifecycle, including the final held pose.
+    const frameMs=Math.min(30000/r.frameCount,r.frameMs/(settings?.frameSpeedMultiplier??1));
+    return Object.freeze({assetId:asset.id,url:assetUrl(asset.id),mode:"sprite",frameCount:r.frameCount,frameMs,playbackMode:"hold-last",equalFrameIntervals:true,displayScale:settings?.displayScale??idle?.displayScale??1,rotationTurns:0,transitionMs:0,offsetX:idle?.offsetX??0,offsetY:idle?.offsetY??0});
   }
 
   function rangedAttackFxFor(binding, view = "front") {

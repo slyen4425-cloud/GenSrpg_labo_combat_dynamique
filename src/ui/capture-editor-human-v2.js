@@ -1,9 +1,10 @@
+import {isCreatureKoAssetV1,resolveCreatureKoAssetV1} from "../assets/creature-ko-visual-v1.js";
 import {creatureIdleAssetIdForViewV1,isNativeCreatureIdlePreviewV1,playCreatureIdleStripV1} from "../assets/creature-idle-preview-v1.js";
 import {appendCaptureEffectConditionFieldsV1,readCaptureEffectConditionV1} from "./capture-effect-condition-fields-v1.js";
 import {captureDecoySettingsFromDefinitionV1,captureDecoyEffectsFromEditorV1,
   stampedeTravelMsV1,stampedeDirectDamageFromEffectsV1} from "./capture-editor-illusion-herd-v1.js";
 import {mountCaptureContextualHelpV1} from "./capture-editor-contextual-help-v1.js?v=self-periodic-prose-20261102-sylvorne-fx-size-20261111";
-import { createCaptureReferenceElementFiltersV1 } from "./capture-reference-element-filter-v1.js?v=visual-elements-20261105-sylvorne-fx-size-20261111";
+import { createCaptureReferenceElementFiltersV1 } from "./capture-reference-element-filter-v1.js?v=visual-elements-20261105-sylvorne-fx-size-20261111-ko-auto-20261217";
 import { mountCaptureMarkerLibraryV1, captureMarkerOptionsV1, captureMarkerDefinitionV1, captureMarkerRefreshReferenceChoicesV1 } from "./capture-marker-library-v1.js?v=marker-life-drain-20261028-reference-elements-skill-id-20261104";
 import { normalizeCaptureMarkerLibraryV1 } from "../contracts/capture-marker-v1.js";
 import { captureMarkerEffectFieldsV1, readCaptureMarkerEffectFieldsV1, captureMarkerZoneSelectV1 } from "./capture-marker-effect-fields-v1.js?v=marker-life-drain-20261028-reference-elements-skill-id-20261104-sylvorne-fx-size-20261111";
@@ -80,7 +81,7 @@ import {captureUiPublishedStatIconV1} from "../assets/capture-ui-stat-icon-bindi
 import {
   GLOBAL_VISUAL_LIBRARY,
   globalVisualAssetUrl
-} from "../assets/global-visual-library.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215";
+} from "../assets/global-visual-library.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215";
 import { captureReactionIconAssetIdV1 } from "../assets/capture-reaction-icon-presets-v1.js";
 import {
   capturePortableNativeSkillDraftsV1
@@ -125,11 +126,11 @@ import {
 } from "../catalogs/capture-showcase-creature-movement-audio-v1.js";
 import {
   CAPTURE_SHOWCASE_CREATURE_PRESET_FILES_V1
-} from "../catalogs/capture-showcase-creature-presets-v1.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215";
+} from "../catalogs/capture-showcase-creature-presets-v1.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215";
 import {
   CAPTURE_SHOWCASE_SKILL_PRESET_FILES_V1,
   CAPTURE_SHOWCASE_RETIRED_NATIVE_SKILL_IDS_V1
-} from "../catalogs/capture-showcase-skill-presets-v1.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215";
+} from "../catalogs/capture-showcase-skill-presets-v1.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215";
 import {
   CAPTURE_FX_STARTER_PROFILES_V1,
   captureFxStarterProfileByIdV1,
@@ -2353,7 +2354,9 @@ export function buildHumanCreatureDraftV3(fields) {
   const idleFrontView=idleView("idleFront","FACE"),idleBackView=idleView("idleBack","DOS");
   const hasCustomIdleView=[idleFrontView,idleBackView].some(v=>
     v && (v.displayScale!==1 || v.offsetX!==0 || v.offsetY!==0 || v.frameSpeedMultiplier!==1));
-  const hasIdleSettings = idleMode !== "engine" || idleFrontAssetId !== null ||
+  const koVisual=fields?.visual?.ko;
+  const hasKo=koVisual!=null && Object.keys(koVisual).length>0;
+  const hasIdleSettings = hasKo || idleMode !== "engine" || idleFrontAssetId !== null ||
     idleBackAssetId !== null || hasCustomIdleView;
   const idleVisual = hasIdleSettings ? {
     mode:idleMode,frontAssetId:idleFrontAssetId,backAssetId:idleBackAssetId,
@@ -2425,6 +2428,7 @@ export function buildHumanCreatureDraftV3(fields) {
               visual: {
                 ...base.presentation.visual,
                 ...(idleVisual === null ? {} : { idle: idleVisual }),
+                ...(hasKo ? {ko:koVisual}:{}),
                 ...(dodgeVisual === null ? {} : { dodge: dodgeVisual }),
                 ...(movementVisual === null ? {} : { movement: movementVisual }),
                 ...(movementBackVisual === null ? {} : { movementBack: movementBackVisual }),
@@ -4486,6 +4490,85 @@ function captureCreatureEditorHasSpriteV1(root,role) {
       ["ranged-attack-visual","ranged-attack-back-visual"];
   return selectors.some(key=>Boolean(selectedValue(root,"[data-creature-"+key+"]")));
 }
+const creatureKoViewsV1=[["front","opponent"],["back","player"]];
+function writeCreatureKoFieldsV1(root,presentation) {
+  for(const [side,view] of creatureKoViewsV1){
+    const select=root.querySelector(`[data-creature-ko-${side}-visual]`);
+    if(!select)continue;
+    const slot=presentation?.visual?.ko?.[side];
+    const base=presentation?.viewOverrides?.[view]?.displayScale??presentation?.displayScale??1;
+    setFieldValue(root,`[data-creature-ko-${side}-visual]`,slot?.mode==="engine"?"__engine__":slot?.assetId??"");
+    setFieldValue(root,`[data-creature-ko-${side}-scale]`,slot?.displayScale==null?0:captureCreatureSpriteScaleForEditorV1(slot.displayScale,base));
+    setFieldValue(root,`[data-creature-ko-${side}-speed]`,slot?.frameSpeedMultiplier??1);
+  }
+}
+function readCreatureKoFieldsV1(root) {
+  const ko={};
+  for(const [side,view] of creatureKoViewsV1){
+    const select=root.querySelector(`[data-creature-ko-${side}-visual]`);
+    if(!select)continue;
+    const id=select.value;
+    const size=numericValue(root,`[data-creature-ko-${side}-scale]`);
+    const speed=numericValue(root,`[data-creature-ko-${side}-speed]`);
+    if(!id && size===0 && speed===1)continue;
+    ko[side]={mode:id==="__engine__"?"engine":id?"sprite":"auto",
+      ...(id && id!=="__engine__"?{assetId:id}:{}),
+      ...(size===0?{}:{displayScale:captureCreatureSpriteScaleFromEditorV1(size,captureCreatureEditorBaseScaleV1(root,view))}),
+      ...(speed===1?{}:{frameSpeedMultiplier:speed})};
+  }
+  return Object.keys(ko).length?ko:undefined;
+}
+function mountCreatureKoEditorV1(root,assets,previewUrl,listen) {
+  for(const [side,view] of creatureKoViewsV1){
+    const get=key=>root.querySelector(`[data-creature-ko-${side}-${key}]`);
+    const select=get("visual");
+    if(!select)continue;
+    const canvas=get("preview"),button=get("play"),status=get("status"),scale=get("scale"),speed=get("speed");
+    const model=one(root,`[data-creature-${side}-select]`);
+    let player=null,generation=0,asset=null;
+    const cancel=()=>{generation++;player?.cancel();player=null;canvas.hidden=true;};
+    function sync(){
+      cancel();
+      const id=select.value;
+      const slot=id==="__engine__"?{mode:"engine"}:id?{mode:"sprite",assetId:id}:undefined;
+      const binding={visual:{[side]:{assetId:model.value},ko:{[side]:slot}}};
+      const automatic=resolveCreatureKoAssetV1({visual:{[side]:{assetId:model.value}}},view,assets);
+      if(select.options[0]?.value==="")select.options[0].textContent=automatic?"Automatique — "+automatic.label:"Automatique (moteur si absent)";
+      asset=resolveCreatureKoAssetV1(binding,view,assets);
+      button.disabled=!asset;
+      scale.disabled=speed.disabled=!asset;
+      const base=captureCreatureEditorBaseScaleV1(root,view);
+      scale.max=String(8*base);
+      if(!asset){status.textContent=id && id!=="__engine__"?"Animation indisponible — moteur":"Animation moteur";return;}
+      const frameMs=Math.min(30000/asset.resource.frameCount,asset.resource.frameMs/(Number(speed.value)||1));
+      status.textContent=asset.label+" · "+asset.resource.frameCount+" images · "+Math.round(frameMs*asset.resource.frameCount)+" ms";
+    }
+    function play(){
+      if(!asset)return;
+      cancel();
+      const selected=asset,token=generation,source=new canvas.ownerDocument.defaultView.Image();
+      source.onload=()=>{
+        if(token!==generation || !canvas.isConnected)return;
+        try{
+          const base=captureCreatureEditorBaseScaleV1(root,view);
+          const idleActive=["gif","both"].includes(selectedValue(root,"[data-creature-idle-mode]")) && captureCreatureEditorHasSpriteV1(root,"idle");
+          const autoScale=idleActive?numericValue(root,`[data-creature-idle-${side}-scale]`):base;
+          canvas.style.transform=`scale(${Number(scale.value)||autoScale})`;
+          canvas.hidden=false;
+          const frameMs=Math.min(30000/selected.resource.frameCount,selected.resource.frameMs/(Number(speed.value)||1));
+          player=playCreatureIdleStripV1(canvas,source,{...selected.resource,frameMs,holdLast:true});
+        }catch{canvas.hidden=true;status.textContent="Aperçu KO indisponible";}
+      };
+      source.onerror=()=>{if(token===generation)status.textContent="Aperçu KO indisponible";};
+      source.src=previewUrl(selected);
+    }
+    for(const element of [select,model])listen(element,"change",sync);
+    for(const element of [scale,speed])listen(element,"input",sync);
+    listen(root,"capture-visual-assets-changed",sync);
+    listen(button,"click",play);
+    sync();
+  }
+}
 function writeCreatureRecordFields(
   root,
   record,
@@ -4643,6 +4726,7 @@ function writeCreatureRecordFields(
   for (const [selector, value] of fields) {
     setFieldValue(root, selector, value);
   }
+  writeCreatureKoFieldsV1(root,presentation);
   syncHumanCreatureReactionControlsV1(root);
 
   one(
@@ -4864,6 +4948,7 @@ function prepareNewCreatureDraftFields(
   for (const [selector, value] of defaults) {
     setFieldValue(root, selector, value);
   }
+  writeCreatureKoFieldsV1(root,null);
 
   syncHumanCreatureReactionControlsV1(root);
   one(root, "[data-capturable]").checked = true;
@@ -8540,6 +8625,9 @@ export function captureEditorCreatureVisualKindV1(asset) {
 }
 
 export function captureEditorAssetMatchesRoleV1(asset, role) {
+  // Certified KO strips are runtime references (currently combat/capture-only).
+  // The KO-specific controls may edit these references, not other editor roles.
+  if(role==="ko")return isCreatureKoAssetV1(asset);
   if (!asset?.compatibility?.uses?.includes("editor")) {
     return false;
   }
@@ -8715,8 +8803,9 @@ function populateSelect(select, assets, role) {
   const reactionIcons =
     select.matches?.("[data-creature-reaction-icon]") === true;
   if (allowEmpty) {
-    createOption(select, "", reactionIcons
+    createOption(select, "", role==="ko" ? "Automatique (modèle officiel)" : reactionIcons
       ? "Icône par défaut (Esquive / Défense)" : "Aucun");
+    if(role==="ko")createOption(select,"__engine__","Moteur uniquement");
   }
 
   const matchingAssets = assets.filter(
@@ -8724,7 +8813,7 @@ function populateSelect(select, assets, role) {
       captureEditorAssetMatchesRoleV1(
         asset,
         role
-      )
+      ) && (role!=="ko" || isCreatureKoAssetV1(asset,select.dataset.koView))
   );
   // Mobile native menus: no optgroup nesting for this specific chooser.
   // Include EVERY compatible icon from the one shared GenSrpG catalog,
@@ -9568,6 +9657,7 @@ async function hydrateAssetCatalog(root, listen, creatorVisualAssets = null) {
     });
   }
   listen(root,"capture-visual-assets-changed",syncCreatureViewPreviews);
+  mountCreatureKoEditorV1(root,assets,previewUrl,listen);
   listen(iconSelect,"change",()=>syncPreviews(iconSelect,[iconImage]));
   syncPreviews(iconSelect,[iconImage]);
   syncCreatureViewPreviews();
@@ -10179,6 +10269,7 @@ function readCreatureFields(
       }]))
     } : {}),
     visual: {
+      ko:readCreatureKoFieldsV1(root),
       frontAssetId: selectedValue(
         root,
         "[data-creature-front-select]"
