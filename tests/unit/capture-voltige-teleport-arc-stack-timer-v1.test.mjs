@@ -23,7 +23,7 @@ test("Voltige authored transfer replaces its previous entry without mutating oth
  const raw=JSON.parse(at(creaturePath)),tr=importCaptureTransferJsonV1(JSON.stringify(raw),{statRegistry:registry});
  assert.equal(tr.kind,"creature");
  assert.equal(tr.value.draft.id,"crea_voltik");
- assert.equal(tr.value.draft.presentation.profileId,"biped");
+ assert.equal(tr.value.draft.presentation.profileId,"quadruped");
  assert.equal(tr.value.draft.combat.approachTimeModifierPct,-40);
  assert.equal(tr.value.statValues.values.health,120);
  assert.ok(tr.value.draft.skillIds.includes("teleport-strike"));
