@@ -41,8 +41,10 @@ export function playCreatureIdleStripV1(canvas, source, resource) {
   function tick(now) {
     if (stopped || !canvas.isConnected) return;
     if (start === null) start = now;
-    paint(Math.floor((now-start)/frameMs) % count);
-    request = win.requestAnimationFrame(tick);
+    const frame=Math.floor((now-start)/frameMs);
+    const hold=resource.holdLast===true;
+    paint(hold?Math.min(frame,count-1):frame%count);
+    if(!hold || frame<count-1)request = win.requestAnimationFrame(tick);
   }
   paint(0);
   request = win.requestAnimationFrame(tick);

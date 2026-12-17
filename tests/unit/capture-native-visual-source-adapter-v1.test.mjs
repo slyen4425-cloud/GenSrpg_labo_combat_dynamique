@@ -339,3 +339,36 @@ test("creature views: Capture export retains independent scales and positions in
   assert.equal(meta.fxAnchors.player.projectile.x, 0.3);
   assert.equal(meta.fxAnchors.opponent.projectile.x, 0.7);
 });
+
+test("Voltige certified KO is visible automatically on both sides; author overrides use the same native resolver",()=>{
+  const exported=baseExport(),catalog=assetCatalog();
+  const binding=exported.presentation.creatures["creature:crea-local"];
+  for(const [side,view,id] of [["front","opponent","pack:local-front"],["back","player","pack:local-back"]]){
+    catalog.assets.find(a=>a.id===id).resource.file="capture/creatures/voltige/release-v3/model-"+view+".webp";
+    catalog.assets.push({
+      id:"pack:capture:creature-voltige-ko-"+view+"-release-v2",label:"Voltige V3 KO "+view,
+      assetType:"sprite",mediaType:"image",category:"creature",
+      tags:["capture","creature","voltige","ko","animated",view],compatibility:{uses:["combat","capture"]},
+      resource:{file:"capture/creatures/voltige/release-v3/ko-"+view+"-strip.webp",mime:"image/webp",format:"sprite-strip",frameCount:32,frameMs:50,playbackMode:"hold-last"}
+    });
+  }
+  const native=()=>adaptCaptureExportToNativeVisualSourceV1({exported,assetCatalog:catalog,profiles:profiles(),assetUrlForFile:f=>"https://example.test/"+f}).creatureMetas.find(m=>m.id==="crea-local");
+  for(const view of ["player","opponent"]){
+    const ko=native().koFxByView[view];
+    assert.equal(ko.assetId,"pack:capture:creature-voltige-ko-"+view+"-release-v2");
+    assert.equal(ko.frameCount*ko.frameMs,1600);
+    assert.equal(ko.playbackMode,"hold-last");
+    assert.equal(ko.equalFrameIntervals,true);
+  }
+  binding.version=11;
+  binding.visual.idle={mode:"engine"};
+  binding.visual.ko={front:{mode:"sprite",assetId:"pack:capture:creature-voltige-ko-opponent-release-v2",displayScale:1.75,frameSpeedMultiplier:2},back:{mode:"engine"}};
+  const m=native();
+  assert.equal(m.koFxByView.opponent.displayScale,1.75);
+  assert.equal(m.koFxByView.opponent.frameMs,25);
+  assert.equal(m.koFxByView.player,null);
+  assert.equal(m.displayScale.opponent,1.4);
+  // An incorrect direction never silently plays the other view.
+  binding.visual.ko.front.assetId="pack:capture:creature-voltige-ko-player-release-v2";
+  assert.equal(native().koFxByView.opponent,null);
+});

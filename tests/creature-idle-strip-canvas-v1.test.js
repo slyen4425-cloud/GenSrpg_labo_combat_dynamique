@@ -21,3 +21,16 @@ test("36-frame idle samples each exact frame and loops without blank output",()=
   player.cancel();assert.equal(cancelled,true);
   next(37*59);assert.equal(drawn.length,37);
 });
+
+test("KO preview plays once and holds the last frame without altering idle looping",()=>{
+  let next,requests=0;
+  const drawn=[];
+  const canvas={isConnected:true,ownerDocument:{defaultView:{
+    requestAnimationFrame(fn){next=fn;return ++requests;},
+    cancelAnimationFrame(){}
+  }},getContext(){return {drawImage(...args){drawn.push(args[1]);}};}};
+  playCreatureIdleStripV1(canvas,{naturalWidth:128,naturalHeight:32},{frameCount:4,frameMs:50,holdLast:true});
+  for(let i=0;i<4;i++)next(i*50);
+  assert.deepEqual(drawn,[0,32,64,96]);
+  assert.equal(requests,4);
+});

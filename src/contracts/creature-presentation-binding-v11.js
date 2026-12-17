@@ -1,3 +1,4 @@
+import {normalizeCreatureKoVisualV1} from "./creature-ko-visual-v1.js";
 import { normalizeCreaturePresentationBindingV10 } from "./creature-presentation-binding-v10.js";
 
 export const CREATURE_IDLE_MODES_V1 = Object.freeze(["engine","gif","both"]);
@@ -48,9 +49,10 @@ export function normalizeCreatureIdleVisualV1(value) {
 export function normalizeCreaturePresentationBindingV11(input) {
   if(!input || typeof input!=="object" || Array.isArray(input) || input.version!==11)
     throw new TypeError("CreaturePresentationBinding V11 expected");
-  const {idle,...priorVisual}=input.visual ?? {};
+  const {idle,ko,...priorVisual}=input.visual ?? {};
   const base=normalizeCreaturePresentationBindingV10({...input,version:10,visual:priorVisual});
   return Object.freeze({...base,version:11,visual:Object.freeze({
-    ...base.visual,idle:normalizeCreatureIdleVisualV1(idle)
+    ...base.visual,idle:normalizeCreatureIdleVisualV1(idle),
+    ...(ko===undefined?{}:{ko:normalizeCreatureKoVisualV1(ko)})
   })});
 }
