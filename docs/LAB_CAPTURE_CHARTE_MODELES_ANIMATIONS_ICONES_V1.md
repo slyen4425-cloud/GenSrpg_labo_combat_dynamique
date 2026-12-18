@@ -144,6 +144,10 @@ Les icônes partagent une identité visuelle « Monster Capture » : sujet princ
 - Test obligatoire en taille réelle d'utilisation (icônes de HUD sur téléphone), lisibilité sans devoir zoomer, différence perceptible avec icônes voisines.
 - Export sans texte, numéro ou watermark superposé sauf contrat UI particulier explicitement accepté.
 
+## 4 bis. Transport des médias validés — modèle Polocendre (18 décembre 2026)
+
+Une fois les animations validées par l'auteur, elles se distribuent par le **modèle certifié « pack Release → matérialisation à la compilation »** décrit dans la [charte du Hub, règle 0 bis](https://github.com/slyen4425-cloud/Zombicide-40k/blob/main/docs/GENSRPG_CHARTE.md) : Release du Hub, descripteur `release-packs/<pack>.json` avec tailles et SHA-256, matérialisation vérifiée dans l'artefact du site, aucun binaire dans le Git de ce dépôt. Pas de lien direct navigateur vers la Release (CORS). Ce dépôt ne garde que la fiche créature et ses références d'ID de média.
+
 ## 5. Visualisation **OBLIGATOIRE AVANT** intégration
 
 Pour **chaque animation et chaque vue** fournir **avant tout raccord catalogue/runtime** :
