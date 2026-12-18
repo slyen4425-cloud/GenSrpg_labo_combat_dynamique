@@ -1,0 +1,122 @@
+{
+  "schema": "capture-skill-transfer-v1",
+  "version": 1,
+  "draft": {
+    "schema": "capture-skill-editor-draft-v1",
+    "id": "manteor-poussiere-d-ailes",
+    "description": "Projette une poussière d’écailles : 6 dégâts de Nature et approche de la cible ralentie de 30 % pendant 6 s.",
+    "requiredLevel": 15,
+    "usageScopes": [
+      "capture",
+      "combat"
+    ],
+    "definition": {
+      "id": "manteor-poussiere-d-ailes",
+      "name": "Poussière d’ailes",
+      "category": "buff_debuff",
+      "form": "projectile",
+      "loadoutSlot": "standard",
+      "element": "nature",
+      "approachMode": "none",
+      "energyCost": 3,
+      "preparationMs": 600,
+      "travelMs": 500,
+      "recoveryMs": 250,
+      "cooldownMs": 16000,
+      "maxUsesPerCombat": null,
+      "interruptibleDuringPreparation": true,
+      "allowedDistances": [
+        "short",
+        "medium",
+        "long"
+      ],
+      "targetRelations": [
+        "enemy"
+      ],
+      "targetLocations": [
+        "active"
+      ],
+      "hitPresenceStates": null,
+      "dodgeable": true,
+      "activationRequirements": {
+        "mode": "all",
+        "conditions": []
+      },
+      "evasion": {
+        "window": null,
+        "incomingForms": []
+      },
+      "projectileClash": {
+        "power": 0
+      },
+      "reaction": {
+        "blockForms": [],
+        "reflectForms": [],
+        "immuneElements": [],
+        "counterForms": [],
+        "evadeForms": [],
+        "evadeApproaches": []
+      },
+      "effect": {
+        "damage": 0,
+        "heal": 0,
+        "interruptsPreparation": false,
+        "stunMs": 0,
+        "tags": []
+      },
+      "effects": [
+        {
+          "kind": "damage",
+          "targetScope": "target",
+          "amount": 6,
+          "channel": "nature"
+        },
+        {
+          "kind": "apply_status",
+          "targetScope": "target",
+          "status": {
+            "id": "manteor-poussiere-ralentie",
+            "kind": "approach_time_modifier",
+            "polarity": "detrimental",
+            "durationModel": "time_ms",
+            "durationMs": 6000,
+            "stacking": "refresh",
+            "maxStacks": 1,
+            "tags": [
+              "manteor"
+            ],
+            "modifierPct": 30
+          }
+        }
+      ],
+      "projectileTargeting": "direct"
+    },
+    "presentation": {
+      "id": "skill:manteor-poussiere-d-ailes",
+      "version": 9,
+      "subjectType": "skill",
+      "subjectId": "manteor-poussiere-d-ailes",
+      "visual": {
+        "icon": {
+          "assetId": "pack:capture:icon-skill-rafale-01"
+        },
+        "impact": {
+          "assetId": "pack:capture:sprite-impact-nature-01",
+          "trigger": "impact",
+          "playbackMode": "once",
+          "layerByView": {
+            "player": "front",
+            "opponent": "front"
+          },
+          "displayScale": 1.4,
+          "attachment": "fixed-target",
+          "offsetX": 0,
+          "offsetY": 0,
+          "durationMs": 650
+        }
+      },
+      "audio": {},
+      "statusVisuals": {}
+    }
+  }
+}
