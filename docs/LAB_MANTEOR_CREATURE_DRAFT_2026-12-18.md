@@ -12,10 +12,10 @@ Release `human_insect` de ce dépôt, asset `Humanoide_insect.zip` (34 506 188 o
 | envol | 24 | 512×512 |
 | attaque | 24 | 768×512 |
 
-Planches PNG fournies pour mouvement et envol. **Absents** : maîtres PNG face/dos, icône. Les binaires restent dans la release, jamais dans Git.
+Planches PNG fournies pour mouvement et envol. Les maîtres face/dos et l'icône ne sont pas dans ce ZIP : ils existent déjà dans la bibliothèque (PR #415, `pack:capture:creature-manteor-{opponent,player,icon}-01`, validés par l'auteur), et la fiche les utilise. Les binaires restent dans la release, jamais dans Git.
 
 ## Fiche
-Nature + Air, rareté `rare`, profil de présentation `flying`, PV 150, vitesse 30. Résistances : Nature +25, Terre +10 ; faiblesses Feu −50, Glace −25, Électricité −15. Réaction : esquive, 4 charges.
+Nature + Air, rareté `rare`, profil de présentation `biped` (comme la méta de la PR #415), PV 150, vitesse 30. Résistances : Nature +25, Terre +10 ; faiblesses Feu −50, Glace −25, Électricité −15. Réaction : esquive, 4 charges.
 
 ## Compétences (5, définies avec les types d'effets déjà utilisés dans le bestiaire)
 | Niv. | Compétence | Rôle |
@@ -30,7 +30,7 @@ Icônes et effets visuels réutilisent des IDs déjà présents dans la biblioth
 
 ## Reste à faire avant raccord (points d'arrêt charte)
 1. Validation par l'auteur des aperçus face et dos.
-2. Maîtres face/dos : les premières images de l'idle servent de candidats, mais celles des autres actions ne sont pas identiques à celles de l'idle (règle « frame 01 = maître »).
-3. Icône de Manteor à créer.
-4. Dépôt des médias dans les Releases du Hub (règle 0 bis de la charte), manifeste SHA-256, puis import dans `global-assets` et IDs `pack:capture:creature-manteor-*-v1` (actuellement absents du catalogue).
+2. Écart à trancher : la première image des animations (idle, mouvement, envol) n'est pas identique aux maîtres approuvés (règle « frame 01 = maître »). L'attaque est en 768×512, les maîtres en 512×512.
+3. Compétences et valeurs d'équilibrage à valider en test.
+4. Dépôt des animations dans les Releases du Hub (règle 0 bis de la charte), manifeste SHA-256, puis import dans `global-assets` et IDs d'animation `pack:capture:creature-manteor-*-v1` (absents du catalogue).
 5. Sockets (bouche) à placer, et `frameCount` à confirmer sur le runtime.

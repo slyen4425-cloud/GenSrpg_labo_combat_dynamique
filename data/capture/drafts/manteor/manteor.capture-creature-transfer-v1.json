@@ -114,7 +114,7 @@
       "version": 11,
       "subjectType": "creature",
       "subjectId": "manteor",
-      "profileId": "flying",
+      "profileId": "biped",
       "displayScale": 1,
       "position": {
         "x": 0,
@@ -142,13 +142,13 @@
       },
       "visual": {
         "front": {
-          "assetId": "pack:capture:creature-manteor-opponent-v1"
+          "assetId": "pack:capture:creature-manteor-opponent-01"
         },
         "back": {
-          "assetId": "pack:capture:creature-manteor-player-v1"
+          "assetId": "pack:capture:creature-manteor-player-01"
         },
         "icon": {
-          "assetId": "pack:capture:creature-manteor-icon-v1"
+          "assetId": "pack:capture:creature-manteor-icon-01"
         },
         "idle": {
           "mode": "both",
