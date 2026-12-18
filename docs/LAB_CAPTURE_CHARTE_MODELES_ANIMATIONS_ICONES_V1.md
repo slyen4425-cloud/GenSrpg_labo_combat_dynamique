@@ -146,7 +146,7 @@ Les icônes partagent une identité visuelle « Monster Capture » : sujet princ
 
 ## 4 bis. Transport des médias validés — modèle Polocendre (18 décembre 2026)
 
-Une fois les animations validées par l'auteur, elles se distribuent par le **modèle certifié « pack Release → matérialisation à la compilation »** décrit dans la [charte du Hub, règle 0 bis](https://github.com/slyen4425-cloud/Zombicide-40k/blob/main/docs/GENSRPG_CHARTE.md) : Release du Hub, descripteur `release-packs/<pack>.json` avec tailles et SHA-256, matérialisation vérifiée dans l'artefact du site, aucun binaire dans le Git de ce dépôt. Pas de lien direct navigateur vers la Release (CORS). Ce dépôt ne garde que la fiche créature et ses références d'ID de média.
+Une fois les animations validées par l'auteur, elles se distribuent par le **modèle certifié « pack Release → matérialisation à la compilation »** décrit dans la [charte du Hub, règle 0 bis](https://github.com/slyen4425-cloud/Zombicide-40k/blob/main/docs/GENSRPG_CHARTE.md) : Release publique (celle du Hub, ou une Release déjà publiée par l'auteur dans un de ses dépôts, par exemple celle de ce labo : inutile de la ré-uploader), descripteur `release-packs/<pack>.json` avec tailles et SHA-256, matérialisation vérifiée dans l'artefact du site, aucun binaire dans le Git de ce dépôt. Pas de lien direct navigateur vers la Release (CORS). Ce dépôt ne garde que la fiche créature et ses références d'ID de média.
 
 ## 5. Visualisation **OBLIGATOIRE AVANT** intégration
 
