@@ -22,8 +22,8 @@ export function globalVisualAssetUrl(relativePath) {
   // A Release-backed file is physically staged exactly once by the canonical
   // Pages publisher; the catalogue still owns its stable ID and logical path.
   // Never try raw Git for these new media (no binaries committed there).
-  if (/^capture\/creatures\/(?:(?:veldra|braisombre|golem-moussu)\/release-v2|voltige\/release-v3|cheval-de-feu\/release-v8)\//.test(relativePath)) {
-    if (!/^capture\/creatures\/(?:(?:veldra|braisombre|golem-moussu)\/release-v2|voltige\/release-v3|cheval-de-feu\/release-v8)\/[a-z0-9.-]+$/.test(relativePath))
+  if (/^capture\/creatures\/(?:(?:veldra|braisombre|golem-moussu)\/release-v2|voltige\/release-v3|cheval-de-feu\/release-v8|manteor\/release-v1)\//.test(relativePath)) {
+    if (!/^capture\/creatures\/(?:(?:veldra|braisombre|golem-moussu)\/release-v2|voltige\/release-v3|cheval-de-feu\/release-v8|manteor\/release-v1)\/[a-z0-9.-]+$/.test(relativePath))
       throw new TypeError("Invalid creature release media path");
     return new URL(relativePath,"https://slyen4425-cloud.github.io/Zombicide-40k/preview/capture-v2-pr225/vendor/exploration-lab/capture-assets/assets/library/").href;
   }
