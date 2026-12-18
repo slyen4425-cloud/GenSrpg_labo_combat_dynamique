@@ -22220,7 +22220,7 @@
       }
     },
     {
-      "id": "pack:capture:creature-manteor-idle-opponent-v1",
+      "id": "pack:capture:creature-manteor-idle-opponent-gif-v1",
       "label": "Manteor V1 — idle opponent",
       "assetType": "sprite",
       "mediaType": "image",
@@ -22254,7 +22254,7 @@
       }
     },
     {
-      "id": "pack:capture:creature-manteor-idle-player-v1",
+      "id": "pack:capture:creature-manteor-idle-player-gif-v1",
       "label": "Manteor V1 — idle player",
       "assetType": "sprite",
       "mediaType": "image",
