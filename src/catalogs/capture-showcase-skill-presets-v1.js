@@ -133,6 +133,11 @@ export const CAPTURE_SHOWCASE_SKILL_PRESET_FILES_V1 =
     "data/capture/showcase/feralune-pacte-penombre.capture-skill-transfer-v1.json",
     "data/capture/showcase/feralune-traque-minuit.capture-skill-transfer-v1.json",
     "data/capture/showcase/feralune-eclipse-sauvage.capture-skill-transfer-v1.json",
+    "data/capture/showcase/manteor-faux-de-mante.capture-skill-transfer-v1.json",
+    "data/capture/showcase/manteor-affut-immobile.capture-skill-transfer-v1.json",
+    "data/capture/showcase/manteor-plongeon-des-ailes.capture-skill-transfer-v1.json",
+    "data/capture/showcase/manteor-poussiere-d-ailes.capture-skill-transfer-v1.json",
+    "data/capture/showcase/manteor-moisson-des-sept-lames.capture-skill-transfer-v1.json",
   ]);
 
 // Author-approved retirement from the ACTIVE Capture skill library.
