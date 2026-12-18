@@ -48,7 +48,7 @@ test("creature-library regression guard still exists beside browser-bootstrap is
 
   assert.match(
     source,
-    /configuredCreatures\.size,\s*117/
+    /configuredCreatures\.size,\s*118/
   );
   assert.match(
     source,
