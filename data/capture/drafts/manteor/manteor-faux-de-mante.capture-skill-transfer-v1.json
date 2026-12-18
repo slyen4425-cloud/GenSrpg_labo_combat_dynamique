@@ -1,0 +1,124 @@
+{
+  "schema": "capture-skill-transfer-v1",
+  "version": 1,
+  "draft": {
+    "schema": "capture-skill-editor-draft-v1",
+    "id": "manteor-faux-de-mante",
+    "description": "12 dégâts physiques au contact, puis saignement : 3 dégâts physiques toutes les 2 s pendant 8 s. Attaque de base rapide de Manteor.",
+    "requiredLevel": 1,
+    "usageScopes": [
+      "capture",
+      "combat"
+    ],
+    "definition": {
+      "id": "manteor-faux-de-mante",
+      "name": "Faux de mante",
+      "category": "offensive",
+      "form": "contact",
+      "loadoutSlot": "standard",
+      "element": null,
+      "approachMode": "ground",
+      "energyCost": 2,
+      "preparationMs": 450,
+      "travelMs": 1000,
+      "recoveryMs": 250,
+      "cooldownMs": 7000,
+      "maxUsesPerCombat": null,
+      "interruptibleDuringPreparation": true,
+      "allowedDistances": [
+        "short",
+        "medium",
+        "long"
+      ],
+      "targetRelations": [
+        "enemy"
+      ],
+      "targetLocations": [
+        "active"
+      ],
+      "hitPresenceStates": null,
+      "dodgeable": true,
+      "activationRequirements": {
+        "mode": "all",
+        "conditions": []
+      },
+      "evasion": {
+        "window": null,
+        "incomingForms": []
+      },
+      "projectileClash": {
+        "power": 0
+      },
+      "reaction": {
+        "blockForms": [],
+        "reflectForms": [],
+        "immuneElements": [],
+        "counterForms": [],
+        "evadeForms": [],
+        "evadeApproaches": []
+      },
+      "effect": {
+        "damage": 0,
+        "heal": 0,
+        "interruptsPreparation": false,
+        "stunMs": 0,
+        "tags": []
+      },
+      "effects": [
+        {
+          "kind": "damage",
+          "targetScope": "target",
+          "amount": 12,
+          "channel": "physical"
+        },
+        {
+          "kind": "apply_status",
+          "targetScope": "target",
+          "status": {
+            "id": "manteor-faux-saignement",
+            "kind": "damage_over_time",
+            "polarity": "detrimental",
+            "durationModel": "time_ms",
+            "durationMs": 8000,
+            "stacking": "refresh",
+            "maxStacks": 1,
+            "tags": [
+              "manteor"
+            ],
+            "amount": 3,
+            "channel": "physical",
+            "damageMode": "combat",
+            "tickIntervalMs": 2000
+          }
+        }
+      ]
+    },
+    "presentation": {
+      "id": "skill:manteor-faux-de-mante",
+      "version": 9,
+      "subjectType": "skill",
+      "subjectId": "manteor-faux-de-mante",
+      "visual": {
+        "icon": {
+          "assetId": "pack:capture:icon-skill-drain-de-vie-01"
+        },
+        "impact": {
+          "assetId": "pack:capture:sprite-impact-blade-01",
+          "trigger": "impact",
+          "playbackMode": "once",
+          "layerByView": {
+            "player": "front",
+            "opponent": "front"
+          },
+          "displayScale": 1.4,
+          "attachment": "fixed-target",
+          "offsetX": 0,
+          "offsetY": 0,
+          "durationMs": 650
+        }
+      },
+      "audio": {},
+      "statusVisuals": {}
+    }
+  }
+}

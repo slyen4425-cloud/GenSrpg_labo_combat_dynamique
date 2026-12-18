@@ -1,0 +1,110 @@
+{
+  "schema": "capture-skill-transfer-v1",
+  "version": 1,
+  "draft": {
+    "schema": "capture-skill-editor-draft-v1",
+    "id": "manteor-moisson-des-sept-lames",
+    "description": "Ultime, une fois par combat. Manteor fond sur la cible : 50 dégâts physiques, et 20 dégâts physiques à chaque adversaire en réserve.",
+    "requiredLevel": 20,
+    "usageScopes": [
+      "capture",
+      "combat"
+    ],
+    "definition": {
+      "id": "manteor-moisson-des-sept-lames",
+      "name": "Moisson des sept lames",
+      "category": "offensive",
+      "form": "contact",
+      "loadoutSlot": "ultimate",
+      "element": null,
+      "approachMode": "aerial",
+      "energyCost": 8,
+      "preparationMs": 1100,
+      "travelMs": 1000,
+      "recoveryMs": 250,
+      "cooldownMs": 0,
+      "maxUsesPerCombat": 1,
+      "interruptibleDuringPreparation": true,
+      "allowedDistances": [
+        "short",
+        "medium",
+        "long"
+      ],
+      "targetRelations": [
+        "enemy"
+      ],
+      "targetLocations": [
+        "active"
+      ],
+      "hitPresenceStates": null,
+      "dodgeable": true,
+      "activationRequirements": {
+        "mode": "all",
+        "conditions": []
+      },
+      "evasion": {
+        "window": null,
+        "incomingForms": []
+      },
+      "projectileClash": {
+        "power": 0
+      },
+      "reaction": {
+        "blockForms": [],
+        "reflectForms": [],
+        "immuneElements": [],
+        "counterForms": [],
+        "evadeForms": [],
+        "evadeApproaches": []
+      },
+      "effect": {
+        "damage": 0,
+        "heal": 0,
+        "interruptsPreparation": false,
+        "stunMs": 0,
+        "tags": []
+      },
+      "effects": [
+        {
+          "kind": "damage",
+          "targetScope": "target",
+          "amount": 50,
+          "channel": "physical"
+        },
+        {
+          "kind": "damage",
+          "targetScope": "all_enemy_reserves",
+          "amount": 20,
+          "channel": "physical"
+        }
+      ]
+    },
+    "presentation": {
+      "id": "skill:manteor-moisson-des-sept-lames",
+      "version": 9,
+      "subjectType": "skill",
+      "subjectId": "manteor-moisson-des-sept-lames",
+      "visual": {
+        "icon": {
+          "assetId": "core:icon-skill-lightning-strike-01"
+        },
+        "impact": {
+          "assetId": "pack:capture:sprite-impact-blade-01",
+          "trigger": "impact",
+          "playbackMode": "once",
+          "layerByView": {
+            "player": "front",
+            "opponent": "front"
+          },
+          "displayScale": 1.4,
+          "attachment": "fixed-target",
+          "offsetX": 0,
+          "offsetY": 0,
+          "durationMs": 650
+        }
+      },
+      "audio": {},
+      "statusVisuals": {}
+    }
+  }
+}

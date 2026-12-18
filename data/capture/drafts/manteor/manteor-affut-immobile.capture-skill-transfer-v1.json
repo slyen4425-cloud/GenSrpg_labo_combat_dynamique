@@ -1,0 +1,115 @@
+{
+  "schema": "capture-skill-transfer-v1",
+  "version": 1,
+  "draft": {
+    "schema": "capture-skill-editor-draft-v1",
+    "id": "manteor-affut-immobile",
+    "description": "Pendant 8 s, les dégâts infligés par Manteor augmentent de 50 %. Le prédateur se fige, puis frappe.",
+    "requiredLevel": 5,
+    "usageScopes": [
+      "capture",
+      "combat"
+    ],
+    "definition": {
+      "id": "manteor-affut-immobile",
+      "name": "Affût immobile",
+      "category": "buff_debuff",
+      "form": "self",
+      "loadoutSlot": "standard",
+      "element": "nature",
+      "approachMode": "none",
+      "energyCost": 3,
+      "preparationMs": 700,
+      "travelMs": 0,
+      "recoveryMs": 250,
+      "cooldownMs": 28000,
+      "maxUsesPerCombat": null,
+      "interruptibleDuringPreparation": true,
+      "allowedDistances": [
+        "short",
+        "medium",
+        "long"
+      ],
+      "targetRelations": [
+        "self"
+      ],
+      "targetLocations": [
+        "active"
+      ],
+      "hitPresenceStates": null,
+      "dodgeable": false,
+      "activationRequirements": {
+        "mode": "all",
+        "conditions": []
+      },
+      "evasion": {
+        "window": null,
+        "incomingForms": []
+      },
+      "projectileClash": {
+        "power": 0
+      },
+      "reaction": {
+        "blockForms": [],
+        "reflectForms": [],
+        "immuneElements": [],
+        "counterForms": [],
+        "evadeForms": [],
+        "evadeApproaches": []
+      },
+      "effect": {
+        "damage": 0,
+        "heal": 0,
+        "interruptsPreparation": false,
+        "stunMs": 0,
+        "tags": []
+      },
+      "effects": [
+        {
+          "kind": "apply_status",
+          "targetScope": "self",
+          "status": {
+            "id": "manteor-affut-degats",
+            "kind": "outgoing_damage_modifier",
+            "polarity": "beneficial",
+            "durationModel": "time_ms",
+            "durationMs": 8000,
+            "stacking": "refresh",
+            "maxStacks": 1,
+            "tags": [
+              "manteor"
+            ],
+            "modifierPct": 50
+          }
+        }
+      ]
+    },
+    "presentation": {
+      "id": "skill:manteor-affut-immobile",
+      "version": 9,
+      "subjectType": "skill",
+      "subjectId": "manteor-affut-immobile",
+      "visual": {
+        "icon": {
+          "assetId": "core:icon-skill-recall-01"
+        },
+        "cast": {
+          "assetId": "pack:capture:sprite-cast-nature-01",
+          "trigger": "preparation-start",
+          "playbackMode": "once",
+          "layerByView": {
+            "player": "front",
+            "opponent": "front"
+          },
+          "displayScale": 1.2,
+          "attachment": "source",
+          "offsetX": 0,
+          "offsetY": 0,
+          "durationMs": 700
+        }
+      },
+      "audio": {},
+      "statusVisuals": {}
+    }
+  }
+}

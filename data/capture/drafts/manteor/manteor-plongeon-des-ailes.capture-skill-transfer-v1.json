@@ -1,0 +1,104 @@
+{
+  "schema": "capture-skill-transfer-v1",
+  "version": 1,
+  "draft": {
+    "schema": "capture-skill-editor-draft-v1",
+    "id": "manteor-plongeon-des-ailes",
+    "description": "Manteor s’envole et plonge sur la cible : 22 dégâts d’Air. Plus la cible est loin, plus l’approche prend de temps, ce qui laisse une fenêtre d’esquive.",
+    "requiredLevel": 10,
+    "usageScopes": [
+      "capture",
+      "combat"
+    ],
+    "definition": {
+      "id": "manteor-plongeon-des-ailes",
+      "name": "Plongeon des ailes",
+      "category": "offensive",
+      "form": "contact",
+      "loadoutSlot": "standard",
+      "element": "air",
+      "approachMode": "aerial",
+      "energyCost": 4,
+      "preparationMs": 500,
+      "travelMs": 1000,
+      "recoveryMs": 250,
+      "cooldownMs": 14000,
+      "maxUsesPerCombat": null,
+      "interruptibleDuringPreparation": true,
+      "allowedDistances": [
+        "short",
+        "medium",
+        "long"
+      ],
+      "targetRelations": [
+        "enemy"
+      ],
+      "targetLocations": [
+        "active"
+      ],
+      "hitPresenceStates": null,
+      "dodgeable": true,
+      "activationRequirements": {
+        "mode": "all",
+        "conditions": []
+      },
+      "evasion": {
+        "window": null,
+        "incomingForms": []
+      },
+      "projectileClash": {
+        "power": 0
+      },
+      "reaction": {
+        "blockForms": [],
+        "reflectForms": [],
+        "immuneElements": [],
+        "counterForms": [],
+        "evadeForms": [],
+        "evadeApproaches": []
+      },
+      "effect": {
+        "damage": 0,
+        "heal": 0,
+        "interruptsPreparation": false,
+        "stunMs": 0,
+        "tags": []
+      },
+      "effects": [
+        {
+          "kind": "damage",
+          "targetScope": "target",
+          "amount": 22,
+          "channel": "air"
+        }
+      ]
+    },
+    "presentation": {
+      "id": "skill:manteor-plongeon-des-ailes",
+      "version": 9,
+      "subjectType": "skill",
+      "subjectId": "manteor-plongeon-des-ailes",
+      "visual": {
+        "icon": {
+          "assetId": "core:icon-skill-wind-tornado-01"
+        },
+        "impact": {
+          "assetId": "pack:capture:sprite-impact-physical-01",
+          "trigger": "impact",
+          "playbackMode": "once",
+          "layerByView": {
+            "player": "front",
+            "opponent": "front"
+          },
+          "displayScale": 1.4,
+          "attachment": "fixed-target",
+          "offsetX": 0,
+          "offsetY": 0,
+          "durationMs": 650
+        }
+      },
+      "audio": {},
+      "statusVisuals": {}
+    }
+  }
+}
