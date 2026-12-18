@@ -152,8 +152,8 @@
         },
         "idle": {
           "mode": "both",
-          "frontAssetId": "pack:capture:creature-manteor-idle-opponent-v1",
-          "backAssetId": "pack:capture:creature-manteor-idle-player-v1",
+          "frontAssetId": "pack:capture:creature-manteor-idle-opponent-gif-v1",
+          "backAssetId": "pack:capture:creature-manteor-idle-player-gif-v1",
           "front": {
             "displayScale": 1.2,
             "offsetX": 0,

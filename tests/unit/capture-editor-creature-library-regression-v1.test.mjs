@@ -180,7 +180,7 @@ test("real Human Editor startup data keeps historical creature library when auth
 
   assert.equal(
     configuredCreatures.size,
-    117,
+    118,
     "Preserve 102 historical creatures; add Loup, Kitsune, Gorice, Sylvorne, Sélachombre, Vyrâme, Veuve jaune, Ephemus, Veldra, Raiiven, Vipfer Polocendre Carglasse Lupacier and Féralune once each"
   );
   assert.equal(

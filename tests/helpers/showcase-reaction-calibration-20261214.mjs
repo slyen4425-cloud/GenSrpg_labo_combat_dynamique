@@ -152,6 +152,12 @@ export const reactionCalibrationBaselineV1 = [
     "c259a5d25221fb6e5b48b4bfc333dc84eae23934"
   ],
   [
+    "manteor",
+    500,
+    false,
+    "a52d9d045b5355e9c00e9e9f9dc188171a171261"
+  ],
+  [
     "polocendre",
     800,
     true,

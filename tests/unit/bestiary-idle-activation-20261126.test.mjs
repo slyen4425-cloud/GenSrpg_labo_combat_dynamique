@@ -7,7 +7,7 @@ import {normalizeCreaturePresentationBinding} from "../../src/contracts/creature
 const read=path=>JSON.parse(readFileSync(new URL("../../"+path,import.meta.url),"utf8"));
 test("every published creature with a certified idle pair has its own FACE and DOS, combined engine mode and authored idle scale",()=>{
  const files=CAPTURE_SHOWCASE_CREATURE_PRESET_FILES_V1;
- assert.equal(files.length,28);
+ assert.equal(files.length,29);
  const ids=new Set();
  let configured=0,waiting=0;
  for(const path of files){
@@ -39,7 +39,7 @@ test("every published creature with a certified idle pair has its own FACE and D
   assert.deepEqual(normalizeCreaturePresentationBinding(normalized),normalized,path);
   configured++;
  }
- assert.equal(configured,27);assert.equal(ids.size,54);assert.equal(waiting,1);
+ assert.equal(configured,28);assert.equal(ids.size,56);assert.equal(waiting,1);
 });
 
 
