@@ -8221,6 +8221,10 @@ function renderHumanStatValuesV1(
     input.value = String(
       values[definition.id] ?? 0
     );
+    if(definition.maxValue!==undefined){
+      input.max=String(definition.maxValue);
+      title.textContent=definition.label+" (max "+definition.maxValue+")";
+    }
     input.dataset.statValue =
       definition.id;
 
@@ -8344,6 +8348,14 @@ function renderHumanStatRegistryV1(
       .statDefinitionDamageReductionRate =
         "true";
 
+    const maxValue=document.createElement("input");
+    maxValue.type="number";
+    maxValue.min="1";
+    maxValue.step="1";
+    maxValue.placeholder="Aucune";
+    maxValue.value=definition.maxValue===undefined?"":String(definition.maxValue);
+    maxValue.dataset.statDefinitionMaxValue="true";
+
     const remove =
       document.createElement("button");
     remove.type = "button";
@@ -8384,6 +8396,7 @@ function renderHumanStatRegistryV1(
         "PV max / point",
         maxHpRate
       ),
+      statDefinitionField("Valeur maximum (vide = aucune)",maxValue),
       remove
     );
     host.append(row);
@@ -8459,7 +8472,11 @@ function readHumanStatRegistryV1(root) {
             "[data-stat-definition-max-hp-rate]"
           ).value,
           "PV max par point"
-        )
+        ),
+      ...(()=>{
+        const text=row.querySelector("[data-stat-definition-max-value]")?.value?.trim()??"";
+        return text===""?{}:{maxValue:finiteNumber(text,"Valeur maximum")};
+      })()
     };
   });
 
@@ -14321,6 +14338,10 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
           "[data-stat-value]"
         )
       ) {
+        // Show the registry cap immediately (the contract enforces it too).
+        const cap=Number(event.target.max);
+        if(event.target.max!==""&&Number.isFinite(cap)&&Number(event.target.value)>cap)
+          event.target.value=String(cap);
         creatureDirty = true;
         refreshSpeciesStatBudget(root, statRegistry);
 

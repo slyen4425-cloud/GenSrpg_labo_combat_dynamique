@@ -14,6 +14,19 @@ const selectors=Object.freeze({
  'dodge':'[data-combat-dodge]',
  'protected-status':'[data-combat-live-status]'
 });
+// Uniform content scale for a resized HUD region. 1 = historic behaviour.
+// The smaller ratio keeps the native content inside the authored rectangle.
+export const CAPTURE_HUD_CONTENT_SCALE_LIMITS_V1=Object.freeze({min:0.6,max:3});
+// A foldable panel (<details>) changes height when opened: only its width
+// drives the scale, so opening it never shrinks the text.
+export function captureHudContentScaleV1({role,native,width,height,fluidHeight=false}){
+ if(role==='command-dock'||isCaptureHudSkillRoleV1(role))return 1;
+ if(!(native?.width>0&&native?.height>0&&width>0&&height>0))return 1;
+ const {min,max}=CAPTURE_HUD_CONTENT_SCALE_LIMITS_V1;
+ const ratio=fluidHeight?width/native.width:Math.min(width/native.width,height/native.height);
+ const factor=Math.max(min,Math.min(max,ratio));
+ return Math.abs(factor-1)<0.02?1:Math.round(factor*1000)/1000;
+}
 const desktopQuery='(min-width: 1100px) and (min-height: 650px) and (pointer: fine)';
 export function mountCaptureHudLayoutPreviewV1({root,layout,onStatus=()=>{},authoring=false}){
  let normalized=normalizeCaptureHudLayoutV1(layout);
@@ -118,15 +131,23 @@ export function mountCaptureHudLayoutPreviewV1({root,layout,onStatus=()=>{},auth
     const node=nodes[role];if(!node||!baseline[role])continue;
     if(value.portraits)node.dataset.hudReservePortraits='true';
     let resolved;
-    try{resolved=resolveCaptureHudRoleBoxV1(value,node.getBoundingClientRect(),a);}catch(error){return error.message+' : '+role;}
+    const nativeRect=node.getBoundingClientRect();
+    try{resolved=resolveCaptureHudRoleBoxV1(value,nativeRect,a);}catch(error){return error.message+' : '+role;}
     if(resolved){
      const {x,y,w,h}=resolved;
+     const targetW=a.width*w/1000,targetH=a.height*h/1000;
+     // Status cards, reserves and the enemy skill list keep their native
+     // layout and are scaled as a whole, so text, icons and HP bars grow
+     // with the authored rectangle. The command dock and its skill cells
+     // keep reflowing into the rectangle (grid/pages own their geometry).
+     const factor=captureHudContentScaleV1({role,native:nativeRect,width:targetW,height:targetH,fluidHeight:node.matches('details')});
      // Existing nodes retain their DOM ownership/listeners, including roster
      // and skill controls. Convert arena coordinates to their actual offset parent.
      const styles={position:'absolute',right:'auto',bottom:'auto',
-      width:a.width*w/1000+'px',height:a.height*h/1000+'px','min-width':'0','min-height':'0','max-width':'none','max-height':'none',
-      'box-sizing':'border-box',translate:'none',scale:'none',margin:'0','aspect-ratio':'auto'};
-     for(const [key,val] of Object.entries(styles))node.style.setProperty(key,val);
+      width:targetW/factor+'px',height:targetH/factor+'px','min-width':'0','min-height':'0','max-width':'none','max-height':'none',
+      'box-sizing':'border-box',translate:'none',scale:factor===1?'none':String(factor),
+      'transform-origin':factor===1?'':'0 0',margin:'0','aspect-ratio':'auto'};
+     for(const [key,val] of Object.entries(styles)){if(val==='')node.style.removeProperty(key);else node.style.setProperty(key,val);}
      const parent=node.offsetParent??arena,p=parent.getBoundingClientRect();
      node.style.setProperty('left',a.left+a.width*x/1000-p.left-(parent.clientLeft??0)+(parent.scrollLeft??0)+'px');
      node.style.setProperty('top',a.top+a.height*y/1000-p.top-(parent.clientTop??0)+(parent.scrollTop??0)+'px');

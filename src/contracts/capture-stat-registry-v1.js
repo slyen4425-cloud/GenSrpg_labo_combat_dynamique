@@ -16,7 +16,8 @@ const STAT_FIELDS = new Set([
   "chargeTimeReductionPctPerPoint",
   "damageReductionPctPerPoint",
   "outgoingDamagePctPerPoint",
-  "maxHpPerPoint"
+  "maxHpPerPoint",
+  "maxValue"
 ]);
 
 function objectValue(value, field) {
@@ -53,6 +54,14 @@ function nonNegativeNumber(value, field, fallback = 0) {
     throw new RangeError(
       field + " must be a non-negative finite number"
     );
+  }
+  return number;
+}
+
+function positiveNumber(value, field) {
+  const number = Number(value);
+  if (!Number.isFinite(number) || number <= 0) {
+    throw new RangeError(field + " must be a positive finite number");
   }
   return number;
 }
@@ -104,6 +113,11 @@ function normalizeStat(raw, index) {
         field + ".maxHpPerPoint",
         0
       ),
+    // Optional author cap on the stat value (e.g. endurance 100). Absent or
+    // null = no limit. The stat-values contract applies it everywhere.
+    ...(value.maxValue != null
+      ? {maxValue:positiveNumber(value.maxValue,field+".maxValue")}
+      : {}),
     ...(Object.prototype.hasOwnProperty.call(value,"outgoingDamagePctPerPoint")
       ? {outgoingDamagePctPerPoint:nonNegativeNumber(value.outgoingDamagePctPerPoint,field+".outgoingDamagePctPerPoint",0)}
       : {}),

@@ -86,10 +86,15 @@ export function normalizeCaptureCreatureStatValuesV1(
         entry.id
       )
     ) {
-      output[entry.id] = nonNegativeNumber(
+      const raw = nonNegativeNumber(
         rawValues[entry.id],
         "values." + entry.id
       );
+      // The registry cap is authoritative: authored values and owned
+      // level-up allocations never exceed it.
+      output[entry.id] = entry.maxValue === undefined
+        ? raw
+        : Math.min(raw, entry.maxValue);
     }
   }
 
