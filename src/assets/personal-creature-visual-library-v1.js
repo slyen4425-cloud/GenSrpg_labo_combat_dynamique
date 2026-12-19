@@ -96,11 +96,19 @@ export function createPersonalVisualStoreV1({indexedDBFactory=globalThis.indexed
  });
 }
 
+// Synchronous marker: a device that never saved a personal image does not
+// open IndexedDB at editor start (no added startup latency for most authors).
+export const PERSONAL_VISUAL_PRESENT_KEY_V1='gensrpg.combat.personal-visuals.present.v1';
+function defaultHintStorage(){try{return globalThis.localStorage??null;}catch{return null;}}
 export function createPersonalVisualLibraryV1({store=createPersonalVisualStoreV1(),subtle,
- requestPersistence=()=>globalThis.navigator?.storage?.persist?.()}={}){
+ requestPersistence=()=>globalThis.navigator?.storage?.persist?.(),
+ hintStorage=defaultHintStorage()}={}){
  let persistenceAsked=false;
+ const hinted=()=>{try{return !hintStorage||hintStorage.getItem(PERSONAL_VISUAL_PRESENT_KEY_V1)==='1';}catch{return true;}};
+ const markPresent=()=>{try{hintStorage?.setItem(PERSONAL_VISUAL_PRESENT_KEY_V1,'1');}catch{}};
  return Object.freeze({
   async list(){
+   if(!hinted())return Object.freeze([]);
    const rows=await store.list();
    // A damaged row is skipped, never deleted: other images stay usable.
    return Object.freeze((rows??[]).filter(validPersonalVisualRecordV1));
@@ -108,6 +116,7 @@ export function createPersonalVisualLibraryV1({store=createPersonalVisualStoreV1
   async importFile({file,role,label}){
    const record=await preparePersonalVisualV1({file,role,label},{subtle});
    const result=await store.add({...record,createdAt:new Date().toISOString()});
+   markPresent();
    if(!persistenceAsked){
     persistenceAsked=true;
     // Ask the browser once to keep this device library; refusal is harmless.
