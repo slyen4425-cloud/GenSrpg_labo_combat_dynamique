@@ -68,7 +68,7 @@ test("creator visual import is directly available from the Skills FX panel and r
   assert.equal(
     (
       source.match(
-        /const asset =\s*creatorVisualAssets\.importImage/g
+        /const asset = persistent\s*\?\s*await creatorVisualAssets\.importImagePersistent/g
       ) ?? []
     ).length,
     1,

@@ -128,7 +128,9 @@ export function createCreatorVisualAssetSessionV1({
     (file) => URL.createObjectURL(file),
   revokeObjectURL =
     (url) => URL.revokeObjectURL(url),
-  createId = defaultCreateId
+  createId = defaultCreateId,
+  // Optional persistent device library (personal-creature-visual-library-v1).
+  library = null
 } = {}) {
   if (typeof createObjectURL !== "function") {
     throw new TypeError(
@@ -206,6 +208,57 @@ export function createCreatorVisualAssetSessionV1({
     return definition;
   }
 
+  // Persistent images keep a stable content-derived ID, so a creature saved
+  // in any universe finds its image again after a reload.
+  const persistentUrls = new Map();
+  function registerPersistent(record) {
+    if (assets.has(record.id)) {
+      return assets.get(record.id);
+    }
+    const runtimeUrl = createObjectURL(record.blob);
+    persistentUrls.set(record.id, runtimeUrl);
+    const definition = definitionFor({
+      id: record.id,
+      label: record.label,
+      role: record.role,
+      runtimeUrl,
+      file: { type: record.mime, name: record.originalName ?? "" }
+    });
+    assets.set(record.id, definition);
+    return definition;
+  }
+
+  async function restore() {
+    assertUsable();
+    if (!library) {
+      return Object.freeze([]);
+    }
+    const rows = await library.list();
+    if (disposed) {
+      return Object.freeze([]);
+    }
+    return Object.freeze(
+      rows
+        .filter((row) => CREATOR_VISUAL_ROLES_V1.includes(row.role))
+        .map(registerPersistent)
+    );
+  }
+
+  async function importImagePersistent({ file, label, role }) {
+    assertUsable();
+    if (!library) {
+      return importImage({ file, label, role });
+    }
+    if (!CREATOR_VISUAL_ROLES_V1.includes(role)) {
+      throw new RangeError(
+        "Unsupported creator visual role: " + String(role)
+      );
+    }
+    const { record } = await library.importFile({ file, label, role });
+    assertUsable();
+    return registerPersistent(record);
+  }
+
   function asset(assetId) {
     if (typeof assetId !== "string") {
       return null;
@@ -228,11 +281,20 @@ export function createCreatorVisualAssetSessionV1({
       manager.dispose();
     }
     managers.clear();
+    for (const url of persistentUrls.values()) {
+      revokeObjectURL(url);
+    }
+    persistentUrls.clear();
     assets.clear();
   }
 
   return Object.freeze({
     importImage,
+    importImagePersistent,
+    restore,
+    get persistent() {
+      return library !== null;
+    },
     asset,
     list,
     dispose,
