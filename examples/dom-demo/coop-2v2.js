@@ -40,10 +40,14 @@ applyArenaPresentation("city");
 
 Promise.resolve()
   .then(async () => {
+    // Lab preview of the per-universe style: coop-2v2.html?style=atb-side
+    const combatStyle = new URLSearchParams(location.search).get("style") === "atb-side" ? "atb-side" : "realtime";
+    if (combatStyle === "atb-side") for (const slot of root.querySelectorAll('.fighter--player[data-demo-slot],.fighter--ally[data-demo-slot]')) slot.dataset.demoView = "opponent";
     const visuals = await mountCombatDemo({ root });
     const combat = await mountCoop2v2Test({
       root,
       visuals,
+      combatStyle,
       presentationAssets: demoPresentationAssets
     });
 
