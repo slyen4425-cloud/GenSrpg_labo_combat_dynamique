@@ -124,8 +124,9 @@ function projectCaptureWildOpponentStatsV1({
 // owns both reserves. GenSRPG keeps the local team's durable identities and HP.
 function buildCaptureEncounterRosterSourceV1({local,opponent,localReserve,opponentReserve,hpMultiplier,options}) {
  const players=[local,...localReserve], rivals=[opponent,...opponentReserve];
- if(players.length>6||rivals.length>6)
-  throw new RangeError('Adventure Combat roster must have 1 to 6 members on each side');
+ // The local team may hold a playable hero plus six allies (7); rivals keep 6.
+ if(players.length>7||rivals.length>6)
+  throw new RangeError('Adventure Combat roster must have 1 to 7 members (hero + 6) and 1 to 6 rivals');
  const identities=new Set();
  for(const [index,member] of players.entries()){
   requireParticipant(member,'Adventure member '+index);

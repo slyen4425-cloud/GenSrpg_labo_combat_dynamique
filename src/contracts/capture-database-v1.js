@@ -1,3 +1,4 @@
+import {normalizeHeroCreatureIdsV1} from './hero-combatants-v1.js';
 import {normalizeCaptureHudLayoutV1} from './capture-hud-layout-v1.js';
 import {normalizeCombatStyleV1} from './combat-style-v1.js';
 import {
@@ -374,6 +375,9 @@ export function normalizeCaptureDatabaseV1(
   const rawMetadata=value.metadata??{};
   // Per-universe combat style (« realtime » or « atb-side »), editable in the editor.
   if(rawMetadata?.combatStyleV1!==undefined)normalizeCombatStyleV1(rawMetadata.combatStyleV1);
+  // Playable heroes of this universe: existing creature sheets only.
+  if(rawMetadata?.heroCreatureIdsV1!==undefined)
+    normalizeHeroCreatureIdsV1(rawMetadata.heroCreatureIdsV1,{creatureIds});
   const metadata=normalizeJsonValue(
     rawMetadata?.combatHudLayoutV1===undefined?rawMetadata:
       {...rawMetadata,combatHudLayoutV1:normalizeCaptureHudLayoutV1(rawMetadata.combatHudLayoutV1)},

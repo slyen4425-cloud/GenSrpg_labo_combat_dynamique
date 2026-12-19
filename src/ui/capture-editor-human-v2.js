@@ -187,6 +187,7 @@ import {
 import {normalizeCaptureDatabaseV1} from '../contracts/capture-database-v1.js';
 import {normalizeCaptureHudLayoutV1} from '../contracts/capture-hud-layout-v1.js';
 import {normalizeCombatStyleV1,combatTurnMsForStyleV1} from '../contracts/combat-style-v1.js';
+import {normalizeHeroCreatureIdsV1} from '../contracts/hero-combatants-v1.js';
 import {
   buildCaptureEditorDatabaseV1,
   applyCaptureTransferPlanToEditorStateV1,
@@ -4956,6 +4957,8 @@ function prepareNewCreatureDraftFields(
 
   syncHumanCreatureReactionControlsV1(root);
   one(root, "[data-capturable]").checked = true;
+  const heroBox = root.querySelector("[data-creature-hero]");
+  if (heroBox) heroBox.checked = false;
   one(
     root,
     "[data-evolution-enabled]"
@@ -11656,6 +11659,10 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
   let hudLayout=normalizeCaptureHudLayoutV1(universeDatabase?.metadata?.combatHudLayoutV1);
   // Per-universe combat style (metadata.combatStyleV1), saved with the catalogue.
   let combatStyle=normalizeCombatStyleV1(universeDatabase?.metadata?.combatStyleV1);
+  // Playable heroes of this universe (metadata.heroCreatureIdsV1): a hero is
+  // an ordinary creature sheet ticked « Héros jouable » in the Créature tab.
+  let heroCreatureIds=new Set(normalizeHeroCreatureIdsV1(universeDatabase?.metadata?.heroCreatureIdsV1));
+  const heroCheckbox=()=>root.querySelector("[data-creature-hero]");
   const combatStyleSelect=root.querySelector("[data-combat-style]");
   const syncCombatStyleSelect=()=>{if(combatStyleSelect)combatStyleSelect.value=combatStyle;};
   syncCombatStyleSelect();
@@ -12738,7 +12745,8 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
 
   function currentEditorDatabaseV1() {
     ensureTransferOwnersReadyV1();
-    const {combatHudLayoutV1:previousHudLayout,combatStyleV1:previousCombatStyle,...baseMetadata}=universeDatabase?.metadata??{};
+    const {combatHudLayoutV1:previousHudLayout,combatStyleV1:previousCombatStyle,heroCreatureIdsV1:previousHeroes,...baseMetadata}=universeDatabase?.metadata??{};
+    const heroIds=[...heroCreatureIds].filter(id=>configuredCreatures.has(id));
 
     return buildCaptureEditorDatabaseV1({
       statRegistry,
@@ -12749,6 +12757,7 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
         ...baseMetadata,
         ...(hudLayoutAuthored?{combatHudLayoutV1:hudLayout}:{}),
         ...(combatStyle!=="realtime"?{combatStyleV1:combatStyle}:{}),
+        ...(heroIds.length?{heroCreatureIdsV1:heroIds}:{}),
         producer:
           "capture-human-editor-v2"
       }
@@ -13257,6 +13266,9 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
         record
       );
     }
+    if(saveMode.mode==="rename")heroCreatureIds.delete(saveMode.previousId);
+    if(heroCheckbox()?.checked)heroCreatureIds.add(record.draft.id);
+    else heroCreatureIds.delete(record.draft.id);
     selectedCreatureId = record.draft.id;
     creatureDirty = false;
     one(
@@ -13324,6 +13336,7 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
       statRegistry
     );
     syncLoadoutAvailability();
+    if(heroCheckbox())heroCheckbox().checked=heroCreatureIds.has(creatureId);
     selectedCreatureId = creatureId;
     creatureDirty = false;
     one(
@@ -15252,6 +15265,7 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
           hudLayout=normalizeCaptureHudLayoutV1(transfer.value.metadata?.combatHudLayoutV1);
           hudLayoutAuthored=transfer.value.metadata?.combatHudLayoutV1!==undefined;
           combatStyle=normalizeCombatStyleV1(transfer.value.metadata?.combatStyleV1);syncCombatStyleSelect();
+          heroCreatureIds=new Set(normalizeHeroCreatureIdsV1(transfer.value.metadata?.heroCreatureIdsV1));
         }
         newSkillDraftMode=false;
         refreshEditorAfterTransferV1({
