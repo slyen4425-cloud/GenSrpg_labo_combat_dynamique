@@ -154,10 +154,19 @@ export function planSkillOutcomeFx({
     );
     const otherActorId =
       clashEvent?.otherActorId ?? resolution.clash?.otherActorId ?? null;
+    const survivorActorId =
+      clashEvent?.survivorActorId ?? resolution.clash?.survivorActorId ?? null;
+    const otherSkillId =
+      clashEvent?.otherSkillId ?? resolution.clash?.otherSkillId ?? null;
+    // Mutual cancel: both sides receive "clashed"; one of them draws the
+    // single meeting impact. When one projectile survives, only the loser
+    // receives "clashed", so it ALWAYS owns the impact (otherwise a weaker
+    // player projectile vs a stronger opponent one showed no impact).
     const ownsClashFx =
       clashEvent &&
       otherActorId !== null &&
-      String(resolution.actorId) < String(otherActorId);
+      (survivorActorId !== null ||
+        String(resolution.actorId) < String(otherActorId));
 
     if (!ownsClashFx) {
       return Object.freeze([]);
@@ -167,6 +176,7 @@ export function planSkillOutcomeFx({
       Object.freeze({
         type: "clash-impact",
         skillId: resolution.skillId,
+        ...(otherSkillId ? { fallbackSkillId: otherSkillId } : {}),
         fromSlot: actorSlot,
         targetSlot,
         progress: Math.min(

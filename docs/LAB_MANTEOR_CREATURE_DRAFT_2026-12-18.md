@@ -22,9 +22,9 @@ Nature + Air, rareté `rare`, profil de présentation `biped` (comme la méta de
 |---|---|---|
 | 1 | Faux de mante | Contact : 12 dégâts physiques + saignement (3 toutes les 2 s, 8 s) |
 | 5 | Affût immobile | Soi : +50 % de dégâts infligés pendant 8 s |
-| 10 | Plongeon des ailes | Approche aérienne : 22 dégâts d'Air |
-| 15 | Poussière d'ailes | Projectile : 6 dégâts de Nature, approche ralentie de 30 % pendant 6 s |
-| 20 | Moisson des sept lames (ultime) | 1 fois par combat : 50 dégâts physiques + 20 à chaque adversaire en réserve |
+| 10 | Piqué de la mante | Approche aérienne : 22 dégâts d'Air |
+| 15 | Voile d'écailles | Projectile : 20 dégâts de Nature, projectiles de la cible ralentis de 30 % pendant 6 s |
+| 20 | Moisson des sept lames (ultime) | 1 fois par combat : 70 dégâts physiques qui ignorent la Défense + 20 à chaque adversaire en réserve |
 
 Icônes et effets visuels réutilisent des IDs déjà présents dans la bibliothèque (vérifié sur la branche `global-assets`). Les valeurs d'équilibrage sont des propositions à ajuster en test.
 

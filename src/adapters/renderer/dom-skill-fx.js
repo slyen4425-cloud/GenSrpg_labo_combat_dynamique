@@ -2268,6 +2268,7 @@ export function createDomSkillFxRenderer({
     salvo = null,
     salvoPassIndex = null,
     shadowEcho = false,
+    fallbackSkillId = null,
     projectilePower = 0,
     sizeMultiplier = 1,
     trailPath = false,
@@ -2772,7 +2773,18 @@ export function createDomSkillFxRenderer({
     }
 
     if (type === "clash-impact") {
-      const visual = presentation?.impact ?? null;
+      // Every clash shows an impact: the owner's impact sprite, else the
+      // other projectile's, else the generic burst (CSS) below.
+      const fallbackPresentation = !hasSpriteVisual(presentation?.impact) && fallbackSkillId
+        ? presentationForSkill(fallbackSkillId, {
+            sourceView: targetSlot, targetView: sourceSlot, fxType: type, phase
+          })
+        : null;
+      const visual = hasSpriteVisual(presentation?.impact)
+        ? presentation.impact
+        : hasSpriteVisual(fallbackPresentation?.impact)
+          ? fallbackPresentation.impact
+          : null;
       const from = centerRelativeTo(
         sourceRect(
           fromSlot,
@@ -2790,18 +2802,55 @@ export function createDomSkillFxRenderer({
         y: from.y + (to.y - from.y) * ratio
       });
 
-      return playImpactVisual({
+      const playGenericClashBurst = () => {
+        // Neither projectile authored an impact sprite: still mark the
+        // meeting point with a short generic burst (presentation only).
+        const node = arena.ownerDocument.createElement("span");
+        node.className = "skill-fx skill-fx--clash-impact skill-fx--clash-burst";
+        node.dataset.skillFx = "clash-impact";
+        node.dataset.clashBurst = "generic";
+        node.dataset.skillId = skillId ?? "";
+        node.style.left = `${point.x}px`;
+        node.style.top = `${point.y}px`;
+        // Inline so the burst stays visible even with an older cached CSS.
+        node.style.aspectRatio = "1";
+        node.style.borderRadius = "50%";
+        node.style.pointerEvents = "none";
+        node.style.background = "radial-gradient(circle, rgba(255,255,255,0.95) 0%, " +
+          "rgba(255,236,170,0.75) 28%, rgba(255,170,80,0.35) 55%, rgba(255,140,60,0) 72%)";
+        arena.append(node);
+        const record = { node, animation: null, frameAnimation: null };
+        active.add(record);
+        const burstMs = Math.max(1, Number(durationMs) || 420);
+        const animation = animate(node, [
+          { transform: "translate(-50%, -50%) scale(0.35)", opacity: 0.95 },
+          { transform: "translate(-50%, -50%) scale(1.05)", opacity: 1, offset: 0.35 },
+          { transform: "translate(-50%, -50%) scale(1.4)", opacity: 0 }
+        ], { duration: burstMs, easing: "ease-out", fill: "forwards" });
+        record.animation = animation;
+        const finished = Promise.resolve(animation?.finished)
+          .then(() => { cleanup(record); return { status: "finished" }; })
+          .catch((error) => {
+            cleanup(record);
+            if (error?.name === "AbortError") return { status: "cancelled" };
+            throw error;
+          });
+        return Object.freeze({ status: "running", animation, finished });
+      };
+
+      const played = playImpactVisual({
         visual,
         skillId,
         point,
         durationMs,
         layer: presentation?.impactLayer ?? "front",
         type: "clash-impact",
-        feedback: presentation?.feedback ?? null,
+        feedback: presentation?.feedback ?? fallbackPresentation?.feedback ?? null,
         feedbackOffset:
           presentation?.impactFeedbackOffset ??
           null
       });
+      return played?.status === "ignored" ? playGenericClashBurst() : played;
     }
 
     if (type === "channel-pulse") {

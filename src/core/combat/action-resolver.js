@@ -661,6 +661,7 @@ export function resolveSkillStart({
   const travelMs = effectiveApproachTimingMs({
     baseMs: skill.travelMs,
     approachMode: skill.approachMode,
+    form: skill.form,
     permanentPct:
       actor.approachTimeModifierPct,
     statusEffects: actor.statusEffects,

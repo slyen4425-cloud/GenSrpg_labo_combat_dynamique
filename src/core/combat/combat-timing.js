@@ -40,6 +40,7 @@ export function effectiveSkillTimingMs({
 export function effectiveApproachTimingMs({
   baseMs,
   approachMode,
+  form = null,
   permanentPct = 0,
   statusEffects = [],
   atMs = 0,
@@ -47,17 +48,18 @@ export function effectiveApproachTimingMs({
 }) {
   const base = nonNegative(baseMs, "baseMs");
   let modifierPct = 0;
+  const isApproach = ["ground", "aerial", "burrow"].includes(approachMode);
+  // A projectile's own flight. Approach skills keep their approach rule.
+  const isProjectileTravel = !isApproach && form === "projectile";
 
-  if (
-    ["ground", "aerial", "burrow"].includes(
-      approachMode
-    )
-  ) {
+  if (isApproach) {
     modifierPct += finite(
       permanentPct,
       "permanentPct"
     );
+  }
 
+  if (isApproach || isProjectileTravel) {
     for (const instance of statusEffects) {
       if (
         instance.definition.kind ===
@@ -67,6 +69,10 @@ export function effectiveApproachTimingMs({
           atMs
         )
       ) {
+        const appliesTo = instance.definition.appliesTo ?? "approach";
+        const applies = appliesTo === "all" ||
+          (isApproach ? appliesTo === "approach" : appliesTo === "projectile");
+        if (!applies) continue;
         modifierPct +=
           instance.definition.modifierPct *
           instance.stacks;

@@ -56,7 +56,8 @@ function simpleChange(s){
   if(s.kind==="incoming_damage_channel_modifier")return modifier("les dégâts "+elementOf(s.channel)+" reçus",s.modifierPct,"%");
   if(s.kind==="energy_regen_modifier")return modifier("la régénération d'énergie",s.modifierPct,"%");
   if(s.kind==="skill_cooldown_rate_modifier")return modifier("la vitesse de recharge des compétences",s.modifierPct,"%");
-  if(s.kind==="approach_time_modifier")return modifier("le temps d'approche",s.modifierPct,"%");
+  if(s.kind==="approach_time_modifier")return modifier(s.appliesTo==="projectile"?"le temps de trajet de ses projectiles":
+    s.appliesTo==="all"?"le temps d'approche et de trajet de ses projectiles":"le temps d'approche",s.modifierPct,"%");
   return null;
 }
 function groupChangeSentence(effects,indices){

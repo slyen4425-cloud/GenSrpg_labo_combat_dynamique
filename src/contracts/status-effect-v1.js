@@ -31,6 +31,14 @@ export const TRIGGERED_BUFF_EVENT_TYPES_V2 = Object.freeze([
   "damage_dealt", "damage_taken", "movement", "evaded", "offensive_skill_start"
 ]);
 
+// What an approach_time_modifier slows or speeds up: the creature's own
+// ground/aerial/burrow approaches, the travel of its projectiles, or both.
+export const APPROACH_TIME_MODIFIER_V1_TARGETS = Object.freeze([
+  "approach",
+  "projectile",
+  "all"
+]);
+
 export const STATUS_EFFECT_V1_POLARITIES = Object.freeze([
   "beneficial",
   "detrimental",
@@ -113,7 +121,8 @@ const FIELDS_BY_KIND = Object.freeze({
   stack_counter: COMMON_FIELDS,
   approach_time_modifier: new Set([
     ...COMMON_FIELDS,
-    "modifierPct"
+    "modifierPct",
+    "appliesTo"
   ]),
   energy_regen_modifier: new Set([
     ...COMMON_FIELDS,
@@ -569,6 +578,14 @@ export function normalizeStatusEffectV1(input) {
 
   if (kind === "approach_time_modifier" || kind === "energy_regen_modifier" || kind === "skill_cooldown_rate_modifier" || kind === "outgoing_damage_modifier" || kind === "incoming_damage_channel_modifier" || kind === "incoming_effect_modifier") {
     output.modifierPct = finiteNumber(value.modifierPct, "StatusEffectV1.modifierPct");
+  }
+
+  if (kind === "approach_time_modifier" && value.appliesTo != null) {
+    // Absent = historical behaviour (ground/aerial/burrow approaches only).
+    if (!APPROACH_TIME_MODIFIER_V1_TARGETS.includes(value.appliesTo)) {
+      throw new RangeError("Unsupported StatusEffectV1.appliesTo: " + value.appliesTo);
+    }
+    output.appliesTo = value.appliesTo;
   }
 
   if (kind === "incoming_damage_channel_modifier") {
