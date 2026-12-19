@@ -54,7 +54,7 @@ test("visual selectors distinguish GenSrpG library from creator assets without a
   assert.equal(
     (
       source.match(
-        /const asset =\s*creatorVisualAssets\.importImage/g
+        /const asset = persistent\s*\?\s*await creatorVisualAssets\.importImagePersistent/g
       ) ?? []
     ).length,
     1,
