@@ -1,7 +1,16 @@
-import {CAPTURE_HUD_ROLES_V1,captureHudRoleLabelV1,isCaptureHudSkillRoleV1,editCaptureHudGroupV1,updateCaptureHudLayoutV1,captureHudBoxFromRectsV1,captureHudBoxGestureV1,captureHudGroupBoxesV1} from '../contracts/capture-hud-layout-v1.js';
+import {CAPTURE_HUD_ROLES_V1,normalizeCaptureHudLayoutV1,captureHudRoleLabelV1,isCaptureHudSkillRoleV1,editCaptureHudGroupV1,updateCaptureHudLayoutV1,captureHudBoxFromRectsV1,captureHudBoxGestureV1,captureHudGroupBoxesV1} from '../contracts/capture-hud-layout-v1.js';
 const names={'desktop-1v1':'PC · 1v1','desktop-2v2':'PC · 2v2','touch-1v1':'Mobile · 1v1','touch-2v2':'Mobile · 2v2'};
 const clamp=(n,min,max)=>Math.max(min,Math.min(max,Math.round(n)));
 const defaultValue=()=>({dx:0,dy:0,scale:100});
+// Accepts a file produced by « Exporter la disposition », or a full Capture
+// base export that carries the same record in metadata.combatHudLayoutV1.
+export function captureHudLayoutFromFileTextV1(text){
+ let raw;
+ try{raw=JSON.parse(text);}catch{throw new TypeError('Fichier JSON illisible');}
+ const layout=raw?.schema==='capture-hud-layout-v1'?raw:raw?.metadata?.combatHudLayoutV1??raw?.value?.metadata?.combatHudLayoutV1;
+ if(layout===undefined)throw new TypeError('Aucune disposition de combat dans ce fichier');
+ return normalizeCaptureHudLayoutV1(layout);
+}
 export function mountCaptureHudVisualAuthorV1({root,toolbar,hudOwner,readLayout:readSavedLayout,writeLayout,startTest}){
  const arena=root.querySelector('[data-combat-arena]'),doc=root.ownerDocument,win=doc.defaultView;
  if(!arena||!toolbar||!hudOwner)throw new Error('Édition HUD native indisponible');
@@ -196,7 +205,7 @@ export function mountCaptureHudVisualAuthorV1({root,toolbar,hudOwner,readLayout:
  }
  function accept(){
   if(!hudOwner.set(draft)){status.textContent=hudOwner.lastError()||'Disposition invalide';toolbar.dataset.hudDraftInvalid='true';schedule();return false;}
-  writeLayout(draft);toolbar.dataset.hudDraftInvalid='false';status.textContent='Disposition appliquée au catalogue';return true;
+  writeLayout(draft);toolbar.dataset.hudDraftInvalid='false';status.textContent='Disposition appliquée. Pour la garder : enregistre le catalogue, ou Exporter la disposition';return true;
  }
  listen(overlay,'pointerdown',event=>{
   if(event.button!==0||gesture)return;
@@ -305,6 +314,25 @@ export function mountCaptureHudVisualAuthorV1({root,toolbar,hudOwner,readLayout:
   for(const [key,value,priority] of toolbarOriginal){if(value)toolbar.style.setProperty(key,value,priority);else toolbar.style.removeProperty(key);}
   toolbar.hidden=true;
  }
+ // Portable copy of the SAME layout record (all four profiles). Import only
+ // replaces the draft: the author still chooses Appliquer, then saves.
+ const exportButton=$('[data-hud-author-export]'),importInput=$('[data-hud-author-import]');
+ if(exportButton)listen(exportButton,'click',()=>{
+  const text=JSON.stringify(normalizeCaptureHudLayoutV1(readLayout()),null,2);
+  const url=win.URL.createObjectURL(new win.Blob([text],{type:'application/json'}));
+  const link=doc.createElement('a');link.href=url;link.download='disposition-combat-hud.json';
+  doc.body.append(link);link.click();link.remove();win.setTimeout(()=>win.URL.revokeObjectURL(url),0);
+  status.textContent='Disposition exportée (fichier disposition-combat-hud.json)';
+ });
+ if(importInput)listen(importInput,'change',async()=>{
+  const file=importInput.files?.[0];importInput.value='';if(!file)return;
+  try{
+   const candidate=captureHudLayoutFromFileTextV1(await file.text());
+   const before=readLayout();apply(candidate);history.push(before);groupId=null;role=null;
+   if(groupEditor.open)refreshGroups('');
+   if(toolbar.dataset.hudDraftInvalid!=='true')status.textContent='Disposition importée : clique sur Appliquer pour la garder';
+  }catch(error){status.textContent='Import refusé : '+(error?.message??String(error));}
+ });
  listen($('[data-hud-author-apply]'),'click',accept);
  listen($('[data-hud-author-test]'),'click',()=>{if(accept()){dispose();startTest();}});
  refreshGroups();

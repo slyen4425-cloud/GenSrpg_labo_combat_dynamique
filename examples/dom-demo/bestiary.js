@@ -209,8 +209,9 @@ function renderProfile(){
     const recharge=skill.cooldownMs>0
       ? "Recharge : "+new Intl.NumberFormat("fr-FR",{maximumFractionDigits:1}).format(skill.cooldownMs/1000)+" s"
       : "Recharge : 0 s";
+    const energy="Énergie : "+new Intl.NumberFormat("fr-FR",{maximumFractionDigits:1}).format(Number(skill.energyCost)||0);
     const sub=[skill.element?bestiaryElementLabelV1(skill.element):null,
-      skill.requiredLevel!=null?"Niv. "+skill.requiredLevel:null,recharge].filter(Boolean).join(" · ");
+      skill.requiredLevel!=null?"Niv. "+skill.requiredLevel:null,energy,recharge].filter(Boolean).join(" · ");
     if(sub)label.append(element("small",null,sub));
     // Show unlock level AND native activation requirements even while collapsed:
     // no new catalog, invented condition or manual authoring field.
