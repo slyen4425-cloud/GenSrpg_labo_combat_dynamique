@@ -9492,6 +9492,18 @@ async function hydrateNativeSkillCatalog() {
 }
 
 async function hydrateAssetCatalog(root, listen, creatorVisualAssets = null) {
+  // Read the device library in parallel with the catalog download: the
+  // editor must not become ready later than before for every author.
+  const personalVisualRestore =
+    creatorVisualAssets &&
+    typeof creatorVisualAssets.restore === "function"
+      ? Promise.resolve()
+          .then(() => creatorVisualAssets.restore())
+          .then(
+            (restored) => ({ restored, error: null }),
+            (error) => ({ restored: [], error })
+          )
+      : null;
   const response = await fetch(
     GLOBAL_VISUAL_LIBRARY.catalogUrl,
     { cache: "no-store" }
@@ -9514,15 +9526,10 @@ async function hydrateAssetCatalog(root, listen, creatorVisualAssets = null) {
   // Personal images saved on this device come back with their stable IDs,
   // before any select is filled, so saved creatures find them again.
   let personalVisualRestoreError = null;
-  if (
-    creatorVisualAssets &&
-    typeof creatorVisualAssets.restore === "function"
-  ) {
-    try {
-      assets.push(...await creatorVisualAssets.restore());
-    } catch (error) {
-      personalVisualRestoreError = error;
-    }
+  if (personalVisualRestore) {
+    const { restored, error } = await personalVisualRestore;
+    assets.push(...restored);
+    personalVisualRestoreError = error;
   }
 
   const byId = new Map(
