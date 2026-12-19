@@ -4,7 +4,7 @@
   "draft": {
     "schema": "capture-skill-editor-draft-v1",
     "id": "selachombre-frenesie-carnassiere",
-    "description": "Canalisation de 3 morsures : chaque frappe inflige 7 dégâts physiques et +3 Glace si la cible porte Traque. Arrêt si interrompu.",
+    "description": "Fonce sur la cible puis canalise 3 morsures : chaque frappe inflige 12 dégâts physiques et +4 Glace si la cible porte Traque (36 à 48 au total). Arrêt si interrompu.",
     "requiredLevel": 15,
     "usageScopes": [
       "capture",
@@ -31,13 +31,13 @@
           {
             "kind": "damage",
             "targetScope": "target",
-            "amount": 7,
+            "amount": 12,
             "channel": "physical"
           },
           {
             "kind": "damage",
             "targetScope": "target",
-            "amount": 3,
+            "amount": 4,
             "channel": "ice",
             "condition": {
               "type": "marker",
@@ -49,7 +49,7 @@
       },
       "energyCost": 1,
       "preparationMs": 700,
-      "travelMs": 0,
+      "travelMs": 1000,
       "recoveryMs": 300,
       "cooldownMs": 32000,
       "maxUsesPerCombat": null,

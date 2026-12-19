@@ -3,7 +3,7 @@ import {normalizeCaptureActiveSkillLoadoutV1} from "../contracts/capture-active-
 import {projectCaptureOwnedCombatPreviewV1} from "./capture-owned-combat-preview-v1.js";
 import {captureStatEffectSummaryV1} from "./capture-stat-effect-summary-v1.js";
 import {captureUiPublishedStatIconV1,captureSkillDamageChannelsV1} from "../assets/capture-ui-stat-icon-bindings-v1.js";
-import {describeCaptureSkillV1} from "./capture-skill-explanation-v1.js?v=-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-self-periodic-prose-20261102-veldra-relay-20261117-ephemus-prose-slow20-20261118";
+import {describeCaptureSkillV1} from "./capture-skill-explanation-v1.js?v=-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-self-periodic-prose-20261102-veldra-relay-20261117-ephemus-prose-slow20-20261118-balance-clash-20261219";
 
 // The existing Capture loadout owns equipment; the Bestiary is read-only.
 const ELEMENT_LABELS = Object.freeze({

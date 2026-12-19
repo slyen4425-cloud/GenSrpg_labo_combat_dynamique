@@ -4,7 +4,7 @@
   "draft": {
     "schema": "capture-skill-editor-draft-v1",
     "id": "manteor-moisson-des-sept-lames",
-    "description": "Ultime, une fois par combat. Manteor fond sur la cible : 50 dégâts physiques, et 20 dégâts physiques à chaque adversaire en réserve.",
+    "description": "Ultime, une fois par combat. Manteor fond sur la cible : 70 dégâts physiques qui ignorent la Défense, et 20 dégâts physiques (ignorant aussi la Défense) à chaque adversaire en réserve.",
     "requiredLevel": 20,
     "usageScopes": [
       "capture",
@@ -68,14 +68,16 @@
         {
           "kind": "damage",
           "targetScope": "target",
-          "amount": 50,
-          "channel": "physical"
+          "amount": 70,
+          "channel": "physical",
+          "ignoreDamageReductionPct": 100
         },
         {
           "kind": "damage",
           "targetScope": "all_enemy_reserves",
           "amount": 20,
-          "channel": "physical"
+          "channel": "physical",
+          "ignoreDamageReductionPct": 100
         }
       ]
     },

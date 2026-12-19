@@ -305,7 +305,9 @@ function effectLinesFor(
 
     case "approach_time_modifier":
       return Object.freeze([
-        variationLine("Temps de trajet de la créature", definition.modifierPct * instance.stacks,
+        variationLine(definition.appliesTo === "projectile" ? "Temps de trajet des projectiles de la créature"
+          : definition.appliesTo === "all" ? "Temps de trajet de la créature et de ses projectiles"
+          : "Temps de trajet de la créature", definition.modifierPct * instance.stacks,
           { positiveWord: "augmenté", negativeWord: "réduit" }) ?? "Temps de trajet inchangé"
       ]);
     case "energy_regen_modifier": {

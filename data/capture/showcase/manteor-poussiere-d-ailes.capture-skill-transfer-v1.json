@@ -4,7 +4,7 @@
   "draft": {
     "schema": "capture-skill-editor-draft-v1",
     "id": "manteor-poussiere-d-ailes",
-    "description": "Projette une poussière d’écailles : 6 dégâts de Nature et approche de la cible ralentie de 30 % pendant 6 s.",
+    "description": "Projette une poussière d’écailles : 20 dégâts de Nature, et les projectiles de la cible volent 30 % plus lentement pendant 6 s.",
     "requiredLevel": 15,
     "usageScopes": [
       "capture",
@@ -12,7 +12,7 @@
     ],
     "definition": {
       "id": "manteor-poussiere-d-ailes",
-      "name": "Poussière d’ailes",
+      "name": "Voile d’écailles",
       "category": "buff_debuff",
       "form": "projectile",
       "loadoutSlot": "standard",
@@ -68,14 +68,14 @@
         {
           "kind": "damage",
           "targetScope": "target",
-          "amount": 6,
+          "amount": 20,
           "channel": "nature"
         },
         {
           "kind": "apply_status",
           "targetScope": "target",
           "status": {
-            "id": "manteor-poussiere-ralentie",
+            "id": "manteor-poussiere-projectiles-ralentis",
             "kind": "approach_time_modifier",
             "polarity": "detrimental",
             "durationModel": "time_ms",
@@ -85,7 +85,8 @@
             "tags": [
               "manteor"
             ],
-            "modifierPct": 30
+            "modifierPct": 30,
+            "appliesTo": "projectile"
           }
         }
       ],
