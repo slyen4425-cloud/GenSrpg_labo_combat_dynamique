@@ -2270,7 +2270,10 @@ export async function mountCoop2v2Test({
       const presentation = presenter.presentOutcome({
         resolution,
         actorSlot: resolution.actorId,
-        targetSlot: resolution.targetId
+        targetSlot: resolution.targetId,
+        targetRelation: resolution.targetId === resolution.actorId ? "self"
+          : format.teamOf(resolution.targetId) !== null &&
+            format.teamOf(resolution.targetId) === format.teamOf(resolution.actorId) ? "ally" : "enemy"
       });
       if (resolution.ok !== false) callouts.showOutcome({ targetId: resolution.targetId, outcome: resolution.outcome });
 

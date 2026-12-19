@@ -75,9 +75,8 @@ export function createDomCreatureMovementVisualV1({ motion, image, collisionMode
     record.node?.remove?.();
     image.style.opacity = originalOpacity;
     image.style.visibility = originalVisibility;
-    image.style.transform = originalTransform;
     image.style.transition = originalTransition;
-    collisionModel.setPresentationScale(1);
+    applyRestPose();
     if(record.shadowPublished)onAppearanceChange(null);
     if (record.swapped && sourceUrl && image.src !== sourceUrl) {
       collisionModel.clear();
@@ -86,6 +85,29 @@ export function createDomCreatureMovementVisualV1({ motion, image, collisionMode
       image.addEventListener("load", restore, { once: true });
       if (image.complete && image.naturalWidth > 0) restore();
     }
+  }
+
+  // The fixed model shown between appearances (hit, cast pose, attack
+  // without an authored strip) uses the SAME authored size/offset as the
+  // creature's idle animation, so the body never jumps in scale. Without an
+  // animated idle the historic native size is kept. Edited via idle fields.
+  let restPose = null;
+  function applyRestPose() {
+    if (restPose) {
+      const arena=motion.closest?.("[data-combat-arena]") ?? null;
+      image.style.transform = composeCreatureMovementPoseV1({arena,visual:restPose,authorPixels:fxAuthorPixelsV1});
+      collisionModel.setPresentationScale(Number(restPose.displayScale) > 0 ? Number(restPose.displayScale) : 1);
+    } else {
+      image.style.transform = originalTransform;
+      collisionModel.setPresentationScale(1);
+    }
+  }
+  function setRestPose(visual) {
+    restPose = visual && (Number(visual.displayScale) > 0 || visual.offsetX || visual.offsetY)
+      ? Object.freeze({displayScale:Number(visual.displayScale) > 0 ? Number(visual.displayScale) : 1,
+        offsetX:Number(visual.offsetX)||0, offsetY:Number(visual.offsetY)||0})
+      : null;
+    if (!active) applyRestPose();
   }
 
   function preparedKey(visual) {
@@ -244,7 +266,7 @@ export function createDomCreatureMovementVisualV1({ motion, image, collisionMode
   }
 
   return Object.freeze({
-    prepare, play, cancel,
+    prepare, play, cancel, setRestPose,
     tintTarget() {
       return active?.node
         ? Object.freeze({ host: active.node, maskUrl: active.tintMaskUrl })

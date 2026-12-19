@@ -1593,6 +1593,12 @@ function createSlot({
       meta.idleFxByView?.[view] ?? null,
       meta.koFxByView?.[view] ?? null
     );
+    // Fixed model at the authored idle size whenever an animated idle is shown.
+    const idleMode=meta.idleMode ?? "engine";
+    const restIdle=meta.idleFxByView?.[view] ?? null;
+    movementAppearance.setRestPose(
+      (idleMode==="gif" || idleMode==="both") && restIdle?.url ? restIdle : null
+    );
     // The actor/profile must exist before a cached image may fire onload.
     // A late callback from an older sprite cannot become a second owner.
     rebuildActor(runtimeUrl);

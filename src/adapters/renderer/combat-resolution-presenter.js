@@ -648,7 +648,9 @@ export function createCombatResolutionPresenter({
   function presentOutcome({
     resolution,
     actorSlot = "player",
-    targetSlot = "opponent"
+    targetSlot = "opponent",
+    // Optional presentation hint from the UI owner: "self" | "ally" | "enemy".
+    targetRelation = null
   }) {
     if (disposed) {
       return Object.freeze({
@@ -775,6 +777,13 @@ export function createCombatResolutionPresenter({
             Number(item.appliedDamage) > 0
         );
         if (appliedHeal && !appliedDamage) {
+          break;
+        }
+        // A support skill on oneself or an ally (buff, shield, cleanse...)
+        // is not an incoming strike: no hit/recoil pose without real damage.
+        const friendlyTarget = targetRelation === "self" ||
+          targetRelation === "ally" || actorSlot === targetSlot;
+        if (friendlyTarget && !appliedDamage) {
           break;
         }
 
