@@ -14,9 +14,9 @@
     "workBranchesAreNotRuntimeSources": true
   },
   "counts": {
-    "assets": 661,
+    "assets": 663,
     "icons": 217,
-    "sprites": 381,
+    "sprites": 383,
     "fx": 2,
     "portraits": 31,
     "backgrounds": 30,
@@ -22249,7 +22249,8 @@
       "compatibility": {
         "uses": [
           "combat",
-          "capture"
+          "capture",
+          "editor"
         ]
       }
     },
@@ -22283,7 +22284,8 @@
       "compatibility": {
         "uses": [
           "combat",
-          "capture"
+          "capture",
+          "editor"
         ]
       }
     },
@@ -22318,7 +22320,8 @@
       "compatibility": {
         "uses": [
           "combat",
-          "capture"
+          "capture",
+          "editor"
         ]
       }
     },
@@ -22353,7 +22356,82 @@
       "compatibility": {
         "uses": [
           "combat",
-          "capture"
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-manteor-flight-opponent-v1",
+      "label": "Manteor V1 — flight opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "manteor",
+        "movement",
+        "flight",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/manteor/release-v1/flight-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 24,
+        "frameMs": 30,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-manteor-flight-player-v1",
+      "label": "Manteor V1 — flight player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "manteor",
+        "movement",
+        "flight",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/manteor/release-v1/flight-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 24,
+        "frameMs": 30,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture",
+          "editor"
         ]
       }
     },
@@ -22388,7 +22466,8 @@
       "compatibility": {
         "uses": [
           "combat",
-          "capture"
+          "capture",
+          "editor"
         ]
       }
     },
@@ -22423,7 +22502,8 @@
       "compatibility": {
         "uses": [
           "combat",
-          "capture"
+          "capture",
+          "editor"
         ]
       }
     }
