@@ -2400,6 +2400,8 @@ html {
 /* Editing chrome only: never changes native gameplay DOM or styles. */
 .capture-hud-author-toolbar:not([hidden]){position:absolute;z-index:35;top:.35rem;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:.35rem;flex-wrap:wrap;width:max-content;max-width:78%;box-sizing:border-box;padding:.35rem;background:#0e2533ed;border:1px solid #67c8eb;border-radius:.5rem;font-size:.75rem;color:white;}
 .capture-hud-author-toolbar button{min-height:36px;padding:.25rem .5rem;font-size:.75rem;}
+.capture-hud-author-toolbar .hud-author-import{display:inline-flex;align-items:center;min-height:36px;padding:.25rem .5rem;border:1px solid #67c8eb;border-radius:.35rem;cursor:pointer;}
+.capture-hud-author-toolbar .hud-author-import:focus-within{outline:2px solid #67c8eb;}
 .hud-author-header{display:flex;align-items:center;justify-content:space-between;gap:.35rem;flex:1 1 100%;min-width:0;}
 .hud-author-header [data-hud-author-selection]{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 [data-hud-author-drag]{cursor:grab;touch-action:none;user-select:none;}

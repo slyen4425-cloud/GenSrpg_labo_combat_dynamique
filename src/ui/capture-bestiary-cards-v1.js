@@ -28,6 +28,11 @@ function validPublishedImage(asset, role) {
     Number(asset.resource?.frameCount ?? 1) === 1
   );
 }
+// Read-only copy of the authored Skill Contract cost (no second cost rule).
+function energyCostOf(definition) {
+  const cost = Number(definition?.energyCost);
+  return Number.isFinite(cost) && cost > 0 ? cost : 0;
+}
 function statNumber(value) {
   return typeof value === "number" && Number.isFinite(value) ? value : null;
 }
@@ -102,6 +107,7 @@ export function captureBestiaryCardsV1({
       name:definition.name, element:definition.element ?? null,
       requiredLevel:null, icon:nativeSkillIcon(definition.id),
       cooldownMs:Math.max(0,Number(definition.cooldownMs)||0),
+      energyCost:energyCostOf(definition),
       damageIcons:damageIconsFor(definition),
       explanation:describeCaptureSkillV1(definition)
     });
@@ -118,6 +124,7 @@ export function captureBestiaryCardsV1({
       element:definition.element || null,
       requiredLevel: statNumber(draft.requiredLevel),
       cooldownMs:Math.max(0,Number(definition.cooldownMs)||0),
+      energyCost:energyCostOf(definition),
       damageIcons:damageIconsFor(definition),
       icon,
       explanation:describeCaptureSkillV1(definition,{markerNames})
