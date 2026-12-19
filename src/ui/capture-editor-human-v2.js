@@ -3,7 +3,7 @@ import {creatureIdleAssetIdForViewV1,isNativeCreatureIdlePreviewV1,playCreatureI
 import {appendCaptureEffectConditionFieldsV1,readCaptureEffectConditionV1} from "./capture-effect-condition-fields-v1.js";
 import {captureDecoySettingsFromDefinitionV1,captureDecoyEffectsFromEditorV1,
   stampedeTravelMsV1,stampedeDirectDamageFromEffectsV1} from "./capture-editor-illusion-herd-v1.js";
-import {mountCaptureContextualHelpV1} from "./capture-editor-contextual-help-v1.js?v=self-periodic-prose-20261102-sylvorne-fx-size-20261111";
+import {mountCaptureContextualHelpV1} from "./capture-editor-contextual-help-v1.js?v=self-periodic-prose-20261102-sylvorne-fx-size-20261111-atb-turns-20261219";
 import { createCaptureReferenceElementFiltersV1 } from "./capture-reference-element-filter-v1.js?v=visual-elements-20261105-sylvorne-fx-size-20261111-ko-auto-20261217";
 import { mountCaptureMarkerLibraryV1, captureMarkerOptionsV1, captureMarkerDefinitionV1, captureMarkerRefreshReferenceChoicesV1 } from "./capture-marker-library-v1.js?v=marker-life-drain-20261028-reference-elements-skill-id-20261104";
 import { normalizeCaptureMarkerLibraryV1 } from "../contracts/capture-marker-v1.js";
@@ -186,7 +186,7 @@ import {
 } from "../adapters/input/capture/capture-database-transfer-v1.js";
 import {normalizeCaptureDatabaseV1} from '../contracts/capture-database-v1.js';
 import {normalizeCaptureHudLayoutV1} from '../contracts/capture-hud-layout-v1.js';
-import {normalizeCombatStyleV1} from '../contracts/combat-style-v1.js';
+import {normalizeCombatStyleV1,combatTurnMsForStyleV1} from '../contracts/combat-style-v1.js';
 import {
   buildCaptureEditorDatabaseV1,
   applyCaptureTransferPlanToEditorStateV1,
@@ -11709,7 +11709,9 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
   });
 
   const contextualHelp = mountCaptureContextualHelpV1({
-    root, listen, getStatRegistry: () => statRegistry
+    root, listen, getStatRegistry: () => statRegistry,
+    // ATB universe: cooldowns and effect durations also read in turns.
+    getTurnMs: () => combatTurnMsForStyleV1(combatStyle)
   });
   listen(one(root,"[data-skill-approach]"),"change",()=>updateBurrowStageVisibilityV1(root));
   updateBurrowStageVisibilityV1(root);

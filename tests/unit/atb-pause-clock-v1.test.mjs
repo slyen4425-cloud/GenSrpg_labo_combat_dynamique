@@ -33,3 +33,27 @@ test('combat style is validated',()=>{
  assert.equal(normalizeCombatStyleV1('atb-side'),'atb-side');
  assert.throws(()=>normalizeCombatStyleV1('turbo'),/inconnu/);
 });
+test('tours cadencés: one decision per turn of combat time, Attendre passes the turn',()=>{
+ let real=0;const clock=createAtbPauseClockV1({now:()=>real});
+ const turns=[];const gate=createAtbDecisionGateV1({clock,turnMs:2000,onPrompt:(ids,turn)=>turns.push(turn)});
+ gate.observe({available:['fire']});
+ assert.equal(gate.prompting,true,'turn 1 starts at once');assert.equal(gate.turn,1);
+ gate.observe({available:['fire'],playerActing:true});
+ assert.equal(gate.prompting,false);
+ real=500;gate.observe({available:['fire','ice']});
+ assert.equal(gate.prompting,false,'a newly affordable skill waits for the next turn');
+ real=2100;gate.observe({available:['fire'],actionInFlight:true});
+ assert.equal(gate.prompting,false,'never mid-animation');
+ gate.observe({available:['fire']});
+ assert.equal(gate.prompting,true);assert.equal(gate.turn,2);
+ gate.wait(['fire']);real=3000;gate.observe({available:['fire']});
+ assert.equal(gate.prompting,false,'Attendre: the whole turn passes');
+ real=4200;gate.observe({available:['fire']});assert.equal(gate.turn,3);
+ assert.deepEqual(turns,[1,2,3]);
+});
+test('durations read as whole turns',async()=>{
+ const {atbTurnsFromMsV1,formatAtbTurnsV1}=await import('../../src/core/combat/atb-pause-clock-v1.js');
+ assert.equal(atbTurnsFromMsV1(6000),3);assert.equal(atbTurnsFromMsV1(500),1);
+ assert.equal(atbTurnsFromMsV1(0),0);assert.equal(formatAtbTurnsV1(2000),'1 tour');
+ assert.equal(formatAtbTurnsV1(20000),'10 tours');
+});

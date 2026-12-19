@@ -23,9 +23,22 @@ const num=n=>String(Math.round(Number(n)*100)/100).replace(".",",");
 const element=k=>elNames[k]??k??"";
 const elementOf=k=>/^[aeéèêiouy]/i.test(element(k))?"d'"+element(k):"de "+element(k);
 const stat=k=>statNames[k]??(elNames[k]?"l\'affinité "+elNames[k]:(k?"la caractéristique "+String(k).replace(/_/g," "):"la caractéristique"));
-const duration=ms=>{const n=ms/1000;return num(n)+" "+(n===1?"seconde":"secondes");};
+// ATB « tours cadencés »: while a description is built for an ATB universe,
+// every duration reads as whole turns (one turn = durationTurnMs).
+let durationTurnMs=null;
+const turnsOf=ms=>Math.max(1,Math.round(ms/durationTurnMs));
+const duration=ms=>{
+  if(durationTurnMs){const t=turnsOf(ms);return t+" "+(t>1?"tours":"tour");}
+  const n=ms/1000;return num(n)+" "+(n===1?"seconde":"secondes");
+};
+function withTurnUnit(turnMs,build){
+  if(!(Number(turnMs)>0))return build();
+  const previous=durationTurnMs;durationTurnMs=Number(turnMs);
+  try{return build();}finally{durationTurnMs=previous;}
+}
 const lowerSentence=x=>x.replace(/^[A-Z]/,c=>c.toLowerCase()).replace(/\.$/,"").replace(/k\.o\b/gi,"K.O.");
-const frequency=ms=>ms===1000?"chaque seconde":"toutes les "+duration(ms);
+const frequency=ms=>durationTurnMs?(turnsOf(ms)===1?"à chaque tour":"tous les "+duration(ms)):
+  ms===1000?"chaque seconde":"toutes les "+duration(ms);
 const words=(arr)=>arr.length<=1?(arr[0]??""):arr.length===2?
   arr.join(" et "):arr.slice(0,-1).join(", ")+" et "+arr[arr.length-1];
 const subject=key=>scopes[key]??"la cible";
@@ -192,8 +205,8 @@ function statusSentence(effect){
 }
 // The skill editor and the Bestiary share this status projection; neither
 // owns a parallel translation of durations, target scopes or periodic ticks.
-export function describeCaptureStatusEffectV1(effect) {
-  return Object.freeze(statusSentence(effect));
+export function describeCaptureStatusEffectV1(effect,{turnMs=null}={}) {
+  return withTurnUnit(turnMs,()=>Object.freeze(statusSentence(effect)));
 }
 function penetrates(e){
   const clauses=[];
@@ -556,7 +569,10 @@ function specialRules(d,ownedFighter=null){
   }
   return list;
 }
-export function describeCaptureSkillV1(input,{markerNames={},ownedFighter=null}={}) {
+export function describeCaptureSkillV1(input,{turnMs=null,...options}={}) {
+  return withTurnUnit(turnMs,()=>describeCaptureSkillInSecondsV1(input,options));
+}
+function describeCaptureSkillInSecondsV1(input,{markerNames={},ownedFighter=null}={}) {
   const original=normalizeSkillDefinition(input);
   const owned=ownedFighter?projectCaptureSkillDescriptionDamageV1(original,ownedFighter):null;
   const d=owned?.definition??original;

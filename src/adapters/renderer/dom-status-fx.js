@@ -73,7 +73,9 @@ export function createDomStatusFxRenderer({
   targetFor,
   statusPresentationFor,
   skillPresentationFor = null,
-  skillDefinitionFor = null
+  skillDefinitionFor = null,
+  // ATB « tours cadencés »: remaining time reads as turns (one turn = turnMs).
+  turnMs = null
 }) {
   const resolveTarget = requiredFunction(
     targetFor,
@@ -286,7 +288,9 @@ export function createDomStatusFxRenderer({
     const remainingMs = Number.isFinite(expiresAt)
       ? Math.max(0, expiresAt - Math.max(0, Number(elapsedMs) || 0))
       : 0;
-    const label = Math.ceil(remainingMs / 1000) + " s";
+    const label = turnMs > 0
+      ? Math.ceil(remainingMs / turnMs) + " t"
+      : Math.ceil(remainingMs / 1000) + " s";
     if (record.expiryNode.textContent !== label) record.expiryNode.textContent = label;
     const percentage = Number.isFinite(duration) && duration > 0
       ? Math.round(100 * Math.max(0, Math.min(1, remainingMs / duration))) : 0;

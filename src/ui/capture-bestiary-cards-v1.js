@@ -3,7 +3,7 @@ import {normalizeCaptureActiveSkillLoadoutV1} from "../contracts/capture-active-
 import {projectCaptureOwnedCombatPreviewV1} from "./capture-owned-combat-preview-v1.js";
 import {captureStatEffectSummaryV1} from "./capture-stat-effect-summary-v1.js";
 import {captureUiPublishedStatIconV1,captureSkillDamageChannelsV1} from "../assets/capture-ui-stat-icon-bindings-v1.js";
-import {describeCaptureSkillV1} from "./capture-skill-explanation-v1.js?v=-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-self-periodic-prose-20261102-veldra-relay-20261117-ephemus-prose-slow20-20261118-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219";
+import {describeCaptureSkillV1} from "./capture-skill-explanation-v1.js?v=-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-self-periodic-prose-20261102-veldra-relay-20261117-ephemus-prose-slow20-20261118-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-atb-turns-20261219";
 
 // The existing Capture loadout owns equipment; the Bestiary is read-only.
 const ELEMENT_LABELS = Object.freeze({
@@ -56,7 +56,9 @@ export function captureBestiaryCardsV1({
   statRegistry = {stats:[]},
   nativeSkills = [],
   publishedLore = [],
-  ownedActor = null
+  ownedActor = null,
+  // ATB « tours cadencés » universe: explanations read durations in turns.
+  turnMs = null
 } = {}) {
   const assets = new Map((Array.isArray(assetCatalog?.assets) ? assetCatalog.assets : [])
     .filter(asset => asset && typeof asset.id === "string")
@@ -109,7 +111,7 @@ export function captureBestiaryCardsV1({
       cooldownMs:Math.max(0,Number(definition.cooldownMs)||0),
       energyCost:energyCostOf(definition),
       damageIcons:damageIconsFor(definition),
-      explanation:describeCaptureSkillV1(definition)
+      explanation:describeCaptureSkillV1(definition,{turnMs})
     });
   }
   for (const transfer of skillTransfers) {
@@ -127,7 +129,7 @@ export function captureBestiaryCardsV1({
       energyCost:energyCostOf(definition),
       damageIcons:damageIconsFor(definition),
       icon,
-      explanation:describeCaptureSkillV1(definition,{markerNames})
+      explanation:describeCaptureSkillV1(definition,{markerNames,turnMs})
     });
   }
   const definitionsById = new Map((Array.isArray(statRegistry?.stats) ? statRegistry.stats : [])
@@ -192,7 +194,7 @@ export function captureBestiaryCardsV1({
         state:slot.skillId === null ? "empty" : definition ? "ready" : "unpublished",
         ...(definition ?? {}),
         ...(owned&&definition?{explanation:describeCaptureSkillV1(skillDefinitionsById.get(slot.skillId),{
-          markerNames,ownedFighter:owned.fighter
+          markerNames,ownedFighter:owned.fighter,turnMs
         })}:{})
       });
     });
