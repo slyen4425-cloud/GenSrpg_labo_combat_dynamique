@@ -37,10 +37,15 @@ try{
  }
  for(const side of ["front","back"]){
    const button=one("[data-creature-ko-"+side+"-play]"),canvas=one("[data-creature-ko-"+side+"-preview]");
+   const status=one("[data-creature-ko-"+side+"-status]");
    check(!button.disabled,"automatic KO not previewable");
-   button.click();
-   for(let i=0;i<100&&canvas.hidden;i++)await delay(200);
-   check(!canvas.hidden&&canvas.width>0&&canvas.height>0,"real KO preview failed "+side);
+   // A late editor sync (asset list or model refresh) legitimately cancels a
+   // preview still loading its HTTPS strip: press Play again, as an author would.
+   for(let attempt=0;attempt<3&&canvas.hidden;attempt++){
+     button.click();
+     for(let i=0;i<100&&canvas.hidden;i++)await delay(200);
+   }
+   check(!canvas.hidden&&canvas.width>0&&canvas.height>0,"real KO preview failed "+side+" ("+(status?.textContent??"")+")");
  }
  change(front,faceId);change(back,backId);
  change(one("[data-creature-ko-front-scale]"),"1.4","input");

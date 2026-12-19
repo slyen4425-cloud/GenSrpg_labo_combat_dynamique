@@ -38,9 +38,11 @@ export function resolveCaptureCombatCreatureLevelsV1({
 }
 
 
-function teamIds(ids, label, configuredCreatures) {
-  if (!Array.isArray(ids) || ids.length < 1 || ids.length > CAPTURE_COMBAT_TEST_MAX_TEAM_SIZE_V1) {
-    throw new RangeError(label + " doit contenir de 1 à 6 créatures.");
+// An Adventure team may hold a playable hero plus six allies (7 members).
+export const CAPTURE_ADVENTURE_MAX_LOCAL_TEAM_SIZE_V1 = 7;
+function teamIds(ids, label, configuredCreatures, max = CAPTURE_COMBAT_TEST_MAX_TEAM_SIZE_V1) {
+  if (!Array.isArray(ids) || ids.length < 1 || ids.length > max) {
+    throw new RangeError(label + " doit contenir de 1 à " + max + " créatures.");
   }
   for (const id of ids) {
     if (!configuredCreatures.has(id)) throw new RangeError("Créature du test introuvable : " + id);
@@ -71,12 +73,16 @@ export function buildCaptureEditorCombatTestV1({
   activePerTeam, arenaId, combatRules, skillSpeedMultiplier = CAPTURE_COMBAT_REFERENCE_SPEED_V1, recallPreparationMs,
   allyControlMode = "ai", gameOptions,
   statRegistry = null, progressionRules = null,
-  previewLevel = 20, creatureLevelsById
+  previewLevel = 20, creatureLevelsById,
+  maxLocalTeamSize = CAPTURE_COMBAT_TEST_MAX_TEAM_SIZE_V1
 }) {
+  if (![CAPTURE_COMBAT_TEST_MAX_TEAM_SIZE_V1, CAPTURE_ADVENTURE_MAX_LOCAL_TEAM_SIZE_V1].includes(maxLocalTeamSize)) {
+    throw new RangeError("Taille maximale de l’équipe locale invalide.");
+  }
   if (!Number.isSafeInteger(previewLevel) || previewLevel < 1) {
     throw new RangeError("Le niveau du combat de test doit être un entier positif sûr.");
   }
-  const local = teamIds(localCreatureIds, "L’équipe locale", configuredCreatures);
+  const local = teamIds(localCreatureIds, "L’équipe locale", configuredCreatures, maxLocalTeamSize);
   const opponent = teamIds(opponentCreatureIds, "L’équipe adverse", configuredCreatures);
   const count = Number(activePerTeam);
   if (!["ai", "solo"].includes(allyControlMode)) {

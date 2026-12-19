@@ -14999,6 +14999,9 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
       }
       if (result.creatureRecord !== null) {
         selectedCreatureId = result.creatureRecord.draft.id;
+        // Keep the pending « Héros jouable » choice staged with the creature.
+        if(heroCheckbox()?.checked)heroCreatureIds.add(selectedCreatureId);
+        else if(heroCheckbox())heroCreatureIds.delete(selectedCreatureId);
         refreshCreatureLibraryOptions(selectedCreatureId);
         loadCreatureRecord(selectedCreatureId);
       }

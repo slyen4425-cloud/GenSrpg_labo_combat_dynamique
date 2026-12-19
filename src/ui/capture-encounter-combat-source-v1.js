@@ -1,6 +1,6 @@
 import { adaptCaptureCombatExportStackV1 } from "../adapters/input/capture/capture-export-adapter-stack-v1.js";
 import { normalizeBattleFormatDefinition } from "../contracts/battle-format-definition.js";
-import { buildCaptureEditorCombatTestV1 } from "./capture-editor-combat-test-v1.js";
+import { buildCaptureEditorCombatTestV1, CAPTURE_ADVENTURE_MAX_LOCAL_TEAM_SIZE_V1 } from "./capture-editor-combat-test-v1.js";
 import {projectCaptureEncounterOwnedStatsV1} from "../adapters/input/capture/capture-encounter-owned-stats-v1.js";
 import {allocateCaptureWildLevelStatsV1} from "../adapters/input/capture/capture-wild-level-stats-v1.js";
 import {projectCapturePlannedLoadoutsToCombatV1} from "../adapters/input/capture/capture-planned-loadout-to-combat-v1.js";
@@ -154,7 +154,8 @@ function buildCaptureEncounterRosterSourceV1({local,opponent,localReserve,oppone
  for(const {speciesId,level} of [...players,...rivals])
   maxLevels.set(speciesId,Math.max(level,maxLevels.get(speciesId)??1));
  const fullExport=buildCaptureEditorCombatTestV1({
-  ...options,localCreatureIds:players.map(member=>member.speciesId),
+  ...options,maxLocalTeamSize:CAPTURE_ADVENTURE_MAX_LOCAL_TEAM_SIZE_V1,
+  localCreatureIds:players.map(member=>member.speciesId),
   opponentCreatureIds:rivals.map(member=>member.speciesId),activePerTeam:1,
   creatureLevelsById:Object.fromEntries(maxLevels)
  });
