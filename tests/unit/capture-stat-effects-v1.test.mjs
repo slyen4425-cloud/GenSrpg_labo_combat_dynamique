@@ -67,10 +67,10 @@ test("Monster Capture standard registry states one-point effects explicitly in p
   const registry = normalizeCaptureStatRegistryV1(raw);
   const byId = new Map(registry.stats.map((entry) => [entry.id, entry]));
 
-  assert.equal(byId.get("physical").damagePctPerPoint, 1);
-  assert.equal(byId.get("physical").resistancePctPerPoint, 1);
-  assert.equal(byId.get("fire").damagePctPerPoint, 1);
-  assert.equal(byId.get("fire").resistancePctPerPoint, 1);
+  assert.equal(byId.get("physical").damagePctPerPoint, 0.5);
+  assert.equal(byId.get("physical").resistancePctPerPoint, 0.25);
+  assert.equal(byId.get("fire").damagePctPerPoint, 0.5);
+  assert.equal(byId.get("fire").resistancePctPerPoint, 0.25);
   assert.equal(byId.get("speed").chargeTimeReductionPctPerPoint, 1);
 });
 

@@ -25,15 +25,15 @@ async function registry() {
   ));
 }
 
-test("Glace author stat uses native ice channel: 1 point = +1% power and +1% resistance", async () => {
+test("Glace author stat uses native ice channel: 1 point = +0.5% power and +0.25% resistance", async () => {
   const all = await registry();
   const glace = all.stats.filter((entry) => entry.id === "glace");
   assert.equal(glace.length, 1, "glace must be registered exactly once");
   assert.equal(glace[0].label, "Glace");
   assert.equal(glace[0].damageChannel, "ice");
   assert.equal(glace[0].resistanceChannel, "ice");
-  assert.equal(glace[0].damagePctPerPoint, 1);
-  assert.equal(glace[0].resistancePctPerPoint, 1);
+  assert.equal(glace[0].damagePctPerPoint, 0.5);
+  assert.equal(glace[0].resistancePctPerPoint, 0.25);
   const effects = projectCaptureStatEffectsV1({
     registry: all,
     statValues: {
@@ -42,8 +42,8 @@ test("Glace author stat uses native ice channel: 1 point = +1% power and +1% res
       values: { glace: 7 }
     }
   });
-  assert.equal(effects.damagePctByChannel.ice, 7);
-  assert.equal(effects.resistancePctByChannel.ice, 7);
+  assert.equal(effects.damagePctByChannel.ice, 3.5);
+  assert.equal(effects.resistancePctByChannel.ice, 1.75);
 });
 
 test("Gorice historical author source is preserved and new author revision loads through Showcase", async () => {

@@ -257,11 +257,11 @@ test("stat registry rejects duplicate ids and owns health through one canonical 
   );
   assert.equal(
     registry.stats.find((entry) => entry.id === "physical").damagePctPerPoint,
-    1
+    0.5
   );
   assert.equal(
     registry.stats.find((entry) => entry.id === "physical").resistancePctPerPoint,
-    1
+    0.25
   );
 });
 

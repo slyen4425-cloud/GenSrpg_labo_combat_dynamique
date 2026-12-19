@@ -25,8 +25,8 @@
       "label": "Puissance physique",
       "damageChannel": "physical",
       "resistanceChannel": "physical",
-      "damagePctPerPoint": 1,
-      "resistancePctPerPoint": 1,
+      "damagePctPerPoint": 0.5,
+      "resistancePctPerPoint": 0.25,
       "chargeTimeReductionPctPerPoint": 0
     },
     {
@@ -44,8 +44,8 @@
       "label": "Feu",
       "damageChannel": "fire",
       "resistanceChannel": "fire",
-      "damagePctPerPoint": 1,
-      "resistancePctPerPoint": 1,
+      "damagePctPerPoint": 0.5,
+      "resistancePctPerPoint": 0.25,
       "chargeTimeReductionPctPerPoint": 0
     },
     {
@@ -53,8 +53,8 @@
       "label": "Eau",
       "damageChannel": "water",
       "resistanceChannel": "water",
-      "damagePctPerPoint": 1,
-      "resistancePctPerPoint": 1,
+      "damagePctPerPoint": 0.5,
+      "resistancePctPerPoint": 0.25,
       "chargeTimeReductionPctPerPoint": 0
     },
     {
@@ -62,8 +62,8 @@
       "label": "Terre",
       "damageChannel": "earth",
       "resistanceChannel": "earth",
-      "damagePctPerPoint": 1,
-      "resistancePctPerPoint": 1,
+      "damagePctPerPoint": 0.5,
+      "resistancePctPerPoint": 0.25,
       "chargeTimeReductionPctPerPoint": 0
     },
     {
@@ -71,8 +71,8 @@
       "label": "Air",
       "damageChannel": "air",
       "resistanceChannel": "air",
-      "damagePctPerPoint": 1,
-      "resistancePctPerPoint": 1,
+      "damagePctPerPoint": 0.5,
+      "resistancePctPerPoint": 0.25,
       "chargeTimeReductionPctPerPoint": 0
     },
     {
@@ -80,8 +80,8 @@
       "label": "Électricité",
       "damageChannel": "electric",
       "resistanceChannel": "electric",
-      "damagePctPerPoint": 1,
-      "resistancePctPerPoint": 1,
+      "damagePctPerPoint": 0.5,
+      "resistancePctPerPoint": 0.25,
       "chargeTimeReductionPctPerPoint": 0
     },
     {
@@ -89,8 +89,8 @@
       "label": "Lumière",
       "damageChannel": "light",
       "resistanceChannel": "light",
-      "damagePctPerPoint": 1,
-      "resistancePctPerPoint": 1,
+      "damagePctPerPoint": 0.5,
+      "resistancePctPerPoint": 0.25,
       "chargeTimeReductionPctPerPoint": 0
     },
     {
@@ -98,8 +98,8 @@
       "label": "Ombre",
       "damageChannel": "shadow",
       "resistanceChannel": "shadow",
-      "damagePctPerPoint": 1,
-      "resistancePctPerPoint": 1,
+      "damagePctPerPoint": 0.5,
+      "resistancePctPerPoint": 0.25,
       "chargeTimeReductionPctPerPoint": 0
     },
     {
@@ -107,8 +107,8 @@
       "label": "Poison",
       "damageChannel": "poison",
       "resistanceChannel": "poison",
-      "damagePctPerPoint": 1,
-      "resistancePctPerPoint": 1,
+      "damagePctPerPoint": 0.5,
+      "resistancePctPerPoint": 0.25,
       "chargeTimeReductionPctPerPoint": 0
     },
     {
@@ -116,8 +116,8 @@
       "label": "Acier",
       "damageChannel": "acier",
       "resistanceChannel": "acier",
-      "damagePctPerPoint": 1,
-      "resistancePctPerPoint": 1,
+      "damagePctPerPoint": 0.5,
+      "resistancePctPerPoint": 0.25,
       "chargeTimeReductionPctPerPoint": 0,
       "maxHpPerPoint": 0,
       "damageReductionPctPerPoint": 0
@@ -127,8 +127,8 @@
       "label": "Nature",
       "damageChannel": "nature",
       "resistanceChannel": "nature",
-      "damagePctPerPoint": 1,
-      "resistancePctPerPoint": 1,
+      "damagePctPerPoint": 0.5,
+      "resistancePctPerPoint": 0.25,
       "chargeTimeReductionPctPerPoint": 0,
       "maxHpPerPoint": 0,
       "damageReductionPctPerPoint": 0
@@ -138,8 +138,8 @@
       "label": "Esprit",
       "damageChannel": "esprit",
       "resistanceChannel": "spirit",
-      "damagePctPerPoint": 1,
-      "resistancePctPerPoint": 1,
+      "damagePctPerPoint": 0.5,
+      "resistancePctPerPoint": 0.25,
       "chargeTimeReductionPctPerPoint": 0,
       "maxHpPerPoint": 0,
       "damageReductionPctPerPoint": 0
@@ -149,8 +149,8 @@
       "label": "Glace",
       "damageChannel": "ice",
       "resistanceChannel": "ice",
-      "damagePctPerPoint": 1,
-      "resistancePctPerPoint": 1,
+      "damagePctPerPoint": 0.5,
+      "resistancePctPerPoint": 0.25,
       "chargeTimeReductionPctPerPoint": 0,
       "maxHpPerPoint": 0,
       "damageReductionPctPerPoint": 0

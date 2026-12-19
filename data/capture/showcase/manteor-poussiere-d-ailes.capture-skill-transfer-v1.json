@@ -114,6 +114,38 @@
           "offsetX": 0,
           "offsetY": 0,
           "durationMs": 650
+        },
+        "cast": {
+          "assetId": "pack:capture:sprite-cast-nature-01",
+          "trigger": "preparation-start",
+          "playbackMode": "once",
+          "layerByView": {
+            "player": "front",
+            "opponent": "front"
+          },
+          "displayScale": 1,
+          "attachment": "source",
+          "anchor": "mouth",
+          "offsetX": 0,
+          "offsetY": 0,
+          "opacity": 0.5,
+          "durationMs": 600
+        },
+        "travel": {
+          "assetId": "pack:capture:sprite-skill-ephemus-poussiere-oubli-v1",
+          "displayScale": 1,
+          "attachment": "trajectory",
+          "anchor": "mouth",
+          "offsetX": 0,
+          "offsetY": 0,
+          "trigger": "travel-start",
+          "playbackMode": "stretch",
+          "rotationDeg": 0,
+          "opacity": 1,
+          "layerByView": {
+            "player": "front",
+            "opponent": "front"
+          }
         }
       },
       "audio": {},

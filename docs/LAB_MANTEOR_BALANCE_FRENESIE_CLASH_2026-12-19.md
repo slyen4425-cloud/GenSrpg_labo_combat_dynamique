@@ -13,3 +13,8 @@ Cause du « RATÉ » systématique : compétence au contact avec approche au sol
 
 ## Collision de projectiles
 Cause : quand un projectile survit, seul le perdant reçoit `clashed`, et le plan d'effets ne dessinait l'impact que si l'id du perdant était alphabétiquement avant celui de l'autre (« opponent » < « player ») : un projectile joueur battu par un projectile adverse plus fort n'avait aucun impact. Correction : le perdant possède toujours l'impact ; en annulation mutuelle un seul côté le dessine (pas de doublon). Si le sprite d'impact manque, on reprend celui de l'autre projectile, sinon un éclat générique.
+
+## Lot 2 (19/12/2026, après test auteur)
+- Manteor : réglages de l'export auteur repris tels quels (échelles idle/mouvement/attaque, point « bouche » face et dos, ordre des éléments Air puis Nature).
+- Compétences de Manteor : casts placés sur « bouche » à 50 % d'opacité ; Voile d'écailles reçoit un cast (sprite-cast-nature-01) et un projectile de la bibliothèque (Poussière d'oubli, `sprite-skill-ephemus-poussiere-oubli-v1`) qui part de la bouche. Tout reste modifiable dans l'éditeur (onglet présentation de la compétence).
+- Statistiques Physique et des 13 éléments : 1 point = +0,5 % de dégâts du canal et +0,25 % de résistance (au lieu de +1 % / +1 %). Valeurs dans `data/capture/monster-capture-stat-registry.v1.json`, modifiables dans l'éditeur des statistiques.

@@ -22,7 +22,12 @@ test("Acier 2026-10-18 preserved; Nature 2026-10-21 appended without changing ea
  const ids=current.stats.map(x=>x.id);
  assert.deepEqual(ids,["health","speed","physical","defense","fire","water","earth","air","electric","light","shadow","poison","acier","nature","esprit","glace"]);
  const authorStat=JSON.parse(await read(statSource));
- assert.deepEqual(current.stats.find(x=>x.id==="acier"),authorStat);
+ // 19/12/2026 author rebalance: 0.5 % damage and 0.25 % resistance per point.
+ const {damagePctPerPoint:_d,resistancePctPerPoint:_r,...currentAcier}=current.stats.find(x=>x.id==="acier");
+ const {damagePctPerPoint:_ad,resistancePctPerPoint:_ar,...archivedAcier}=authorStat;
+ assert.deepEqual(currentAcier,archivedAcier);
+ assert.equal(_d,0.5);
+ assert.equal(_r,0.25);
  assert.equal(authorStat.label,"Acier");
  assert.equal(authorStat.damageChannel,"acier");
  assert.equal(authorStat.resistanceChannel,"acier");
