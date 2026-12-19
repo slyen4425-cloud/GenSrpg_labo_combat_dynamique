@@ -63,7 +63,7 @@ test('missing or duplicate instance identity and over-sized roster fail closed',
  assert.throws(()=>buildCaptureEncounterCombatSourceV1({...base,
   localReserve:[{instanceId:'owned-1',speciesId:'b',level:1}]}),/duplicate/i);
  assert.throws(()=>buildCaptureEncounterCombatSourceV1({...base,
-  localReserve:Array.from({length:6},(_,i)=>({instanceId:'i'+i,speciesId:'b',level:1}))}),/1.to.6|6|reserve/i);
+  localReserve:Array.from({length:7},(_,i)=>({instanceId:'i'+i,speciesId:'b',level:1}))}),/1 to 7|reserve/i);
  assert.throws(()=>buildCaptureEncounterCombatSourceV1({...base,
   localReserve:[{instanceId:'ko',speciesId:'bad',level:1}]}),/missing|absent|introuvable|Unknown/i);
 });
