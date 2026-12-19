@@ -13,6 +13,7 @@ test('Manteor V1 animations resolve through the one Release-backed media publish
 test('Manteor creature points to its six Release-backed animations',()=>{
  const text=fs.readFileSync(new URL('../../data/capture/showcase/manteor.capture-creature-transfer-v1.json',import.meta.url),'utf8');
  for(const view of ['opponent','player'])assert.ok(text.includes('pack:capture:creature-manteor-idle-'+view+'-gif-v1'),'idle '+view);
- assert.ok(text.includes('pack:capture:creature-manteor-movement-opponent-v1'));
+ assert.ok(text.includes('pack:capture:creature-manteor-flight-opponent-v1'));
+ assert.ok(text.includes('pack:capture:creature-manteor-flight-player-v1'));
  assert.ok(text.includes('pack:capture:creature-manteor-attack-opponent-v1'));
 });

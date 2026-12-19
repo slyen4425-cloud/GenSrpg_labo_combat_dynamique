@@ -158,7 +158,7 @@
           "offsetY": 0
         },
         "movement": {
-          "assetId": "pack:capture:creature-manteor-movement-opponent-v1",
+          "assetId": "pack:capture:creature-manteor-flight-opponent-v1",
           "mode": "sprite",
           "displayScale": 1,
           "rotationTurns": 3,
@@ -204,7 +204,7 @@
           "mode": "loop"
         },
         "movementBack": {
-          "assetId": "pack:capture:creature-manteor-movement-player-v1",
+          "assetId": "pack:capture:creature-manteor-flight-player-v1",
           "mode": "sprite",
           "displayScale": 1,
           "rotationTurns": 3,
