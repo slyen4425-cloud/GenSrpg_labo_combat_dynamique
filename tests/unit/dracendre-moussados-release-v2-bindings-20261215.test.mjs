@@ -32,3 +32,15 @@ test('V2 authored scales are valid and survive normalization',()=>{
   assert.deepEqual(v.idle,p.visual.idle);
  }
 });
+
+test('Dracendre HD dos idle (896 px source) keeps the same on-screen size and the KO dos keeps its prior scale',()=>{
+ const p=JSON.parse(readFileSync(new URL('../../data/capture/showcase/crea_dracendre.capture-creature-transfer-v1.json',import.meta.url))).draft.presentation;
+ const v=normalizeCreaturePresentationBinding(p).visual;
+ // 896-px square frame instead of the 552-px crop to 512: 2.4375 * 552 / 512.
+ assert.equal(v.idle.back.displayScale,2.625);
+ assert.equal(v.idle.front.displayScale,2);
+ // The KO falls back to the idle scale when unset: pin the former value.
+ assert.equal(v.ko.back.displayScale,2.4375);
+ assert.equal(v.ko.back.mode,'auto');
+ assert.equal(v.ko.front,undefined);
+});
