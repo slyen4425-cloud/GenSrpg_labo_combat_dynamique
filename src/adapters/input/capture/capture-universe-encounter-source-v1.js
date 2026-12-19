@@ -1,3 +1,4 @@
+import {normalizeHeroCreatureIdsV1} from '../../../contracts/hero-combatants-v1.js';
 import {createCaptureUniverseDatabaseStoreV1} from '../../../contracts/capture-universe-database-store-v1.js';
 import {normalizeCaptureCreatureTransferV1,CAPTURE_CREATURE_TRANSFER_V1_SCHEMA} from '../../../contracts/capture-creature-transfer-v1.js';
 import {normalizeCaptureSkillTransferV1,CAPTURE_SKILL_TRANSFER_V1_SCHEMA} from '../../../contracts/capture-skill-transfer-v1.js';
@@ -17,5 +18,6 @@ export function readCaptureUniverseEncounterSourceV1({storage,universeId}={}){
   return Object.freeze({statRegistry,progressionRules,
     ...(project.database.metadata?.combatHudLayoutV1===undefined?{}:{hudLayout:project.database.metadata.combatHudLayoutV1}),
     ...(project.database.metadata?.combatStyleV1===undefined?{}:{combatStyle:project.database.metadata.combatStyleV1}),
+    heroCreatureIds:normalizeHeroCreatureIdsV1(project.database.metadata?.heroCreatureIdsV1),
     creatureTransfers:Object.freeze(creatureTransfers),skillTransfers:Object.freeze(skillTransfers)});
 }
