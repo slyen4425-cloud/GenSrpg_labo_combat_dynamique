@@ -72,6 +72,16 @@ test('session restores saved images with the SAME id after a reload',async()=>{
  reloaded.dispose();
 });
 
+test('a device that never saved an image does not open the store at startup',async()=>{
+ let opened=0;const hint=new Map();
+ const hintStorage={getItem:k=>hint.get(k)??null,setItem:(k,v)=>hint.set(k,v)};
+ const store={list:async()=>{opened++;return [];},add:async record=>({record,reused:false})};
+ const library=createPersonalVisualLibraryV1({store,subtle,hintStorage,requestPersistence:()=>{}});
+ assert.deepEqual(await library.list(),[]);assert.equal(opened,0);
+ await library.importFile({file:png(),role:'creature'});
+ await library.list();assert.equal(opened,1);
+});
+
 test('session without library keeps the historical session-only import',async()=>{
  const session=createCreatorVisualAssetSessionV1({createObjectURL:()=>'blob:x',revokeObjectURL(){},createId:()=>'z'});
  assert.equal(session.persistent,false);
