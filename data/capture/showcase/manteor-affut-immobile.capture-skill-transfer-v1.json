@@ -105,7 +105,9 @@
           "attachment": "source",
           "offsetX": 0,
           "offsetY": 0,
-          "durationMs": 700
+          "durationMs": 700,
+          "anchor": "mouth",
+          "opacity": 0.5
         }
       },
       "audio": {},

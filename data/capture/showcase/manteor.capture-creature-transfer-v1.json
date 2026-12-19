@@ -16,8 +16,8 @@
       "initiative": 0
     },
     "elements": [
-      "nature",
-      "air"
+      "air",
+      "nature"
     ],
     "resistances": [
       {
@@ -79,8 +79,8 @@
       "spawnChance": 8,
       "rarity": "rare",
       "spawnTags": [
-        "nature",
-        "air"
+        "air",
+        "nature"
       ],
       "evolution": null
     },
@@ -150,22 +150,12 @@
         "icon": {
           "assetId": "pack:capture:creature-manteor-icon-01"
         },
-        "idle": {
-          "mode": "both",
-          "frontAssetId": "pack:capture:creature-manteor-idle-opponent-gif-v1",
-          "backAssetId": "pack:capture:creature-manteor-idle-player-gif-v1",
-          "front": {
-            "displayScale": 1.2,
-            "offsetX": 0,
-            "offsetY": 0,
-            "frameSpeedMultiplier": 1
-          },
-          "back": {
-            "displayScale": 1.2,
-            "offsetX": 0,
-            "offsetY": 0,
-            "frameSpeedMultiplier": 1
-          }
+        "dodge": {
+          "assetId": "pack:capture:sprite-teleportation-1",
+          "displayScale": 1,
+          "durationMs": 500,
+          "offsetX": 0,
+          "offsetY": 0
         },
         "movement": {
           "assetId": "pack:capture:creature-manteor-movement-opponent-v1",
@@ -174,22 +164,6 @@
           "rotationTurns": 3,
           "frameCount": 24,
           "transitionMs": 80
-        },
-        "movementBack": {
-          "assetId": "pack:capture:creature-manteor-movement-player-v1",
-          "mode": "sprite",
-          "displayScale": 1,
-          "rotationTurns": 3,
-          "frameCount": 24,
-          "transitionMs": 80
-        },
-        "movementScaleByView": {
-          "player": 1.181,
-          "opponent": 1.394
-        },
-        "movementPlayback": {
-          "frameMs": 0,
-          "mode": "loop"
         },
         "rangedAttack": {
           "assetId": "pack:capture:creature-manteor-attack-opponent-v1",
@@ -214,19 +188,45 @@
           },
           "back": {
             "x": 0,
-            "y": 0
+            "y": -10
           }
         },
+        "movementScaleByView": {
+          "player": 1.181,
+          "opponent": 1
+        },
         "rangedAttackScaleByView": {
-          "player": 1.2,
+          "player": 1.8461538461538,
           "opponent": 1.341
         },
-        "dodge": {
-          "assetId": "pack:capture:sprite-teleportation-1",
+        "movementPlayback": {
+          "frameMs": 0,
+          "mode": "loop"
+        },
+        "movementBack": {
+          "assetId": "pack:capture:creature-manteor-movement-player-v1",
+          "mode": "sprite",
           "displayScale": 1,
-          "durationMs": 500,
-          "offsetX": 0,
-          "offsetY": 0
+          "rotationTurns": 3,
+          "frameCount": 24,
+          "transitionMs": 80
+        },
+        "idle": {
+          "mode": "both",
+          "frontAssetId": "pack:capture:creature-manteor-idle-opponent-gif-v1",
+          "backAssetId": "pack:capture:creature-manteor-idle-player-gif-v1",
+          "front": {
+            "displayScale": 0.9,
+            "offsetX": 0,
+            "offsetY": 0,
+            "frameSpeedMultiplier": 1
+          },
+          "back": {
+            "displayScale": 1.2,
+            "offsetX": 0,
+            "offsetY": 0,
+            "frameSpeedMultiplier": 1
+          }
         }
       },
       "sockets": [
@@ -234,12 +234,12 @@
           "id": "mouth",
           "label": "Bouche",
           "front": {
-            "x": 0.5,
-            "y": 0.3
+            "x": 0.4009629884388476,
+            "y": 0.473828125
           },
           "back": {
-            "x": 0.5,
-            "y": 0.3
+            "x": 0.6092063492063492,
+            "y": 0.35716145833333335
           }
         }
       ],

@@ -40,8 +40,8 @@ test("Esprit appends to original 14 canonical stats; channels preserved as autho
  assert.equal(spirit.label,"Esprit");
  assert.equal(spirit.damageChannel,"esprit");
  assert.equal(spirit.resistanceChannel,"spirit");
- assert.equal(spirit.damagePctPerPoint,1);
- assert.equal(spirit.resistancePctPerPoint,1);
+ assert.equal(spirit.damagePctPerPoint,0.5);
+ assert.equal(spirit.resistancePctPerPoint,0.25);
  const old=normalizeCaptureCreatureStatValuesV1({schema:"capture-creature-stat-values-v1",creatureId:"legacy",values:{acier:4,nature:3}},registry);
  assert.equal(Object.hasOwn(old.values,"esprit"),false,"legacy stat arrays without esprit remain valid");
  assert.equal(captureStatDefinitionForIdV1(registry,"nature").resistanceChannel,"nature");

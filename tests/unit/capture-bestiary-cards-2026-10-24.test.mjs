@@ -128,7 +128,7 @@ test("registered element stats preserve the editor damage/resistance formula",()
   const poison=card.measures.find(x=>x.key==="poison");
   assert.ok(poison);
   assert.equal(poison.effectSummary,
-    "1 point = +1 % dégâts Poison / +1 % résistance Poison · 20 points = +20 % dégâts / +20 % résistance");
+    "1 point = +0.5 % dégâts Poison / +0.25 % résistance Poison · 20 points = +10 % dégâts / +5 % résistance");
 });
 test("unknown custom stat is not given fabricated effects",()=>{
   const unknown={...example,statValues:{values:{mystere:4}}};

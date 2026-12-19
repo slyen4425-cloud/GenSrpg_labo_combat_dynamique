@@ -33,8 +33,8 @@ test("Nature is one new stat appended to canonical registry, keeping Acier and o
   assert.equal(n.label,"Nature");
   assert.equal(n.damageChannel,"nature");
   assert.equal(n.resistanceChannel,"nature");
-  assert.equal(n.damagePctPerPoint,1);
-  assert.equal(n.resistancePctPerPoint,1);
+  assert.equal(n.damagePctPerPoint,0.5);
+  assert.equal(n.resistancePctPerPoint,0.25);
   assert.equal(n.chargeTimeReductionPctPerPoint,0);
   assert.equal(n.maxHpPerPoint,0);
   assert.equal(n.damageReductionPctPerPoint,0);
