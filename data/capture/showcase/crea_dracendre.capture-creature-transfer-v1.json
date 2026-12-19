@@ -230,10 +230,15 @@
             "frameSpeedMultiplier": 1
           },
           "back": {
-            "displayScale": 2.4375,
+            "displayScale": 2.625,
             "offsetX": 0,
             "offsetY": 0,
             "frameSpeedMultiplier": 1
+          }
+        },
+        "ko": {
+          "back": {
+            "displayScale": 2.4375
           }
         }
       },
