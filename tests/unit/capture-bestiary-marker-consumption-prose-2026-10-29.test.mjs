@@ -69,7 +69,7 @@ test("RED: legacy fixed damage and ordinary attacks never claim per-charge scali
 
 test("RED: published Bestiary uses common explanation owner, not an Explosion-specific description",()=>{
   const base=readFileSync(new URL("../../src/ui/capture-bestiary-cards-v1.js",import.meta.url),"utf8");
-  assert.match(base,/describeCaptureSkillV1\(definition\)/);
+  assert.match(base,/describeCaptureSkillV1\(definition(?:,\{turnMs\})?\)/);
   const s=combined(authoredSkill("explosion_florale"));
   assert.match(s,/25 dégâts de Nature par charge consommée/);
   assert.equal(typeof captureBestiaryCardsV1,"function");

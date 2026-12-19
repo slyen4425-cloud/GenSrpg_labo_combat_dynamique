@@ -2482,7 +2482,8 @@ button.reserve-card {
 
 /* ATB avec pause, vu de côté (style Final Fantasy, réglage par univers).
    Presentation only: the native Combat runtime, FX anchors and hit tests read
-   the real slot boxes. Team on the right facing left, enemies on the left. */
+   the real slot boxes. Team on the right facing left, enemies on the left, about half the arena
+   apart so both sides read clearly (Arcanes Manga feedback). */
 .arena.arena--atb-side {
   --atb-team-front-y: 56%;
   --atb-team-back-y: 44%;
@@ -2491,16 +2492,26 @@ button.reserve-card {
 }
 /* Mode override: wins over every format/landscape default layout. */
 .arena.arena--atb-side .fighter.fighter--player {
-  z-index: 5 !important; top: var(--atb-team-front-y) !important; left: 64% !important; width: min(24%, 15rem) !important;
+  z-index: 5 !important; top: var(--atb-team-front-y) !important; left: 68% !important; width: min(22%, 14rem) !important;
 }
 .arena.arena--atb-side .fighter.fighter--ally {
-  z-index: 4 !important; top: var(--atb-team-back-y) !important; left: 80% !important; width: min(21%, 13rem) !important;
+  z-index: 4 !important; top: var(--atb-team-back-y) !important; left: 84% !important; width: min(19%, 12rem) !important;
 }
 .arena.arena--atb-side .fighter.fighter--opponent {
-  z-index: 5 !important; top: var(--atb-enemy-front-y) !important; left: 30% !important; width: min(26%, 16rem) !important;
+  z-index: 5 !important; top: var(--atb-enemy-front-y) !important; left: 24% !important; width: min(22%, 14rem) !important;
 }
 .arena.arena--atb-side .fighter.fighter--opponent-b {
-  z-index: 4 !important; top: var(--atb-enemy-back-y) !important; left: 15% !important; width: min(23%, 14rem) !important;
+  z-index: 4 !important; top: var(--atb-enemy-back-y) !important; left: 10% !important; width: min(19%, 12rem) !important;
+}
+/* Phone landscape: lift both rows above the skill bar so no fighter hides
+   behind the HUD. */
+@media (max-height: 520px) {
+  .arena.arena--atb-side {
+    --atb-team-front-y: 40%;
+    --atb-team-back-y: 30%;
+    --atb-enemy-front-y: 40%;
+    --atb-enemy-back-y: 30%;
+  }
 }
 /* Same face-on art, mirrored so the team looks toward the enemies. */
 .arena.arena--atb-side .fighter--player .fighter__image,

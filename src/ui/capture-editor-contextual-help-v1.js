@@ -2,10 +2,21 @@
 // sans changer la définition canonique d'une stat, d'un Skill ou son export.
 import {normalizeCaptureStatRegistryV1} from "../contracts/capture-stat-registry-v1.js";
 import {projectCaptureStatDefinitionEffectsV1} from "../core/combat/capture-stat-effects-v1.js";
-import {describeCaptureStatusEffectV1} from "./capture-skill-explanation-v1.js?v=self-periodic-prose-20261102-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219";
+import {describeCaptureStatusEffectV1} from "./capture-skill-explanation-v1.js?v=self-periodic-prose-20261102-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-atb-turns-20261219";
 
 const decimal = value => new Intl.NumberFormat("fr-FR", {maximumFractionDigits: 2}).format(Number(value) || 0);
-const seconds = ms => decimal((Number(ms) || 0) / 1000) + " s";
+// ATB « tours cadencés »: while summarizing for an ATB universe, every
+// duration also reads as whole turns (one turn = summaryTurnMs).
+let summaryTurnMs = null;
+// Animation timings (preparation, travel, recovery) stay in seconds: they
+// play inside one turn.
+const plainSeconds = ms => decimal((Number(ms) || 0) / 1000) + " s";
+const seconds = ms => {
+  const text = decimal((Number(ms) || 0) / 1000) + " s";
+  if (!summaryTurnMs || !(Number(ms) > 0)) return text;
+  const turns = Math.max(1, Math.round(Number(ms) / summaryTurnMs));
+  return turns + (turns > 1 ? " tours" : " tour") + " (" + text + ")";
+};
 const pointsLabel = count => decimal(count) + (Number(count) === 1 ? " point" : " points");
 const nameFor = raw => ({
   fire:"Feu",water:"Eau",earth:"Terre",air:"Air",electric:"Électricité",
@@ -68,7 +79,7 @@ function explainEffect(effect) {
         (effect.persistAfterRecall ? " ; persiste après rappel de la créature" : " ; disparaît au rappel de la créature");
     }
     case "apply_status":
-      return describeCaptureStatusEffectV1(effect).join(" ").replace(/\.$/,"");
+      return describeCaptureStatusEffectV1(effect,{turnMs:summaryTurnMs}).join(" ").replace(/\.$/,"");
     case "scheduled_effect":
       return "Déclenche un effet différé après "+seconds(effect.trigger?.delayMs)+" "+where;
     case "cleanse": return "Retire des effets négatifs "+where;
@@ -77,21 +88,27 @@ function explainEffect(effect) {
   }
 }
 
-export function summarizeCaptureSkillSettingsV1(input = {}) {
+export function summarizeCaptureSkillSettingsV1(input = {}, {turnMs = null} = {}) {
+  const previous = summaryTurnMs;
+  summaryTurnMs = Number(turnMs) > 0 ? Number(turnMs) : null;
+  try { return summarizeSkillSettings(input); } finally { summaryTurnMs = previous; }
+}
+function summarizeSkillSettings(input) {
   const parts = [];
   parts.push((String(input.name ?? "").trim() || "Cette capacité")+
     " : disponible au niveau "+decimal(input.requiredLevel ?? 1)+
     ", coûte "+decimal(input.energyCost ?? 0)+" énergie");
   if(input.element) parts.push("Élément : "+nameFor(input.element));
-  if(input.preparationMs != null) parts.push("Préparation "+seconds(input.preparationMs));
-  if(input.travelMs != null && Number(input.travelMs)>0) parts.push("Trajet "+seconds(input.travelMs));
-  if(input.recoveryMs != null && Number(input.recoveryMs)>0) parts.push("Récupération "+seconds(input.recoveryMs));
+  if(input.preparationMs != null) parts.push("Préparation "+plainSeconds(input.preparationMs));
+  if(input.travelMs != null && Number(input.travelMs)>0) parts.push("Trajet "+plainSeconds(input.travelMs));
+  if(input.recoveryMs != null && Number(input.recoveryMs)>0) parts.push("Récupération "+plainSeconds(input.recoveryMs));
   if(input.cooldownMs != null) parts.push("Recharge "+seconds(input.cooldownMs));
   if(input.maxUsesPerCombat != null) parts.push(Number(input.maxUsesPerCombat)>0 ?
     decimal(input.maxUsesPerCombat)+" utilisations max par combat" : "Utilisations illimitées");
   const effects=(Array.isArray(input.effects)?input.effects:[]).map(explainEffect).filter(Boolean);
   parts.push(effects.length ? "Effets : "+effects.join(" ; ") : "Aucun effet tactique ajouté");
-  return parts.join(". ")+". Les dégâts indiqués sont les valeurs de base avant résistances et Défense.";
+  return parts.join(". ")+". Les dégâts indiqués sont les valeurs de base avant résistances et Défense."+
+    (summaryTurnMs ? " Combat au tour par tour : 1 tour = "+plainSeconds(summaryTurnMs)+" de combat ; règle tes durées par multiples de "+decimal(summaryTurnMs/1000)+" s." : "");
 }
 
 function readField(root,selector,fallback="") {return root.querySelector(selector)?.value ?? fallback;}
@@ -150,12 +167,12 @@ function liveSkill(root) {
     effects};
 }
 
-export function mountCaptureContextualHelpV1({root,listen,getStatRegistry}) {
+export function mountCaptureContextualHelpV1({root,listen,getStatRegistry,getTurnMs=()=>null}) {
   if(!root || typeof root.querySelector!=="function" || typeof listen!=="function" ||
     typeof getStatRegistry!=="function")throw new TypeError("Aide éditeur : paramètres invalides");
   function sync() {
     const skill=root.querySelector("[data-context-skill-summary]");
-    if(skill)skill.textContent=summarizeCaptureSkillSettingsV1(liveSkill(root));
+    if(skill)skill.textContent=summarizeCaptureSkillSettingsV1(liveSkill(root),{turnMs:getTurnMs()});
     const stat=root.querySelector("[data-context-stat-summary]");
     if(!stat)return;
     const registry=getStatRegistry();

@@ -20,7 +20,7 @@ import { createCaptureCombatRosterControllerV1, mountCaptureCombatRosterPanelV1 
 import { createCombatSession } from "../core/combat/combat-session.js";
 import {skillCooldownRemainingMs} from "../core/combat/combat-state.js";
 import { createEmbeddedCombatLifecycleV1 } from "./embedded-combat-lifecycle-v1.js";
-import { createAtbPauseClockV1, createAtbDecisionGateV1, normalizeCombatStyleV1 } from "../core/combat/atb-pause-clock-v1.js?v=atb-side-20261219";
+import { createAtbPauseClockV1, createAtbDecisionGateV1, normalizeCombatStyleV1, ATB_TURN_MS_V1 } from "../core/combat/atb-pause-clock-v1.js?v=atb-turns-20261219";
 import { createCombatRuntime } from "../core/combat/combat-runtime.js?v=wall-state-20261031-wall-geometry-20261031-wall-ground-stop-20261101-wall-impact-20261101-channel-ground-mine-filter-20261102-solar-beneficial-contact-20261103";
 import { createBattleActorAiController, CAPTURE_AI_TACTICS_V1_DEFAULT } from "../core/combat/battle-actor-ai-controller.js?v=ai-charge-hold-20261105";
 import {
@@ -1055,6 +1055,7 @@ export async function mountCoop2v2Test({
     typeof presentationAssets?.statusPresentationFor ===
       "function"
       ? createDomStatusFxRenderer({
+          ...(atbStyle ? { turnMs: ATB_TURN_MS_V1 } : {}),
           targetFor(actorId) {
             return {
               ...visuals.getStatusPresentationTargetFor(
@@ -1185,7 +1186,7 @@ export async function mountCoop2v2Test({
         info.textContent=(skill.ultimate?"Ultime · ":"")+
           "Coût "+skill.energyCost+" énergie · "+
           (group.defeated?"KO":skill.cooldownMs>0
-            ?"Recharge "+Math.ceil(skill.cooldownMs/1000)+" s"
+            ?"Recharge "+(atbStyle?Math.ceil(skill.cooldownMs/ATB_TURN_MS_V1)+" t":Math.ceil(skill.cooldownMs/1000)+" s")
             :"Hors recharge");
         body.append(name,info);
         item.append(body);
@@ -1502,7 +1503,7 @@ export async function mountCoop2v2Test({
       cooldown.textContent = statMissing
         ? `${preview.statId} : 0 point — mur impossible`
         : remainingSeconds > 0
-          ? remainingSeconds + " s"
+          ? (atbStyle ? Math.ceil(remainingCooldownMs / ATB_TURN_MS_V1) + " t" : remainingSeconds + " s")
           : "";
       if(skill.echoCopy){
         const sourceId=button.dataset.echoSourceSkillId;
@@ -1511,7 +1512,8 @@ export async function mountCoop2v2Test({
             " · 1 copie, effets natifs, dégâts Ombre"
           : "Rémanence : attends de subir une compétence compatible";
       }
-      if (remainingSeconds > 0) button.title += " · recharge dans " + remainingSeconds + " s";
+      if (remainingSeconds > 0) button.title += " · recharge dans " + (atbStyle
+        ? Math.ceil(remainingCooldownMs / ATB_TURN_MS_V1) + " tour(s)" : remainingSeconds + " s");
       cooldown.hidden = !statMissing && remainingCooldownMs <= 0;
       button.dataset.combatCooldown =
         remainingCooldownMs > 0
@@ -2108,18 +2110,29 @@ export async function mountCoop2v2Test({
     atbPrompt.setAttribute("role", "status");
     atbPrompt.setAttribute("aria-live", "polite");
     const label = doc.createElement("strong");
+    label.className = "atb-prompt__label";
     label.textContent = "⏸ À toi ! Choisis une action";
     const wait = doc.createElement("button");
     wait.type = "button";
     wait.className = "atb-prompt__wait";
-    wait.textContent = "Attendre ⏩";
+    wait.textContent = "Passer le tour ⏩";
     wait.addEventListener("click", () => atbGate?.wait(atbAvailableSkillIds));
     atbPrompt.append(label, wait);
     arena.append(atbPrompt);
   }
   atbGate = atbStyle ? createAtbDecisionGateV1({
     clock: atbClock,
-    onPrompt() { if (atbPrompt) atbPrompt.hidden = false; arena.dataset.atbPaused = "true"; },
+    // Tours cadencés: one decision per turn; every duration reads in turns.
+    turnMs: ATB_TURN_MS_V1,
+    onPrompt(ids, turn) {
+      if (atbPrompt) {
+        atbPrompt.hidden = false;
+        const label = atbPrompt.querySelector(".atb-prompt__label");
+        if (label) label.textContent = "⏸ Tour " + turn + " · À toi ! Choisis une action";
+      }
+      arena.dataset.atbPaused = "true";
+      arena.dataset.atbTurn = String(turn);
+    },
     onResume() { if (atbPrompt) atbPrompt.hidden = true; arena.dataset.atbPaused = "false"; }
   }) : null;
 
