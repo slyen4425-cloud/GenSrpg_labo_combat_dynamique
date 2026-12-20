@@ -181,6 +181,9 @@ export function exportCaptureEditorDraftsToCombatExportV3(input) {
             chargeTimeReductionPctPerPoint:
               definition
                 .chargeTimeReductionPctPerPoint,
+            ...((definition.cooldownReductionPctPerPoint??0)!==0
+              ? {cooldownReductionPctPerPoint:definition.cooldownReductionPctPerPoint}
+              : {}),
             ...((definition.outgoingDamagePctPerPoint??0)!==0
               ? {outgoingDamagePctPerPoint:definition.outgoingDamagePctPerPoint}
               : {}),

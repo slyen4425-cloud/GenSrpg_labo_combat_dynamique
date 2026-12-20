@@ -64,6 +64,7 @@ export function projectStatusStatEffectsV1({
   const resistancePctByChannel = {};
   const incomingDamagePctByChannel = {};
   let chargeTimeReductionPct = 0;
+  let cooldownReductionPct = 0;
   let damageReductionPct = 0;
   let outgoingDamagePct = 0;
 
@@ -120,6 +121,10 @@ export function projectStatusStatEffectsV1({
     chargeTimeReductionPct +=
       points *
       rule.chargeTimeReductionPctPerPoint;
+    // Temporary Speed buffs/debuffs also shorten/lengthen new cooldowns.
+    cooldownReductionPct +=
+      points *
+      (rule.cooldownReductionPctPerPoint ?? 0);
     damageReductionPct +=
       points *
       (
@@ -136,6 +141,7 @@ export function projectStatusStatEffectsV1({
       Object.freeze(resistancePctByChannel),
     incomingDamagePctByChannel: Object.freeze(incomingDamagePctByChannel),
     chargeTimeReductionPct,
+    cooldownReductionPct,
     damageReductionPct,
     outgoingDamagePct
   });
