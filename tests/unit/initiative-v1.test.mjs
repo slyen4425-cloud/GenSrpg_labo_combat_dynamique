@@ -40,3 +40,32 @@ test('all automatic and fixed duration',()=>{
  q.spend('a');assert.equal(tick(750).ai,'b');
  assert.equal(clock.paused,false);
 });
+test('active : le joueur prêt reçoit la main pendant l’action d’un autre, pas l’IA',()=>{
+ const clock=createAtbPauseClockV1({now:()=>0});
+ const q=createInitiativeQueueV1({ids:['a','e'],clock,policy:normalizeInitiativeV1({mode:'active',turnMs:1000}),human:id=>id==='a'});
+ const r=q.tick(1000,()=>true,()=>0,true);
+ assert.equal(r.selected,'a');assert.equal(r.ai,null);assert.equal(clock.paused,false);
+ assert.equal(q.tick(1000,()=>true,()=>0,false).ai,'e');
+});
+test('joueur distant : son tour attend sa commande sans prendre le HUD local',()=>{
+ const clock=createAtbPauseClockV1({now:()=>0});
+ const q=createInitiativeQueueV1({ids:['r','a'],clock,policy:normalizeInitiativeV1({mode:'wait',turnMs:1000}),human:id=>id==='a',remote:id=>id==='r'});
+ const tick=ms=>q.tick(ms,()=>true,id=>id==='r'?100:0,false);
+ const first=tick(500);
+ assert.equal(first.remote,'r');assert.equal(first.selected,null);assert.equal(clock.paused,true);
+ assert.equal(tick(1000).selected,null);
+ q.spend('r');assert.equal(clock.paused,false);
+ assert.equal(tick(1000).selected,'a');
+});
+test('snapshot/restore : une file autoritaire peut être reprise à l’identique',()=>{
+ const mk=()=>createInitiativeQueueV1({ids:['a','b'],clock:createAtbPauseClockV1({now:()=>0}),policy:normalizeInitiativeV1({mode:'active',turnMs:1000}),human:id=>id==='a'});
+ const host=mk(),guest=mk();
+ host.tick(600,()=>true,id=>id==='b'?50:0,false);
+ guest.restore(JSON.parse(JSON.stringify(host.snapshot())));
+ assert.deepEqual(guest.tick(1000,()=>true,id=>id==='b'?50:0,false),host.tick(1000,()=>true,id=>id==='b'?50:0,false));
+});
+test('réserve commune : activée par défaut, réglable',()=>{
+ assert.equal(normalizeInitiativeV1({}).sharedReserve,true);
+ assert.equal(normalizeInitiativeV1({sharedReserve:false}).sharedReserve,false);
+ assert.throws(()=>normalizeInitiativeV1({sharedReserve:'oui'}));
+});

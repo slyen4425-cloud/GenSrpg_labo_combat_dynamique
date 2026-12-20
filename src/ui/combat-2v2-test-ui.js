@@ -18,11 +18,11 @@ import {
 import { captureCreatureReactionActionIdV1 } from "../contracts/capture-creature-defensive-reaction-v1.js";
 import { captureReactionIconAssetIdV1 } from "../assets/capture-reaction-icon-presets-v1.js";
 import { configureCombatRecallCommandsV1 } from "../contracts/combat-command-definition.js";
-import { createCaptureCombatRosterControllerV1, mountCaptureCombatRosterPanelV1 } from "./capture-combat-roster-controller-v1.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-sylvorne-fx-size-20261111";
+import { createCaptureCombatRosterControllerV1, mountCaptureCombatRosterPanelV1 } from "./capture-combat-roster-controller-v1.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-sylvorne-fx-size-20261111-shared-reserve-20261220";
 import { createCombatSession } from "../core/combat/combat-session.js";
 import {skillCooldownRemainingMs} from "../core/combat/combat-state.js";
 import { createEmbeddedCombatLifecycleV1 } from "./embedded-combat-lifecycle-v1.js";
-import { createAtbPauseClockV1, createAtbDecisionGateV1, createInitiativeQueueV1, normalizeCombatStyleV1, ATB_TURN_MS_V1 } from "../core/combat/atb-pause-clock-v1.js?v=initiative-20261220";
+import { createAtbPauseClockV1, createAtbDecisionGateV1, createInitiativeQueueV1, normalizeCombatStyleV1, ATB_TURN_MS_V1 } from "../core/combat/atb-pause-clock-v1.js?v=initiative-r2-20261220";
 import { createCombatRuntime } from "../core/combat/combat-runtime.js?v=wall-state-20261031-wall-geometry-20261031-wall-ground-stop-20261101-wall-impact-20261101-channel-ground-mine-filter-20261102-solar-beneficial-contact-20261103";
 import { createBattleActorAiController, CAPTURE_AI_TACTICS_V1_DEFAULT } from "../core/combat/battle-actor-ai-controller.js?v=ai-charge-hold-20261105";
 import {
@@ -30,7 +30,7 @@ import {
   targetRelation
 } from "../core/combat/targeting.js";
 import { createCombatResolutionPresenter } from "../adapters/renderer/combat-resolution-presenter.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-channel-ground-mine-filter-20261102-wall-channel-loop-audio-20261103-solar-beneficial-contact-20261103";
-import { createDomSkillFxRenderer, applySpriteVisual } from "../adapters/renderer/dom-skill-fx.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220";
+import { createDomSkillFxRenderer, applySpriteVisual } from "../adapters/renderer/dom-skill-fx.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220";
 import { createCombatImpactHealthCueSyncV1 } from "../adapters/renderer/combat-impact-health-cue-v1.js";
 import { createDomStatusFxRenderer } from "../adapters/renderer/dom-status-fx.js";
 import { createDomCombatCalloutsV1 } from "../adapters/renderer/dom-combat-callouts-v1.js";
@@ -1447,8 +1447,22 @@ export async function mountCoop2v2Test({
     renderOpponentSkillLoadouts(state);
   }
 
+  // Réserve commune (initiative individuelle) : les places du même camp tenues sur cet
+  // appareil partagent leurs bancs. Le banc d'un joueur distant reste le sien.
+  function sharedReserveFrom(actorId){
+    if(!policy?.sharedReserve)return [];
+    const side=format.teamOf(actorId);
+    return format.actors.filter(a=>a.actorId!==actorId&&format.teamOf(a.actorId)===side&&
+      a.controllerId!=="human-remote"&&format.actor(actorId)?.controllerId!=="human-remote").map(a=>a.actorId);
+  }
+
   function initiativeLocked(){
-    return !!policy && (queue?.selected!==controlledActorId() || aiTurn!==null || runtime.activeActions.length>0 || koTransitions.size>0);
+    if(!policy)return false;
+    if(queue?.selected!==controlledActorId()||koTransitions.size>0)return true;
+    // Actif : les jauges continuent et le joueur choisit pendant que les autres agissent ;
+    // seule sa propre action en cours le bloque. Attente : une action à la fois.
+    if(policy.mode==="active")return runtime.hasActiveActionFor(controlledActorId());
+    return aiTurn!==null || runtime.activeActions.length>0;
   }
 
   function renderAvailability() {
@@ -2141,8 +2155,10 @@ export async function mountCoop2v2Test({
   // ATB with pause (per-universe style): ONE native runtime whose clock
   // stops while the player chooses; the side layout is presentation only.
   const atbClock = atbStyle ? createAtbPauseClockV1() : null;
-  if(policy)queue=createInitiativeQueueV1({ids:format.actors.filter(a=>a.controllerId!=="human-remote").map(a=>a.actorId),
-    human:id=>manualIds.includes(id),policy,clock:atbClock});
+  // Every fighter has a gauge, including another player's (coop/PvP): its turn
+  // waits for its own command and never moves this device's HUD.
+  if(policy)queue=createInitiativeQueueV1({ids:format.actors.map(a=>a.actorId),
+    human:id=>manualIds.includes(id),remote:id=>format.actor(id)?.controllerId==="human-remote",policy,clock:atbClock});
   let atbPrompt = null;
   let orderBar=null;
   function consumeTurn(id){
@@ -2161,10 +2177,12 @@ export async function mountCoop2v2Test({
     const name=id=>actorMeta(id)?.displayName??id;
     const order=result.order.map(id=>(format.teamOf(id)===format.teamOf(format.localActorId)?"◆ ":"◇ ")+name(id)).join(" → ");
     if(orderBar.textContent!==order)orderBar.textContent=order;
+    if(result.remote&&!result.selected)setStatus("En attente de "+name(result.remote)+"…","info");
     const id=result.selected;
-    atbPrompt.hidden=!id||busy||aiTurn!==null;
+    const canChoose=id&&(policy.mode==="active"?!koTransitions.size:!busy&&aiTurn===null);
+    atbPrompt.hidden=!canChoose;
     arena.dataset.atbPaused=String(atbClock.paused);
-    if(id&&!busy&&aiTurn===null){
+    if(canChoose){
       if(controlledActorId()!==id)localControl.select(id);
       const label=atbPrompt.querySelector(".atb-prompt__label");
       const title=(policy.mode==="wait"?"⏸ ":"")+name(id)+" · À toi !";
@@ -2600,7 +2618,8 @@ export async function mountCoop2v2Test({
         if (disposed) return;
       }
       if (decision) pendingEncourage = null;
-      const result = revived?.outcome === "encouraged" ? revived : rosterController.replaceKnockedOut(actorId);
+      const result = revived?.outcome === "encouraged" ? revived : rosterController.replaceKnockedOut(actorId,
+        policy?.sharedReserve ? { borrowFromTeamIds: sharedReserveFrom(actorId) } : undefined);
       koTransitions.delete(actorId);
       if (result.outcome === "team_defeated") {
         setStatus("Plus de réserve pour cette créature.", "info");
@@ -2649,6 +2668,7 @@ export async function mountCoop2v2Test({
       getCreatureDescriptor: creatureId => visuals.getCreatureDescriptor(creatureId),
       getRuntime: () => runtime, isTransitionPending: () => koTransitions.size > 0 || initiativeLocked(), setStatus,
       reserveTargetCandidates: () => pendingSkillId === null ? [] : reserveSkillTargetOptions(skillRefs.get(pendingSkillId)?.skill),
+      sharedReserveFrom,
       onTargetReserve(targetRef) {
         const skill = pendingSkillId === null ? null : skillRefs.get(pendingSkillId)?.skill;
         return skill ? activateLocalReserveSkill(skill,targetRef) : false;
