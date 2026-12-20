@@ -18,6 +18,7 @@ export function readCaptureUniverseEncounterSourceV1({storage,universeId}={}){
   return Object.freeze({statRegistry,progressionRules,
     ...(project.database.metadata?.combatHudLayoutV1===undefined?{}:{hudLayout:project.database.metadata.combatHudLayoutV1}),
     ...(project.database.metadata?.combatStyleV1===undefined?{}:{combatStyle:project.database.metadata.combatStyleV1}),
+    ...(project.database.metadata?.combatResourceV1===undefined?{}:{combatResource:project.database.metadata.combatResourceV1}),
     heroCreatureIds:normalizeHeroCreatureIdsV1(project.database.metadata?.heroCreatureIdsV1),
     creatureTransfers:Object.freeze(creatureTransfers),skillTransfers:Object.freeze(skillTransfers)});
 }
