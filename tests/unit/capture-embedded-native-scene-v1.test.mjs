@@ -41,3 +41,21 @@ test("real format partition decides defeat, not a GenSrpg UI outcome",async()=>{
  life.observe(state({player:0,ally:0,opponent:90,"opponent-b":0}));
  assert.equal((await life.completion).outcome,"defeat");
 });
+
+// Régression 2026-12-20 : « Combattants à l'écran » 1 à 7 par camp. Un combat
+// 3 contre 1 ou 7 contre 7 ne doit plus être refusé comme « non officiel ».
+test("embedded lifecycle accepts 1 to 7 fighters per side, uneven sides included",async()=>{
+ const build=(own,rival)=>{
+  const list=[...Array.from({length:own},(_,i)=>({actorId:"local-"+(i+1),teamId:"local-team"})),
+   ...Array.from({length:rival},(_,i)=>({actorId:"opponent-"+(i+1),teamId:"enemy-team"}))];
+  return {actors:list,localActorId:"local-1",teamOf(id){return list.find(a=>a.actorId===id)?.teamId;}};
+ };
+ for(const [own,rival] of [[1,1],[2,1],[1,3],[3,3],[4,4],[4,2],[7,7]]){
+  const f=build(own,rival);
+  const life=createEmbeddedCombatLifecycleV1({format:f});
+  const hp=Object.fromEntries(f.actors.map(a=>[a.actorId,a.teamId==="enemy-team"?0:50]));
+  assert.equal(life.observe(state(hp)),true,own+" contre "+rival);
+  assert.equal((await life.completion).outcome,"victory");
+ }
+ assert.throws(()=>createEmbeddedCombatLifecycleV1({format:build(8,7)}),/BattleFormat/);
+});
