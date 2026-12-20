@@ -9812,7 +9812,7 @@ async function hydrateAssetCatalog(root, listen, creatorVisualAssets = null) {
     root.dispatchEvent(new Event("capture-visual-assets-changed"));
   }
 
-  installReleaseFX(root);
+  installReleaseFX(root, assets, previewUrl);
 
   function mountCreatorVisualImporter(
     importer
