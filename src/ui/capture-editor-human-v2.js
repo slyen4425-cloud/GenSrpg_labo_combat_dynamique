@@ -8338,6 +8338,18 @@ function renderHumanStatRegistryV1(
     chargeRate.dataset.statDefinitionChargeRate =
       "true";
 
+    // Skill cooldown reduction (%) per point (Speed rule 20 December 2026).
+    const cooldownRate =
+      document.createElement("input");
+    cooldownRate.type = "number";
+    cooldownRate.min = "0";
+    cooldownRate.step = "0.05";
+    cooldownRate.value = String(
+      definition.cooldownReductionPctPerPoint ?? 0
+    );
+    cooldownRate.dataset.statDefinitionCooldownRate =
+      "true";
+
     const maxHpRate =
       document.createElement("input");
     maxHpRate.type = "number";
@@ -8405,6 +8417,10 @@ function renderHumanStatRegistryV1(
       statDefinitionField(
         "Réduction charge % / point",
         chargeRate
+      ),
+      statDefinitionField(
+        "Réduction recharge % / point",
+        cooldownRate
       ),
       statDefinitionField("Tous dégâts infligés % / point",outgoingRate),
       statDefinitionField(
@@ -8474,6 +8490,15 @@ function readHumanStatRegistryV1(root) {
           ).value,
           "Réduction charge % par point"
         ),
+      // Kept for Speed even at 0, so an author's explicit choice is never
+      // replaced by the saved-universe Speed upgrade on the next load.
+      ...(()=>{
+        const input=row.querySelector("[data-stat-definition-cooldown-rate]");
+        if(!input)return {};
+        const value=finiteNumber(input.value,"Réduction recharge % par point");
+        const statId=row.dataset.statDefinition;
+        return value!==0||statId==="speed"?{cooldownReductionPctPerPoint:value}:{};
+      })(),
       outgoingDamagePctPerPoint:finiteNumber(
         row.querySelector("[data-stat-definition-outgoing-damage-rate]").value,
         "Tous dégâts infligés % par point"
@@ -14645,6 +14670,9 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
                   root,
                   "[data-stat-custom-charge-pct-per-point]"
                 ),
+              ...(root.querySelector("[data-stat-custom-cooldown-pct-per-point]")
+                ? {cooldownReductionPctPerPoint:numericValue(root,"[data-stat-custom-cooldown-pct-per-point]")}
+                : {}),
               damageReductionPctPerPoint:
                 numericValue(
                   root,

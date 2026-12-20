@@ -18,7 +18,8 @@
       "resistanceChannel": null,
       "damagePctPerPoint": 0,
       "resistancePctPerPoint": 0,
-      "chargeTimeReductionPctPerPoint": 1
+      "chargeTimeReductionPctPerPoint": 0.25,
+      "cooldownReductionPctPerPoint": 0.1
     },
     {
       "id": "physical",

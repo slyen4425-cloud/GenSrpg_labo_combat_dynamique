@@ -266,6 +266,12 @@ function normalizeFighter(input) {
       input.approachTimeModifierPct ?? 0,
       `${id}.approachTimeModifierPct`
     ),
+    // Permanent skill cooldown modifier (%), e.g. -4.6 for 46 Speed points
+    // at 0.1 %/point. Applied once, when a cooldown starts.
+    skillCooldownModifierPct: finiteNumber(
+      input.skillCooldownModifierPct ?? 0,
+      `${id}.skillCooldownModifierPct`
+    ),
     chargeTimeEffects: Object.freeze(effects),
     skillCooldowns: normalizeSkillCooldowns(
       input.skillCooldowns,
@@ -450,7 +456,14 @@ export function withSkillCooldown(
   if (!id) {
     throw new TypeError("skillId must be a non-empty string");
   }
-  const duration = finiteNonNegative(cooldownMs, "cooldownMs");
+  const baseDuration = finiteNonNegative(cooldownMs, "cooldownMs");
+  if (baseDuration === 0) {
+    return state;
+  }
+  const duration = Math.round(
+    baseDuration *
+      Math.max(0, 1 + (fighter.skillCooldownModifierPct ?? 0) / 100)
+  );
   if (duration === 0) {
     return state;
   }

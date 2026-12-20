@@ -142,6 +142,7 @@ function normalizeStatEffects(input) {
     "damagePctByChannel",
     "resistancePctByChannel",
     "chargeTimeReductionPct",
+    "cooldownReductionPct",
     "damageReductionPct",
     "outgoingDamagePct"
   ]);
@@ -175,6 +176,7 @@ function normalizeStatEffects(input) {
         value.damageReductionPct ?? 0,
         "combat.statEffects.damageReductionPct"
       ),
+    cooldownReductionPct:nonNegativeNumber(value.cooldownReductionPct??0,"combat.statEffects.cooldownReductionPct"),
     outgoingDamagePct:nonNegativeNumber(value.outgoingDamagePct??0,"combat.statEffects.outgoingDamagePct")
   });
 }
@@ -266,6 +268,8 @@ export function adaptCaptureCreatureToFighterConfig(
     output.damageReductionPct =
       statEffects.damageReductionPct;
     if(statEffects.outgoingDamagePct!==0)output.outgoingDamagePct=statEffects.outgoingDamagePct;
+    // Speed (or any stat) shortens skill cooldowns: -X % of each cooldown.
+    if(statEffects.cooldownReductionPct!==0)output.skillCooldownModifierPct=-statEffects.cooldownReductionPct;
   }
 
   if (

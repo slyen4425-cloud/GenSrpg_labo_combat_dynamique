@@ -37,6 +37,7 @@ export function explainCaptureStatV1({definition, points = 0}) {
   if (normalized.damageChannel) parts.push("+"+decimal(normalized.damagePctPerPoint)+" % dégâts "+nameFor(normalized.damageChannel)+"/point");
   if (normalized.resistanceChannel) parts.push("+"+decimal(normalized.resistancePctPerPoint)+" % résistance "+nameFor(normalized.resistanceChannel)+"/point");
   if (normalized.chargeTimeReductionPctPerPoint) parts.push("-"+decimal(normalized.chargeTimeReductionPctPerPoint)+" % de temps de charge/point");
+  if (normalized.cooldownReductionPctPerPoint) parts.push("-"+decimal(normalized.cooldownReductionPctPerPoint)+" % de recharge des compétences/point");
   if (normalized.maxHpPerPoint) parts.push("+"+decimal(normalized.maxHpPerPoint)+" PV max/point");
   if (normalized.damageReductionPctPerPoint) {
     parts.push(decimal(normalized.damageReductionPctPerPoint)+" % de réduction générale des dégâts/point");

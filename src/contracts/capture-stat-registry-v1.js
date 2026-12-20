@@ -14,6 +14,7 @@ const STAT_FIELDS = new Set([
   "damagePctPerPoint",
   "resistancePctPerPoint",
   "chargeTimeReductionPctPerPoint",
+  "cooldownReductionPctPerPoint",
   "damageReductionPctPerPoint",
   "outgoingDamagePctPerPoint",
   "maxHpPerPoint",
@@ -118,6 +119,11 @@ function normalizeStat(raw, index) {
     ...(value.maxValue != null
       ? {maxValue:positiveNumber(value.maxValue,field+".maxValue")}
       : {}),
+    // Skill cooldown reduction (%) per point. Optional: absent = 0 and the
+    // field stays absent so older registries keep their exact shape.
+    ...(Object.prototype.hasOwnProperty.call(value,"cooldownReductionPctPerPoint")
+      ? {cooldownReductionPctPerPoint:nonNegativeNumber(value.cooldownReductionPctPerPoint,field+".cooldownReductionPctPerPoint",0)}
+      : {}),
     ...(Object.prototype.hasOwnProperty.call(value,"outgoingDamagePctPerPoint")
       ? {outgoingDamagePctPerPoint:nonNegativeNumber(value.outgoingDamagePctPerPoint,field+".outgoingDamagePctPerPoint",0)}
       : {}),
@@ -181,4 +187,43 @@ export function captureStatDefinitionForIdV1(
     registry.stats.find((entry) => entry.id === id) ??
     null
   );
+}
+
+// Speed rule of 20 December 2026 (author decision): each Speed point reduces
+// creature charge time by 0.25 % (was 1 %) and skill cooldowns by 0.1 %.
+export const CAPTURE_SPEED_RULE_20261220 = Object.freeze({
+  statId: "speed",
+  legacyChargeTimeReductionPctPerPoint: 1,
+  chargeTimeReductionPctPerPoint: 0.25,
+  cooldownReductionPctPerPoint: 0.1
+});
+
+// Saved universes carry their own copy of the registry. Upgrade ONLY the
+// untouched historical default (speed = 1 % of charge, no cooldown field):
+// a value the author already customised, or a registry saved after this rule
+// (it has the cooldown field), is kept exactly as it is and stays editable.
+export function upgradeCaptureStatRegistrySpeedRuleV1(input) {
+  if (!input || typeof input !== "object" || !Array.isArray(input.stats)) {
+    return input;
+  }
+  const rule = CAPTURE_SPEED_RULE_20261220;
+  let changed = false;
+  const stats = input.stats.map((stat) => {
+    if (
+      !stat || typeof stat !== "object" ||
+      stat.id !== rule.statId ||
+      Object.prototype.hasOwnProperty.call(stat, "cooldownReductionPctPerPoint") ||
+      Number(stat.chargeTimeReductionPctPerPoint) !==
+        rule.legacyChargeTimeReductionPctPerPoint
+    ) {
+      return stat;
+    }
+    changed = true;
+    return {
+      ...stat,
+      chargeTimeReductionPctPerPoint: rule.chargeTimeReductionPctPerPoint,
+      cooldownReductionPctPerPoint: rule.cooldownReductionPctPerPoint
+    };
+  });
+  return changed ? { ...input, stats } : input;
 }

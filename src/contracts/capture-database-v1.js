@@ -12,7 +12,8 @@ import {
   captureActiveSkillIdsV1
 } from "./capture-active-skill-loadout-v1.js";
 import {
-  normalizeCaptureStatRegistryV1
+  normalizeCaptureStatRegistryV1,
+  upgradeCaptureStatRegistrySpeedRuleV1
 } from "./capture-stat-registry-v1.js";
 import {
   normalizeCaptureCreatureStatValuesV1
@@ -252,9 +253,13 @@ export function normalizeCaptureDatabaseV1(
     );
   }
 
+  // Saved universes keep their own registry copy: bring the untouched
+  // historical Speed default to the 20 December 2026 rule (see contract).
   const statRegistry=
     normalizeCaptureStatRegistryV1(
-      value.statRegistry
+      upgradeCaptureStatRegistrySpeedRuleV1(
+        value.statRegistry
+      )
     );
   const progressionRules=
     normalizeCaptureProgressionRulesV1(

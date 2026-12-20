@@ -30,6 +30,9 @@ function projectDefinition(definition, pointsInput) {
     chargeTimeReductionPct:
       points *
       definition.chargeTimeReductionPctPerPoint,
+    cooldownReductionPct:
+      points *
+      (definition.cooldownReductionPctPerPoint ?? 0),
     damageReductionPct:
       points *
       (
@@ -83,6 +86,7 @@ export function projectCaptureStatEffectsV1({
   const damagePctByChannel = {};
   const resistancePctByChannel = {};
   let chargeTimeReductionPct = 0;
+  let cooldownReductionPct = 0;
   let damageReductionPct = 0;
   let outgoingDamagePct = 0;
   let maxHp = 0;
@@ -111,6 +115,8 @@ export function projectCaptureStatEffectsV1({
 
     chargeTimeReductionPct +=
       projected.chargeTimeReductionPct;
+    cooldownReductionPct +=
+      projected.cooldownReductionPct;
     damageReductionPct +=
       projected.damageReductionPct;
     outgoingDamagePct += projected.outgoingDamagePct;
@@ -124,6 +130,7 @@ export function projectCaptureStatEffectsV1({
     resistancePctByChannel:
       Object.freeze(resistancePctByChannel),
     chargeTimeReductionPct,
+    cooldownReductionPct,
     damageReductionPct,
     outgoingDamagePct,
     maxHp,
