@@ -43,11 +43,15 @@ Promise.resolve()
     // Lab preview of the per-universe style: coop-2v2.html?style=atb-side
     const combatStyle = new URLSearchParams(location.search).get("style") === "atb-side" ? "atb-side" : "realtime";
     if (combatStyle === "atb-side") for (const slot of root.querySelectorAll('.fighter--player[data-demo-slot],.fighter--ally[data-demo-slot]')) slot.dataset.demoView = "opponent";
+    // The standalone lab preview can exercise the same authored initiative policy.
+    const mode=new URLSearchParams(location.search).get("initiative");
+    const initiativeConfig=combatStyle==="atb-side"&&["wait","active"].includes(mode)?{mode,stat:"fixed"}:null;
     const visuals = await mountCombatDemo({ root });
     const combat = await mountCoop2v2Test({
       root,
       visuals,
       combatStyle,
+      initiativeConfig,
       presentationAssets: demoPresentationAssets
     });
 

@@ -166,6 +166,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Real Chromium native ATB automatic HUD handoff
+        run: node tests/browser/initiative-native-hud-smoke.mjs
       - name: Real Chromium standalone 2v2 mobile preview startup
         run: node tests/browser/expanding-wave-mini-preview-smoke.mjs
       - name: Real Chromium mobile/PC creature feet and proportions, 1v1 and 2v2
