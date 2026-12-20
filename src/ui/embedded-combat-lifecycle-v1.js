@@ -2,7 +2,9 @@
 // It never owns combat rules, timers, AI, damage or a second CombatSession.
 export function createEmbeddedCombatLifecycleV1({format}) {
   const actors=format?.actors;
-  if (!Array.isArray(actors)||![2,4].includes(actors.length)||
+  // 1 to 7 fighters on screen per side (universe « Combattants à l'écran »):
+  // from 2 actors (1 against 1) up to 14 (7 against 7), sides may differ.
+  if (!Array.isArray(actors)||actors.length<2||actors.length>14||
       typeof format?.teamOf!=="function"||
       typeof format?.localActorId!=="string"||
       !actors.some(actor=>actor.actorId===format.localActorId)) {
