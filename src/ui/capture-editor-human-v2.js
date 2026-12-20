@@ -16106,7 +16106,7 @@ function installReleaseFX(root, author, register) {
     group.setAttribute('aria-label','Catégorie');
     const categories=['Tous','Corps à corps','Projectiles','Rayons','Zones','États','Mobilité','Décors','Récompenses','Technique'];
     categories.forEach(t=>group.append(el('option',t)));
-    const classify=n=>/plasma|gas_leak/.test(n)?9:/slash|blade|thrust/.test(n)?1:/orb_loop|missile|fireball|sonic/.test(n)?2:/beam|breath/.test(n)?3:/pool|ground|tornado|bubbles|cloud|circle|flames/.test(n)?4:/teleport|warp|speed|portal|respawn/.test(n)?6:/fireflies|dust|glints|pollen/.test(n)?7:/coin|star_glint|rarity|collect/.test(n)?8:5;
+    const classify=n=>/plasma|gas_leak/.test(n)?9:/slash|blade|thrust/.test(n)?1:/orb_loop|missile|fireball|sonic/.test(n)?2:/(^|_)beam_|breath/.test(n)?3:/pool|ground|tornado|bubbles|cloud|circle|flames/.test(n)?4:/teleport|warp|speed|portal|respawn/.test(n)?6:/fireflies|dust|glints|pollen/.test(n)?7:/coin|star_glint|rarity|collect/.test(n)?8:5;
     const clean=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
     function fill(){
       if(!index)return;
