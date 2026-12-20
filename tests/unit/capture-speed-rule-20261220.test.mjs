@@ -84,3 +84,40 @@ test("saved universe databases and the editor go through the Speed upgrade and e
   assert.match(editor, /"Réduction recharge % \/ point"/);
   assert.match(editor, /data-stat-definition-cooldown-rate/);
 });
+
+test("temporary Speed statuses also shorten the cooldown that starts during them", async () => {
+  const { projectStatusStatEffectsV1 } = await import("../../src/core/combat/status-effect-projection-v1.js");
+  const { normalizeStatEffectRulesByIdV1 } = await import("../../src/contracts/stat-effect-rules-v1.js");
+  const rules = normalizeStatEffectRulesByIdV1({
+    speed: { damageChannel: null, resistanceChannel: null, chargeTimeReductionPctPerPoint: 0.25, cooldownReductionPctPerPoint: 0.1 }
+  });
+  assert.equal(rules.speed.cooldownReductionPctPerPoint, 0.1);
+  const fighter = {
+    statEffectRulesById: rules,
+    statValuesById: { speed: 40 },
+    statusEffects: [{
+      definition: { kind: "stat_modifier", statId: "speed", modifierMode: "points", deltaPoints: 30, durationModel: "timed" },
+      stacks: 1, appliedAtMs: 0, expiresAtMs: 5000
+    }]
+  };
+  const active = projectStatusStatEffectsV1({ fighter, atMs: 1000 });
+  assert.equal(active.cooldownReductionPct, 3);
+  assert.equal(active.chargeTimeReductionPct, 7.5);
+  assert.equal(projectStatusStatEffectsV1({ fighter, atMs: 6000 }).cooldownReductionPct, 0);
+  // 40 base Speed (-4 %) + active +30 Speed (-3 %) => 30 s becomes 27.9 s.
+  const base = { hp: 10, maxHp: 10, energy: 0, maxEnergy: 10 };
+  const state = createCombatState({ fighters: [
+    { id: "a", name: "A", team: "player", ...base, skillCooldownModifierPct: -4 },
+    { id: "b", name: "B", team: "enemy", ...base }
+  ] });
+  const after = withSkillCooldown(state, "a", "s", 30000, -active.cooldownReductionPct);
+  assert.equal(skillCooldownRemainingMs(after, "a", "s"), 27900);
+});
+
+test("exporter carries the cooldown coefficient into runtime stat rules and the resolver uses it", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const exporter = await readFile(new URL("../../src/adapters/input/capture/capture-editor-exporter-v3.js", import.meta.url), "utf8");
+  assert.match(exporter, /cooldownReductionPctPerPoint:definition\.cooldownReductionPctPerPoint/);
+  const resolver = await readFile(new URL("../../src/core/combat/action-resolver.js", import.meta.url), "utf8");
+  assert.equal((resolver.match(/activeCooldownModifierPctV1\(spent, /g) ?? []).length, 2);
+});

@@ -44,6 +44,7 @@ const RULE_FIELDS = new Set([
   "damagePctPerPoint",
   "resistancePctPerPoint",
   "chargeTimeReductionPctPerPoint",
+  "cooldownReductionPctPerPoint",
   "damageReductionPctPerPoint",
   "outgoingDamagePctPerPoint"
 ]);
@@ -121,6 +122,9 @@ export function normalizeStatEffectRulesByIdV1(
             statId +
             ".chargeTimeReductionPctPerPoint"
         ),
+      ...(Object.prototype.hasOwnProperty.call(rule,"cooldownReductionPctPerPoint")
+        ? {cooldownReductionPctPerPoint:nonNegative(rule.cooldownReductionPctPerPoint,field+"."+statId+".cooldownReductionPctPerPoint")}
+        : {}),
       ...(Object.prototype.hasOwnProperty.call(rule,"outgoingDamagePctPerPoint")
         ? {outgoingDamagePctPerPoint:nonNegative(rule.outgoingDamagePctPerPoint,field+"."+statId+".outgoingDamagePctPerPoint")}
         : {}),

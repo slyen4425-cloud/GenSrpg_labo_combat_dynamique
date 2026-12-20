@@ -450,7 +450,10 @@ export function withSkillCooldown(
   state,
   fighterId,
   skillId,
-  cooldownMs
+  cooldownMs,
+  // Extra modifier (%) from active statuses at commit time, e.g. -3 for a
+  // temporary +30 Speed at 0.1 %/point. Added to the permanent modifier.
+  activeModifierPct = 0
 ) {
   const fighter = state.fighters[fighterId];
   if (!fighter) {
@@ -466,7 +469,8 @@ export function withSkillCooldown(
   }
   const duration = Math.round(
     baseDuration *
-      Math.max(0, 1 + (fighter.skillCooldownModifierPct ?? 0) / 100)
+      Math.max(0, 1 + ((fighter.skillCooldownModifierPct ?? 0) +
+        (Number.isFinite(activeModifierPct) ? activeModifierPct : 0)) / 100)
   );
   if (duration === 0) {
     return state;

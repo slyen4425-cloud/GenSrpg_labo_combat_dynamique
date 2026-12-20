@@ -118,6 +118,14 @@ function event(type, atMs, data = {}) {
   return Object.freeze({ type, atMs, ...data });
 }
 
+// Active Speed statuses (stat_modifier) shorten the cooldown that starts now.
+function activeCooldownModifierPctV1(state, fighterId) {
+  return -projectStatusStatEffectsV1({
+    fighter: fighterOf(state, fighterId),
+    atMs: state.elapsedMs
+  }).cooldownReductionPct;
+}
+
 function preparationFor(
   state,
   fighterId,
@@ -704,7 +712,8 @@ export function resolveSkillStart({
     spent,
     actorId,
     skill.id,
-    skill.cooldownMs
+    skill.cooldownMs,
+    activeCooldownModifierPctV1(spent, actorId)
   );
   const committed = withSkillUseRecorded(
     cooldownCommitted,
@@ -902,7 +911,8 @@ export function resolveReaction({
     spent,
     action.targetId,
     reactionSkill.id,
-    reactionSkill.cooldownMs
+    reactionSkill.cooldownMs,
+    activeCooldownModifierPctV1(spent, action.targetId)
   );
   const committed = withSkillUseRecorded(
     cooldownCommitted,
