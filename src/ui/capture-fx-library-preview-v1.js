@@ -1,6 +1,6 @@
 import {releaseFX,fxTypes} from "../../data/release-fx-v1.js";
 import {applySpriteVisual as playReleaseFX} from "../adapters/renderer/dom-skill-fx.js";
-export function installReleaseFX(root){
+export function installReleaseFX(root, assets = releaseFX, resolveUrl = asset => asset.resource?.runtimeUrl){
   if(typeof document==='undefined'||!root.querySelectorAll)return;
   const make=(tag,label)=>{const a=document.createElement(tag);if(label)a.textContent=label;return a};
   function open(target){
@@ -17,31 +17,37 @@ export function installReleaseFX(root){
     for(const a of [type,search,list])a.style.cssText='width:100%;min-width:0;color:#142132;background:white;padding:6px';
     for(const a of [ok,close])a.type='button';
     fxTypes.forEach(t=>type.append(make('option',t)));
+    const available = new Set(Array.from(target.options, o => o.value));
+    const candidates = [...new Map(assets.filter(a => available.has(a.id)).map(a => [a.id,a])).values()];
+    type.append(make('option','Autres'));
+    const category = a => a.typeIndex ?? fxTypes.length;
     let serial=0,chosen,anim;
     function preview(){
       const token=++serial;
       anim?.cancel();screen.replaceChildren();ok.disabled=true;
-      chosen=releaseFX.find(a=>a.id===list.value);
+      chosen=candidates.find(a=>a.id===list.value);
       if(!chosen){note.textContent='Aucun résultat';return}
       note.textContent='Chargement…';
       const img=new Image();
       img.onerror=()=>{if(token===serial)note.textContent='Image indisponible'};
       img.onload=()=>{
         if(token!==serial||!d.open)return;
-        if(img.naturalWidth!==1024||img.naturalHeight!==1024){note.textContent='Format inattendu';return}
+        const resource=chosen.resource || {};
+        const frames=Number(resource.frameCount)||1;
         const node=make('div');node.style.cssText='position:absolute;inset:0;width:100%;height:100%;background-repeat:no-repeat';
         screen.append(node);
-        anim=playReleaseFX(node,{...chosen.resource,url:img.src,assetId:chosen.id,playbackMode:'loop'},2133).frameAnimation;
-        note.textContent=fxTypes[chosen.typeIndex]+' · '+(chosen.resource.playbackMode==='loop'?'Boucle':'Lecture unique');
+        if(frames>1) anim=playReleaseFX(node,{...resource,frameCount:frames,url:img.src,assetId:chosen.id,playbackMode:'loop'},frames*(Number(resource.frameMs)||100)).frameAnimation;
+        else Object.assign(node.style,{backgroundImage:`url(${JSON.stringify(img.src)})`,backgroundSize:'contain',backgroundPosition:'center'});
+        note.textContent=(fxTypes[category(chosen)]||'Autres')+' · '+(chosen.resource.playbackMode==='loop'?'Boucle':'Lecture unique');
         ok.disabled=false;
       };
-      img.src=chosen.resource.runtimeUrl;
+      const url=resolveUrl(chosen); if(url) img.src=url; else note.textContent='Image indisponible';
     }
     const clean=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
     function filter(){
       const old=list.value||target.value;
-      const matches=releaseFX.filter(a=>(!type.selectedIndex||a.typeIndex===type.selectedIndex)&&clean(a.label+' '+fxTypes[a.typeIndex]+' '+a.tags[1]).includes(clean(search.value)));
-      list.replaceChildren(...matches.map(a=>{const o=make('option',a.label);o.value=a.id;return o}));
+      const matches=candidates.filter(a=>(!type.selectedIndex||category(a)===type.selectedIndex)&&clean((a.label||a.id)+' '+(fxTypes[category(a)]||'Autres')+' '+(a.tags||[]).join(' ')).includes(clean(search.value)));
+      list.replaceChildren(...matches.map(a=>{const o=make('option',a.label||a.id);o.value=a.id;return o}));
       if(matches.length)list.value=matches.find(a=>a.id===old)?.id||matches[0].id;
       preview();
     }
@@ -49,7 +55,7 @@ export function installReleaseFX(root){
     close.onclick=()=>d.close();
     ok.onclick=()=>{
       if(!chosen||!target.isConnected)return;
-      if(!Array.from(target.options).some(o=>o.value===chosen.id))target.add(new Option(chosen.label,chosen.id));
+      if(!Array.from(target.options).some(o=>o.value===chosen.id))target.add(new Option(chosen.label||chosen.id,chosen.id));
       target.value=chosen.id;target.dispatchEvent(new Event('change',{bubbles:true}));d.close();
     };
     d.onclose=()=>{serial++;anim?.cancel();d.remove()};
