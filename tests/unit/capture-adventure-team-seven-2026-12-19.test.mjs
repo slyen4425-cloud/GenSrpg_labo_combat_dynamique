@@ -74,3 +74,12 @@ test('without the setting the adventure stays 1 against 1 with a reserve',()=>{
  assert.deepEqual(source.battleFormat.teams['local-team'],['local-1']);
  assert.equal(source.roster.teams['local-1'].members.length,2);
 });
+
+test('solo control needs exactly two local fighters on screen',()=>{
+ assert.throws(()=>buildCaptureEditorCombatTestV1({...x,allyControlMode:'solo',
+  localCreatureIds:['hero','a','a'],opponentCreatureIds:['enemy'],activePerTeam:{local:3,opponent:1}
+ }),/exactement 2/);
+ assert.ok(buildCaptureEditorCombatTestV1({...x,allyControlMode:'solo',
+  localCreatureIds:['hero','a'],opponentCreatureIds:['enemy','enemy'],activePerTeam:2
+ }));
+});

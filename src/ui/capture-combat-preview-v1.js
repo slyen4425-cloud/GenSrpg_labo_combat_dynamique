@@ -64,7 +64,9 @@ export async function mountCaptureCombatPreviewV1({
   // collects the arena slots (the template carries two per side).
   if (nativeCombatSource?.battleFormat && root?.querySelector) {
     const crowd = resolveCombatPreviewFormatV1(nativeCombatSource.battleFormat);
-    ensureCombatCrowdSlotsV1({ root, teams: [crowd.localActorIds, crowd.enemyActorIds] });
+    ensureCombatCrowdSlotsV1({ root, teams: [crowd.localActorIds, crowd.enemyActorIds],
+      displayNameByActor: Object.fromEntries((nativeCombatSource.battleFormat.actors ?? [])
+        .map(actor => [actor.actorId, actor.displayName])) });
   }
   // ATB side view: the team uses the same face-on art as the enemies.
   const atbSide = combatStyle === "atb-side" && !hudAuthoring;

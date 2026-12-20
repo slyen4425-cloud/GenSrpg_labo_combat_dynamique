@@ -96,6 +96,10 @@ export function buildCaptureEditorCombatTestV1({
       throw new RangeError("Choisis de 1 à " + CAPTURE_MAX_ACTIVE_SLOTS_V1 + " créatures actives, sans dépasser la taille de chaque équipe.");
     }
   }
+  // Solo control alternates between exactly two local fighters.
+  if (allyControlMode === "solo" && localCount !== 2) {
+    throw new RangeError("Le contrôle solo demande exactement 2 combattants de ton côté.");
+  }
   const levels=resolveCaptureCombatCreatureLevelsV1({
     localCreatureIds:local,opponentCreatureIds:opponent,
     previewLevel,creatureLevelsById
@@ -185,7 +189,8 @@ export function mountCaptureEditorCombatTeamControlsV1({ root, configuredCreatur
     const largest = Math.max(Number(localCount.value), Number(opponentCount.value));
     for (const option of active.options) option.disabled = Number(option.value) > largest;
     if (Number(active.value) > largest) active.value = String(largest);
-    if (allyControl) allyControl.disabled = !(Number(active.value) >= 2 && Number(localCount.value) >= 2);
+    // Solo control switches between exactly two local fighters; larger teams keep AI allies.
+    if (allyControl) allyControl.disabled = Math.min(Number(active.value), Number(localCount.value)) !== 2;
   }
   function refresh() {
     if (disposed) return;
@@ -243,7 +248,7 @@ export function mountCaptureEditorCombatTeamControlsV1({ root, configuredCreatur
         opponentCreatureIds: opponentSelects.map(s => s.value).slice(0, Number(opponentCount.value)),
         // A plain number when both sides field as many fighters (4 against 1 otherwise).
         activePerTeam: localActive === opponentActive ? localActive : { local: localActive, opponent: opponentActive },
-        ...(allyControl?.value === "solo" && Number(active.value) >= 2 ? { allyControlMode: "solo" } : {})
+        ...(allyControl?.value === "solo" && localActive === 2 ? { allyControlMode: "solo" } : {})
       };
     },
     dispose() { if (disposed) return; disposed = true; listeners.splice(0).forEach(remove => remove()); }

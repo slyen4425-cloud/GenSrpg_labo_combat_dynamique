@@ -26,7 +26,7 @@ function renameActor(element, fromId, toId) {
 
 // Creates the missing DOM of every actor whose slot is absent. Returns the
 // created actor ids (empty for the authored 1v1 / 2v2 pages).
-export function ensureCombatCrowdSlotsV1({ root, teams }) {
+export function ensureCombatCrowdSlotsV1({ root, teams, displayNameByActor = null }) {
   const created = [];
   for (const actorIds of teams) {
     if (actorIds.length > COMBAT_CROWD_MAX_PER_SIDE_V1) {
@@ -42,7 +42,13 @@ export function ensureCombatCrowdSlotsV1({ root, teams }) {
         // Keep the team order in the page: after the previous actor's element.
         const anchor = [...root.querySelectorAll(`[data-preview-actor-ui="${previous}"]`)]
           .find(node => node.matches("[data-demo-slot]") === isSlot) ?? original;
-        anchor.after(renameActor(original.cloneNode(true), source, actorId));
+        const clone = renameActor(original.cloneNode(true), source, actorId);
+        // A clone starts with its model's name: label it with its own fighter.
+        const name = displayNameByActor?.[actorId];
+        if (typeof name === "string" && name) {
+          for (const title of clone.querySelectorAll("[data-demo-label], strong")) title.textContent = name;
+        }
+        anchor.after(clone);
       }
       created.push(actorId);
     }

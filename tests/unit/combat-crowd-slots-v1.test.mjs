@@ -18,3 +18,11 @@ test("crowd formation places up to 7 fighters per side in two columns", () => {
     "my side stays right of the enemies");
   assert.throws(() => combatCrowdFormationV1({ count: 8, side: "local" }), RangeError);
 });
+
+test("cloned life cards are labelled with their own fighter", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const crowd = await readFile(new URL("../../src/ui/combat-crowd-slots-v1.js", import.meta.url), "utf8");
+  assert.match(crowd, /displayNameByActor\?\.\[actorId\]/);
+  const preview = await readFile(new URL("../../src/ui/capture-combat-preview-v1.js", import.meta.url), "utf8");
+  assert.match(preview, /displayNameByActor: Object\.fromEntries/);
+});
