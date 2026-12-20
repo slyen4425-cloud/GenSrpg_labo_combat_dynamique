@@ -26,3 +26,27 @@ test("cloned life cards are labelled with their own fighter", async () => {
   const preview = await readFile(new URL("../../src/ui/capture-combat-preview-v1.js", import.meta.url), "utf8");
   assert.match(preview, /displayNameByActor: Object\.fromEntries/);
 });
+
+test("side view: a crowded team (3 to 7) stands on the right with compact ally cards", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { applyCombatCrowdLayoutV1 } = await import("../../src/ui/combat-crowd-slots-v1.js");
+  const attrs = new Map();
+  const arena = { setAttribute: (k, v) => attrs.set(k, v), removeAttribute: (k) => attrs.delete(k) };
+  const root = { querySelector: (sel) => (sel === "[data-combat-arena]" ? arena : null), querySelectorAll: () => [] };
+  applyCombatCrowdLayoutV1({ root, localActorIds: ["a", "b", "c"], enemyActorIds: ["x"] });
+  assert.equal(attrs.get("data-crowd-local"), "true");
+  applyCombatCrowdLayoutV1({ root, localActorIds: ["a", "b"], enemyActorIds: ["x"] });
+  assert.equal(attrs.has("data-crowd-local"), false, "1-2 fighters keep the authored side view");
+  const css = await readFile(new URL("../../examples/dom-demo/demo.css", import.meta.url), "utf8");
+  const shift = css.match(/\.arena\.arena\.arena--atb-side \.fighter\.fighter\[data-crowd="local"\] \{\s*left: calc\(var\(--crowd-left\) \+ (\d+)%\) !important;/);
+  assert.ok(shift, "side-view team shift rule");
+  const local = combatCrowdFormationV1({ count: 7, side: "local" });
+  const enemy = combatCrowdFormationV1({ count: 7, side: "enemy" });
+  const front = Math.min(...local.map((p) => p.left)) + Number(shift[1]);
+  assert.ok(front > 50, "the team's front column is right of the middle");
+  assert.ok(Math.max(...local.map((p) => p.left + p.width / 2)) + Number(shift[1]) <= 80, "clear of the compact ally cards");
+  assert.ok(Math.max(...enemy.map((p) => p.left)) < 50, "enemies stay on the left");
+  assert.match(css, /\[data-crowd-local="true"\] \.coop-command-stack \.squad-card--command-ally \{[^}]*width: clamp\(7\.5rem, 15vw, 9\.5rem\)/);
+  const editor = await readFile(new URL("../../examples/dom-demo/capture-editor-v2.html", import.meta.url), "utf8");
+  assert.match(editor, /demo\.css\?v=team-right-20261220-/);
+});

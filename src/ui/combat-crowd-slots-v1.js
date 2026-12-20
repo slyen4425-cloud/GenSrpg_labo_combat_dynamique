@@ -98,6 +98,13 @@ export function applyCombatCrowdLayoutV1({ root, localActorIds, enemyActorIds })
       slot.style.setProperty("--crowd-z", String(place.zIndex));
     });
   }
+  // The arena knows when the player's side is crowded: the side view (ATB)
+  // then moves the team to the right and narrows the ally cards (CSS only).
+  const arena = root.querySelector?.("[data-combat-arena]");
+  if (arena) {
+    if (localActorIds.length > 2) arena.setAttribute("data-crowd-local", "true");
+    else arena.removeAttribute("data-crowd-local");
+  }
   // With more than two enemies, their life cards form a compact grid along the top.
   const enemyCrowded = enemyActorIds.length > 2;
   enemyActorIds.forEach((actorId, index) => {
