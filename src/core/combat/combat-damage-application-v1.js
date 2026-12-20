@@ -50,6 +50,14 @@ export function incomingEffectMultiplierV1({state,targetActorId,affectedPolarity
 
 // One HP-heal owner for ordinary heals, periodic healing and life steal.
 // The cure cannot create a second HP authority or a damage/heal recursion.
+// Healer's permanent « Soins prodigués » bonus (stats), applied to the
+// requested amount before the target's own beneficial modifiers.
+export function healerAmountV1(state,healerActorId,amount){
+  const pct=Number(state?.fighters?.[healerActorId]?.outgoingHealPct)||0;
+  const base=Math.max(0,Number(amount)||0);
+  return pct>0?Math.round(base*(1+pct/100)*100)/100:base;
+}
+
 export function applyCombatHealV1({state,targetActorId,amount,atMs=state.elapsedMs}) {
   const before=fighterOf(state,targetActorId).hp;
   const requested=Math.max(0,Number(amount)||0);

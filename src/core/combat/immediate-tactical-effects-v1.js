@@ -6,7 +6,8 @@ import {
 } from "./combat-damage-v1.js";
 import {
   applyCombatDamageV1,
-  applyCombatHealV1
+  applyCombatHealV1,
+  healerAmountV1
 } from "./combat-damage-application-v1.js";
 import {
   resolveTacticalEffectTargetIdsV1
@@ -469,7 +470,7 @@ export function applyImmediateTacticalEffectsV1({
       }
 
       if (effect.kind === "heal") {
-        const healed=applyCombatHealV1({state:nextState,targetActorId:affectedId,amount:effect.amount,atMs:combatAtMs});
+        const healed=applyCombatHealV1({state:nextState,targetActorId:affectedId,amount:healerAmountV1(nextState,actorId,effect.amount),atMs:combatAtMs});
         nextState=healed.state;
         const before=healed.hpBefore;
         const after=healed.hpAfter;

@@ -19,13 +19,15 @@ export function projectCaptureOwnedCombatPreviewV1({record,statRegistry,statAllo
   }).get(speciesId);
   const effects=projectCaptureStatEffectsV1({registry:statRegistry,statValues:owned.statValues});
   const {damagePctByChannel,resistancePctByChannel,chargeTimeReductionPct,
-    cooldownReductionPct,damageReductionPct,outgoingDamagePct}=effects;
+    cooldownReductionPct,damageReductionPct,outgoingDamagePct,
+    energyRegen,maxEnergy,healPct,movementSpeedPct}=effects;
   const fighter=adaptCaptureCreatureToFighterConfig({...record.draft,combat:{
     ...record.draft.combat,
     ...(effects.hasMaxHpProjection?{maxHp:effects.maxHp}:{}),
     statValuesById:owned.statValues.values,
     statEffects:{damagePctByChannel,resistancePctByChannel,chargeTimeReductionPct,
-      cooldownReductionPct,damageReductionPct,outgoingDamagePct}
+      cooldownReductionPct,damageReductionPct,outgoingDamagePct,
+      energyRegen,maxEnergy,healPct,movementSpeedPct}
   }});
   const natural=adaptCaptureCreatureToFighterConfig({...record.draft,combat:{
     ...record.draft.combat,statEffects:undefined

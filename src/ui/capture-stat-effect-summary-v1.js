@@ -90,6 +90,17 @@ export function captureStatEffectSummaryV1({
     perPoint.push("-"+statEffectNumber(normalized.cooldownReductionPctPerPoint)+" % recharge des compétences");
     current.push("-"+statEffectNumber(projected.cooldownReductionPct)+" % recharge des compétences");
   }
+  for(const [key,projectedKey,suffix,pct] of [
+    ["energyRegenPerPoint","energyRegen"," énergie par tour",false],
+    ["maxEnergyPerPoint","maxEnergy"," énergie max",false],
+    ["healPctPerPoint","healPct"," % soins prodigués",true],
+    ["movementSpeedPctPerPoint","movementSpeedPct"," % vitesse de déplacement",true]
+  ]){
+    if((normalized[key]??0)>0){
+      perPoint.push("+"+statEffectNumber(normalized[key])+suffix);
+      current.push("+"+statEffectNumber(projected[projectedKey])+suffix);
+    }
+  }
   if((normalized.outgoingDamagePctPerPoint??0)>0){
     perPoint.push("+"+statEffectNumber(normalized.outgoingDamagePctPerPoint)+" % tous dégâts infligés");
     current.push("+"+statEffectNumber(projected.outgoingDamagePct)+" % tous dégâts infligés");

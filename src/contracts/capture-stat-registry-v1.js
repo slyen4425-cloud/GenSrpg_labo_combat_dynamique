@@ -18,7 +18,18 @@ const STAT_FIELDS = new Set([
   "damageReductionPctPerPoint",
   "outgoingDamagePctPerPoint",
   "maxHpPerPoint",
+  "energyRegenPerPoint",
+  "maxEnergyPerPoint",
+  "healPctPerPoint",
+  "movementSpeedPctPerPoint",
   "maxValue"
+]);
+
+const OPTIONAL_PER_POINT_FIELDS = Object.freeze([
+  "energyRegenPerPoint",
+  "maxEnergyPerPoint",
+  "healPctPerPoint",
+  "movementSpeedPctPerPoint"
 ]);
 
 function objectValue(value, field) {
@@ -121,6 +132,12 @@ function normalizeStat(raw, index) {
       : {}),
     // Skill cooldown reduction (%) per point. Optional: absent = 0 and the
     // field stays absent so older registries keep their exact shape.
+    // Optional effects of 20 December 2026 (written only when authored):
+    // skill resource gained per turn/tick, resource pool, healing done and
+    // movement speed (shorter approach/dash travel).
+    ...Object.fromEntries(OPTIONAL_PER_POINT_FIELDS
+      .filter(key=>Object.prototype.hasOwnProperty.call(value,key))
+      .map(key=>[key,nonNegativeNumber(value[key],field+"."+key,0)])),
     ...(Object.prototype.hasOwnProperty.call(value,"cooldownReductionPctPerPoint")
       ? {cooldownReductionPctPerPoint:nonNegativeNumber(value.cooldownReductionPctPerPoint,field+".cooldownReductionPctPerPoint",0)}
       : {}),
