@@ -1,3 +1,5 @@
+import {releaseFX} from "../../data/release-fx-v1.js";
+import {installReleaseFX} from "./capture-fx-library-preview-v1.js";
 import {isCreatureKoAssetV1,resolveCreatureKoAssetV1} from "../assets/creature-ko-visual-v1.js";
 import {creatureIdleAssetIdForViewV1,isNativeCreatureIdlePreviewV1,playCreatureIdleStripV1} from "../assets/creature-idle-preview-v1.js";
 import {appendCaptureEffectConditionFieldsV1,readCaptureEffectConditionV1} from "./capture-effect-condition-fields-v1.js";
@@ -9596,6 +9598,7 @@ async function hydrateAssetCatalog(root, listen, creatorVisualAssets = null) {
   const assets = Array.isArray(catalog.assets)
     ? [...catalog.assets]
     : [];
+  assets.push(...releaseFX.filter(f=>!assets.some(a=>a.id===f.id)));
   catalog.assets = assets;
 
   // Personal images saved on this device come back with their stable IDs,
@@ -9808,6 +9811,8 @@ async function hydrateAssetCatalog(root, listen, creatorVisualAssets = null) {
     captureMarkerRefreshReferenceChoicesV1(root);
     root.dispatchEvent(new Event("capture-visual-assets-changed"));
   }
+
+  installReleaseFX(root);
 
   function mountCreatorVisualImporter(
     importer
@@ -16055,3 +16060,5 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
     }
   });
 }
+
+

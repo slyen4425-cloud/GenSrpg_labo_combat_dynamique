@@ -330,6 +330,18 @@ export function applySpriteVisual(node, visual, durationMs, animate = defaultAni
           : 1);
 
   node.style.backgroundImage = `url("${visual.url}")`;
+  if (visual.columns===8 && visual.rows===8 && frameCount===64) {
+    node.style.backgroundSize="800% 800%";
+    node.style.backgroundPosition="0% 0%";
+    const keys=Array.from({length:64},(_,i)=>({
+      offset:i/64,backgroundPosition:(i%8)*100/7+"% "+Math.floor(i/8)*100/7+"%",easing:"steps(1,end)"
+    }));
+    keys.push({offset:1,backgroundPosition:"100% 100%"});
+    const frameAnimation=animate(node,keys,{duration,delay:delayMs,iterations:playbackMode==="loop"?Infinity:1,fill:"forwards"});
+    return Object.freeze({bound:true,frameAnimation,playbackMs:duration,
+      setDuration(ms){frameAnimation?.effect?.updateTiming?.({duration:Math.max(1,Number(ms)||1)});}
+    });
+  }
   node.style.backgroundSize = `${frameCount * 100}% 100%`;
   node.style.backgroundPosition = "0% 0%";
   node.style.animationName = "skill-fx-strip";

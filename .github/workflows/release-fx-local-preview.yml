@@ -1,0 +1,45 @@
+name: Release FX browser
+on:
+  push:
+    branches: [work/release-fx-preview-20261220]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            src
+            data/release-fx-v1.js
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - run: |
+          node --input-type=module -e 'import {releaseFX} from "./data/release-fx-v1.js";import assert from "node:assert/strict";assert.equal(new Set(releaseFX.map(a=>a.id)).size,51);for(const a of releaseFX)assert.match(a.id,/^[A-Za-z0-9._-]+(?::[A-Za-z0-9._-]+)+$/)'
+          pip install -q playwright
+          echo '<select data-asset-role="cast"></select>' > test.html
+          python -m http.server 8147 >/tmp/server 2>&1 &
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as pw:
+            b=pw.chromium.launch(executable_path='/usr/bin/google-chrome')
+            for size in [(1280,720),(870,390)]:
+              p=b.new_page(viewport=dict(width=size[0],height=size[1]))
+              p.on('pageerror',lambda e:print(e))
+              p.goto('http://localhost:8147/test.html')
+              p.evaluate("""async()=>{await import('/src/ui/capture-editor-human-v2.js');const m=await import('/src/ui/capture-fx-library-preview-v1.js');m.installReleaseFX(document)}""")
+              p.click('[data-release-fx]')
+              assert p.locator('dialog select:last-of-type option').count()==51
+              p.fill('input','givre')
+              assert p.locator('dialog select:last-of-type option').count()==1
+              p.fill('input','')
+              p.select_option('dialog select:first-of-type',label='Rayons')
+              assert p.locator('dialog select:last-of-type option').count()==4
+              p.wait_for_selector('dialog button:enabled:first-of-type')
+              assert p.evaluate("""()=>document.querySelector('.skill-fx--sprite').getAnimations()[0].effect.getKeyframes().length""")==65
+              p.get_by_text('Associer',exact=True).click()
+              assert p.evaluate("""async()=>{const m=await import('/src/assets/global-presentation-asset-resolver-v1.js');let a=m.createGlobalPresentationAssetResolverV1({assetCatalog:{assets:[]},assetUrlForFile:()=>null})(document.querySelector('select').value);return a.frameCount===64&&a.columns===8&&a.rows===8}""")
+              print(size,'OK')
+          PY
