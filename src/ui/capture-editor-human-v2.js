@@ -16066,11 +16066,10 @@ function installReleaseFX(root, author, register) {
     return new File(['RIFF',bytes(le(body.size)),body],item.name+'.webp',{type:'image/webp'});
   }
   function open(select){
-    const d=el('dialog'),canvas=el('canvas'),choices=el('select'),file=el('input'),note=el('p'),link=el('a','Télécharger new_sprite.zip sur GitHub'),credit=el('a','VFX by vinish.dev · CC BY 4.0 · conversion WebP');
+    const d=el('dialog'),canvas=el('canvas'),choices=el('select'),file=el('input'),note=el('p'),credit=el('a','VFX by vinish.dev · CC BY 4.0 · conversion WebP');
     d.style.cssText='max-width:92vw;max-height:90dvh;overflow:auto;background:#182234;color:white;border:1px solid #8794ab;border-radius:14px;padding:16px';
-    link.href='https://github.com/slyen4425-cloud/Zombicide-40k/releases/download/New_sprite/new_sprite.zip';
     credit.href='https://vinish.dev/free-vfx';credit.target='_blank';credit.rel='noopener';
-    for(const a of [link,credit])a.style.cssText='color:#9edfff;display:block;margin:6px 0';
+    for(const a of [credit])a.style.cssText='color:#9edfff;display:block;margin:6px 0';
     file.type='file';file.accept='.zip';file.style.maxWidth=choices.style.maxWidth='100%';
     canvas.width=canvas.height=128;canvas.style.cssText='display:block;width:min(42vh,210px);background:#080f1c;margin:8px auto';
     let im,item,timer,seq=0;
@@ -16126,7 +16125,7 @@ function installReleaseFX(root, author, register) {
     search.oninput=group.onchange=fill;
     file.onchange=async()=>{try{await readPack(file.files[0]);fill()}catch(e){note.textContent=e.message}};
     choices.onchange=show;
-    d.append(btn('Fermer',()=>d.close()),el('h3','Bibliothèque des effets'),group,search,el('hr'),choices,canvas,note,apply,credit,link,file);
+    d.append(btn('Fermer',()=>d.close()),el('h3','Bibliothèque des effets'),group,search,el('hr'),choices,canvas,note,apply,credit,file);
     d.onclose=()=>{seq++;clearInterval(timer);im?.close();d.remove()};
     document.body.append(d);d.showModal();if(index)fill();else note.textContent='Sélectionnez le ZIP téléchargé pour voir les effets.';
   }
