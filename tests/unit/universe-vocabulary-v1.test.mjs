@@ -24,7 +24,23 @@ test("each composition brings its own words, custom words win", () => {
   assert.equal(normalizeUniverseVocabularyV1({ singular: "Compagnon", plural: "Compagnons", feminine: false }).feminine, false);
   assert.deepEqual({ ...storedUniverseVocabularyV1({ composition: "allies" }) }, { composition: "allies" });
   assert.deepEqual({ ...storedUniverseVocabularyV1({ composition: "creatures", singular: "Esprit", feminine: false }) },
-    { composition: "creatures", singular: "Esprit", plural: "Esprits", feminine: false });
+    { composition: "creatures", singular: "Esprit", feminine: false });
+});
+
+test("compact storage reloads the exact authored words", () => {
+  for (const authored of [
+    { composition: "creatures", singular: "Monstre", plural: "Créatures" },
+    { composition: "allies", singular: "Esprit", plural: "Esprits" },
+    { composition: "creatures", plural: "Bêtes" },
+    { composition: "hero-only", singular: "Mage", feminine: true }
+  ]) {
+    const v = normalizeUniverseVocabularyV1(authored);
+    assert.deepEqual({ ...normalizeUniverseVocabularyV1(storedUniverseVocabularyV1(v)) }, { ...v });
+  }
+  const long = "a".repeat(24);
+  const v = normalizeUniverseVocabularyV1({ singular: long });
+  assert.equal(v.plural, long);
+  assert.doesNotThrow(() => storedUniverseVocabularyV1(v));
 });
 
 test("invalid vocabulary is refused", () => {
