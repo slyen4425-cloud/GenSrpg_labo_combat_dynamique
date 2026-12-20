@@ -1,0 +1,33 @@
+name: Release FX local preview smoke
+on:
+  push:
+    branches: [work/release-fx-preview-20261220]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: src/ui
+          persist-credentials: false
+      - run: |
+          node --input-type=module --check < src/ui/capture-editor-human-v2.js
+          sed -n '/^function installReleaseFX(/,$p' src/ui/capture-editor-human-v2.js > /tmp/preview.js
+          curl -fsSL https://github.com/slyen4425-cloud/Zombicide-40k/releases/download/New_sprite/new_sprite.zip -o /tmp/fx.zip
+          pip install playwright
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as pw:
+           b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+           p=b.new_page()
+           p.route('https://localhost/**',lambda r:r.fulfill(content_type='text/html',body='<select data-asset-role="cast"></select>'))
+           p.goto('https://localhost/')
+           p.add_script_tag(path='/tmp/preview.js')
+           p.evaluate("""installReleaseFX(document,{importImage:({file})=>{window.result=file;return {id:'test'}}},a=>document.querySelector('select').add(new Option('fx',a.id)))""")
+           p.click('button');p.set_input_files('input','/tmp/fx.zip');p.wait_for_function('document.querySelectorAll("dialog option").length===51');print(p.inner_text('p'),p.locator('dialog option').count())
+           p.get_by_text('Associer',exact=False).click(timeout=2500);p.wait_for_timeout(1000)
+           result=p.evaluate("""async()=>{if(!window.result)return document.body.innerText;let d=new ImageDecoder({data:await result.arrayBuffer(),type:'image/webp'});await d.tracks.ready;await d.decode({frameIndex:63});return [d.tracks.selectedTrack.frameCount,document.querySelector('select').value]}""");print(result);assert result==[64,"test"]
+          PY
