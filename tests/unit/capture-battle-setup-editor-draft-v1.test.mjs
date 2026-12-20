@@ -115,7 +115,7 @@ test("CaptureBattleSetupEditorDraftV1 uses the same model for 2v2", () => {
   );
 });
 
-test("CaptureBattleSetupEditorDraftV1 requires exactly two teams and one or two active slots per team", () => {
+test("CaptureBattleSetupEditorDraftV1 requires exactly two teams and one to seven active slots per team", () => {
   const oneTeam = valid1v1();
   oneTeam.teams.pop();
 

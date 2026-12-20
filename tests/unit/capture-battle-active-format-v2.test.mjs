@@ -71,7 +71,7 @@ function setup(playerCount = 1, enemyCount = playerCount) {
   };
 }
 
-test("Capture battle active format accepts only symmetric 1v1 or 2v2", () => {
+test("Capture battle active format accepts 1 to 7 fighters per side, sides may differ", () => {
   assert.equal(
     normalizeCaptureBattleSetupEditorDraftV1(setup(1)).teams[0].slots.length,
     1
@@ -81,14 +81,17 @@ test("Capture battle active format accepts only symmetric 1v1 or 2v2", () => {
     2
   );
 
-  assert.throws(
-    () => normalizeCaptureBattleSetupEditorDraftV1(setup(3)),
-    /1v1|2v2|one or two|1 or 2|maximum.*2/i
+  assert.equal(
+    normalizeCaptureBattleSetupEditorDraftV1(setup(7)).teams[1].slots.length,
+    7
   );
+  const fourAgainstOne = normalizeCaptureBattleSetupEditorDraftV1(setup(4, 1));
+  assert.equal(fourAgainstOne.teams[0].slots.length, 4);
+  assert.equal(fourAgainstOne.teams[1].slots.length, 1);
 
   assert.throws(
-    () => normalizeCaptureBattleSetupEditorDraftV1(setup(1, 2)),
-    /same.*slots|symmetric|same active/i
+    () => normalizeCaptureBattleSetupEditorDraftV1(setup(8)),
+    /1 to 7 active slots/i
   );
 });
 
@@ -115,7 +118,7 @@ test("roster size is independent from simultaneous active format", () => {
   );
 });
 
-test("Capture editor exposes only 1v1 and 2v2 active formats", async () => {
+test("Capture editor exposes 1 to 6 fighters per side in the tester", async () => {
   const html = await readFile(
     new URL(
       "../../examples/dom-demo/capture-editor-v2.html",
@@ -128,10 +131,10 @@ test("Capture editor exposes only 1v1 and 2v2 active formats", async () => {
     /<select data-active-per-team>[\s\S]*?<\/select>/
   )?.[0] ?? "";
 
-  assert.match(select, /<option value="1" selected>1 contre 1<\/option>/);
-  assert.match(select, /<option value="2">2 contre 2<\/option>/);
-  assert.doesNotMatch(select, /value="3"/);
-  assert.doesNotMatch(select, /value="4"/);
+  assert.match(select, /<option value="1" selected>1 par camp<\/option>/);
+  assert.match(select, /<option value="4">4 par camp<\/option>/);
+  assert.match(select, /<option value="6">6 par camp<\/option>/);
+  assert.doesNotMatch(select, /value="8"/);
   assert.doesNotMatch(
     html,
     /1v1, 2v2, 3v3 ou 4v4/i

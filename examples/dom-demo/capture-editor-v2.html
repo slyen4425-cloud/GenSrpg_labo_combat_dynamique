@@ -1037,8 +1037,12 @@
         <p class="note">Ce choix modifie uniquement le décor de la preview. Il ne change aucune règle de combat. <a href="./arena-library-v1.html" target="_blank" rel="noopener">Bibliothèque d’arènes</a></p>
         <label>Créatures actives par équipe
           <select data-active-per-team>
-            <option value="1" selected>1 contre 1</option>
-            <option value="2">2 contre 2</option>
+            <option value="1" selected>1 par camp</option>
+            <option value="2">2 par camp</option>
+            <option value="3">3 par camp</option>
+            <option value="4">4 par camp</option>
+            <option value="5">5 par camp</option>
+            <option value="6">6 par camp</option>
           </select>
         </label>
         <label>Contrôle du deuxième allié (2 contre 2)
@@ -1109,6 +1113,19 @@
             <option value="atb-side">Tour par tour cadencé, vu de côté (style Final Fantasy) : 1 tour = 2 s de combat</option>
           </select>
         </label>
+        <label>Combattants à l'écran par camp (aventure)
+          <select data-combat-active-slots>
+            <option value="">Par défaut</option>
+            <option value="1">1 par camp</option>
+            <option value="2">2 par camp</option>
+            <option value="3">3 par camp</option>
+            <option value="4">4 par camp</option>
+            <option value="5">5 par camp</option>
+            <option value="6">6 par camp</option>
+            <option value="7">7 par camp</option>
+          </select>
+        </label>
+        <p class="note">Par défaut : 4 en tour par tour, 1 en temps réel. Les autres membres de l'équipe attendent en réserve. Ton camp n'aligne jamais plus de membres qu'il n'en a, et les adversaires entrent tous (jusqu'à ce nombre).</p>
         <p class="note">ATB avec pause : le temps s'arrête dès que ton personnage peut agir, le temps de choisir une compétence (ou « Attendre »). L'équipe est à droite, les ennemis à gauche. Sauvegarde le catalogue pour l'appliquer aux combats de cet univers.</p>
       </details>
       <details class="card" data-combat-resource-editor open>

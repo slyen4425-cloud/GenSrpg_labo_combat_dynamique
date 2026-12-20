@@ -45,3 +45,41 @@ test('the editor Tester keeps its 6-creature limit',()=>{
   localCreatureIds:['hero','a','a','a','a','a','a'],opponentCreatureIds:['enemy'],activePerTeam:1
  }),/1 à 6/);
 });
+
+test('a universe with 4 fighters on screen fields 4 of the 7, enemies all enter',()=>{
+ const source=buildCaptureEncounterCombatSourceV1({...x,activeSlots:4,
+  local:{instanceId:'hero-1',speciesId:'hero',level:3,hp:40},
+  localReserve:Array.from({length:6},(_,i)=>({instanceId:'ally-'+i,speciesId:'a',level:2})),
+  opponent:{speciesId:'enemy',level:1},opponentReserve:[{speciesId:'enemy',level:5}]
+ });
+ assert.deepEqual(source.battleFormat.teams['local-team'],['local-1','local-2','local-3','local-4']);
+ assert.deepEqual(source.battleFormat.teams['enemy-team'],['opponent-1','opponent-2']);
+ const members=['local-1','local-2','local-3','local-4'].flatMap(id=>source.roster.teams[id].members);
+ assert.equal(members.length,7);
+ assert.deepEqual(Object.values(source.localInstanceIdsByMemberId).sort(),
+  ['ally-0','ally-1','ally-2','ally-3','ally-4','ally-5','hero-1']);
+ assert.equal(source.localInstanceIdsByMemberId[source.roster.teams['local-1'].activeMemberId],'hero-1');
+ assert.equal(source.fighters.find(f=>f.id==='local-1').initialHp,40);
+ assert.equal(source.fighters.length,6);
+ assert.equal(source.displayLevelsByRosterMember['opponent-2'][source.roster.teams['opponent-2'].activeMemberId],5);
+ for(const id of Object.keys(source.roster.teams))assert.ok(source.skillIdsByActor[id].length);
+});
+
+test('without the setting the adventure stays 1 against 1 with a reserve',()=>{
+ const source=buildCaptureEncounterCombatSourceV1({...x,
+  local:{instanceId:'hero-1',speciesId:'hero',level:1},
+  localReserve:[{instanceId:'ally-0',speciesId:'a',level:1}],
+  opponent:{speciesId:'enemy',level:1},opponentReserve:[{speciesId:'enemy',level:1}]
+ });
+ assert.deepEqual(source.battleFormat.teams['local-team'],['local-1']);
+ assert.equal(source.roster.teams['local-1'].members.length,2);
+});
+
+test('solo control needs exactly two local fighters on screen',()=>{
+ assert.throws(()=>buildCaptureEditorCombatTestV1({...x,allyControlMode:'solo',
+  localCreatureIds:['hero','a','a'],opponentCreatureIds:['enemy'],activePerTeam:{local:3,opponent:1}
+ }),/exactement 2/);
+ assert.ok(buildCaptureEditorCombatTestV1({...x,allyControlMode:'solo',
+  localCreatureIds:['hero','a'],opponentCreatureIds:['enemy','enemy'],activePerTeam:2
+ }));
+});

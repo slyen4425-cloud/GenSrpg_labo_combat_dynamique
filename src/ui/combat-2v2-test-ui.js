@@ -1,4 +1,5 @@
 import {captureHudSkillRoleV1,normalizeCaptureHudLayoutV1} from '../contracts/capture-hud-layout-v1.js';
+import {ensureCombatCrowdSlotsV1,applyCombatCrowdLayoutV1} from "./combat-crowd-slots-v1.js";
 import {mountCaptureHudLayoutPreviewV1} from './capture-hud-layout-preview-v1.js';
 import {resolveCaptureCombatBattleOutcomeV1} from "./capture-combat-battle-outcome-v1.js";
 import {createDomDecoyOverlayV1} from "../adapters/renderer/dom-decoy-overlay-v1.js";
@@ -235,13 +236,13 @@ export function resolveCombatPreviewFormatV1(format) {
   const localActorIds = localTeamEntry[1];
   const enemyActorIds = enemyTeamEntry?.[1] ?? [];
 
-  if (
-    ![1, 2].includes(localActorIds.length) ||
-    localActorIds.length !== enemyActorIds.length
-  ) {
-    throw new RangeError(
-      "combat preview supports only symmetric 1v1 or 2v2"
-    );
+  // 1 to 7 fighters per side, sides may differ (4 against 1).
+  for (const ids of [localActorIds, enemyActorIds]) {
+    if (ids.length < 1 || ids.length > 7) {
+      throw new RangeError(
+        "combat preview supports 1 to 7 fighters per side"
+      );
+    }
   }
 
   return Object.freeze({
@@ -804,6 +805,12 @@ export async function mountCoop2v2Test({
           root,
           "[data-ally-creature-icon]"
         );
+
+  // Up to 7 fighters per side: extra actors get cloned slots and HUD cards.
+  ensureCombatCrowdSlotsV1({root,teams:[previewFormat.localActorIds,previewFormat.enemyActorIds]});
+  applyCombatCrowdLayoutV1({root,localActorIds:previewFormat.localActorIds,enemyActorIds:previewFormat.enemyActorIds});
+  arena.dataset.localCount=String(previewFormat.localActorIds.length);
+  arena.dataset.enemyCount=String(previewFormat.enemyActorIds.length);
 
   const fighterContainers = Object.fromEntries(
     format.actors.map((actor) => [

@@ -2534,3 +2534,33 @@ button.reserve-card {
   border: 1px solid #f3d27a; background: #2a1d4f; color: #fff8e6; font: inherit; cursor: pointer;
 }
 .arena.arena--atb-side[data-atb-paused="true"] .fighter__motion { animation-play-state: paused; }
+
+/* Crowded side (3 to 7 fighters): positions computed by combat-crowd-slots-v1,
+   two staggered columns. Wins over every format, landscape and ATB layout. */
+.arena.arena .fighter.fighter[data-crowd] {
+  left: var(--crowd-left) !important;
+  top: var(--crowd-top) !important;
+  width: var(--crowd-width) !important;
+  z-index: var(--crowd-z) !important;
+}
+.arena.arena--atb-side .fighter[data-crowd="local"] .fighter__image {
+  transform: scaleX(-1);
+}
+.arena.arena .squad-card.squad-card[data-crowd-card="enemy"] {
+  top: calc(0.45rem + var(--crowd-card-row) * 4.4rem) !important;
+  max-height: 4.1rem !important;
+  overflow: hidden !important;
+  left: calc(12% + var(--crowd-card-col) * 19%) !important;
+  right: auto !important;
+  width: 18% !important;
+  min-height: 0 !important;
+  padding: 0.26rem 0.36rem !important;
+}
+@media (max-width: 1000px) {
+  .arena.arena .squad-card.squad-card[data-crowd-card="enemy"] {
+    top: calc(0.35rem + var(--crowd-card-row2) * 3.9rem) !important;
+    left: calc(14% + var(--crowd-card-col2) * 17%) !important;
+    width: 16.5% !important;
+    max-height: 3.7rem !important;
+  }
+}

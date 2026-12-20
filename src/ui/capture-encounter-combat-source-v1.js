@@ -20,34 +20,54 @@ function requireParticipant(participant, side) {
 export function attachCaptureEncounterDisplayLevelsV1(source,{local,opponent,localReserve=[],opponentReserve=[]}={}){
   requireParticipant(local,"Local");requireParticipant(opponent,"Opponent");
   const localId=source?.battleFormat?.localActorId;
-  const enemyId=source?.battleFormat?.teams?.["enemy-team"]?.[0];
-  const own=source?.roster?.teams?.[localId]?.members;
-  const rival=source?.roster?.teams?.[enemyId]?.members;
-  if(!localId||!enemyId||localId===enemyId)
+  const localIds=source?.battleFormat?.teams?.["local-team"]??[localId];
+  const enemyIds=source?.battleFormat?.teams?.["enemy-team"]??[];
+  if(!localId||!enemyIds.length||enemyIds.includes(localId))
     throw new RangeError("Official battle roster cannot be correlated with encounter levels");
-  function levelsByMember(roster, participants) {
-    if(!Array.isArray(roster)||roster.length!==participants.length)
+  // Members are numbered across the whole side (« local-member-3 »), whatever
+  // slot holds them when several fighters are on screen.
+  function levelsBySlot(actorIds, participants) {
+    const levels={};let count=0;
+    const total=actorIds.reduce((sum,actorId)=>{
+      const roster=source?.roster?.teams?.[actorId]?.members;
+      return sum+(Array.isArray(roster)?roster.length:NaN);
+    },0);
+    if(total!==participants.length)
       throw new RangeError("Official battle roster cannot be correlated with encounter levels");
-    return Object.freeze(Object.fromEntries(roster.map((member,index)=>{
-      const participant=participants[index];
-      requireParticipant(participant,"Encounter member "+index);
-      if(member.creatureId!==participant.speciesId)
-        throw new RangeError("Encounter member order/species differs from Combat roster");
-      return [member.id,participant.level];
-    })));
+    for(const actorId of actorIds){
+      const roster=source?.roster?.teams?.[actorId]?.members;
+      if(!Array.isArray(roster))
+        throw new RangeError("Official battle roster cannot be correlated with encounter levels");
+      levels[actorId]=Object.freeze(Object.fromEntries(roster.map((member,position)=>{
+        const index=actorIds.length===1?position:Number(String(member.id).split("-member-")[1])-1;
+        const participant=participants[index];
+        requireParticipant(participant,"Encounter member "+index);
+        if(member.creatureId!==participant.speciesId)
+          throw new RangeError("Encounter member order/species differs from Combat roster");
+        count+=1;
+        return [member.id,participant.level];
+      })));
+    }
+    if(count!==participants.length)
+      throw new RangeError("Official battle roster cannot be correlated with encounter levels");
+    return levels;
   }
+  const rivals=[opponent,...opponentReserve];
   const levels={
-    [localId]:levelsByMember(own,[local,...localReserve]),
-    [enemyId]:levelsByMember(rival,[opponent,...opponentReserve])
+    ...levelsBySlot(localIds,[local,...localReserve]),
+    ...levelsBySlot(enemyIds,rivals)
   };
   // Read-only names by official roster member ID: recall and KO do not mix names.
-  const names=Object.fromEntries(rival.map((member,index)=>[
-    member.id,[opponent,...opponentReserve][index]?.npcInstance?.displayName
-  ]).filter(([,name])=>typeof name==='string'&&name.trim()));
+  const names={};
+  for(const actorId of enemyIds){
+    const roster=source.roster.teams[actorId].members;
+    const entries=roster.map((member,position)=>[member.id,
+      rivals[enemyIds.length===1?position:Number(String(member.id).split("-member-")[1])-1]?.npcInstance?.displayName
+    ]).filter(([,name])=>typeof name==='string'&&name.trim());
+    if(entries.length)names[actorId]=Object.freeze(Object.fromEntries(entries));
+  }
   return Object.freeze({...source,displayLevelsByRosterMember:Object.freeze(levels),
-    ...(Object.keys(names).length?{displayNamesByRosterMember:Object.freeze({
-      [enemyId]:Object.freeze(names)
-    })}:{})});
+    ...(Object.keys(names).length?{displayNamesByRosterMember:Object.freeze(names)}:{})});
 }
 
 // The official Combat builder owns the sole encounter-only HP projection.
@@ -153,86 +173,107 @@ function buildCaptureEncounterRosterSourceV1({local,opponent,localReserve,oppone
  const maxLevels=new Map();
  for(const {speciesId,level} of [...players,...rivals])
   maxLevels.set(speciesId,Math.max(level,maxLevels.get(speciesId)??1));
+ // Fighters on screen per side (universe setting, 1 by default). Each side
+ // never fields more than it has; the rest waits in each slot's reserve.
+ const activeSlots=options.activeSlots??1;
+ if(!Number.isInteger(activeSlots)||activeSlots<1||activeSlots>7)
+  throw new RangeError('Adventure active slots must be 1 to 7');
+ const localActive=Math.min(activeSlots,players.length);
+ const opponentActive=Math.min(activeSlots,rivals.length);
+ const {activeSlots:_activeSlots,...builderOptions}=options;
  const fullExport=buildCaptureEditorCombatTestV1({
-  ...options,maxLocalTeamSize:CAPTURE_ADVENTURE_MAX_LOCAL_TEAM_SIZE_V1,
+  ...builderOptions,maxLocalTeamSize:CAPTURE_ADVENTURE_MAX_LOCAL_TEAM_SIZE_V1,
   localCreatureIds:players.map(member=>member.speciesId),
-  opponentCreatureIds:rivals.map(member=>member.speciesId),activePerTeam:1,
+  opponentCreatureIds:rivals.map(member=>member.speciesId),
+  activePerTeam:localActive===opponentActive?localActive:{local:localActive,opponent:opponentActive},
   creatureLevelsById:Object.fromEntries(maxLevels)
  });
  const full=adaptCaptureCombatExportStackV1(fullExport);
  const localId=full.battleFormat.localActorId;
- const enemyId=full.battleFormat.teams['enemy-team'][0];
+ const localIds=full.battleFormat.teams['local-team'];
+ const enemyIds=full.battleFormat.teams['enemy-team'];
+ if(!localIds?.includes(localId)||!enemyIds?.length)
+  throw new RangeError('Official Combat teams do not match the encounter');
  const fighterConfigs={...full.fighterConfigs};
  const skills={...full.skills};
  const skillPresentations={...full.skillPresentations};
- const primary=buildCaptureEncounterCombatSourceV1({...options,local,opponent,hpMultiplier:1});
+ const primary=buildCaptureEncounterCombatSourceV1({...builderOptions,local,opponent,hpMultiplier:1});
+ const memberIndex=member=>Number(String(member.id).split('-member-')[1])-1;
 
- function projectTeam(actorId, participants, buildMember) {
-  const team=full.roster.teams[actorId];
-  if(!team||team.members.length!==participants.length)
+ // Each member is projected by the single (1 against 1) builder, whose
+ // fighter is « local-1 » or « opponent-1 », then bound to its real slot.
+ function projectSide(actorIds, singleActorId, participants, buildMember) {
+  const teams={},activeFighters={},memberSkills={};
+  let count=0;
+  for(const actorId of actorIds){
+   const team=full.roster.teams[actorId];
+   if(!team)throw new RangeError('Official Combat roster does not match the encounter party');
+   const skillsOfSlot={};
+   let activeFighter;
+   const members=team.members.map(member=>{
+    const index=memberIndex(member);
+    const participant=participants[index];
+    if(!participant||member.creatureId!==participant.speciesId)
+     throw new RangeError('Official Combat member order differs from the encounter party');
+    const single=index===0?primary:buildMember(participant);
+    const fighter=single.fighters.find(entry=>entry.id===singleActorId);
+    if(!fighter)throw new RangeError('Official Combat participant projection missing');
+    const configId='roster/'+actorId+'/'+member.id;
+    fighterConfigs[configId]=Object.freeze({...fighter,id:participant.speciesId});
+    skillsOfSlot[member.id]=single.skillIdsByActor[singleActorId];
+    Object.assign(skills,single.skills);
+    Object.assign(skillPresentations,single.skillPresentations);
+    if(member.id===team.activeMemberId)activeFighter=Object.freeze({...fighter,id:actorId});
+    count+=1;
+    return Object.freeze({...member,fighterConfigId:configId});
+   });
+   teams[actorId]=Object.freeze({...team,members:Object.freeze(members)});
+   activeFighters[actorId]=activeFighter;
+   memberSkills[actorId]=Object.freeze(skillsOfSlot);
+  }
+  if(count!==participants.length)
    throw new RangeError('Official Combat roster does not match the encounter party');
-  const memberSkills={};
-  let activeFighter;
-  const members=team.members.map((member,index)=>{
-   const participant=participants[index];
-   if(member.creatureId!==participant.speciesId)
-    throw new RangeError('Official Combat member order differs from the encounter party');
-   const single=index===0?primary:buildMember(participant);
-   const fighter=single.fighters.find(entry=>entry.id===actorId);
-   if(!fighter)throw new RangeError('Official Combat participant projection missing');
-   const configId='roster/'+actorId+'/'+member.id;
-   fighterConfigs[configId]=Object.freeze({...fighter,id:participant.speciesId});
-   memberSkills[member.id]=single.skillIdsByActor[actorId];
-   Object.assign(skills,single.skills);
-   Object.assign(skillPresentations,single.skillPresentations);
-   if(member.id===team.activeMemberId)activeFighter=fighter;
-   return Object.freeze({...member,fighterConfigId:configId});
-  });
-  const activeMember=members.find(member=>member.id===team.activeMemberId);
-  return {
-   team:Object.freeze({...team,members:Object.freeze(members)}),activeMember,
-   activeFighter,memberSkills:Object.freeze(memberSkills)
-  };
+  return {teams,activeFighters,memberSkills};
  }
- const own=projectTeam(localId,players,member=>buildCaptureEncounterCombatSourceV1({
-  ...options,local:member,opponent,hpMultiplier:1
+ const own=projectSide(localIds,'local-1',players,member=>buildCaptureEncounterCombatSourceV1({
+  ...builderOptions,local:member,opponent,hpMultiplier:1
  }));
- const enemy=projectTeam(enemyId,rivals,member=>buildCaptureEncounterCombatSourceV1({
-  ...options,local,opponent:member,hpMultiplier:1
+ const enemy=projectSide(enemyIds,'opponent-1',rivals,member=>buildCaptureEncounterCombatSourceV1({
+  ...builderOptions,local,opponent:member,hpMultiplier:1
  }));
- const teams={[localId]:own,[enemyId]:enemy};
+ const teams={...own.teams,...enemy.teams};
+ const activeFighters={...own.activeFighters,...enemy.activeFighters};
+ const memberSkills={...own.memberSkills,...enemy.memberSkills};
+ const activeConfigId=actorId=>teams[actorId].members.find(member=>member.id===teams[actorId].activeMemberId).fighterConfigId;
+ const localMembers=localIds.flatMap(actorId=>teams[actorId].members);
  const output=Object.freeze({
   ...full,exported:fullExport,
   battleFormat:normalizeBattleFormatDefinition({
    ...full.battleFormat,
-   actors:full.battleFormat.actors.map(actor=>({
-    ...actor,fighterConfigId:teams[actor.actorId].activeMember.fighterConfigId
-   }))
+   actors:full.battleFormat.actors.map(actor=>({...actor,fighterConfigId:activeConfigId(actor.actorId)}))
   }),
-  fighters:Object.freeze(full.fighters.map(fighter=>teams[fighter.id].activeFighter)),
+  fighters:Object.freeze(full.fighters.map(fighter=>activeFighters[fighter.id])),
   fighterConfigs:Object.freeze(fighterConfigs),
-  roster:Object.freeze({teams:Object.freeze({[localId]:own.team,[enemyId]:enemy.team})}),
+  roster:Object.freeze({teams:Object.freeze(teams)}),
   skills:Object.freeze(skills),skillPresentations:Object.freeze(skillPresentations),
-  skillIdsByActor:Object.freeze({
-   [localId]:own.memberSkills[own.activeMember.id],
-   [enemyId]:enemy.memberSkills[enemy.activeMember.id]
-  }),
-  skillIdsByRosterMember:Object.freeze({[localId]:own.memberSkills,[enemyId]:enemy.memberSkills}),
-  localInstanceIdsByMemberId:Object.freeze(Object.fromEntries(own.team.members.map(
-   (member,index)=>[member.id,players[index].instanceId]
+  skillIdsByActor:Object.freeze(Object.fromEntries(Object.keys(teams).map(actorId=>
+   [actorId,memberSkills[actorId][teams[actorId].activeMemberId]]))),
+  skillIdsByRosterMember:Object.freeze(memberSkills),
+  localInstanceIdsByMemberId:Object.freeze(Object.fromEntries(localMembers.map(
+   member=>[member.id,players[memberIndex(member)].instanceId]
   )))
  });
  const scaled=applyCaptureEncounterHpMultiplierV1(output,hpMultiplier);
  // A saved reserve KO stays KO. Clamp old saved HP to the native scaled max.
  const configs={...scaled.fighterConfigs};
- for(const [index,member] of own.team.members.entries()){
-  const config=configs[member.fighterConfigId],saved=players[index].hp;
+ for(const member of localMembers){
+  const config=configs[member.fighterConfigId],saved=players[memberIndex(member)].hp;
   configs[member.fighterConfigId]=Object.freeze({
    ...config,initialHp:saved==null?config.maxHp:Math.min(saved,config.maxHp)
   });
  }
- const nativeFighters=scaled.fighters.map(fighter=>fighter.id===localId
-  ?Object.freeze({...fighter,initialHp:configs[own.activeMember.fighterConfigId].initialHp})
+ const nativeFighters=scaled.fighters.map(fighter=>localIds.includes(fighter.id)
+  ?Object.freeze({...fighter,initialHp:configs[activeConfigId(fighter.id)].initialHp})
   :fighter);
  return attachCaptureEncounterDisplayLevelsV1(Object.freeze({...scaled,
   fighterConfigs:Object.freeze(configs),
