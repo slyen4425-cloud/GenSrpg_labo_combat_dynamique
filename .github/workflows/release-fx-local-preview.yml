@@ -19,7 +19,6 @@ jobs:
       - run: |
           pip install -q playwright
           echo '<select data-asset-role="cast"></select>' > test.html
-          echo 'export {installReleaseFX};' >> src/ui/capture-editor-human-v2.js
           python -m http.server 8147 >/tmp/server 2>&1 &
           python - <<'PY'
           from playwright.sync_api import sync_playwright
@@ -29,7 +28,7 @@ jobs:
               p=b.new_page(viewport=dict(width=size[0],height=size[1]))
               p.on('pageerror',lambda e:print(e))
               p.goto('http://localhost:8147/test.html')
-              p.evaluate("""async()=>{const m=await import('/src/ui/capture-editor-human-v2.js');m.installReleaseFX(document)}""")
+              p.evaluate("""async()=>{await import('/src/ui/capture-editor-human-v2.js');const m=await import('/src/ui/capture-fx-library-preview-v1.js');m.installReleaseFX(document)}""")
               p.click('[data-release-fx]')
               assert p.locator('dialog select:last-of-type option').count()==51
               p.fill('input','givre')
