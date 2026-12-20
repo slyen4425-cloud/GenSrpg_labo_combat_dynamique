@@ -137,8 +137,6 @@ test("generic preview format rejects unsupported team topology", () => {
     ]
   });
 
-  assert.throws(
-    () => resolveCombatPreviewFormatV1(tooMany),
-    /1v1|2v2|one or two|1 or 2/i
-  );
+  // 3 against 3 is now a valid crowd format.
+  assert.equal(resolveCombatPreviewFormatV1(tooMany).enemyActorIds.length, 3);
 });

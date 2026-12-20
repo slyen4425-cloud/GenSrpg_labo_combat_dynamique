@@ -1,4 +1,4 @@
-import { normalizeCaptureBattleSetupEditorDraftV1, CAPTURE_COMBAT_REFERENCE_SPEED_V1 } from "../contracts/capture-battle-setup-editor-draft-v1.js";
+import { normalizeCaptureBattleSetupEditorDraftV1, CAPTURE_COMBAT_REFERENCE_SPEED_V1, CAPTURE_MAX_ACTIVE_SLOTS_V1 } from "../contracts/capture-battle-setup-editor-draft-v1.js";
 import { exportCaptureEditorDraftsToCombatExportV3 } from "../adapters/input/capture/capture-editor-exporter-v3.js";
 import { applyCaptureCombatRulesToCreatureDraftV1 } from "../adapters/input/capture/capture-combat-rules-overlay-v1.js";
 import { resolveCaptureSkillSaveModeV1 } from "./capture-editor-skill-save-mode-v1.js";
@@ -84,12 +84,17 @@ export function buildCaptureEditorCombatTestV1({
   }
   const local = teamIds(localCreatureIds, "L’équipe locale", configuredCreatures, maxLocalTeamSize);
   const opponent = teamIds(opponentCreatureIds, "L’équipe adverse", configuredCreatures);
-  const count = Number(activePerTeam);
+  // activePerTeam: one number for both sides, or {local, opponent} (4 against 1).
+  const requested = activePerTeam !== null && typeof activePerTeam === "object"
+    ? activePerTeam : { local: activePerTeam, opponent: activePerTeam };
+  const localCount = Number(requested.local), opponentCount = Number(requested.opponent);
   if (!["ai", "solo"].includes(allyControlMode)) {
     throw new RangeError("Mode de contrôle allié invalide");
   }
-  if (![1, 2].includes(count) || count > local.length || count > opponent.length) {
-    throw new RangeError("Choisis 1 ou 2 créatures actives et au moins autant de membres dans chaque équipe.");
+  for (const [count, team] of [[localCount, local], [opponentCount, opponent]]) {
+    if (!Number.isInteger(count) || count < 1 || count > CAPTURE_MAX_ACTIVE_SLOTS_V1 || count > team.length) {
+      throw new RangeError("Choisis de 1 à " + CAPTURE_MAX_ACTIVE_SLOTS_V1 + " créatures actives, sans dépasser la taille de chaque équipe.");
+    }
   }
   const levels=resolveCaptureCombatCreatureLevelsV1({
     localCreatureIds:local,opponentCreatureIds:opponent,
@@ -102,8 +107,8 @@ export function buildCaptureEditorCombatTestV1({
     ...(recallPreparationMs === undefined ? {} : { recallPreparationMs }),
     ...(gameOptions === undefined ? {} : { gameOptions }),
     teams: [
-      { id: "local-team", slots: teamSlots(local, count, "local", configuredCreatures, allyControlMode) },
-      { id: "enemy-team", slots: teamSlots(opponent, count, "opponent", configuredCreatures) }
+      { id: "local-team", slots: teamSlots(local, localCount, "local", configuredCreatures, allyControlMode) },
+      { id: "enemy-team", slots: teamSlots(opponent, opponentCount, "opponent", configuredCreatures) }
     ]
   });
   return exportCaptureEditorDraftsToCombatExportV3({
@@ -176,11 +181,11 @@ export function mountCaptureEditorCombatTeamControlsV1({ root, configuredCreatur
       const size = Number(member.dataset.testTeam === "local" ? localCount.value : opponentCount.value);
       member.hidden = Number(member.dataset.testTeamIndex) >= size;
     }
-    const enoughMembers = Number(localCount.value) >= 2 && Number(opponentCount.value) >= 2;
-    const two = [...active.options].find(o => o.value === "2");
-    if (two) two.disabled = !enoughMembers;
-    if (!enoughMembers && active.value === "2") active.value = "1";
-    if (allyControl) allyControl.disabled = active.value !== "2";
+    // Fighters on screen per side, capped by each team's size (4 against 1 is valid).
+    const largest = Math.max(Number(localCount.value), Number(opponentCount.value));
+    for (const option of active.options) option.disabled = Number(option.value) > largest;
+    if (Number(active.value) > largest) active.value = String(largest);
+    if (allyControl) allyControl.disabled = !(Number(active.value) >= 2 && Number(localCount.value) >= 2);
   }
   function refresh() {
     if (disposed) return;
@@ -231,11 +236,14 @@ export function mountCaptureEditorCombatTeamControlsV1({ root, configuredCreatur
       });
     },
     read() {
+      const localActive = Math.min(Number(active.value), Number(localCount.value));
+      const opponentActive = Math.min(Number(active.value), Number(opponentCount.value));
       return {
         localCreatureIds: [getSelectedCreatureId(), ...localSelects.map(s => s.value)].slice(0, Number(localCount.value)),
         opponentCreatureIds: opponentSelects.map(s => s.value).slice(0, Number(opponentCount.value)),
-        activePerTeam: Number(active.value),
-        ...(allyControl?.value === "solo" && active.value === "2" ? { allyControlMode: "solo" } : {})
+        // A plain number when both sides field as many fighters (4 against 1 otherwise).
+        activePerTeam: localActive === opponentActive ? localActive : { local: localActive, opponent: opponentActive },
+        ...(allyControl?.value === "solo" && Number(active.value) >= 2 ? { allyControlMode: "solo" } : {})
       };
     },
     dispose() { if (disposed) return; disposed = true; listeners.splice(0).forEach(remove => remove()); }

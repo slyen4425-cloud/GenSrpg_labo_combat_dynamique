@@ -8,6 +8,9 @@ export const CAPTURE_BATTLE_SETUP_EDITOR_DRAFT_SCHEMA =
 // Persisted skillSpeedMultiplier keeps its original native units.
 export const CAPTURE_COMBAT_REFERENCE_SPEED_V1 = 0.5;
 
+// Fighters on screen per side (the rest of each roster stays in reserve).
+export const CAPTURE_MAX_ACTIVE_SLOTS_V1 = 7;
+
 const TOP_LEVEL_FIELDS = new Set([
   "schema",
   "id",
@@ -241,18 +244,13 @@ export function normalizeCaptureBattleSetupEditorDraftV1(input) {
 
   const teams = value.teams.map(normalizeTeam);
 
+  // 1 to 7 fighters on screen per side; sides may differ (4 against 1).
   for (const team of teams) {
-    if (team.slots.length < 1 || team.slots.length > 2) {
+    if (team.slots.length < 1 || team.slots.length > CAPTURE_MAX_ACTIVE_SLOTS_V1) {
       throw new RangeError(
-        "battle format supports only 1v1 or 2v2 active slots"
+        "battle format supports 1 to " + CAPTURE_MAX_ACTIVE_SLOTS_V1 + " active slots per team"
       );
     }
-  }
-
-  if (teams[0].slots.length !== teams[1].slots.length) {
-    throw new RangeError(
-      "both teams must have the same active slot count"
-    );
   }
 
   const teamIds = teams.map((team) => team.id);
