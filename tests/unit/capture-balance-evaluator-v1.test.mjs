@@ -84,3 +84,23 @@ test("skill weights say which equipped skill weighs the most", () => {
   assert.equal(res.skillWeights.length, 5);
   assert.ok(res.skillWeights[0].points >= res.skillWeights[4].points);
 });
+
+test("recast buffs honour stacking and maxStacks like the combat runtime", () => {
+  const ref = buildCaptureBalanceReferenceV1({ records, combatRules, ...ctx });
+  const owner = records.find(r => r.loadout.slots.some(s => s.skillId === "furie_bestiale"));
+  const score = (stacking, maxStacks) => {
+    const skills = structuredClone(skillsById);
+    Object.assign(skills.furie_bestiale, { energyCost: 0, maxUsesPerCombat: null, cooldownMs: 3000, effects: [{
+      kind: "apply_status", targetScope: "self",
+      status: { id: "probe_rage", kind: "outgoing_damage_modifier", modifierPct: 50, durationMs: 60000, stacking, maxStacks } }] });
+    return evaluateCaptureCreatureBalanceV1({ record: owner, reference: ref, ...ctx, skillsById: skills }).score;
+  };
+  const refresh = score("refresh", 1), three = score("stack", 3), many = score("stack", 99);
+  assert.ok(refresh < three && three < many, `${refresh} < ${three} < ${many}`);
+});
+
+test("explicit zero energy rules are kept, not replaced by defaults", () => {
+  const ref = buildCaptureBalanceReferenceV1({ records, combatRules: { maxEnergy: 0, initialEnergy: 0, energyChargeAmount: 0, energyChargeIntervalMs: 1800 }, ...ctx });
+  assert.equal(ref.energyRules.max, 0);
+  assert.equal(ref.energyRules.chargeAmount, 0);
+});

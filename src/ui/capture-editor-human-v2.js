@@ -4963,7 +4963,6 @@ function prepareNewCreatureDraftFields(
     ["[data-creature-audio-dodge]", ""],
     ["[data-creature-audio-defense]", ""],
     ["[data-capture-rate]", 30],
-    ["[data-spawn-chance]", 10],
   ];
 
   for (const [selector, value] of defaults) {
@@ -13009,6 +13008,8 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
   }
 
   function syncLoadoutAvailability() {
+    // Programmatic creature/skill changes emit no input event.
+    balancePanel?.refresh();
     const standardSlots = [
       ...root.querySelectorAll(
         '[data-loadout-slot-type="standard"]'
@@ -13124,6 +13125,7 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
   function refreshCreatureLibraryOptions(
     preferredId = null
   ) {
+    balancePanel?.refresh();
     combatTeamControls.refresh();
     refreshHumanSkillElementFiltersV1();
     const previous =
@@ -13392,6 +13394,8 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
   }
 
   function loadCreatureRecord(creatureId) {
+    // Programmatic creature/skill changes emit no input event.
+    balancePanel?.refresh();
     const record =
       configuredCreatures.get(creatureId);
     if (!record) {
@@ -13538,6 +13542,8 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
   }
 
   function refreshLoadoutOptions(preferredId = null) {
+    // Programmatic creature/skill changes emit no input event.
+    balancePanel?.refresh();
     const configured = [
       ...configuredSkills.values()
     ];

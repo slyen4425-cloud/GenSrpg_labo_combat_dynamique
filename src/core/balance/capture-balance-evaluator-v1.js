@@ -150,6 +150,23 @@ function simulate({ draft, stats, skills, markersById, config, mode, modeId, T, 
     return rel.includes("enemy");
   }
 
+  // Mirrors status-effect-runtime-v1: a recast of the same status from the
+  // same skill refreshes/replaces it, or stacks up to maxStacks (all stacks
+  // take the new expiry), instead of adding uncapped modifiers.
+  function pushSelf(status, skill, t, entry) {
+    const key = (skill?.id ?? "") + "|" + (status.id ?? status.kind) + "|" + entry.kind;
+    entry.key = key;
+    const same = selfStatus.filter(s => s.key === key && s.until > t);
+    if (same.length === 0) { selfStatus.push(entry); return; }
+    if (status.stacking === "replace" || status.stacking === "refresh") {
+      for (const s of same) selfStatus.splice(selfStatus.indexOf(s), 1);
+      selfStatus.push(entry);
+      return;
+    }
+    for (const s of same) s.until = entry.until;
+    if (same.length < Math.max(1, Number(status.maxStacks) || 1)) selfStatus.push(entry);
+  }
+
   function applyStatus(status, scope, skill, t, ctx) {
     const enemy = ctx.enemyTarget ?? isEnemyScope(scope, skill);
     const dur = Math.min(status.durationMs ?? 0, Math.max(0, T - t));
@@ -168,12 +185,12 @@ function simulate({ draft, stats, skills, markersById, config, mode, modeId, T, 
       case "incoming_effect_modifier": if (enemy) acc.control += C.incomingEffectPct * status.modifierPct * REF.incomingDps * sec; break;
       case "approach_time_modifier":
         if (enemy) { acc.control += C.approachSlowPerPct * status.modifierPct * REF.incomingDps * sec * count * presence; enemyStatus.push({ kind: "slow", rawKind: k, until: t + dur }); }
-        else { const n = 1 + allyN; acc.mobility += -status.modifierPct * 0.004 * REF.incomingDps * sec * (allyScope ? allyN : 1); if (!allyScope) selfStatus.push({ kind: "approach", pct: status.modifierPct, until: t + dur }); }
+        else { const n = 1 + allyN; acc.mobility += -status.modifierPct * 0.004 * REF.incomingDps * sec * (allyScope ? allyN : 1); if (!allyScope) pushSelf(status, skill, t, { kind: "approach", pct: status.modifierPct, until: t + dur }); }
         break;
       case "outgoing_damage_modifier":
         if (enemy) { if (status.modifierPct < 0) acc.control += (-status.modifierPct / 100) * REF.incomingDps * sec * count * presence; }
         else if (allyScope) acc.allyBuff += (status.modifierPct / 100) * REF.allyDps * sec * allyN * presence;
-        else selfStatus.push({ kind: "outgoing", pct: status.modifierPct * presence, until: t + dur, id: status.id });
+        else pushSelf(status, skill, t, { kind: "outgoing", pct: status.modifierPct * presence, until: t + dur, id: status.id });
         break;
       case "stat_modifier": {
         const rule = rules.byId[status.statId] ?? null;
@@ -192,11 +209,11 @@ function simulate({ draft, stats, skills, markersById, config, mode, modeId, T, 
         }
         if (ctPts) {
           if (enemy) { acc.control += -ctPts * 0.004 * REF.incomingDps * sec; }
-          else selfStatus.push({ kind: "speed", points: ctPts, until: t + dur });
+          else pushSelf(status, skill, t, { kind: "speed", points: ctPts, until: t + dur });
         }
         if (dmgPts) {
           if (enemy) { if (dmgPts < 0) acc.control += (-dmgPts / 100) * 0.5 * REF.incomingDps * sec; }
-          else selfStatus.push({ kind: "elem", ch: canonicalBalanceChannelV1(rule.damageChannel), pct: dmgPts * presence, until: t + dur });
+          else pushSelf(status, skill, t, { kind: "elem", ch: canonicalBalanceChannelV1(rule.damageChannel), pct: dmgPts * presence, until: t + dur });
         }
         break;
       }
@@ -215,7 +232,7 @@ function simulate({ draft, stats, skills, markersById, config, mode, modeId, T, 
         if (allyScope) acc.healAllies += total * allyN; else acc.heal += total;
         break;
       }
-      case "immunity": if (!enemy) { acc.immunity += REF.incomingDps * sec; selfStatus.push({ kind: "immune", until: t + dur }); } break;
+      case "immunity": if (!enemy) { acc.immunity += REF.incomingDps * sec; pushSelf(status, skill, t, { kind: "immune", until: t + dur }); } break;
       case "damage_reflection": if (!enemy || skill?.targetRelations?.includes("self")) acc.dmgMain += REF.incomingDps * sec * (status.percent ?? 100) / 100 * 0.5; break;
       case "projectile_mirror": acc.shield += REF.incomingDps * sec * 0.4; acc.dmgMain += REF.incomingDps * sec * 0.2; break;
       case "auto_dodge": acc.mobility += REF.incomingDps * sec * 0.8; break;
@@ -223,18 +240,18 @@ function simulate({ draft, stats, skills, markersById, config, mode, modeId, T, 
       case "energy_regen_modifier":
         if (allyScope) acc.allyBuff += (status.modifierPct / 100) * (sec / 1.8) * C.energyDrainValue * allyN * presence;
         else if (enemy) acc.control += (-status.modifierPct / 100) * (sec / 1.8) * C.energyDrainValue;
-        else selfStatus.push({ kind: "regen", pct: status.modifierPct * presence, until: t + dur });
+        else pushSelf(status, skill, t, { kind: "regen", pct: status.modifierPct * presence, until: t + dur });
         break;
       case "skill_cooldown_rate_modifier":
         if (enemy) acc.control += -status.modifierPct * C.cooldownSlowPerPct * REF.incomingDps * sec;
-        else selfStatus.push({ kind: "cdrate", pct: status.modifierPct, until: t + dur });
+        else pushSelf(status, skill, t, { kind: "cdrate", pct: status.modifierPct, until: t + dur });
         break;
       case "incoming_damage_channel_modifier":
         if (enemy) enemyStatus.push({ kind: "vuln", ch: canonicalBalanceChannelV1(status.channel), pct: status.modifierPct * presence, until: t + dur });
         break;
       case "triggered_buff": {
         const ev = status.onEvent?.event;
-        if (!enemy && ev === "damage_dealt") selfStatus.push({ kind: "trigger_dealt", effects: status.onEvent.effects ?? [], until: t + dur });
+        if (!enemy && ev === "damage_dealt") pushSelf(status, skill, t, { kind: "trigger_dealt", effects: status.onEvent.effects ?? [], until: t + dur });
         else if (!enemy && ev === "evaded") {
           const n = (dur / 10000) * A.evadeEventsPer10s;
           for (const e of status.onEvent.effects ?? []) {
@@ -617,11 +634,18 @@ export function captureBalanceRarityTargetV1(config, rarity) {
   return Number(config.rarityTargets?.[rarity ?? "rare"]) || Number(config.rarityTargets.rare) || 100;
 }
 
+// Defaults apply only to absent values: an explicit 0 is a valid rule.
+function finiteOr(value, fallback) {
+  if (value === undefined || value === null || value === "") return fallback;
+  const n = Number(value);
+  return Number.isFinite(n) ? n : fallback;
+}
+
 function energyRulesOf(combatRules) {
   return {
-    max: Number(combatRules?.maxEnergy) || 12,
-    initial: Number(combatRules?.initialEnergy) || 0,
-    chargeAmount: Number(combatRules?.energyChargeAmount) || 1,
+    max: finiteOr(combatRules?.maxEnergy, 12),
+    initial: finiteOr(combatRules?.initialEnergy, 0),
+    chargeAmount: finiteOr(combatRules?.energyChargeAmount, 1),
     chargeIntervalMs: Number(combatRules?.energyChargeIntervalMs) || 1800
   };
 }
