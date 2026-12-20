@@ -29,12 +29,13 @@ import {
   targetRelation
 } from "../core/combat/targeting.js";
 import { createCombatResolutionPresenter } from "../adapters/renderer/combat-resolution-presenter.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-channel-ground-mine-filter-20261102-wall-channel-loop-audio-20261103-solar-beneficial-contact-20261103";
-import { createDomSkillFxRenderer, applySpriteVisual } from "../adapters/renderer/dom-skill-fx.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220";
+import { createDomSkillFxRenderer, applySpriteVisual } from "../adapters/renderer/dom-skill-fx.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220";
 import { createCombatImpactHealthCueSyncV1 } from "../adapters/renderer/combat-impact-health-cue-v1.js";
 import { createDomStatusFxRenderer } from "../adapters/renderer/dom-status-fx.js";
 import { createDomCombatCalloutsV1 } from "../adapters/renderer/dom-combat-callouts-v1.js";
 import { createDomDamageFeedbackRenderer } from "../adapters/renderer/dom-damage-feedback.js";
-import { createCombatEnergyOrbsRendererV1 } from "../adapters/renderer/combat-energy-orbs-v1.js";
+import { createCombatEnergyOrbsRendererV1 } from "../adapters/renderer/combat-energy-orbs-v1.js?v=combat-resource-20261220";
+import { normalizeCombatResourceV1, combatResourceLowerV1, combatResourceShortageV1 } from "../contracts/combat-resource-v1.js";
 import { createCombatCastChargePresenterV1 } from "../adapters/renderer/combat-cast-charge-presentation-v1.js";
 import { createDomCombatAudio } from "../adapters/audio/dom-combat-audio.js?v=wall-channel-loop-audio-20261103";
 import { createPersistentZoneAudioSyncV1 } from "../adapters/audio/persistent-zone-audio-sync-v1.js";
@@ -626,9 +627,13 @@ export async function mountCoop2v2Test({
   onHudLayoutStatus = message => { if(message)console.warn(message); },
   hudAuthoring = false,
   onBattleOutcome = () => {},
-  combatStyle = nativeCombatSource?.combatStyle ?? "realtime"
+  combatStyle = nativeCombatSource?.combatStyle ?? "realtime",
+  combatResource = nativeCombatSource?.combatResource
 }) {
   const atbStyle = normalizeCombatStyleV1(combatStyle) === "atb-side";
+  // Per-universe words for the skill resource (« Énergie ⚡ » by default).
+  const resource = normalizeCombatResourceV1(combatResource);
+  const resourceLower = combatResourceLowerV1(resource);
   const authoredHudLayout=normalizeCaptureHudLayoutV1(hudLayout);
   if (typeof onBattleOutcome !== "function") throw new TypeError("onBattleOutcome callback required");
   if (!root || typeof root.querySelector !== "function") {
@@ -707,8 +712,11 @@ export async function mountCoop2v2Test({
     `[data-combat-energy-value="${format.localActorId}"]`
   );
   const energyOrbs = createCombatEnergyOrbsRendererV1({
-    host: requiredElement(root, `[data-combat-energy-orbs="${format.localActorId}"]`)
+    host: requiredElement(root, `[data-combat-energy-orbs="${format.localActorId}"]`),
+    label: resource.label
   });
+  const energyTitle = energyValue.closest?.(".hud__energy-line")?.querySelector("strong");
+  if (energyTitle) energyTitle.textContent = "Votre " + resourceLower;
   const dodgeButton =
     root.querySelector("[data-combat-dodge]");
   const reactionIcon = dodgeButton?.querySelector("[data-combat-reaction-icon]") ?? null;
@@ -1191,7 +1199,7 @@ export async function mountCoop2v2Test({
         name.textContent=skill.name;
         const info=doc.createElement("small");
         info.textContent=(skill.ultimate?"Ultime · ":"")+
-          "Coût "+skill.energyCost+" énergie · "+
+          "Coût "+skill.energyCost+" "+resourceLower+" · "+
           (group.defeated?"KO":skill.cooldownMs>0
             ?"Recharge "+(atbStyle?Math.ceil(skill.cooldownMs/ATB_TURN_MS_V1)+" t":Math.ceil(skill.cooldownMs/1000)+" s")
             :"Hors recharge");
@@ -1407,7 +1415,7 @@ export async function mountCoop2v2Test({
     energyBar.max = local.maxEnergy;
     energyBar.value = local.energy;
     energyValue.textContent =
-      `${formatEnergy(local.energy)} / ${formatEnergy(local.maxEnergy)}⚡`;
+      `${formatEnergy(local.energy)} / ${formatEnergy(local.maxEnergy)}${resource.icon}`;
     energyOrbs.render({
       energy: local.energy,
       maxEnergy: local.maxEnergy
@@ -1543,7 +1551,7 @@ export async function mountCoop2v2Test({
         cooldown.textContent = chargePreview.outcome === "charge_preparing"
           ? `Charge ${charge.chargeCount}/${charge.maxCharges} · ${(chargePreview.remainingCastMs/1000).toFixed(1)} s`
           : canCharge ? `Renforcer ${charge.chargeCount}/${charge.maxCharges}`
-          : chargePreview.outcome === "insufficient_energy" ? "Énergie insuffisante"
+          : chargePreview.outcome === "insufficient_energy" ? combatResourceShortageV1(resource)
           : `Charge ${charge.chargeCount}/${charge.maxCharges}`;
         cooldown.hidden = false;
         button.dataset.cooldownActive = "false";
@@ -1897,7 +1905,7 @@ export async function mountCoop2v2Test({
     });
     if (!result.ok) {
       setStatus(result.outcome === "insufficient_energy"
-        ? "Énergie insuffisante."
+        ? combatResourceShortageV1(resource) + "."
         : "Action impossible : " + result.outcome + ".", "warn");
       renderAvailability();
       return;

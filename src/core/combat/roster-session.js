@@ -54,6 +54,8 @@ function snapshotFighter(fighter) {
     chargeTimeModifierPct: fighter.chargeTimeModifierPct,
     approachTimeModifierPct:
       fighter.approachTimeModifierPct,
+    skillCooldownModifierPct:
+      fighter.skillCooldownModifierPct,
     chargeTimeEffects: fighter.chargeTimeEffects,
     skillCooldowns: fighter.skillCooldowns,
     skillUseCounts: fighter.skillUseCounts,

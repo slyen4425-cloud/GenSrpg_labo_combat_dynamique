@@ -1,6 +1,7 @@
 import {normalizeHeroCreatureIdsV1} from './hero-combatants-v1.js';
 import {normalizeCaptureHudLayoutV1} from './capture-hud-layout-v1.js';
 import {normalizeCombatStyleV1} from './combat-style-v1.js';
+import {normalizeCombatResourceV1} from './combat-resource-v1.js';
 import {
   normalizeCaptureCreatureEditorDraftV3
 } from "./capture-creature-editor-draft-v3.js";
@@ -12,7 +13,8 @@ import {
   captureActiveSkillIdsV1
 } from "./capture-active-skill-loadout-v1.js";
 import {
-  normalizeCaptureStatRegistryV1
+  normalizeCaptureStatRegistryV1,
+  upgradeCaptureStatRegistrySpeedRuleV1
 } from "./capture-stat-registry-v1.js";
 import {
   normalizeCaptureCreatureStatValuesV1
@@ -252,9 +254,13 @@ export function normalizeCaptureDatabaseV1(
     );
   }
 
+  // Saved universes keep their own registry copy: bring the untouched
+  // historical Speed default to the 20 December 2026 rule (see contract).
   const statRegistry=
     normalizeCaptureStatRegistryV1(
-      value.statRegistry
+      upgradeCaptureStatRegistrySpeedRuleV1(
+        value.statRegistry
+      )
     );
   const progressionRules=
     normalizeCaptureProgressionRulesV1(
@@ -375,6 +381,8 @@ export function normalizeCaptureDatabaseV1(
   const rawMetadata=value.metadata??{};
   // Per-universe combat style (« realtime » or « atb-side »), editable in the editor.
   if(rawMetadata?.combatStyleV1!==undefined)normalizeCombatStyleV1(rawMetadata.combatStyleV1);
+  // Per-universe name/icon of the skill resource (« Énergie ⚡ » by default).
+  if(rawMetadata?.combatResourceV1!==undefined)normalizeCombatResourceV1(rawMetadata.combatResourceV1);
   // Playable heroes of this universe: existing creature sheets only.
   if(rawMetadata?.heroCreatureIdsV1!==undefined)
     normalizeHeroCreatureIdsV1(rawMetadata.heroCreatureIdsV1,{creatureIds});

@@ -261,6 +261,12 @@ export function exportCaptureEditorDraftsToCombatExportV3(input) {
               projected.resistancePctByChannel,
             chargeTimeReductionPct:
               projected.chargeTimeReductionPct,
+            cooldownReductionPct:
+              projected.cooldownReductionPct,
+            energyRegen:projected.energyRegen,
+            maxEnergy:projected.maxEnergy,
+            healPct:projected.healPct,
+            movementSpeedPct:projected.movementSpeedPct,
             damageReductionPct:
               projected.damageReductionPct,
             outgoingDamagePct:projected.outgoingDamagePct,
@@ -339,9 +345,15 @@ export function exportCaptureEditorDraftsToCombatExportV3(input) {
                   statEffects.resistancePctByChannel,
                 chargeTimeReductionPct:
                   statEffects.chargeTimeReductionPct,
+                ...(statEffects.cooldownReductionPct!==0
+                  ? {cooldownReductionPct:statEffects.cooldownReductionPct}
+                  : {}),
                 ...(statEffects.outgoingDamagePct!==0
                   ? {outgoingDamagePct:statEffects.outgoingDamagePct}
                   : {}),
+                ...Object.fromEntries(["energyRegen","maxEnergy","healPct","movementSpeedPct"]
+                  .filter(key=>(statEffects[key]??0)!==0)
+                  .map(key=>[key,statEffects[key]])),
                 ...(
                   statEffects.damageReductionPct !== 0
                     ? {

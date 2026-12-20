@@ -142,8 +142,13 @@ function normalizeStatEffects(input) {
     "damagePctByChannel",
     "resistancePctByChannel",
     "chargeTimeReductionPct",
+    "cooldownReductionPct",
     "damageReductionPct",
-    "outgoingDamagePct"
+    "outgoingDamagePct",
+    "energyRegen",
+    "maxEnergy",
+    "healPct",
+    "movementSpeedPct"
   ]);
   for (const key of Object.keys(value)) {
     if (!allowed.has(key)) {
@@ -175,7 +180,12 @@ function normalizeStatEffects(input) {
         value.damageReductionPct ?? 0,
         "combat.statEffects.damageReductionPct"
       ),
-    outgoingDamagePct:nonNegativeNumber(value.outgoingDamagePct??0,"combat.statEffects.outgoingDamagePct")
+    cooldownReductionPct:nonNegativeNumber(value.cooldownReductionPct??0,"combat.statEffects.cooldownReductionPct"),
+    outgoingDamagePct:nonNegativeNumber(value.outgoingDamagePct??0,"combat.statEffects.outgoingDamagePct"),
+    energyRegen:nonNegativeNumber(value.energyRegen??0,"combat.statEffects.energyRegen"),
+    maxEnergy:nonNegativeNumber(value.maxEnergy??0,"combat.statEffects.maxEnergy"),
+    healPct:nonNegativeNumber(value.healPct??0,"combat.statEffects.healPct"),
+    movementSpeedPct:nonNegativeNumber(value.movementSpeedPct??0,"combat.statEffects.movementSpeedPct")
   });
 }
 
@@ -266,6 +276,18 @@ export function adaptCaptureCreatureToFighterConfig(
     output.damageReductionPct =
       statEffects.damageReductionPct;
     if(statEffects.outgoingDamagePct!==0)output.outgoingDamagePct=statEffects.outgoingDamagePct;
+    // Speed (or any stat) shortens skill cooldowns: -X % of each cooldown.
+    if(statEffects.cooldownReductionPct!==0)output.skillCooldownModifierPct=-statEffects.cooldownReductionPct;
+    // Skill resource (energy / mana) given by stats: a bigger pool and more
+    // gained at each recharge (one recharge = one turn in « atb-side »).
+    if(statEffects.maxEnergy!==0)output.maxEnergy=output.maxEnergy+statEffects.maxEnergy;
+    if(statEffects.energyRegen!==0)
+      output.energyChargeAmount=(output.energyChargeAmount??1)+statEffects.energyRegen;
+    // Healing done: +X % on every heal this creature gives.
+    if(statEffects.healPct!==0)output.outgoingHealPct=statEffects.healPct;
+    // Movement speed: approach/dash travel X % shorter.
+    if(statEffects.movementSpeedPct!==0)
+      output.approachTimeModifierPct=(output.approachTimeModifierPct??0)-statEffects.movementSpeedPct;
   }
 
   if (
