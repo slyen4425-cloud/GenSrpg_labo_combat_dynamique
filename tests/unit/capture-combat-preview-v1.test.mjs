@@ -150,3 +150,12 @@ test("native Capture preview mount rejects invalid mounted owners and cleans wha
     /mountVisuals.*dispose|visual.*dispose/i
   );
 });
+
+ test("ATB initiative goes through the actual preview owner unchanged", async () => {
+  const initiativeConfig={mode:"wait",control:"hybrid",stat:"speed",turnMs:1500};
+  const preview=await mountCaptureCombatPreviewV1({root:{},nativeCombatSource:{},nativeVisualSource:{},combatStyle:"atb-side",initiativeConfig,
+   async mountVisuals(){return {dispose(){}}},
+   async mountCombat(args){assert.equal(args.combatStyle,"atb-side");assert.equal(args.initiativeConfig,initiativeConfig);return {dispose(){}}}
+  });
+  preview.dispose();
+ });

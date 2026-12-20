@@ -43,6 +43,7 @@ export async function mountCaptureCombatPreviewV1({
   onHudLayoutStatus = undefined,
   hudAuthoring = false,
   combatStyle = "realtime",
+  initiativeConfig = nativeCombatSource?.initiativeConfig,
   combatResource = undefined,
   onBattleOutcome = null,
   soundtrackProject = SOUNDTRACK_STARTER_CAPTURE_PROJECT_V1,
@@ -114,7 +115,7 @@ export async function mountCaptureCombatPreviewV1({
         ...(hudLayout===undefined?{}:{hudLayout}),
         ...(onHudLayoutStatus===undefined?{}:{onHudLayoutStatus}),
         ...(hudAuthoring?{hudAuthoring:true}:{}),
-        ...(atbSide?{combatStyle:"atb-side"}:{}),
+        ...(atbSide?{combatStyle:"atb-side",...(initiativeConfig===undefined?{}:{initiativeConfig})}:{}),
         ...(combatResource===undefined?{}:{combatResource}),
         presentationAssets,
         onBattleOutcome:presentBattleOutcome
