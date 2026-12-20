@@ -71,7 +71,9 @@ test("Monster Capture standard registry states one-point effects explicitly in p
   assert.equal(byId.get("physical").resistancePctPerPoint, 0.25);
   assert.equal(byId.get("fire").damagePctPerPoint, 0.5);
   assert.equal(byId.get("fire").resistancePctPerPoint, 0.25);
-  assert.equal(byId.get("speed").chargeTimeReductionPctPerPoint, 1);
+  // Speed rule 20 December 2026: -0.25 % charge and -0.1 % cooldown / point.
+  assert.equal(byId.get("speed").chargeTimeReductionPctPerPoint, 0.25);
+  assert.equal(byId.get("speed").cooldownReductionPctPerPoint, 0.1);
 });
 
 test("pure stat effects projection calculates damage resistance and charge-time percentages", async () => {

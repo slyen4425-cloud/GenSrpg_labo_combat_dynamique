@@ -261,6 +261,8 @@ export function exportCaptureEditorDraftsToCombatExportV3(input) {
               projected.resistancePctByChannel,
             chargeTimeReductionPct:
               projected.chargeTimeReductionPct,
+            cooldownReductionPct:
+              projected.cooldownReductionPct,
             damageReductionPct:
               projected.damageReductionPct,
             outgoingDamagePct:projected.outgoingDamagePct,
@@ -339,6 +341,9 @@ export function exportCaptureEditorDraftsToCombatExportV3(input) {
                   statEffects.resistancePctByChannel,
                 chargeTimeReductionPct:
                   statEffects.chargeTimeReductionPct,
+                ...(statEffects.cooldownReductionPct!==0
+                  ? {cooldownReductionPct:statEffects.cooldownReductionPct}
+                  : {}),
                 ...(statEffects.outgoingDamagePct!==0
                   ? {outgoingDamagePct:statEffects.outgoingDamagePct}
                   : {}),

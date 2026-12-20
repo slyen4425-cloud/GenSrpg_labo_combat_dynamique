@@ -86,6 +86,10 @@ export function captureStatEffectSummaryV1({
     );
   }
 
+  if((normalized.cooldownReductionPctPerPoint??0)>0){
+    perPoint.push("-"+statEffectNumber(normalized.cooldownReductionPctPerPoint)+" % recharge des compétences");
+    current.push("-"+statEffectNumber(projected.cooldownReductionPct)+" % recharge des compétences");
+  }
   if((normalized.outgoingDamagePctPerPoint??0)>0){
     perPoint.push("+"+statEffectNumber(normalized.outgoingDamagePctPerPoint)+" % tous dégâts infligés");
     current.push("+"+statEffectNumber(projected.outgoingDamagePct)+" % tous dégâts infligés");
