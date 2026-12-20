@@ -9808,6 +9808,12 @@ async function hydrateAssetCatalog(root, listen, creatorVisualAssets = null) {
     root.dispatchEvent(new Event("capture-visual-assets-changed"));
   }
 
+  installReleaseFX(root,creatorVisualAssets,asset=>{
+    if(!byId.has(asset.id)) assets.push(asset);
+    byId.set(asset.id,asset);
+    refreshCreatorAssetLists();
+  });
+
   function mountCreatorVisualImporter(
     importer
   ) {
@@ -16016,4 +16022,97 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
       }
     }
   });
+}
+
+function installReleaseFX(root, author, register) {
+  if (!author || typeof document==='undefined' || !document.createElement || !root.querySelectorAll) return;
+  const roles=['cast','travel','impact','zone','status','dodge'];
+  const el=(tag,label)=>{const a=document.createElement(tag);if(label)a.textContent=label;return a};
+  const btn=(label,fn)=>{const b=el('button',label);b.type='button';b.onclick=fn;return b};
+  let index,pack;
+  async function readPack(file){
+    if(!file || file.size!==22999077)throw Error('Choisir new_sprite.zip');
+    const buf=await file.arrayBuffer();
+    const hex=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buf)),x=>x.toString(16).padStart(2,'0')).join('');
+    if(hex!=='6f864588ad54c281188ecb543bbe283f404855c25881ec9b4231cf34c915fe4e')throw Error('Archive différente de New_sprite.');
+    const v=new DataView(buf),u=i=>v.getUint16(i,true),n=i=>v.getUint32(i,true),list=[];
+    for(let i=n(buf.byteLength-6);n(i)===0x02014b50;i+=46+u(i+28)+u(i+30)+u(i+32)){
+      const path=new TextDecoder().decode(buf.slice(i+46,i+46+u(i+28)));
+      if(!path.endsWith('.png'))continue;
+      const j=n(i+42),start=j+30+u(j+26)+u(j+28);
+      list.push({name:path.split('/').pop().replace('_sheet_1024.png',''),start,end:start+n(i+20),method:u(i+10)});
+    }
+    if(list.length!==51)throw Error('Archive incomplète');
+    pack=buf;index=list;
+  }
+  async function encode(im,item){
+    const c=el('canvas');c.width=c.height=128;
+    const ctx=c.getContext('2d'),le=n=>[n&255,n>>8&255,n>>16&255,n>>>24],bytes=a=>new Uint8Array(a);
+    const chunk=(tag,body)=>new Blob([tag,bytes(le(body.size)),body,bytes(body.size%2)]);
+    const frames=[chunk('VP8X',new Blob([bytes([18,0,0,0,127,0,0,127,0,0])])),chunk('ANIM',new Blob([bytes([0,0,0,0,item.name.endsWith('_loop')?0:1,0])]))];
+    for(let i=0;i<64;i++){
+      ctx.clearRect(0,0,128,128);ctx.drawImage(im,i%8*128,Math.floor(i/8)*128,128,128,0,0,128,128);
+      const blob=await new Promise(r=>c.toBlob(r,'image/webp',0.95));
+      if(blob?.type!=='image/webp')throw Error('Encodage WebP indisponible');
+      const buf=await blob.arrayBuffer(),v=new DataView(buf),parts=[bytes([0,0,0,0,0,0,127,0,0,127,0,0,i%3===2?34:33,0,0,2])];
+      for(let j=12;j+8<=buf.byteLength;){
+        const len=v.getUint32(j+4,true),end=j+8+len+(len%2);
+        if(['ALPH','VP8 ','VP8L'].includes(new TextDecoder().decode(buf.slice(j,j+4))))parts.push(buf.slice(j,end));
+        j=end;
+      }
+      frames.push(chunk('ANMF',new Blob(parts)));
+    }
+    const body=new Blob(['WEBP',...frames]);
+    return new File(['RIFF',bytes(le(body.size)),body],item.name+'.webp',{type:'image/webp'});
+  }
+  function open(select){
+    const d=el('dialog'),canvas=el('canvas'),choices=el('select'),file=el('input'),note=el('p'),link=el('a','Télécharger new_sprite.zip sur GitHub'),credit=el('a','VFX by vinish.dev · CC BY 4.0 · conversion WebP');
+    d.style.cssText='max-width:92vw;max-height:90dvh;overflow:auto;background:#182234;color:white;border:1px solid #8794ab;border-radius:14px;padding:16px';
+    link.href='https://github.com/slyen4425-cloud/Zombicide-40k/releases/download/New_sprite/new_sprite.zip';
+    credit.href='https://vinish.dev/free-vfx';credit.target='_blank';credit.rel='noopener';
+    for(const a of [link,credit])a.style.cssText='color:#9edfff;display:block;margin:6px 0';
+    file.type='file';file.accept='.zip';file.style.maxWidth=choices.style.maxWidth='100%';
+    canvas.width=canvas.height=128;canvas.style.cssText='display:block;width:min(42vh,210px);background:#080f1c;margin:8px auto';
+    let im,item,timer,seq=0;
+    const apply=btn('Associer à la compétence',async()=>{
+      apply.disabled=choices.disabled=file.disabled=true;note.textContent='Conversion…';
+      try{
+        const role=select.dataset.assetRole,label=item.name.replaceAll('_',' '),media=await encode(im,item);
+        if(!d.open||!select.isConnected)return;
+        const args={file:media,label,role};
+        const asset=author.persistent&&author.importImagePersistent?await author.importImagePersistent(args):author.importImage(args);
+        register(asset);
+        if(!d.open||!select.isConnected)return;
+        if(!Array.from(select.options).some(o=>o.value===asset.id))throw Error('Effet incompatible avec ce champ');
+        select.value=asset.id;select.dispatchEvent(new Event('change',{bubbles:true}));d.close();
+      }catch(e){note.textContent=e.message}
+      finally{apply.disabled=choices.disabled=file.disabled=false}
+    });
+    apply.disabled=true;
+    async function show(){
+      const id=++seq;clearInterval(timer);apply.disabled=true;
+      try{
+        const it=index[choices.selectedIndex];let stream=new Blob([pack.slice(it.start,it.end)]).stream();
+        if(it.method===8)stream=stream.pipeThrough(new DecompressionStream('deflate-raw'));
+        const img=await createImageBitmap(await new Response(stream).blob());
+        if(id!==seq||!d.open){img.close();return}
+        im?.close();im=img;item=it;let i=0;
+        const ctx=canvas.getContext('2d');timer=setInterval(()=>{ctx.clearRect(0,0,128,128);ctx.drawImage(im,i%8*128,Math.floor(i/8)*128,128,128,0,0,128,128);i=(i+1)%64},1000/30);
+        note.textContent=(it.name.endsWith('_loop')?'Boucle':'Lecture unique en jeu')+' · '+(author.persistent?'Sur cet appareil':'Session uniquement');apply.disabled=false;
+      }catch(e){note.textContent=e.message}
+    }
+    function fill(){choices.replaceChildren(...index.map(x=>el('option',x.name.replaceAll('_',' '))));show()}
+    file.onchange=async()=>{try{await readPack(file.files[0]);fill()}catch(e){note.textContent=e.message}};
+    choices.onchange=show;
+    d.append(btn('Fermer',()=>d.close()),link,file,el('hr'),choices,canvas,note,apply,credit);
+    d.onclose=()=>{seq++;clearInterval(timer);im?.close();d.remove()};
+    document.body.append(d);d.showModal();if(index)fill();else note.textContent='Sélectionnez le ZIP téléchargé pour voir les effets.';
+  }
+  function mount(){
+    for(const s of root.querySelectorAll('select[data-asset-role]')){
+      if(!roles.includes(s.dataset.assetRole)||!s.after||s.nextElementSibling?.hasAttribute('data-release-fx'))continue;
+      const b=btn('Aperçu FX',()=>open(s));b.dataset.releaseFx='';s.after(b);
+    }
+  }
+  mount();
 }
