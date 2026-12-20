@@ -1,4 +1,4 @@
-name: Release FX local preview smoke
+name: Release FX browser
 on:
   push:
     branches: [work/release-fx-preview-20261220]
@@ -11,25 +11,35 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: src/ui
+          sparse-checkout: |
+            src
+            data/release-fx-v1.js
+          sparse-checkout-cone-mode: false
           persist-credentials: false
       - run: |
-          node --input-type=module --check < src/ui/capture-editor-human-v2.js
-          sed -n '/^function installReleaseFX(/,$p' src/ui/capture-editor-human-v2.js > /tmp/preview.js
-          curl -fsSL https://github.com/slyen4425-cloud/Zombicide-40k/releases/download/New_sprite/new_sprite.zip -o /tmp/fx.zip
-          pip install playwright
+          pip install -q playwright
+          echo '<select data-asset-role="cast"></select>' > test.html
+          echo 'export {installReleaseFX};' >> src/ui/capture-editor-human-v2.js
+          python -m http.server 8147 >/tmp/server 2>&1 &
           python - <<'PY'
           from playwright.sync_api import sync_playwright
           with sync_playwright() as pw:
-           b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
-           p=b.new_page()
-           p.route('https://localhost/**',lambda r:r.fulfill(content_type='text/html',body='<select data-asset-role="cast"></select>'))
-           p.goto('https://localhost/')
-           p.add_script_tag(path='/tmp/preview.js')
-           p.evaluate("""installReleaseFX(document,{importImage:({file})=>{window.result=file;return {id:'test'}}},a=>document.querySelector('select').add(new Option('fx',a.id)))""")
-           p.click('button');p.set_input_files('input[type=file]','/tmp/fx.zip');p.wait_for_function('document.querySelectorAll("dialog select:last-of-type option").length===51');print(p.inner_text('p'),p.locator('dialog select:last-of-type option').count())
-           p.fill('input[type=search]','givre');assert p.locator('dialog select:last-of-type option').count()==1
-           p.fill('input[type=search]','');p.select_option('dialog select:first-of-type',label='Rayons');assert p.locator('dialog select:last-of-type option').count()==4
-           p.get_by_text('Associer',exact=False).click(timeout=2500);p.wait_for_timeout(1000)
-           result=p.evaluate("""async()=>{if(!window.result)return document.body.innerText;let d=new ImageDecoder({data:await result.arrayBuffer(),type:'image/webp'});await d.tracks.ready;await d.decode({frameIndex:63});return [d.tracks.selectedTrack.frameCount,document.querySelector('select').value]}""");print(result);assert result==[64,"test"]
+            b=pw.chromium.launch(executable_path='/usr/bin/google-chrome')
+            for size in [(1280,720),(870,390)]:
+              p=b.new_page(viewport=dict(width=size[0],height=size[1]))
+              p.on('pageerror',lambda e:print(e))
+              p.goto('http://localhost:8147/test.html')
+              p.evaluate("""async()=>{const m=await import('/src/ui/capture-editor-human-v2.js');m.installReleaseFX(document)}""")
+              p.click('[data-release-fx]')
+              assert p.locator('dialog select:last-of-type option').count()==51
+              p.fill('input','givre')
+              assert p.locator('dialog select:last-of-type option').count()==1
+              p.fill('input','')
+              p.select_option('dialog select:first-of-type',label='Rayons')
+              assert p.locator('dialog select:last-of-type option').count()==4
+              p.wait_for_selector('dialog button:enabled:first-of-type')
+              assert p.evaluate("""()=>document.querySelector('.skill-fx--sprite').getAnimations()[0].effect.getKeyframes().length""")==65
+              p.get_by_text('Associer',exact=True).click()
+              assert p.evaluate("""async()=>{const m=await import('/src/assets/global-presentation-asset-resolver-v1.js');let a=m.createGlobalPresentationAssetResolverV1({assetCatalog:{assets:[]},assetUrlForFile:()=>null})(document.querySelector('select').value);return a.frameCount===64&&a.columns===8&&a.rows===8}""")
+              print(size,'OK')
           PY

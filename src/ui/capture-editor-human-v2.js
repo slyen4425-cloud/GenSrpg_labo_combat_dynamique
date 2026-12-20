@@ -1,3 +1,5 @@
+import {releaseFX,fxTypes} from "../../data/release-fx-v1.js";
+import {applySpriteVisual as playReleaseFX} from "../adapters/renderer/dom-skill-fx.js";
 import {isCreatureKoAssetV1,resolveCreatureKoAssetV1} from "../assets/creature-ko-visual-v1.js";
 import {creatureIdleAssetIdForViewV1,isNativeCreatureIdlePreviewV1,playCreatureIdleStripV1} from "../assets/creature-idle-preview-v1.js";
 import {appendCaptureEffectConditionFieldsV1,readCaptureEffectConditionV1} from "./capture-effect-condition-fields-v1.js";
@@ -9595,6 +9597,7 @@ async function hydrateAssetCatalog(root, listen, creatorVisualAssets = null) {
   const assets = Array.isArray(catalog.assets)
     ? [...catalog.assets]
     : [];
+  assets.push(...releaseFX.filter(f=>!assets.some(a=>a.id===f.id)));
   catalog.assets = assets;
 
   // Personal images saved on this device come back with their stable IDs,
@@ -9808,11 +9811,7 @@ async function hydrateAssetCatalog(root, listen, creatorVisualAssets = null) {
     root.dispatchEvent(new Event("capture-visual-assets-changed"));
   }
 
-  installReleaseFX(root,creatorVisualAssets,asset=>{
-    if(!byId.has(asset.id)) assets.push(asset);
-    byId.set(asset.id,asset);
-    refreshCreatorAssetLists();
-  });
+  installReleaseFX(root);
 
   function mountCreatorVisualImporter(
     importer
@@ -16024,116 +16023,65 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
   });
 }
 
-function installReleaseFX(root, author, register) {
-  if (!author || typeof document==='undefined' || !document.createElement || !root.querySelectorAll) return;
-  const roles=['cast','travel','impact','zone','status','dodge'];
-  const el=(tag,label)=>{const a=document.createElement(tag);if(label)a.textContent=label;return a};
-  const btn=(label,fn)=>{const b=el('button',label);b.type='button';b.onclick=fn;return b};
-  let index,pack;
-  async function readPack(file){
-    if(!file || file.size!==22999077)throw Error('Choisir new_sprite.zip');
-    const buf=await file.arrayBuffer();
-    const hex=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buf)),x=>x.toString(16).padStart(2,'0')).join('');
-    if(hex!=='6f864588ad54c281188ecb543bbe283f404855c25881ec9b4231cf34c915fe4e')throw Error('Archive différente de New_sprite.');
-    const v=new DataView(buf),u=i=>v.getUint16(i,true),n=i=>v.getUint32(i,true),list=[];
-    for(let i=n(buf.byteLength-6);n(i)===0x02014b50;i+=46+u(i+28)+u(i+30)+u(i+32)){
-      const path=new TextDecoder().decode(buf.slice(i+46,i+46+u(i+28)));
-      if(!path.endsWith('.png'))continue;
-      const j=n(i+42),start=j+30+u(j+26)+u(j+28);
-      list.push({name:path.split('/').pop().replace('_sheet_1024.png',''),start,end:start+n(i+20),method:u(i+10)});
+
+function installReleaseFX(root){
+  if(typeof document==='undefined'||!root.querySelectorAll)return;
+  const make=(tag,label)=>{const a=document.createElement(tag);if(label)a.textContent=label;return a};
+  function open(target){
+    const d=make('dialog'),type=make('select'),search=make('input'),list=make('select'),screen=make('div'),note=make('p'),ok=make('button','Associer'),close=make('button','Fermer'),credit=make('a','VFX by vinish.dev · CC BY 4.0');
+    credit.href='https://vinish.dev/free-vfx';credit.target='_blank';credit.rel='noopener';credit.style.color='#9edfff';
+    d.style.cssText='max-width:94vw;max-height:92dvh;overflow:auto;background:#182234;color:white;border:1px solid #8794ab;border-radius:14px;padding:14px';
+    const panel=make('div'),left=make('div'),right=make('div');
+    panel.style.cssText='display:flex;flex-wrap:wrap;gap:12px;align-items:center';
+    left.style.cssText='display:grid;gap:6px;min-width:0;flex:1 1 190px';
+    right.style.textAlign='center';
+    screen.style.cssText='width:min(40vh,192px);aspect-ratio:1;background:#080f1c;margin:auto;position:relative';
+    search.type='search';search.placeholder='Rechercher par nom ou type';
+    type.setAttribute('aria-label','Type');list.setAttribute('aria-label','Effet');list.size=6;
+    for(const a of [type,search,list])a.style.cssText='width:100%;min-width:0;color:#142132;background:white;padding:6px';
+    for(const a of [ok,close])a.type='button';
+    fxTypes.forEach(t=>type.append(make('option',t)));
+    let serial=0,chosen,anim;
+    function preview(){
+      const token=++serial;
+      anim?.cancel();screen.replaceChildren();ok.disabled=true;
+      chosen=releaseFX.find(a=>a.id===list.value);
+      if(!chosen){note.textContent='Aucun résultat';return}
+      note.textContent='Chargement…';
+      const img=new Image();
+      img.onerror=()=>{if(token===serial)note.textContent='Image indisponible'};
+      img.onload=()=>{
+        if(token!==serial||!d.open)return;
+        if(img.naturalWidth!==1024||img.naturalHeight!==1024){note.textContent='Format inattendu';return}
+        const node=make('div');node.style.cssText='position:absolute;inset:0;width:100%;height:100%;background-repeat:no-repeat';
+        screen.append(node);
+        anim=playReleaseFX(node,{...chosen.resource,url:img.src,assetId:chosen.id,playbackMode:'loop'},2133).frameAnimation;
+        note.textContent=fxTypes[chosen.typeIndex]+' · '+(chosen.resource.playbackMode==='loop'?'Boucle':'Lecture unique');
+        ok.disabled=false;
+      };
+      img.src=chosen.resource.runtimeUrl;
     }
-    if(list.length!==51)throw Error('Archive incomplète');
-    pack=buf;index=list;
-  }
-  async function encode(im,item){
-    const c=el('canvas');c.width=c.height=128;
-    const ctx=c.getContext('2d'),le=n=>[n&255,n>>8&255,n>>16&255,n>>>24],bytes=a=>new Uint8Array(a);
-    const chunk=(tag,body)=>new Blob([tag,bytes(le(body.size)),body,bytes(body.size%2)]);
-    const frames=[chunk('VP8X',new Blob([bytes([18,0,0,0,127,0,0,127,0,0])])),chunk('ANIM',new Blob([bytes([0,0,0,0,item.name.endsWith('_loop')?0:1,0])]))];
-    for(let i=0;i<64;i++){
-      ctx.clearRect(0,0,128,128);ctx.drawImage(im,i%8*128,Math.floor(i/8)*128,128,128,0,0,128,128);
-      const blob=await new Promise(r=>c.toBlob(r,'image/webp',0.95));
-      if(blob?.type!=='image/webp')throw Error('Encodage WebP indisponible');
-      const buf=await blob.arrayBuffer(),v=new DataView(buf),parts=[bytes([0,0,0,0,0,0,127,0,0,127,0,0,i%3===2?34:33,0,0,2])];
-      for(let j=12;j+8<=buf.byteLength;){
-        const len=v.getUint32(j+4,true),end=j+8+len+(len%2);
-        if(['ALPH','VP8 ','VP8L'].includes(new TextDecoder().decode(buf.slice(j,j+4))))parts.push(buf.slice(j,end));
-        j=end;
-      }
-      frames.push(chunk('ANMF',new Blob(parts)));
-    }
-    const body=new Blob(['WEBP',...frames]);
-    return new File(['RIFF',bytes(le(body.size)),body],item.name+'.webp',{type:'image/webp'});
-  }
-  function open(select){
-    const d=el('dialog'),canvas=el('canvas'),choices=el('select'),file=el('input'),note=el('p'),credit=el('a','VFX by vinish.dev · CC BY 4.0 · conversion WebP');
-    d.style.cssText='max-width:92vw;max-height:90dvh;overflow:auto;background:#182234;color:white;border:1px solid #8794ab;border-radius:14px;padding:16px';
-    credit.href='https://vinish.dev/free-vfx';credit.target='_blank';credit.rel='noopener';
-    for(const a of [credit])a.style.cssText='color:#9edfff;display:block;margin:6px 0';
-    file.type='file';file.accept='.zip';file.style.maxWidth=choices.style.maxWidth='100%';
-    canvas.width=canvas.height=128;canvas.style.cssText='display:block;width:min(42vh,210px);background:#080f1c;margin:8px auto';
-    let im,item,timer,seq=0;
-    const apply=btn('Associer à la compétence',async()=>{
-      apply.disabled=choices.disabled=file.disabled=true;note.textContent='Conversion…';
-      try{
-        const role=select.dataset.assetRole,label=item.title,media=await encode(im,item);
-        if(!d.open||!select.isConnected)return;
-        const args={file:media,label,role};
-        const asset=author.persistent&&author.importImagePersistent?await author.importImagePersistent(args):author.importImage(args);
-        register(asset);
-        if(!d.open||!select.isConnected)return;
-        if(!Array.from(select.options).some(o=>o.value===asset.id))throw Error('Effet incompatible avec ce champ');
-        select.value=asset.id;select.dispatchEvent(new Event('change',{bubbles:true}));d.close();
-      }catch(e){note.textContent=e.message}
-      finally{apply.disabled=choices.disabled=file.disabled=false}
-    });
-    apply.disabled=true;
-    async function show(){
-      const id=++seq;clearInterval(timer);apply.disabled=true;
-      try{
-        const it=index[Number(choices.value)];let stream=new Blob([pack.slice(it.start,it.end)]).stream();
-        if(it.method===8)stream=stream.pipeThrough(new DecompressionStream('deflate-raw'));
-        const img=await createImageBitmap(await new Response(stream).blob());
-        if(id!==seq||!d.open){img.close();return}
-        im?.close();im=img;item=it;let i=0;
-        const ctx=canvas.getContext('2d');timer=setInterval(()=>{ctx.clearRect(0,0,128,128);ctx.drawImage(im,i%8*128,Math.floor(i/8)*128,128,128,0,0,128,128);i=(i+1)%64},1000/30);
-        note.textContent=(it.name.endsWith('_loop')?'Boucle':'Lecture unique en jeu')+' · '+(author.persistent?'Sur cet appareil':'Session uniquement');apply.disabled=false;
-      }catch(e){note.textContent=e.message}
-    }
-    const names={"abyss_pool":"Abîme","beam_segment":"Segment de rayon","building_collapse_dust":"Effondrement","burning_status":"Brûlure","charmed_hearts":"Charme","claw_slash":"Griffure","coin_sparkle":"Pièce brillante","collect_burst":"Collecte","confused_swirl":"Confusion","cursed_flames":"Flammes maudites","dark_orb":"Orbe sombre","dust_motes_sunbeam":"Poussière au soleil","energy_blade_trail":"Traînée de lame","energy_orb":"Orbe d’énergie","fireball_projectile":"Boule de feu","fireflies":"Lucioles","frost_aura":"Aura de givre","frost_breath":"Souffle de glace","frost_ground":"Sol gelé","gas_leak_jet":"Fuite de gaz","heal_beam":"Rayon de soin","heavy_slash":"Frappe lourde","homing_orb":"Orbe guidé","lightning_beam":"Rayon de foudre","magic_missile":"Missile magique","miasma_ground":"Miasmes","orbiting_sparkles":"Étincelles en orbite","plasma_beam":"Rayon plasma","plasma_bolt":"Tir plasma","poison_cloud":"Nuage de poison","poison_status":"Empoisonnement","pollen_drift":"Pollen","portal_open":"Ouverture de portail","rage_aura":"Aura de rage","rarity_glow_rare":"Éclat rare","respawn_point":"Résurrection","sonic_wave":"Onde sonore","speed_lines":"Vitesse","spin_slash":"Attaque tournoyante","star_glint":"Éclat d’étoile","stun_stars":"Étourdissement","summon_circle":"Cercle d’invocation","sword_slash_arc":"Arc d’épée","teleport_in":"Téléportation arrivée","teleport_out_dissolve":"Téléportation départ","thrust_stab":"Estoc","tornado":"Tornade","toxic_goo_bubbles":"Bulles toxiques","warp_in_ripple":"Onde de téléportation","water_glints":"Reflets sur l’eau","x_cross_slash":"Frappe croisée"};
-    const search=el('input'),group=el('select');
-    search.type='search';search.placeholder='Rechercher un effet';search.setAttribute('aria-label','Rechercher un effet');
-    group.setAttribute('aria-label','Catégorie');
-    const categories=['Tous','Corps à corps','Projectiles','Rayons','Zones','États','Mobilité','Décors','Récompenses','Technique'];
-    categories.forEach(t=>group.append(el('option',t)));
-    const classify=n=>/plasma|gas_leak/.test(n)?9:/slash|blade|thrust/.test(n)?1:/orb_loop|missile|fireball|sonic/.test(n)?2:/(^|_)beam_|breath/.test(n)?3:/pool|ground|tornado|bubbles|cloud|circle|flames/.test(n)?4:/teleport|warp|speed|portal|respawn/.test(n)?6:/fireflies|dust|glints|pollen/.test(n)?7:/coin|star_glint|rarity|collect/.test(n)?8:5;
     const clean=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-    function fill(){
-      if(!index)return;
-      const options=[];
-      index.forEach((it,i)=>{
-        const title=names[it.name.replace(/_loop$/,'')]||it.name;
-        it.title=title;
-        if(group.selectedIndex && classify(it.name)!==group.selectedIndex)return;
-        if(!clean(title+' '+it.name).includes(clean(search.value)))return;
-        const o=el('option',title);o.value=String(i);options.push(o);
-      });
-      choices.replaceChildren(...options);
-      if(options.length)show();
-      else{seq++;clearInterval(timer);apply.disabled=true;canvas.getContext('2d').clearRect(0,0,128,128);note.textContent='Aucun résultat'}
+    function filter(){
+      const old=list.value||target.value;
+      const matches=releaseFX.filter(a=>(!type.selectedIndex||a.typeIndex===type.selectedIndex)&&clean(a.label+' '+fxTypes[a.typeIndex]+' '+a.tags[1]).includes(clean(search.value)));
+      list.replaceChildren(...matches.map(a=>{const o=make('option',a.label);o.value=a.id;return o}));
+      if(matches.length)list.value=matches.find(a=>a.id===old)?.id||matches[0].id;
+      preview();
     }
-    search.oninput=group.onchange=fill;
-    file.onchange=async()=>{try{await readPack(file.files[0]);fill()}catch(e){note.textContent=e.message}};
-    choices.onchange=show;
-    d.append(btn('Fermer',()=>d.close()),el('h3','Bibliothèque des effets'),group,search,el('hr'),choices,canvas,note,apply,credit,file);
-    d.onclose=()=>{seq++;clearInterval(timer);im?.close();d.remove()};
-    document.body.append(d);d.showModal();if(index)fill();else note.textContent='Sélectionnez le ZIP téléchargé pour voir les effets.';
+    search.oninput=type.onchange=filter;list.onchange=preview;
+    close.onclick=()=>d.close();
+    ok.onclick=()=>{
+      if(!chosen||!target.isConnected)return;
+      if(!Array.from(target.options).some(o=>o.value===chosen.id))target.add(new Option(chosen.label,chosen.id));
+      target.value=chosen.id;target.dispatchEvent(new Event('change',{bubbles:true}));d.close();
+    };
+    d.onclose=()=>{serial++;anim?.cancel();d.remove()};
+    left.append(make('strong','Bibliothèque FX'),search,type,list,credit);
+    right.append(screen,note,ok,close);panel.append(left,right);d.append(panel);document.body.append(d);d.showModal();filter();
   }
-  function mount(){
-    for(const s of root.querySelectorAll('select[data-asset-role]')){
-      if(!roles.includes(s.dataset.assetRole)||!s.after||s.nextElementSibling?.hasAttribute('data-release-fx'))continue;
-      const b=btn('Bibliothèque FX',()=>open(s));b.dataset.releaseFx='';s.after(b);
-    }
+  for(const s of root.querySelectorAll('select[data-asset-role]')){
+    if(!['cast','travel','impact','zone','status','dodge'].includes(s.dataset.assetRole)||!s.after||s.nextElementSibling?.hasAttribute('data-release-fx'))continue;
+    const b=make('button','Bibliothèque FX');b.type='button';b.dataset.releaseFx='';b.onclick=()=>open(s);s.after(b);
   }
-  mount();
 }

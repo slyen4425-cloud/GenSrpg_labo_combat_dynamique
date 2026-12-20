@@ -1,3 +1,4 @@
+import {releaseFX} from "../../data/release-fx-v1.js";
 function requiredCatalog(input) {
   if (
     !input ||
@@ -29,7 +30,7 @@ export function createGlobalPresentationAssetResolverV1({
     "assetUrlForFile"
   );
   const byId = new Map(
-    catalog.assets.map((asset) => [asset?.id, asset])
+    [...catalog.assets,...releaseFX].map((asset) => [asset?.id, asset])
   );
 
   return function resolveGlobalPresentationAssetV1(assetId) {
@@ -44,7 +45,8 @@ export function createGlobalPresentationAssetResolverV1({
       return null;
     }
 
-    const url = urlForFile(file);
+    const grid=releaseFX.includes(asset);
+    const url = grid ? resource.runtimeUrl : urlForFile(file);
     if (
       typeof url !== "string" ||
       url.trim() === ""
@@ -75,6 +77,7 @@ export function createGlobalPresentationAssetResolverV1({
       assetId,
       url,
       frameCount,
+      ...(grid ? {columns:8,rows:8} : {}),
       ...(frameMs === undefined ? {} : { frameMs }),
       playbackMode,
       // Null is not a declared heading: a creator's neutral sprite must
