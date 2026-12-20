@@ -191,7 +191,7 @@ import {
 } from "../adapters/input/capture/capture-database-transfer-v1.js";
 import {normalizeCaptureDatabaseV1} from '../contracts/capture-database-v1.js';
 import {normalizeCaptureHudLayoutV1} from '../contracts/capture-hud-layout-v1.js';
-import {normalizeCombatStyleV1,combatTurnMsForStyleV1} from '../contracts/combat-style-v1.js';
+import {normalizeCombatStyleV1,combatTurnMsForStyleV1,normalizeCombatActiveSlotsV1,combatActiveSlotsForUniverseV1} from '../contracts/combat-style-v1.js';
 import {normalizeHeroCreatureIdsV1} from '../contracts/hero-combatants-v1.js';
 import {
   buildCaptureEditorDatabaseV1,
@@ -11729,6 +11729,8 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
   let hudLayout=normalizeCaptureHudLayoutV1(universeDatabase?.metadata?.combatHudLayoutV1);
   // Per-universe combat style (metadata.combatStyleV1), saved with the catalogue.
   let combatStyle=normalizeCombatStyleV1(universeDatabase?.metadata?.combatStyleV1);
+  // Fighters on screen per side in adventure (metadata.combatActiveSlotsV1); null = style default.
+  let combatActiveSlots=normalizeCombatActiveSlotsV1(universeDatabase?.metadata?.combatActiveSlotsV1);
   // Playable heroes of this universe (metadata.heroCreatureIdsV1): a hero is
   // an ordinary creature sheet ticked « Héros jouable » in the Créature tab.
   let heroCreatureIds=new Set(normalizeHeroCreatureIdsV1(universeDatabase?.metadata?.heroCreatureIdsV1));
@@ -11743,8 +11745,20 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
   const combatStyleSelect=root.querySelector("[data-combat-style]");
   const syncCombatStyleSelect=()=>{if(combatStyleSelect)combatStyleSelect.value=combatStyle;};
   syncCombatStyleSelect();
+  const activeSlotsSelect=root.querySelector("[data-combat-active-slots]");
+  const syncActiveSlotsSelect=()=>{
+    if(!activeSlotsSelect)return;
+    activeSlotsSelect.value=combatActiveSlots===null?"":String(combatActiveSlots);
+    const fallback=activeSlotsSelect.querySelector('option[value=""]');
+    if(fallback)fallback.textContent="Par défaut ("+combatActiveSlotsForUniverseV1({style:combatStyle})+" par camp)";
+  };
   combatStyleSelect?.addEventListener("change",()=>{
     combatStyle=normalizeCombatStyleV1(combatStyleSelect.value);
+    syncActiveSlotsSelect();
+  });
+  syncActiveSlotsSelect();
+  activeSlotsSelect?.addEventListener("change",()=>{
+    combatActiveSlots=activeSlotsSelect.value===""?null:normalizeCombatActiveSlotsV1(Number(activeSlotsSelect.value));
   });
   // Per-universe skill resource name/icon (metadata.combatResourceV1).
   let combatResource=normalizeCombatResourceV1(universeDatabase?.metadata?.combatResourceV1);
@@ -12891,7 +12905,7 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
 
   function currentEditorDatabaseV1() {
     ensureTransferOwnersReadyV1();
-    const {combatHudLayoutV1:previousHudLayout,combatStyleV1:previousCombatStyle,combatResourceV1:previousCombatResource,heroCreatureIdsV1:previousHeroes,balanceSettingsV1:previousBalanceSettings,...baseMetadata}=universeDatabase?.metadata??{};
+    const {combatHudLayoutV1:previousHudLayout,combatStyleV1:previousCombatStyle,combatResourceV1:previousCombatResource,combatActiveSlotsV1:previousActiveSlots,heroCreatureIdsV1:previousHeroes,balanceSettingsV1:previousBalanceSettings,...baseMetadata}=universeDatabase?.metadata??{};
     const heroIds=[...heroCreatureIds].filter(id=>configuredCreatures.has(id));
 
     return buildCaptureEditorDatabaseV1({
@@ -12904,6 +12918,7 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
         ...(hudLayoutAuthored?{combatHudLayoutV1:hudLayout}:{}),
         ...(combatStyle!=="realtime"?{combatStyleV1:combatStyle}:{}),
         ...(!isDefaultCombatResourceV1(combatResource)?{combatResourceV1:{label:combatResource.label,icon:combatResource.icon}}:{}),
+        ...(combatActiveSlots!==null?{combatActiveSlotsV1:combatActiveSlots}:{}),
         ...(heroIds.length?{heroCreatureIdsV1:heroIds}:{}),
         ...(balanceSettingsAuthored&&balanceSettings?{balanceSettingsV1:balanceSettings}:{}),
         producer:
@@ -15428,6 +15443,7 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
           hudLayoutAuthored=transfer.value.metadata?.combatHudLayoutV1!==undefined;
           combatStyle=normalizeCombatStyleV1(transfer.value.metadata?.combatStyleV1);syncCombatStyleSelect();
           combatResource=normalizeCombatResourceV1(transfer.value.metadata?.combatResourceV1);syncCombatResourceInputs();
+          combatActiveSlots=normalizeCombatActiveSlotsV1(transfer.value.metadata?.combatActiveSlotsV1);syncActiveSlotsSelect();
           heroCreatureIds=new Set(normalizeHeroCreatureIdsV1(transfer.value.metadata?.heroCreatureIdsV1));
         }
         newSkillDraftMode=false;
@@ -15973,6 +15989,7 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
     readHudLayout(){return hudLayout;},
     readCombatStyle(){return combatStyle;},
     readCombatResource(){readCombatResourceInputs();return combatResource;},
+    readCombatActiveSlots(){return combatActiveSlotsForUniverseV1({style:combatStyle,activeSlots:combatActiveSlots});},
     writeHudLayout(value){hudLayout=normalizeCaptureHudLayoutV1(value);hudLayoutAuthored=true;},
     readDatabase({includePendingSpecies = false} = {}){
       if(disposed)throw new Error("Éditeur fermé");

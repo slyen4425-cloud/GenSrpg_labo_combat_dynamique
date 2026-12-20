@@ -1,4 +1,5 @@
 import {normalizeHeroCreatureIdsV1} from '../../../contracts/hero-combatants-v1.js';
+import {combatActiveSlotsForUniverseV1} from '../../../contracts/combat-style-v1.js';
 import {createCaptureUniverseDatabaseStoreV1} from '../../../contracts/capture-universe-database-store-v1.js';
 import {normalizeCaptureCreatureTransferV1,CAPTURE_CREATURE_TRANSFER_V1_SCHEMA} from '../../../contracts/capture-creature-transfer-v1.js';
 import {normalizeCaptureSkillTransferV1,CAPTURE_SKILL_TRANSFER_V1_SCHEMA} from '../../../contracts/capture-skill-transfer-v1.js';
@@ -19,6 +20,9 @@ export function readCaptureUniverseEncounterSourceV1({storage,universeId}={}){
     ...(project.database.metadata?.combatHudLayoutV1===undefined?{}:{hudLayout:project.database.metadata.combatHudLayoutV1}),
     ...(project.database.metadata?.combatStyleV1===undefined?{}:{combatStyle:project.database.metadata.combatStyleV1}),
     ...(project.database.metadata?.combatResourceV1===undefined?{}:{combatResource:project.database.metadata.combatResourceV1}),
+    // Fighters on screen per side in Adventure (1 = historical 1 against 1).
+    ...((slots=>slots>1?{combatActiveSlots:slots}:{})(combatActiveSlotsForUniverseV1({
+      style:project.database.metadata?.combatStyleV1,activeSlots:project.database.metadata?.combatActiveSlotsV1}))),
     heroCreatureIds:normalizeHeroCreatureIdsV1(project.database.metadata?.heroCreatureIdsV1),
     creatureTransfers:Object.freeze(creatureTransfers),skillTransfers:Object.freeze(skillTransfers)});
 }
