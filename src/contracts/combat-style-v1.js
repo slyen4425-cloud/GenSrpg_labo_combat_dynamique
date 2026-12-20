@@ -1,3 +1,4 @@
+import {normalizeInitiativeV1} from './initiative-v1.js';
 // Per-universe combat style, stored in the Capture database metadata
 // (metadata.combatStyleV1). « realtime » is the historical Monster InvoC
 // combat; « atb-side » pauses time while the player chooses (FF style).
@@ -10,8 +11,8 @@ export function normalizeCombatStyleV1(value){
 // « Tours cadencés »: in an « atb-side » universe one turn is this slice of
 // combat time; durations authored in milliseconds read as whole turns.
 export const ATB_TURN_MS_V1=2000;
-export function combatTurnMsForStyleV1(style){
-  return normalizeCombatStyleV1(style)==='atb-side'?ATB_TURN_MS_V1:null;
+export function combatTurnMsForStyleV1(style,initiativeConfig){
+  return normalizeCombatStyleV1(style)==='atb-side'?(normalizeInitiativeV1(initiativeConfig)?.turnMs??ATB_TURN_MS_V1):null;
 }
 // Fighters on screen per side in adventure encounters (metadata.combatActiveSlotsV1).
 // The rest of the team waits in reserve. Default: 1 in real time (Monster

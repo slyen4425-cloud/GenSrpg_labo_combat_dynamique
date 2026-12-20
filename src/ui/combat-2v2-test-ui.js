@@ -1,5 +1,4 @@
 import {normalizeInitiativeV1} from '../contracts/initiative-v1.js';
-import {createInitiativeQueueV1} from '../core/combat/atb-pause-clock-v1.js';
 import {captureHudSkillRoleV1,normalizeCaptureHudLayoutV1} from '../contracts/capture-hud-layout-v1.js';
 import {ensureCombatCrowdSlotsV1,applyCombatCrowdLayoutV1} from "./combat-crowd-slots-v1.js";
 import {mountCaptureHudLayoutPreviewV1} from './capture-hud-layout-preview-v1.js';
@@ -23,7 +22,7 @@ import { createCaptureCombatRosterControllerV1, mountCaptureCombatRosterPanelV1 
 import { createCombatSession } from "../core/combat/combat-session.js";
 import {skillCooldownRemainingMs} from "../core/combat/combat-state.js";
 import { createEmbeddedCombatLifecycleV1 } from "./embedded-combat-lifecycle-v1.js";
-import { createAtbPauseClockV1, createAtbDecisionGateV1, normalizeCombatStyleV1, ATB_TURN_MS_V1 } from "../core/combat/atb-pause-clock-v1.js?v=atb-turns-20261219";
+import { createAtbPauseClockV1, createAtbDecisionGateV1, createInitiativeQueueV1, normalizeCombatStyleV1, ATB_TURN_MS_V1 } from "../core/combat/atb-pause-clock-v1.js?v=initiative-20261220";
 import { createCombatRuntime } from "../core/combat/combat-runtime.js?v=wall-state-20261031-wall-geometry-20261031-wall-ground-stop-20261101-wall-impact-20261101-channel-ground-mine-filter-20261102-solar-beneficial-contact-20261103";
 import { createBattleActorAiController, CAPTURE_AI_TACTICS_V1_DEFAULT } from "../core/combat/battle-actor-ai-controller.js?v=ai-charge-hold-20261105";
 import {
@@ -1448,6 +1447,10 @@ export async function mountCoop2v2Test({
     renderOpponentSkillLoadouts(state);
   }
 
+  function initiativeLocked(){
+    return !!policy && (queue?.selected!==controlledActorId() || aiTurn!==null || runtime.activeActions.length>0 || koTransitions.size>0);
+  }
+
   function renderAvailability() {
     if (!runtime) {
       return;
@@ -1455,7 +1458,7 @@ export async function mountCoop2v2Test({
 
     const state = session.snapshot();
     const localAlive = isAlive(controlledActorId(), state);
-    const lockedByAction = (policy && queue?.selected!==controlledActorId()) ||
+    const lockedByAction = initiativeLocked() ||
       runtime.hasActiveActionFor(controlledActorId()) ||
       (localControl.mode !== "solo-dual" && runtime.activeActions.some(action =>
         action.actionType === "command" && action.command.kind !== "switch"
@@ -1754,7 +1757,7 @@ export async function mountCoop2v2Test({
       "click",
       () => {
         const reaction = defensiveActionFor(controlledActorId());
-        if (reaction === null) return;
+        if (reaction === null || initiativeLocked()) return;
 
         const result = runtime.activateRechargeableReaction(
           reaction.skill,
@@ -1817,7 +1820,7 @@ export async function mountCoop2v2Test({
   }
 
   function activateLocalReserveSkill(skill, targetRef) {
-    if(policy && queue?.selected!==controlledActorId())return;
+    if(initiativeLocked())return;
     let effectiveSkill=skill;
     if(skill.echoCopy){
       const intent=pendingReserveEcho;
@@ -1875,7 +1878,7 @@ export async function mountCoop2v2Test({
   }
 
   function activateLocalSkill(skill, targetId, decoyId = null) {
-    if(policy && queue?.selected!==controlledActorId())return;
+    if(initiativeLocked())return;
     const allowed = isSkillTargetAllowed({
       format, actorId: controlledActorId(), targetId,
       skill:effectiveSlotSkillV1(skill)
@@ -2008,6 +2011,7 @@ export async function mountCoop2v2Test({
         renderAvailability();
         return;
       }
+      if(initiativeLocked())return;
       const options = skillTargetOptions(skill);
       const reserveOptions = reserveSkillTargetOptions(skill);
       if (reserveOptions.length > 0) {
@@ -2137,7 +2141,7 @@ export async function mountCoop2v2Test({
   // ATB with pause (per-universe style): ONE native runtime whose clock
   // stops while the player chooses; the side layout is presentation only.
   const atbClock = atbStyle ? createAtbPauseClockV1() : null;
-  if(policy)queue=createInitiativeQueueV1({ids:format.actors.map(a=>a.actorId),
+  if(policy)queue=createInitiativeQueueV1({ids:format.actors.filter(a=>a.controllerId!=="human-remote").map(a=>a.actorId),
     human:id=>manualIds.includes(id),policy,clock:atbClock});
   let atbPrompt = null;
   let orderBar=null;
@@ -2158,9 +2162,9 @@ export async function mountCoop2v2Test({
     const order=result.order.map(id=>(format.teamOf(id)===format.teamOf(format.localActorId)?"◆ ":"◇ ")+name(id)).join(" → ");
     if(orderBar.textContent!==order)orderBar.textContent=order;
     const id=result.selected;
-    atbPrompt.hidden=!id||busy;
+    atbPrompt.hidden=!id||busy||aiTurn!==null;
     arena.dataset.atbPaused=String(atbClock.paused);
-    if(id&&!busy){
+    if(id&&!busy&&aiTurn===null){
       if(controlledActorId()!==id)localControl.select(id);
       const label=atbPrompt.querySelector(".atb-prompt__label");
       const title=(policy.mode==="wait"?"⏸ ":"")+name(id)+" · À toi !";
@@ -2184,7 +2188,7 @@ export async function mountCoop2v2Test({
     wait.className = "atb-prompt__wait";
     wait.textContent = "Passer le tour ⏩";
     wait.addEventListener("click", () => {
-      if(queue){if(queue.selected)consumeTurn(queue.selected);renderAvailability();}
+      if(queue){if(queue.selected&&!initiativeLocked())consumeTurn(queue.selected);renderAvailability();}
       else atbGate?.wait(atbAvailableSkillIds);
     });
     if(policy){
@@ -2643,7 +2647,7 @@ export async function mountCoop2v2Test({
     rosterPanel = mountCaptureCombatRosterPanelV1({ root, controller: rosterController, format, commands, session,
       getControlledActorId: controlledActorId,
       getCreatureDescriptor: creatureId => visuals.getCreatureDescriptor(creatureId),
-      getRuntime: () => runtime, isTransitionPending: () => koTransitions.size > 0 || (policy && queue?.selected!==controlledActorId()), setStatus,
+      getRuntime: () => runtime, isTransitionPending: () => koTransitions.size > 0 || initiativeLocked(), setStatus,
       reserveTargetCandidates: () => pendingSkillId === null ? [] : reserveSkillTargetOptions(skillRefs.get(pendingSkillId)?.skill),
       onTargetReserve(targetRef) {
         const skill = pendingSkillId === null ? null : skillRefs.get(pendingSkillId)?.skill;

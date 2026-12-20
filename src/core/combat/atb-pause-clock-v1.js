@@ -107,7 +107,9 @@ export function createInitiativeQueueV1({ids,clock,policy,human}){
     }
     next.sort((a,b)=>a.time-b.time);
     let ai=null;
-    if(!busy){
+    if(!busy && selected && policy.mode==="wait"){
+      clock.pause();
+    }else if(!busy){
       for(const {id} of next){
         if(!ready.has(id))break;
         if(human(id)){

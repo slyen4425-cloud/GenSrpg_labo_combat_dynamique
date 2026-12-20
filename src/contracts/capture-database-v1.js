@@ -1,3 +1,4 @@
+import {normalizeInitiativeV1} from './initiative-v1.js';
 import {normalizeHeroCreatureIdsV1} from './hero-combatants-v1.js';
 import {normalizeCaptureHudLayoutV1} from './capture-hud-layout-v1.js';
 import {normalizeCombatStyleV1,normalizeCombatActiveSlotsV1} from './combat-style-v1.js';
@@ -382,6 +383,11 @@ export function normalizeCaptureDatabaseV1(
   const rawMetadata=value.metadata??{};
   // Per-universe combat style (« realtime » or « atb-side »), editable in the editor.
   if(rawMetadata?.combatStyleV1!==undefined)normalizeCombatStyleV1(rawMetadata.combatStyleV1);
+  if(rawMetadata?.initiativeV1!==undefined){
+    normalizeInitiativeV1(rawMetadata.initiativeV1);
+    if(rawMetadata.initiativeV1!==null && rawMetadata.combatStyleV1==="atb-side" && rawMetadata.combatActiveSlotsV1>4)
+      throw new RangeError("Initiative individuelle : 4 combattants actifs maximum");
+  }
   // Per-universe name/icon of the skill resource (« Énergie ⚡ » by default).
   if(rawMetadata?.combatResourceV1!==undefined)normalizeCombatResourceV1(rawMetadata.combatResourceV1);
   if(rawMetadata?.combatActiveSlotsV1!==undefined)normalizeCombatActiveSlotsV1(rawMetadata.combatActiveSlotsV1);
