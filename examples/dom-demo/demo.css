@@ -2546,6 +2546,41 @@ button.reserve-card {
 .arena.arena--atb-side .fighter[data-crowd="local"] .fighter__image {
   transform: scaleX(-1);
 }
+/* Side view with 3 to 7 team members (player feedback 20/12: « mon équipe
+   est à gauche »): the team stands clearly on the RIGHT, as in the 1-2 fighter
+   side view. The ally cards of the command column become compact so the two
+   team columns fit between the middle and the right-hand HUD. */
+.arena.arena.arena--atb-side .fighter.fighter[data-crowd="local"] {
+  left: calc(var(--crowd-left) + 14%) !important;
+}
+.arena.arena--atb-side[data-crowd-local="true"] .coop-command-stack .squad-card--command-ally {
+  position: relative !important;
+  inset: auto !important;
+  justify-self: end;
+  width: clamp(7.5rem, 15vw, 9.5rem) !important;
+  min-height: 0 !important;
+  grid-template-columns: 1.5rem minmax(0, 1fr) !important;
+  gap: 0.2rem !important;
+  padding: 0.18rem 0.3rem !important;
+}
+.arena.arena--atb-side[data-crowd-local="true"] .coop-command-stack {
+  gap: 0.15rem !important;
+}
+.arena.arena--atb-side[data-crowd-local="true"] .squad-card--command-ally .squad-card__creature-icon {
+  width: 1.4rem !important;
+  height: 1.4rem !important;
+}
+.arena.arena--atb-side[data-crowd-local="true"] .squad-card--command-ally strong {
+  font-size: 0.68rem !important;
+}
+.arena.arena--atb-side[data-crowd-local="true"] .squad-card--command-ally [data-combat-action],
+.arena.arena--atb-side[data-crowd-local="true"] .squad-card--command-ally .status-icons:empty {
+  display: none !important;
+}
+/* Up to six ally cards fit under the enemy card: name + life bar only. */
+.arena.arena--atb-side[data-crowd-local="true"] .squad-card--command-ally .squad-card__hp span {
+  display: none !important;
+}
 .arena.arena .squad-card.squad-card[data-crowd-card="enemy"] {
   top: calc(0.45rem + var(--crowd-card-row) * 4.4rem) !important;
   max-height: 4.1rem !important;
