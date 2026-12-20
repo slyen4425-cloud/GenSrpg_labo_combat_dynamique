@@ -82,7 +82,7 @@ test("Sylvorne portrait is selectable as creature icon without polluting reactio
 test("public combat preview uses one Sylvorne cache revision from HTML to live actor renderer",async()=>{
   const html=await read("examples/dom-demo/capture-editor-v2.html");
   const rev=html.match(/capture-editor-v2[.]js[?]v=([^"]+)/)?.[1];
-  assert.ok(rev?.endsWith("sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220"));
+  assert.ok(rev?.endsWith("sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220"));
   for(const [path,dependencies] of [
     ["examples/dom-demo/capture-editor-v2.js",["capture-editor-human-v2.js","capture-editor-preview-runtime-loader-v1.js"]],
     ["src/ui/capture-editor-preview-runtime-loader-v1.js",["capture-combat-preview-v1.js"]],

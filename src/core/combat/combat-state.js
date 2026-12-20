@@ -308,6 +308,10 @@ function normalizeFighter(input) {
   if(hasOwn(input,"outgoingDamagePct")){
     output.outgoingDamagePct=finiteNumber(input.outgoingDamagePct,id+".outgoingDamagePct");
   }
+  // Healing done bonus (%) from stats such as « Soins % / point ».
+  if(hasOwn(input,"outgoingHealPct")){
+    output.outgoingHealPct=finiteNonNegative(input.outgoingHealPct,id+".outgoingHealPct");
+  }
   if (hasOwn(input, "damagePctByChannel")) {
     output.damagePctByChannel =
       normalizePercentByChannel(

@@ -6,7 +6,8 @@ import {
 } from "./combat-damage-v1.js";
 import {
   applyCombatDamageV1,
-  applyCombatHealV1
+  applyCombatHealV1,
+  healerAmountV1
 } from "./combat-damage-application-v1.js";
 import {
   createStatusEffectRuntimeInstanceV1,
@@ -803,7 +804,7 @@ export function advanceStatusEffectsV1({
           nextState = applyHotTick({
             state: nextState,
             targetActorId: fighterId,
-            amount,
+            amount: healerAmountV1(nextState, instance.sourceActorId, amount),
             atMs: tickAt
           }).state;
         }
