@@ -210,7 +210,7 @@ export const fxTypes=['Tous','Corps à corps','Projectiles','Rayons','Zones','É
 const classify=n=>/plasma|gas_leak/.test(n)?9:/slash|blade|thrust/.test(n)?1:/orb_loop|missile|fireball|sonic/.test(n)?2:/(^|_)beam_|breath/.test(n)?3:/pool|ground|tornado|bubbles|cloud|circle|flames/.test(n)?4:/teleport|warp|speed|portal|respawn/.test(n)?6:/fireflies|dust|glints|pollen/.test(n)?7:/coin|star_glint|rarity|collect/.test(n)?8:5;
 export const releaseFX=files.map(([file,label])=>{
   const name=file.replace('_sheet_1024.png','');
-  return {id:'fx-vinish-'+name,label,category:'skill',assetType:'sprite',mediaType:'image',
+  return {id:'pack:capture:sprite-vinish-'+name,label,category:'skill',assetType:'sprite',mediaType:'image',
     tags:['fx',name],typeIndex:classify(name),compatibility:{uses:['editor','combat','capture'],editorRoles:['cast','travel','zone','impact','status','dodge']},
     resource:{file,runtimeUrl:base+file,mime:'image/png',frameCount:64,columns:8,rows:8,frameMs:1000/30,playbackMode:name.endsWith('_loop')?'loop':'once'}};
 }).sort((a,b)=>a.label.localeCompare(b.label,'fr'));

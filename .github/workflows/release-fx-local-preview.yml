@@ -17,6 +17,7 @@ jobs:
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - run: |
+          node --input-type=module -e 'import {releaseFX} from "./data/release-fx-v1.js";import assert from "node:assert/strict";assert.equal(new Set(releaseFX.map(a=>a.id)).size,51);for(const a of releaseFX)assert.match(a.id,/^[A-Za-z0-9._-]+(?::[A-Za-z0-9._-]+)+$/)'
           pip install -q playwright
           echo '<select data-asset-role="cast"></select>' > test.html
           python -m http.server 8147 >/tmp/server 2>&1 &
