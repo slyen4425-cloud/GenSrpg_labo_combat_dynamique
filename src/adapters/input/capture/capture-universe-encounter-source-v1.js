@@ -1,3 +1,4 @@
+import {normalizeUniverseVocabularyV1} from '../../../contracts/universe-vocabulary-v1.js';
 import {normalizeHeroCreatureIdsV1} from '../../../contracts/hero-combatants-v1.js';
 import {combatActiveSlotsForUniverseV1} from '../../../contracts/combat-style-v1.js';
 import {createCaptureUniverseDatabaseStoreV1} from '../../../contracts/capture-universe-database-store-v1.js';
@@ -23,6 +24,8 @@ export function readCaptureUniverseEncounterSourceV1({storage,universeId}={}){
     // Fighters on screen per side in Adventure (1 = historical 1 against 1).
     ...((slots=>slots>1?{combatActiveSlots:slots}:{})(combatActiveSlotsForUniverseV1({
       style:project.database.metadata?.combatStyleV1,activeSlots:project.database.metadata?.combatActiveSlotsV1}))),
+    // Composition and words of this universe (« Créature » by default).
+    universeVocabulary:normalizeUniverseVocabularyV1(project.database.metadata?.universeVocabularyV1),
     heroCreatureIds:normalizeHeroCreatureIdsV1(project.database.metadata?.heroCreatureIdsV1),
     creatureTransfers:Object.freeze(creatureTransfers),skillTransfers:Object.freeze(skillTransfers)});
 }
