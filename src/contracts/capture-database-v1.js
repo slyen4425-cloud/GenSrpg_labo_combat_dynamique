@@ -2,6 +2,7 @@ import {normalizeHeroCreatureIdsV1} from './hero-combatants-v1.js';
 import {normalizeCaptureHudLayoutV1} from './capture-hud-layout-v1.js';
 import {normalizeCombatStyleV1,normalizeCombatActiveSlotsV1} from './combat-style-v1.js';
 import {normalizeCombatResourceV1} from './combat-resource-v1.js';
+import {normalizeUniverseVocabularyV1} from './universe-vocabulary-v1.js';
 import {
   normalizeCaptureCreatureEditorDraftV3
 } from "./capture-creature-editor-draft-v3.js";
@@ -384,6 +385,8 @@ export function normalizeCaptureDatabaseV1(
   // Per-universe name/icon of the skill resource (« Énergie ⚡ » by default).
   if(rawMetadata?.combatResourceV1!==undefined)normalizeCombatResourceV1(rawMetadata.combatResourceV1);
   if(rawMetadata?.combatActiveSlotsV1!==undefined)normalizeCombatActiveSlotsV1(rawMetadata.combatActiveSlotsV1);
+  // Per-universe composition (creatures / allies / hero alone) and words.
+  if(rawMetadata?.universeVocabularyV1!==undefined)normalizeUniverseVocabularyV1(rawMetadata.universeVocabularyV1);
   // Playable heroes of this universe: existing creature sheets only.
   if(rawMetadata?.heroCreatureIdsV1!==undefined)
     normalizeHeroCreatureIdsV1(rawMetadata.heroCreatureIdsV1,{creatureIds});

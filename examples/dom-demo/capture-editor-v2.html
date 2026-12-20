@@ -1136,6 +1136,27 @@
         </div>
         <p class="note">Les compétences coûtent cette ressource, qui remonte à chaque tour (règles d’énergie ci-dessus). Exemple : « Mana » et « 🔮 » pour un univers de magie. Vide = « Énergie ⚡ », comme Monster InvoC. Sauvegarde le catalogue pour l’appliquer aux combats de cet univers.</p>
       </details>
+      <details class="card" data-universe-vocabulary-editor open>
+        <summary><strong>Vocabulaire et composition de cet univers</strong></summary>
+        <label>Avec qui part le joueur ?
+          <select data-universe-composition>
+            <option value="creatures">Héros + créatures (comme Monster InvoC)</option>
+            <option value="allies">Héros + alliés</option>
+            <option value="hero-only">Héros seul (pas de compagnons au départ)</option>
+          </select>
+        </label>
+        <div class="grid three">
+          <label>Nom d’un compagnon<input data-universe-word-singular maxlength="24" placeholder="Créature"></label>
+          <label>Au pluriel<input data-universe-word-plural maxlength="24" placeholder="Créatures"></label>
+          <label>Accord
+            <select data-universe-word-gender>
+              <option value="f">Féminin (une créature)</option>
+              <option value="m">Masculin (un allié)</option>
+            </select>
+          </label>
+        </div>
+        <p class="note">Ces mots remplacent « créature » dans la nouvelle partie et en jeu (choix du nombre au départ, équipe, onglet de la fiche). Vide = mot par défaut du choix ci-dessus. « Héros seul » : la nouvelle partie ne propose plus de compagnons et le héros jouable (case « Héros jouable » d’une fiche) combat seul. Sauvegarde le catalogue pour l’appliquer à cet univers.</p>
+      </details>
       <details class="card" data-combat-hud-layout-editor>
         <summary><strong>Interface de combat · Disposition</strong></summary>
         <p class="note">Choisis un élément ou un volet, déplace-le et tire ses bords. Les chevauchements temporaires restent visibles pendant l’aménagement. Applique ou teste uniquement une disposition valide, puis sauvegarde le catalogue de ton univers.</p>

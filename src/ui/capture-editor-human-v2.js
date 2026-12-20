@@ -116,6 +116,7 @@ import {
   normalizeCaptureCombatRulesEditorDraftV1
 } from "../contracts/capture-combat-rules-editor-draft-v1.js";
 import {normalizeCombatResourceV1,isDefaultCombatResourceV1} from "../contracts/combat-resource-v1.js";
+import {normalizeUniverseVocabularyV1,storedUniverseVocabularyV1,defaultUniverseWordsV1} from "../contracts/universe-vocabulary-v1.js";
 import {
   CAPTURE_CREATURE_VISUAL_BINDINGS_V1,
   captureCreatureVisualBindingForIdV1
@@ -11777,6 +11778,40 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
   };
   combatResourceLabelInput?.addEventListener("change",readCombatResourceInputs);
   combatResourceIconInput?.addEventListener("change",readCombatResourceInputs);
+  // Per-universe composition and words (metadata.universeVocabularyV1).
+  let universeVocabulary=normalizeUniverseVocabularyV1(universeDatabase?.metadata?.universeVocabularyV1);
+  const vocabularyCompositionSelect=root.querySelector("[data-universe-composition]");
+  const vocabularySingularInput=root.querySelector("[data-universe-word-singular]");
+  const vocabularyPluralInput=root.querySelector("[data-universe-word-plural]");
+  const vocabularyGenderSelect=root.querySelector("[data-universe-word-gender]");
+  const syncUniverseVocabularyInputs=()=>{
+    const defaults=defaultUniverseWordsV1(universeVocabulary.composition);
+    if(vocabularyCompositionSelect)vocabularyCompositionSelect.value=universeVocabulary.composition;
+    if(vocabularySingularInput){
+      vocabularySingularInput.placeholder=defaults.singular;
+      vocabularySingularInput.value=universeVocabulary.singular===defaults.singular?"":universeVocabulary.singular;
+    }
+    if(vocabularyPluralInput){
+      vocabularyPluralInput.placeholder=defaults.plural;
+      vocabularyPluralInput.value=universeVocabulary.plural===defaults.plural?"":universeVocabulary.plural;
+    }
+    if(vocabularyGenderSelect)vocabularyGenderSelect.value=universeVocabulary.feminine?"f":"m";
+  };
+  syncUniverseVocabularyInputs();
+  const readUniverseVocabularyInputs=({compositionChanged=false}={})=>{
+    try{
+      const composition=vocabularyCompositionSelect?.value??universeVocabulary.composition;
+      universeVocabulary=normalizeUniverseVocabularyV1({composition,
+        singular:vocabularySingularInput?.value??"",plural:vocabularyPluralInput?.value??"",
+        // A new composition brings its own grammatical gender.
+        feminine:compositionChanged?defaultUniverseWordsV1(composition).feminine:vocabularyGenderSelect?.value==="f"});
+      syncUniverseVocabularyInputs();
+    }catch(error){console.warn(error?.message??error);}
+  };
+  vocabularyCompositionSelect?.addEventListener("change",()=>readUniverseVocabularyInputs({compositionChanged:true}));
+  vocabularySingularInput?.addEventListener("change",()=>readUniverseVocabularyInputs());
+  vocabularyPluralInput?.addEventListener("change",()=>readUniverseVocabularyInputs());
+  vocabularyGenderSelect?.addEventListener("change",()=>readUniverseVocabularyInputs());
   const listeners = [];
   const sockets = initialSocketStore();
   const configuredSkills = new Map();
@@ -12905,7 +12940,7 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
 
   function currentEditorDatabaseV1() {
     ensureTransferOwnersReadyV1();
-    const {combatHudLayoutV1:previousHudLayout,combatStyleV1:previousCombatStyle,combatResourceV1:previousCombatResource,combatActiveSlotsV1:previousActiveSlots,heroCreatureIdsV1:previousHeroes,balanceSettingsV1:previousBalanceSettings,...baseMetadata}=universeDatabase?.metadata??{};
+    const {combatHudLayoutV1:previousHudLayout,combatStyleV1:previousCombatStyle,combatResourceV1:previousCombatResource,combatActiveSlotsV1:previousActiveSlots,universeVocabularyV1:previousVocabulary,heroCreatureIdsV1:previousHeroes,balanceSettingsV1:previousBalanceSettings,...baseMetadata}=universeDatabase?.metadata??{};
     const heroIds=[...heroCreatureIds].filter(id=>configuredCreatures.has(id));
 
     return buildCaptureEditorDatabaseV1({
@@ -12919,6 +12954,7 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
         ...(combatStyle!=="realtime"?{combatStyleV1:combatStyle}:{}),
         ...(!isDefaultCombatResourceV1(combatResource)?{combatResourceV1:{label:combatResource.label,icon:combatResource.icon}}:{}),
         ...(combatActiveSlots!==null?{combatActiveSlotsV1:combatActiveSlots}:{}),
+        ...((stored=>stored?{universeVocabularyV1:stored}:{})(storedUniverseVocabularyV1(universeVocabulary))),
         ...(heroIds.length?{heroCreatureIdsV1:heroIds}:{}),
         ...(balanceSettingsAuthored&&balanceSettings?{balanceSettingsV1:balanceSettings}:{}),
         producer:
@@ -15444,6 +15480,7 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
           combatStyle=normalizeCombatStyleV1(transfer.value.metadata?.combatStyleV1);syncCombatStyleSelect();
           combatResource=normalizeCombatResourceV1(transfer.value.metadata?.combatResourceV1);syncCombatResourceInputs();
           combatActiveSlots=normalizeCombatActiveSlotsV1(transfer.value.metadata?.combatActiveSlotsV1);syncActiveSlotsSelect();
+          universeVocabulary=normalizeUniverseVocabularyV1(transfer.value.metadata?.universeVocabularyV1);syncUniverseVocabularyInputs();
           heroCreatureIds=new Set(normalizeHeroCreatureIdsV1(transfer.value.metadata?.heroCreatureIdsV1));
         }
         newSkillDraftMode=false;
@@ -15989,6 +16026,7 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
     readHudLayout(){return hudLayout;},
     readCombatStyle(){return combatStyle;},
     readCombatResource(){readCombatResourceInputs();return combatResource;},
+    readUniverseVocabulary(){return universeVocabulary;},
     readCombatActiveSlots(){return combatActiveSlotsForUniverseV1({style:combatStyle,activeSlots:combatActiveSlots});},
     writeHudLayout(value){hudLayout=normalizeCaptureHudLayoutV1(value);hudLayoutAuthored=true;},
     readDatabase({includePendingSpecies = false} = {}){
