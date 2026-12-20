@@ -26,6 +26,12 @@ export function defaultUniverseWordsV1(composition){
   return words;
 }
 
+// « Esprit » → « Esprits », kept within the 24-character limit.
+function inferredPluralV1(singular){
+  if(/[sxz]$/i.test(singular)||[...singular].length>=24)return singular;
+  return singular+'s';
+}
+
 export function normalizeUniverseVocabularyV1(value){
   if(value===undefined||value===null)return DEFAULT_UNIVERSE_VOCABULARY_V1;
   if(typeof value!=='object'||Array.isArray(value))
@@ -47,7 +53,7 @@ export function normalizeUniverseVocabularyV1(value){
   const singular=text(value.singular,defaults.singular,'singulier');
   // A custom singular without a plural gets a plain French « s ».
   const plural=text(value.plural,value.singular!==undefined&&String(value.singular).trim()!==''&&
-    singular!==defaults.singular?(/[sxz]$/i.test(singular)?singular:singular+'s'):defaults.plural,'pluriel');
+    singular!==defaults.singular?inferredPluralV1(singular):defaults.plural,'pluriel');
   if(value.feminine!==undefined&&typeof value.feminine!=='boolean')
     throw new TypeError('Vocabulaire d’univers : féminin doit être vrai ou faux');
   return Object.freeze({composition,singular,plural,
@@ -65,8 +71,10 @@ export function storedUniverseVocabularyV1(value){
   const v=normalizeUniverseVocabularyV1(value);
   if(isDefaultUniverseVocabularyV1(v))return undefined;
   const d=DEFAULT_WORDS_V1[v.composition];
-  return Object.freeze({composition:v.composition,
+  const compact={composition:v.composition,
     ...(v.singular!==d.singular?{singular:v.singular}:{}),
-    ...(v.plural!==d.plural?{plural:v.plural}:{}),
-    ...(v.feminine!==d.feminine?{feminine:v.feminine}:{})});
+    ...(v.feminine!==d.feminine?{feminine:v.feminine}:{})};
+  // Keep the plural whenever reloading without it would give another word.
+  if(normalizeUniverseVocabularyV1(compact).plural!==v.plural)compact.plural=v.plural;
+  return Object.freeze(compact);
 }
