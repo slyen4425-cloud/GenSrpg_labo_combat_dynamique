@@ -19,6 +19,7 @@ export function readCaptureUniverseEncounterSourceV1({storage,universeId}={}){
   }));
   return Object.freeze({statRegistry,progressionRules,
     ...(project.database.metadata?.combatHudLayoutV1===undefined?{}:{hudLayout:project.database.metadata.combatHudLayoutV1}),
+    ...(project.database.metadata?.initiativeV1?{initiativeConfig:project.database.metadata.initiativeV1}:{}),
     ...(project.database.metadata?.combatStyleV1===undefined?{}:{combatStyle:project.database.metadata.combatStyleV1}),
     ...(project.database.metadata?.combatResourceV1===undefined?{}:{combatResource:project.database.metadata.combatResourceV1}),
     // Fighters on screen per side in Adventure (1 = historical 1 against 1).

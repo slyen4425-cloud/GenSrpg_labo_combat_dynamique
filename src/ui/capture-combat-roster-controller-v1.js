@@ -1,4 +1,4 @@
-import { createRosterSession } from "../core/combat/roster-session.js";
+import { createRosterSession } from "../core/combat/roster-session.js?v=shared-reserve-20261220";
 import { normalizeCombatCommandDefinition } from "../contracts/combat-command-definition.js";
 
 export function createCaptureCombatRosterControllerV1({
@@ -67,8 +67,14 @@ export function createCaptureCombatRosterControllerV1({
     encourageKnockedOut(actorId, memberId) {
       return disposed ? { ok: false, outcome: "disposed" } : project(actorId, roster.encourageKnockedOut(actorId, memberId));
     },
-    replaceKnockedOut(actorId) {
-      return disposed ? { ok: false, outcome: "disposed" } : project(actorId, roster.replaceKnockedOut(actorId));
+    replaceKnockedOut(actorId, options = undefined) {
+      return disposed ? { ok: false, outcome: "disposed" } : project(actorId, roster.replaceKnockedOut(actorId, options));
+    },
+    previewSwitch(actorId) {
+      return disposed ? { ok: false, outcome: "disposed" } : roster.previewSwitch(actorId);
+    },
+    transferReserve(fromActorId, toActorId, memberId) {
+      return disposed ? { ok: false, outcome: "disposed" } : roster.transferReserveMember(fromActorId, toActorId, memberId);
     },
     dispose() { disposed = true; }
   });
@@ -79,6 +85,8 @@ export function createCaptureCombatRosterControllerV1({
 export function mountCaptureCombatRosterPanelV1({
   root, controller, format, commands, session, getRuntime, isTransitionPending, setStatus,
   reserveTargetCandidates = () => [], onTargetReserve = () => false,
+  // Réserve commune : places alliées dont le banc est ouvert à la place contrôlée.
+  sharedReserveFrom = () => [],
   getCreatureDescriptor = () => null, getControlledActorId = () => format.localActorId
 }) {
   const panel = root.querySelector("[data-combat-team-menu]");
@@ -143,6 +151,7 @@ export function mountCaptureCombatRosterPanelV1({
     portrait.title=member.displayName+' · '+Math.round(member.hp)+' / '+Math.round(member.maxHp)+' PV';
   }
   const memberRefs = new Map();
+  const benchGroups = new Map();
   const initial = controller.snapshot();
   host.replaceChildren();
   const alliedBattleTeam = format.teamOf(getControlledActorId());
@@ -157,6 +166,7 @@ export function mountCaptureCombatRosterPanelV1({
     title.textContent = actor.actorId === getControlledActorId() ? "Ta créature et sa réserve"
       : actor.teamId === format.teamOf(getControlledActorId()) ? "Allié et sa réserve" : "Adversaire et sa réserve";
     group.append(title);
+    benchGroups.set(actor.actorId, group);
     for (const member of team.members) {
       // Every bench can be deliberately selected for a reserve-target skill.
       // Only the local bench remains a candidate for voluntary recall.
@@ -244,6 +254,11 @@ export function mountCaptureCombatRosterPanelV1({
     for (const team of Object.values(state)) for (const member of team.members) {
       const ref = memberRefs.get(member.id);
       if (!ref) continue;
+      // A shared-reserve member keeps its button; only its bench (group) follows the Roster.
+      if (ref.actorId !== team.id && benchGroups.has(team.id)) {
+        ref.actorId = team.id;
+        benchGroups.get(team.id).append(ref.node);
+      }
       paintSummaryPortrait(ref.portrait,member);
       ref.label.textContent = member.displayName + " · " + Math.round(member.hp) + "/" + Math.round(member.maxHp) + " PV · "
         + (member.permanentLoss ? "Mort définitive" : member.hp <= 0 ? "KO" : member.active ? "Actif" : "Réserve");
@@ -253,7 +268,8 @@ export function mountCaptureCombatRosterPanelV1({
         targetableReserveKeys.has(ref.actorId + ":" + member.id);
       ref.node.dataset.skillReserveCandidate = availableForSkill ? "true" : "false";
       const busy = isTransitionPending() || Boolean(getRuntime()?.hasActiveActionFor(getControlledActorId()));
-      const recallCandidate = ref.actorId === getControlledActorId() && !member.active && member.hp > 0;
+      const recallCandidate = (ref.actorId === getControlledActorId() ||
+        sharedReserveFrom(getControlledActorId()).includes(ref.actorId)) && !member.active && member.hp > 0;
       ref.node.disabled = busy || !(availableForSkill || recallCandidate);
       if (ref.actorId === getControlledActorId()) {
         ref.node.setAttribute("aria-pressed", member.selected ? "true" : "false");
@@ -311,7 +327,17 @@ export function mountCaptureCombatRosterPanelV1({
           render(); return;
         }
       }
-      if (!memberRef || memberRef.actorId !== getControlledActorId()) return;
+      if (!memberRef) return;
+      if (memberRef.actorId !== getControlledActorId()) {
+        if (!sharedReserveFrom(getControlledActorId()).includes(memberRef.actorId)) return;
+        // Same native switch afterwards; only the bench owner changes, never the member.
+        const runtime = getRuntime();
+        if (!runtime || isTransitionPending() || runtime.hasActiveActionFor(getControlledActorId())) return;
+        // Only the bench may be empty or unusable: KO, lock or recall cooldown still forbid the switch.
+        const ready = controller.previewSwitch(getControlledActorId());
+        if (!ready.ok && !["no_reserve_selected", "reserve_ko", "member_already_active"].includes(ready.outcome)) return;
+        if (!controller.transferReserve(memberRef.actorId, getControlledActorId(), reserve.dataset.rosterMemberId).ok) return;
+      }
       const result = controller.selectReserve(getControlledActorId(), reserve.dataset.rosterMemberId);
       if (result.ok) {
         // Selecting a living replacement immediately executes the SAME native

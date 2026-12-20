@@ -80,3 +80,63 @@ export function createAtbDecisionGateV1({clock,turnMs=null,onPrompt=()=>{},onRes
     dispose(){if(prompting){prompting=false;clock.resume();}disposed=true;}
   });
 }
+
+// One readiness slot per fighter. Only simulation time advances gauges.
+// human(id): local manual fighter (HUD). remote(id): fighter driven by another
+// player (coop/PvP later): its turn waits for its command like a human's, but it
+// never takes this device's HUD. Everything else is AI. snapshot()/restore()
+// carry the gauges so a host can make one queue authoritative for every player.
+export function createInitiativeQueueV1({ids,clock,policy,human,remote=()=>false}){
+  let last=0,selected=null,waiting=null;
+  const progress=new Map(), ready=new Map();
+  function spend(id){
+    if(!ready.delete(id))return;
+    progress.set(id,0);
+    if(id===selected){selected=null;clock.resume();}
+    if(id===waiting){waiting=null;clock.resume();}
+  }
+  function tick(ms,alive,points,busy){
+    const dt=Math.max(0,ms-last);last=ms;
+    const next=[];
+    for(const id of ids){
+      if(!alive(id)){
+        spend(id);progress.delete(id);continue;
+      }
+      const value=Number(points(id));
+      const rate=(1+Math.min(300,Math.max(0,Number.isFinite(value)?value:0))/100)/policy.turnMs;
+      const before=progress.get(id)??0;
+      const remaining=(1-before)/rate;
+      if(!ready.has(id)&&remaining<=dt+1e-7)ready.set(id,ms-dt+remaining);
+      progress.set(id,Math.min(1,before+dt*rate));
+      next.push({id,time:ready.get(id)??ms-dt+remaining});
+    }
+    next.sort((a,b)=>a.time-b.time);
+    let ai=null;
+    if(!busy && (selected||waiting) && policy.mode==="wait"){
+      clock.pause();
+    }else if(!busy || policy.mode==="active"){
+      // Actif : un joueur prêt reçoit la main même pendant l'action d'un autre ;
+      // l'IA attend toujours que la scène soit libre.
+      for(const {id} of next){
+        if(!ready.has(id))break;
+        if(human(id)||remote(id)){
+          if(human(id)){if(!selected)selected=id;}
+          else if(!waiting)waiting=id;
+          if(policy.mode==='wait'){clock.pause();break;}
+        }else if(!busy){ai=id;break;}
+      }
+    }
+    return {selected,ai,remote:waiting,order:next.map(x=>x.id)};
+  }
+  function snapshot(){
+    return Object.freeze({last,selected,waiting,
+      progress:Object.freeze(Object.fromEntries(progress)),ready:Object.freeze(Object.fromEntries(ready))});
+  }
+  function restore(state){
+    last=Number(state?.last)||0;selected=state?.selected??null;waiting=state?.waiting??null;
+    progress.clear();ready.clear();
+    for(const [id,v] of Object.entries(state?.progress??{}))if(ids.includes(id))progress.set(id,Number(v)||0);
+    for(const [id,v] of Object.entries(state?.ready??{}))if(ids.includes(id))ready.set(id,Number(v)||0);
+  }
+  return {tick,spend,snapshot,restore,get selected(){return selected},get remote(){return waiting},dispose(){clock.resume()}};
+}

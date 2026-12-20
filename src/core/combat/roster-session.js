@@ -600,7 +600,27 @@ export function createRosterSession({
     });
   }
 
-  function replaceKnockedOut(teamId) {
+  // Réserve commune (initiative individuelle) : un membre en réserve, vivant, passe
+  // du banc d'une place à celui d'une autre place du MÊME camp. Aucune copie :
+  // le même membre (PV, recharges, statuts sauvegardés) change seulement de banc.
+  function transferReserveMember(fromTeamId, toTeamId, memberId) {
+    const from = teamOf(fromTeamId), to = teamOf(toTeamId);
+    if (from === to) return Object.freeze({ ok: false, outcome: "same_team" });
+    if (relationToReserveTeam(to.slotId, from) !== "ally")
+      return Object.freeze({ ok: false, outcome: "not_allied" });
+    const member = from.members.get(memberId);
+    if (!member) return Object.freeze({ ok: false, outcome: "no_reserve_selected" });
+    if (member.id === from.activeMemberId) return Object.freeze({ ok: false, outcome: "member_already_active" });
+    if ((member.savedFighter?.hp ?? member.fighterConfig.initialHp ?? member.fighterConfig.maxHp) <= 0)
+      return Object.freeze({ ok: false, outcome: "reserve_ko" });
+    from.members.delete(member.id);
+    to.members.set(member.id, member);
+    if (from.selectedReserveMemberId === member.id)
+      from.selectedReserveMemberId = [...from.members.keys()].find(id => id !== from.activeMemberId) ?? null;
+    return Object.freeze({ ok: true, outcome: "transferred", fromTeamId, toTeamId, memberId: member.id });
+  }
+
+  function replaceKnockedOut(teamId, { borrowFromTeamIds = [] } = {}) {
     const team = teamOf(teamId);
     if (!team.activeMemberId) {
       return Object.freeze({ ok: false, outcome: "no_active_member" });
@@ -616,8 +636,8 @@ export function createRosterSession({
     combatSession.departFighter(team.slotId, {departingMemberId: defeatedMemberId});
     team.activeMemberId = null;
 
-    const replacement = [...team.members.values()].find((member) => {
-      if (member.id === defeatedMemberId) {
+    const living = (members, activeId) => [...members.values()].find((member) => {
+      if (member.id === defeatedMemberId || member.id === activeId) {
         return false;
       }
       const hp =
@@ -626,6 +646,17 @@ export function createRosterSession({
         member.fighterConfig.maxHp;
       return hp > 0;
     });
+    let replacement = living(team.members, null);
+    // Réserve commune : la place vidée puise dans le banc d'une place alliée.
+    for (const otherId of replacement ? [] : borrowFromTeamIds) {
+      if (otherId === teamId || !teams.has(otherId)) continue;
+      const other = teamOf(otherId);
+      const candidate = living(other.members, other.activeMemberId);
+      if (candidate && transferReserveMember(otherId, teamId, candidate.id).ok) {
+        replacement = candidate;
+        break;
+      }
+    }
 
     if (!replacement) {
       team.selectedReserveMemberId = null;
@@ -1104,6 +1135,7 @@ export function createRosterSession({
     previewSwitch,
     switchMember,
     replaceKnockedOut,
+    transferReserveMember,
     encourageKnockedOut,
     applyCommandResolution
   });
