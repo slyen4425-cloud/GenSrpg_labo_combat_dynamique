@@ -2464,3 +2464,28 @@ html {
 [data-combat-encourage-dialog] button {
   min-height: 44px;
 }
+
+/* Équilibrage en temps réel (panneau de lecture seule). */
+.balance-panel { display: grid; gap: .55rem; }
+.balance-summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem; }
+.balance-score { font-size: 2rem; line-height: 1; }
+.balance-verdict { padding: .15rem .55rem; border-radius: 999px; font-weight: 600; background: #3a3f4b; color: #fff; }
+.balance-verdict[data-balance-verdict="balanced"] { background: #2f7d4a; }
+.balance-verdict[data-balance-verdict="strong"] { background: #b5452f; }
+.balance-verdict[data-balance-verdict="weak"] { background: #2f5fa8; }
+.balance-gauge { position: relative; height: .65rem; border-radius: 999px; background: linear-gradient(90deg, #2f5fa8, #3a3f4b 40%, #3a3f4b 60%, #b5452f); overflow: hidden; }
+.balance-gauge-band { position: absolute; top: 0; bottom: 0; background: rgba(80, 200, 120, .75); }
+.balance-gauge-mark { position: absolute; top: -2px; bottom: -2px; width: 4px; margin-left: -2px; background: #fff; box-shadow: 0 0 0 1px #000; }
+.balance-components { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .3rem .9rem; }
+.balance-components li { display: flex; justify-content: space-between; gap: .5rem; border-bottom: 1px solid rgba(127,127,127,.25); padding: .15rem 0; }
+.balance-components li[data-trend="high"] strong { color: #e0735c; }
+.balance-components li[data-trend="low"] strong { color: #6f9ee8; }
+.balance-subtitle { margin: .3rem 0 0; font-weight: 600; }
+.balance-skills { margin: 0; padding-left: 1.3rem; }
+.balance-alerts { margin: 0; padding-left: 1.2rem; color: #e0a14f; }
+.balance-settings .grid { margin-top: .5rem; }
+.balance-badge { position: fixed; right: 1rem; bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px)); z-index: 40; display: block; width: max-content; max-width: calc(100vw - 2rem); padding: .45rem .8rem; border-radius: 999px; font-weight: 600; text-decoration: none; color: #fff; background: #3a3f4b; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+.balance-badge[data-verdict="balanced"] { background: #2f7d4a; }
+.balance-badge[data-verdict="strong"] { background: #b5452f; }
+.balance-badge[data-verdict="weak"] { background: #2f5fa8; }
+.balance-badge[hidden] { display: none; }

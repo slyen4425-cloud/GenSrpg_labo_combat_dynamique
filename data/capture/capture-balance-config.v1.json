@@ -1,0 +1,27 @@
+{
+  "schema": "capture-balance-config-v1",
+  "rarityTargets": { "rare": 100, "mythic": 110, "legendary": 120 },
+  "tolerance": 5,
+  "weights": { "offense": 0.30, "resistance": 0.25, "control": 0.15, "energy": 0.15, "mobility": 0.10, "synergy": 0.05 },
+  "windowsMs": [15000, 30000, 60000],
+  "windowWeights": [0.3, 0.4, 0.3],
+  "modes": {
+    "duel": { "weight": 0.6, "activeEnemies": 1, "enemyReserves": 0, "activeAllies": 0, "allyReserves": 0 },
+    "team": { "weight": 0.4, "activeEnemies": 2, "enemyReserves": 2, "activeAllies": 1, "allyReserves": 2 }
+  },
+  "reference": { "hit": 14, "enemyHp": 160, "enemyDefense": 10, "enemyDodgeCharges": 2.5, "groundTravelMs": 1000 },
+  "assumptions": {
+    "zonePresenceEnemy": 0.6, "zonePresenceAlly": 0.8, "mineHitChance": 0.7,
+    "channelCompletion": 0.8, "contactHoldTicks": 3, "chargedAttackCharges": 5,
+    "dodgeableHitChance": 0.9, "echoValue": 20, "triggeredOnEnemyChance": 0.8,
+    "evadeEventsPer10s": 0.5
+  },
+  "control": {
+    "stun": 1.0, "silence": 0.7, "immobilize": 0.35, "approachSlowPerPct": 0.004, "rosterLock": 0.1,
+    "forcedSwitch": 25, "healInversion": 0.25, "energyDrainValue": 4, "incomingEffectPct": 0.002,
+    "cooldownSlowPerPct": 0.004
+  },
+  "componentCap": 3,
+  "trimPct": 0.1,
+  "minimumReferenceCreatures": 3
+}

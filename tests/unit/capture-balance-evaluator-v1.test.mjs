@@ -1,0 +1,106 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import {
+  buildCaptureBalanceReferenceV1,
+  evaluateCaptureCreatureBalanceV1,
+  normalizeCaptureBalanceConfigV1
+} from "../../src/core/balance/capture-balance-evaluator-v1.js";
+import { CAPTURE_SHOWCASE_CREATURE_PRESET_FILES_V1 } from "../../src/catalogs/capture-showcase-creature-presets-v1.js";
+
+const root = path.resolve(import.meta.dirname, "../..");
+const read = file => JSON.parse(fs.readFileSync(path.join(root, file), "utf8"));
+const config = read("data/capture/capture-balance-config.v1.json");
+const statRegistry = read("data/capture/monster-capture-stat-registry.v1.json");
+const combatRules = { maxEnergy: 12, initialEnergy: 2, energyChargeAmount: 1, energyChargeIntervalMs: 1800 };
+const showcase = path.join(root, "data/capture/showcase");
+const skillsById = {};
+for (const f of fs.readdirSync(showcase).filter(f => f.endsWith("skill-transfer-v1.json"))) {
+  const d = JSON.parse(fs.readFileSync(path.join(showcase, f), "utf8")).draft.definition;
+  skillsById[d.id] = d;
+}
+skillsById.claw = read("data/combat/skills/claw.skill.json");
+const markersById = Object.fromEntries(read("data/capture/showcase/markers.capture-markers-v1.json").markers.map(m => [m.id, m]));
+const records = CAPTURE_SHOWCASE_CREATURE_PRESET_FILES_V1.map(f => read(f));
+const byName = name => records.find(r => r.draft.displayName === name);
+const ctx = { skillsById, markersById, statRegistry, config };
+
+test("balance config is valid data", () => {
+  assert.doesNotThrow(() => normalizeCaptureBalanceConfigV1(config));
+  assert.throws(() => normalizeCaptureBalanceConfigV1({ schema: "x" }));
+});
+
+test("base is built from the universe's own creatures and is deterministic", () => {
+  const ref = buildCaptureBalanceReferenceV1({ records, combatRules, ...ctx });
+  assert.equal(ref.ok, true);
+  assert.equal(ref.count, records.length);
+  const again = buildCaptureBalanceReferenceV1({ records, combatRules, ...ctx });
+  assert.deepEqual(again.base, ref.base);
+  const a = evaluateCaptureCreatureBalanceV1({ record: byName("Venombre"), reference: ref, ...ctx });
+  const b = evaluateCaptureCreatureBalanceV1({ record: byName("Venombre"), reference: ref, ...ctx });
+  assert.equal(a.score, b.score);
+});
+
+test("audit outliers are flagged against the Monster Invoke base", () => {
+  const ref = buildCaptureBalanceReferenceV1({ records, combatRules, ...ctx });
+  const strong = evaluateCaptureCreatureBalanceV1({ record: byName("Venombre"), reference: ref, ...ctx });
+  const weak = evaluateCaptureCreatureBalanceV1({ record: byName("Sélachombre"), reference: ref, ...ctx });
+  assert.equal(strong.verdict, "strong");
+  assert.equal(weak.verdict, "weak");
+  const scarab = evaluateCaptureCreatureBalanceV1({ record: byName("Scarabacier"), reference: ref, ...ctx });
+  assert.ok(scarab.notes.some(n => n.includes("invulnérabilité")));
+  const dracendre = evaluateCaptureCreatureBalanceV1({ record: byName("Dracendre"), reference: ref, ...ctx });
+  assert.ok(dracendre.notes.some(n => n.includes("effet inversé")));
+});
+
+test("the base follows the universe: uniformly stronger monsters keep the same relative scores", () => {
+  const ref = buildCaptureBalanceReferenceV1({ records, combatRules, ...ctx });
+  const stronger = records.map(r => ({
+    ...r,
+    draft: { ...r.draft, combat: { ...r.draft.combat, maxHp: (r.draft.combat.maxHp || r.statValues.values.health) * 2 } },
+    statValues: { ...r.statValues, values: { ...r.statValues.values, health: r.statValues.values.health * 2 } }
+  }));
+  const strongRef = buildCaptureBalanceReferenceV1({ records: stronger, combatRules, ...ctx });
+  const name = "Vyrâme";
+  const normal = evaluateCaptureCreatureBalanceV1({ record: byName(name), reference: ref, ...ctx });
+  const inStrongUniverse = evaluateCaptureCreatureBalanceV1({ record: stronger.find(r => r.draft.displayName === name), reference: strongRef, ...ctx });
+  assert.ok(Math.abs(normal.score - inStrongUniverse.score) <= 3, normal.score + " vs " + inStrongUniverse.score);
+  // The ordinary creature judged against the stronger universe looks weaker.
+  const ordinaryInStrong = evaluateCaptureCreatureBalanceV1({ record: byName(name), reference: strongRef, ...ctx });
+  assert.ok(ordinaryInStrong.score < normal.score);
+});
+
+test("too few creatures: no fake average", () => {
+  const ref = buildCaptureBalanceReferenceV1({ records: records.slice(0, 2), combatRules, ...ctx });
+  assert.equal(ref.ok, false);
+  const res = evaluateCaptureCreatureBalanceV1({ record: records[0], reference: ref, ...ctx });
+  assert.equal(res.ok, false);
+});
+
+test("skill weights say which equipped skill weighs the most", () => {
+  const ref = buildCaptureBalanceReferenceV1({ records, combatRules, ...ctx });
+  const res = evaluateCaptureCreatureBalanceV1({ record: byName("Venombre"), reference: ref, withSkillWeights: true, ...ctx });
+  assert.equal(res.skillWeights.length, 5);
+  assert.ok(res.skillWeights[0].points >= res.skillWeights[4].points);
+});
+
+test("recast buffs honour stacking and maxStacks like the combat runtime", () => {
+  const ref = buildCaptureBalanceReferenceV1({ records, combatRules, ...ctx });
+  const owner = records.find(r => r.loadout.slots.some(s => s.skillId === "furie_bestiale"));
+  const score = (stacking, maxStacks) => {
+    const skills = structuredClone(skillsById);
+    Object.assign(skills.furie_bestiale, { energyCost: 0, maxUsesPerCombat: null, cooldownMs: 3000, effects: [{
+      kind: "apply_status", targetScope: "self",
+      status: { id: "probe_rage", kind: "outgoing_damage_modifier", modifierPct: 50, durationMs: 60000, stacking, maxStacks } }] });
+    return evaluateCaptureCreatureBalanceV1({ record: owner, reference: ref, ...ctx, skillsById: skills }).score;
+  };
+  const refresh = score("refresh", 1), three = score("stack", 3), many = score("stack", 99);
+  assert.ok(refresh < three && three < many, `${refresh} < ${three} < ${many}`);
+});
+
+test("explicit zero energy rules are kept, not replaced by defaults", () => {
+  const ref = buildCaptureBalanceReferenceV1({ records, combatRules: { maxEnergy: 0, initialEnergy: 0, energyChargeAmount: 0, energyChargeIntervalMs: 1800 }, ...ctx });
+  assert.equal(ref.energyRules.max, 0);
+  assert.equal(ref.energyRules.chargeAmount, 0);
+});
