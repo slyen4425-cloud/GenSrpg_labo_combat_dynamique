@@ -16077,7 +16077,7 @@ function installReleaseFX(root, author, register) {
     const apply=btn('Associer à la compétence',async()=>{
       apply.disabled=choices.disabled=file.disabled=true;note.textContent='Conversion…';
       try{
-        const role=select.dataset.assetRole,label=item.name.replaceAll('_',' '),media=await encode(im,item);
+        const role=select.dataset.assetRole,label=item.title,media=await encode(im,item);
         if(!d.open||!select.isConnected)return;
         const args={file:media,label,role};
         const asset=author.persistent&&author.importImagePersistent?await author.importImagePersistent(args):author.importImage(args);
@@ -16092,7 +16092,7 @@ function installReleaseFX(root, author, register) {
     async function show(){
       const id=++seq;clearInterval(timer);apply.disabled=true;
       try{
-        const it=index[choices.selectedIndex];let stream=new Blob([pack.slice(it.start,it.end)]).stream();
+        const it=index[Number(choices.value)];let stream=new Blob([pack.slice(it.start,it.end)]).stream();
         if(it.method===8)stream=stream.pipeThrough(new DecompressionStream('deflate-raw'));
         const img=await createImageBitmap(await new Response(stream).blob());
         if(id!==seq||!d.open){img.close();return}
@@ -16101,17 +16101,39 @@ function installReleaseFX(root, author, register) {
         note.textContent=(it.name.endsWith('_loop')?'Boucle':'Lecture unique en jeu')+' · '+(author.persistent?'Sur cet appareil':'Session uniquement');apply.disabled=false;
       }catch(e){note.textContent=e.message}
     }
-    function fill(){choices.replaceChildren(...index.map(x=>el('option',x.name.replaceAll('_',' '))));show()}
+    const names={"abyss_pool":"Abîme","beam_segment":"Segment de rayon","building_collapse_dust":"Effondrement","burning_status":"Brûlure","charmed_hearts":"Charme","claw_slash":"Griffure","coin_sparkle":"Pièce brillante","collect_burst":"Collecte","confused_swirl":"Confusion","cursed_flames":"Flammes maudites","dark_orb":"Orbe sombre","dust_motes_sunbeam":"Poussière au soleil","energy_blade_trail":"Traînée de lame","energy_orb":"Orbe d’énergie","fireball_projectile":"Boule de feu","fireflies":"Lucioles","frost_aura":"Aura de givre","frost_breath":"Souffle de glace","frost_ground":"Sol gelé","gas_leak_jet":"Fuite de gaz","heal_beam":"Rayon de soin","heavy_slash":"Frappe lourde","homing_orb":"Orbe guidé","lightning_beam":"Rayon de foudre","magic_missile":"Missile magique","miasma_ground":"Miasmes","orbiting_sparkles":"Étincelles en orbite","plasma_beam":"Rayon plasma","plasma_bolt":"Tir plasma","poison_cloud":"Nuage de poison","poison_status":"Empoisonnement","pollen_drift":"Pollen","portal_open":"Ouverture de portail","rage_aura":"Aura de rage","rarity_glow_rare":"Éclat rare","respawn_point":"Résurrection","sonic_wave":"Onde sonore","speed_lines":"Vitesse","spin_slash":"Attaque tournoyante","star_glint":"Éclat d’étoile","stun_stars":"Étourdissement","summon_circle":"Cercle d’invocation","sword_slash_arc":"Arc d’épée","teleport_in":"Téléportation arrivée","teleport_out_dissolve":"Téléportation départ","thrust_stab":"Estoc","tornado":"Tornade","toxic_goo_bubbles":"Bulles toxiques","warp_in_ripple":"Onde de téléportation","water_glints":"Reflets sur l’eau","x_cross_slash":"Frappe croisée"};
+    const search=el('input'),group=el('select');
+    search.type='search';search.placeholder='Rechercher un effet';search.setAttribute('aria-label','Rechercher un effet');
+    group.setAttribute('aria-label','Catégorie');
+    const categories=['Tous','Corps à corps','Projectiles','Rayons','Zones','États','Mobilité','Décors','Récompenses','Technique'];
+    categories.forEach(t=>group.append(el('option',t)));
+    const classify=n=>/plasma|gas_leak/.test(n)?9:/slash|blade|thrust/.test(n)?1:/orb_loop|missile|fireball|sonic/.test(n)?2:/beam|breath/.test(n)?3:/pool|ground|tornado|bubbles|cloud|circle|flames/.test(n)?4:/teleport|warp|speed|portal|respawn/.test(n)?6:/fireflies|dust|glints|pollen/.test(n)?7:/coin|star_glint|rarity|collect/.test(n)?8:5;
+    const clean=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    function fill(){
+      if(!index)return;
+      const options=[];
+      index.forEach((it,i)=>{
+        const title=names[it.name.replace(/_loop$/,'')]||it.name;
+        it.title=title;
+        if(group.selectedIndex && classify(it.name)!==group.selectedIndex)return;
+        if(!clean(title+' '+it.name).includes(clean(search.value)))return;
+        const o=el('option',title);o.value=String(i);options.push(o);
+      });
+      choices.replaceChildren(...options);
+      if(options.length)show();
+      else{seq++;clearInterval(timer);apply.disabled=true;canvas.getContext('2d').clearRect(0,0,128,128);note.textContent='Aucun résultat'}
+    }
+    search.oninput=group.onchange=fill;
     file.onchange=async()=>{try{await readPack(file.files[0]);fill()}catch(e){note.textContent=e.message}};
     choices.onchange=show;
-    d.append(btn('Fermer',()=>d.close()),link,file,el('hr'),choices,canvas,note,apply,credit);
+    d.append(btn('Fermer',()=>d.close()),el('h3','Bibliothèque des effets'),group,search,el('hr'),choices,canvas,note,apply,credit,link,file);
     d.onclose=()=>{seq++;clearInterval(timer);im?.close();d.remove()};
     document.body.append(d);d.showModal();if(index)fill();else note.textContent='Sélectionnez le ZIP téléchargé pour voir les effets.';
   }
   function mount(){
     for(const s of root.querySelectorAll('select[data-asset-role]')){
       if(!roles.includes(s.dataset.assetRole)||!s.after||s.nextElementSibling?.hasAttribute('data-release-fx'))continue;
-      const b=btn('Aperçu FX',()=>open(s));b.dataset.releaseFx='';s.after(b);
+      const b=btn('Bibliothèque FX',()=>open(s));b.dataset.releaseFx='';s.after(b);
     }
   }
   mount();
