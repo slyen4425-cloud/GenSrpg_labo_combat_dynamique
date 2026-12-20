@@ -80,3 +80,43 @@ export function createAtbDecisionGateV1({clock,turnMs=null,onPrompt=()=>{},onRes
     dispose(){if(prompting){prompting=false;clock.resume();}disposed=true;}
   });
 }
+
+// One readiness slot per fighter. Only simulation time advances gauges.
+export function createInitiativeQueueV1({ids,clock,policy,human}){
+  let last=0,selected=null;
+  const progress=new Map(), ready=new Map();
+  function spend(id){
+    if(!ready.delete(id))return;
+    progress.set(id,0);
+    if(id===selected){selected=null;clock.resume();}
+  }
+  function tick(ms,alive,points,busy){
+    const dt=Math.max(0,ms-last);last=ms;
+    const next=[];
+    for(const id of ids){
+      if(!alive(id)){
+        spend(id);progress.delete(id);continue;
+      }
+      const value=Number(points(id));
+      const rate=(1+Math.min(300,Math.max(0,Number.isFinite(value)?value:0))/100)/policy.turnMs;
+      const before=progress.get(id)??0;
+      const remaining=(1-before)/rate;
+      if(!ready.has(id)&&remaining<=dt+1e-7)ready.set(id,ms-dt+remaining);
+      progress.set(id,Math.min(1,before+dt*rate));
+      next.push({id,time:ready.get(id)??ms-dt+remaining});
+    }
+    next.sort((a,b)=>a.time-b.time);
+    let ai=null;
+    if(!busy){
+      for(const {id} of next){
+        if(!ready.has(id))break;
+        if(human(id)){
+          if(!selected)selected=id;
+          if(policy.mode==='wait'){clock.pause();break;}
+        }else{ai=id;break;}
+      }
+    }
+    return {selected,ai,order:next.map(x=>x.id)};
+  }
+  return {tick,spend,get selected(){return selected},dispose(){clock.resume()}};
+}

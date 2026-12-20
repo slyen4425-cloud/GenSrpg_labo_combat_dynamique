@@ -1,3 +1,5 @@
+import {normalizeInitiativeV1} from '../contracts/initiative-v1.js';
+import {createInitiativeQueueV1} from '../core/combat/atb-pause-clock-v1.js';
 import {captureHudSkillRoleV1,normalizeCaptureHudLayoutV1} from '../contracts/capture-hud-layout-v1.js';
 import {ensureCombatCrowdSlotsV1,applyCombatCrowdLayoutV1} from "./combat-crowd-slots-v1.js";
 import {mountCaptureHudLayoutPreviewV1} from './capture-hud-layout-preview-v1.js';
@@ -137,17 +139,17 @@ function normalizeSkillIdsByActor(
 
 // Client-side selection of which LOCAL human actor owns the single visible HUD.
 // It never mutates BattleFormat, Combat Session, AI controllers or the fighter roster.
-export function createLocalControlSelectionV1({ format, onChange = () => {} }) {
+export function createLocalControlSelectionV1({ format, manualIds=null, onChange = () => {} }) {
   const localId = format?.localActorId;
   const localActor = format?.actor?.(localId) ?? format?.actors?.find(actor => actor.actorId === localId);
   if (!localActor || localActor.controllerId !== "human-local") {
     throw new RangeError("A local human actor is required");
   }
-  const localHumans = format.actors.filter(actor =>
+  const localHumans = manualIds ?? format.actors.filter(actor =>
     actor.teamId === localActor.teamId && actor.controllerId === "human-local"
   ).map(actor => actor.actorId);
   // A future remote human is deliberately not treated as local or as an AI.
-  const mode = localHumans.length === 2 ? "solo-dual" : "human-ai";
+  const mode = manualIds ? "initiative" : localHumans.length === 2 ? "solo-dual" : "human-ai";
   let currentActorId = localId;
   return Object.freeze({
     mode,
@@ -627,11 +629,15 @@ export async function mountCoop2v2Test({
   onHudLayoutStatus = message => { if(message)console.warn(message); },
   hudAuthoring = false,
   onBattleOutcome = () => {},
+  initiativeConfig = nativeCombatSource?.initiativeConfig,
   combatStyle = nativeCombatSource?.combatStyle ?? "realtime",
   combatResource = nativeCombatSource?.combatResource
 }) {
   const atbStyle = normalizeCombatStyleV1(combatStyle) === "atb-side";
   // Per-universe words for the skill resource (« Énergie ⚡ » by default).
+  const policy=atbStyle?normalizeInitiativeV1(initiativeConfig):null;
+  const turnDuration=policy?.turnMs??ATB_TURN_MS_V1;
+  let queue=null,aiTurn=null;
   const resource = normalizeCombatResourceV1(combatResource);
   const resourceLower = combatResourceLowerV1(resource);
   const authoredHudLayout=normalizeCaptureHudLayoutV1(hudLayout);
@@ -786,7 +792,11 @@ export async function mountCoop2v2Test({
   arena.dataset.combatActiveCount = String(previewFormat.localActorIds.length);
   // UI ownership only: the same two actor slots keep separate state/actions.
   const controlledLabel = root.querySelector("[data-combat-controlled-name]");
+  const manualIds=policy?previewFormat.localActorIds.filter((id,i)=>
+    format.actor(id).controllerId!=="human-remote" && (policy.control==="manual" ||
+      (policy.control==="hybrid" && policy.manual[i]))):null;
   const localControl = createLocalControlSelectionV1({
+    manualIds,
     format,
     onChange(nextActorId) {
       pendingSkillId = null;
@@ -1070,7 +1080,7 @@ export async function mountCoop2v2Test({
     typeof presentationAssets?.statusPresentationFor ===
       "function"
       ? createDomStatusFxRenderer({
-          ...(atbStyle ? { turnMs: ATB_TURN_MS_V1 } : {}),
+          ...(atbStyle ? { turnMs: turnDuration } : {}),
           targetFor(actorId) {
             return {
               ...visuals.getStatusPresentationTargetFor(
@@ -1201,7 +1211,7 @@ export async function mountCoop2v2Test({
         info.textContent=(skill.ultimate?"Ultime · ":"")+
           "Coût "+skill.energyCost+" "+resourceLower+" · "+
           (group.defeated?"KO":skill.cooldownMs>0
-            ?"Recharge "+(atbStyle?Math.ceil(skill.cooldownMs/ATB_TURN_MS_V1)+" t":Math.ceil(skill.cooldownMs/1000)+" s")
+            ?"Recharge "+(atbStyle?Math.ceil(skill.cooldownMs/turnDuration)+" t":Math.ceil(skill.cooldownMs/1000)+" s")
             :"Hors recharge");
         body.append(name,info);
         item.append(body);
@@ -1339,7 +1349,7 @@ export async function mountCoop2v2Test({
   }
 
   function renderControlledSelection() {
-    const isDual = localControl.mode === "solo-dual";
+    const isDual = Boolean(queue?.selected) || localControl.mode === "solo-dual";
     if (controlledLabel) {
       controlledLabel.hidden = !isDual;
       if (isDual) controlledLabel.textContent = "Commandes : " +
@@ -1445,7 +1455,7 @@ export async function mountCoop2v2Test({
 
     const state = session.snapshot();
     const localAlive = isAlive(controlledActorId(), state);
-    const lockedByAction =
+    const lockedByAction = (policy && queue?.selected!==controlledActorId()) ||
       runtime.hasActiveActionFor(controlledActorId()) ||
       (localControl.mode !== "solo-dual" && runtime.activeActions.some(action =>
         action.actionType === "command" && action.command.kind !== "switch"
@@ -1518,7 +1528,7 @@ export async function mountCoop2v2Test({
       cooldown.textContent = statMissing
         ? `${preview.statId} : 0 point — mur impossible`
         : remainingSeconds > 0
-          ? (atbStyle ? Math.ceil(remainingCooldownMs / ATB_TURN_MS_V1) + " t" : remainingSeconds + " s")
+          ? (atbStyle ? Math.ceil(remainingCooldownMs / turnDuration) + " t" : remainingSeconds + " s")
           : "";
       if(skill.echoCopy){
         const sourceId=button.dataset.echoSourceSkillId;
@@ -1528,7 +1538,7 @@ export async function mountCoop2v2Test({
           : "Rémanence : attends de subir une compétence compatible";
       }
       if (remainingSeconds > 0) button.title += " · recharge dans " + (atbStyle
-        ? Math.ceil(remainingCooldownMs / ATB_TURN_MS_V1) + " tour(s)" : remainingSeconds + " s");
+        ? Math.ceil(remainingCooldownMs / turnDuration) + " tour(s)" : remainingSeconds + " s");
       cooldown.hidden = !statMissing && remainingCooldownMs <= 0;
       button.dataset.combatCooldown =
         remainingCooldownMs > 0
@@ -1807,6 +1817,7 @@ export async function mountCoop2v2Test({
   }
 
   function activateLocalReserveSkill(skill, targetRef) {
+    if(policy && queue?.selected!==controlledActorId())return;
     let effectiveSkill=skill;
     if(skill.echoCopy){
       const intent=pendingReserveEcho;
@@ -1864,6 +1875,7 @@ export async function mountCoop2v2Test({
   }
 
   function activateLocalSkill(skill, targetId, decoyId = null) {
+    if(policy && queue?.selected!==controlledActorId())return;
     const allowed = isSkillTargetAllowed({
       format, actorId: controlledActorId(), targetId,
       skill:effectiveSlotSkillV1(skill)
@@ -2053,7 +2065,10 @@ export async function mountCoop2v2Test({
   const aiControllers = [];
 
 
-  const aiControllerSpecs =
+  const aiControllerSpecs = policy ? format.actors
+    .filter(a=>!manualIds.includes(a.actorId)&&a.controllerId!=="human-remote")
+    .map(a=>({actorId:a.actorId,skillIds:skillIdsByActor[a.actorId],
+      targetIds:format.actors.filter(b=>b.teamId!==a.teamId).map(b=>b.actorId)})) :
     buildCoop2v2AiControllerSpecs({
       format,
       skillIdsByActor
@@ -2082,6 +2097,14 @@ export async function mountCoop2v2Test({
       if (runtime.activeActions.some(action => action.actionType === "command" && action.command.kind !== "switch")) return;
       for (const controller of aiControllers) {
         const actorId = controller.snapshot().actorId;
+        if(policy){
+          if(controller.pendingCharge()){controller.takeTurn();continue;}
+          if(aiTurn!==actorId||runtime.activeActions.length||koTransitions.size)continue;
+          aiTurn=null;
+          const decision=controller.takeTurn();
+          if(decision.status!=="skill_started")queue.spend(actorId);
+          break;
+        }
         if (
           Number(state.elapsedMs) <
           Number(aiReadyAt.get(actorId) ?? 0) && !controller.pendingCharge()
@@ -2114,7 +2137,36 @@ export async function mountCoop2v2Test({
   // ATB with pause (per-universe style): ONE native runtime whose clock
   // stops while the player chooses; the side layout is presentation only.
   const atbClock = atbStyle ? createAtbPauseClockV1() : null;
+  if(policy)queue=createInitiativeQueueV1({ids:format.actors.map(a=>a.actorId),
+    human:id=>manualIds.includes(id),policy,clock:atbClock});
   let atbPrompt = null;
+  let orderBar=null;
+  function consumeTurn(id){
+    if(!queue)return;
+    const wasPlayer=queue.selected===id;
+    queue.spend(id);
+    if(wasPlayer){atbPrompt.hidden=true;arena.dataset.atbPaused="false";pendingSkillId=null;}
+  }
+  function advanceInitiative(state){
+    if(disposed||pendingEncourage||hudAuthoring)return;
+    const busy=runtime.activeActions.length>0||koTransitions.size>0;
+    const result=queue.tick(state.elapsedMs,id=>isAlive(id,state),id=>
+      policy.stat==="fixed"?0:state.fighters[id]?.statValuesById?.[policy.stat],busy);
+    aiTurn=result.ai;
+    if(aiTurn)queueAiDecisions();
+    const name=id=>actorMeta(id)?.displayName??id;
+    const order=result.order.map(id=>(format.teamOf(id)===format.teamOf(format.localActorId)?"◆ ":"◇ ")+name(id)).join(" → ");
+    if(orderBar.textContent!==order)orderBar.textContent=order;
+    const id=result.selected;
+    atbPrompt.hidden=!id||busy;
+    arena.dataset.atbPaused=String(atbClock.paused);
+    if(id&&!busy){
+      if(controlledActorId()!==id)localControl.select(id);
+      const label=atbPrompt.querySelector(".atb-prompt__label");
+      const title=(policy.mode==="wait"?"⏸ ":"")+name(id)+" · À toi !";
+      if(label.textContent!==title)label.textContent=title;
+    }
+  }
   if (atbStyle) {
     arena.classList.add("arena--atb-side");
     root.querySelector("[data-combat-demo]")?.classList.add("game--atb-side");
@@ -2131,14 +2183,23 @@ export async function mountCoop2v2Test({
     wait.type = "button";
     wait.className = "atb-prompt__wait";
     wait.textContent = "Passer le tour ⏩";
-    wait.addEventListener("click", () => atbGate?.wait(atbAvailableSkillIds));
+    wait.addEventListener("click", () => {
+      if(queue){if(queue.selected)consumeTurn(queue.selected);renderAvailability();}
+      else atbGate?.wait(atbAvailableSkillIds);
+    });
+    if(policy){
+      orderBar=doc.createElement("div");
+      orderBar.dataset.initiativeOrder="true";
+      orderBar.style.cssText="position:absolute;top:2%;left:15%;width:70%;z-index:20;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center;background:#101926de;color:white;border-radius:8px;font-size:clamp(11px,1.4vw,16px);pointer-events:none";
+      arena.append(orderBar);
+    }
     atbPrompt.append(label, wait);
     arena.append(atbPrompt);
   }
-  atbGate = atbStyle ? createAtbDecisionGateV1({
+  atbGate = atbStyle && !policy ? createAtbDecisionGateV1({
     clock: atbClock,
     // Tours cadencés: one decision per turn; every duration reads in turns.
-    turnMs: ATB_TURN_MS_V1,
+    turnMs: turnDuration,
     onPrompt(ids, turn) {
       if (atbPrompt) {
         atbPrompt.hidden = false;
@@ -2212,6 +2273,7 @@ export async function mountCoop2v2Test({
       queueAiDecisions();
     },
     onClock(state) {
+      if(queue)advanceInitiative(state);
       statusFx?.syncCountdowns(state);
       renderAvailability();
       if (atbGate) {
@@ -2235,6 +2297,10 @@ export async function mountCoop2v2Test({
       }
     },
     onStarted({ action }) {
+      if(queue){
+        if(action.actionType==="command"&&action.command.kind==="switch"&&policy.freeSwitch)atbClock.resume();
+        else consumeTurn(action.actorId);
+      }
       if(action.actionType==="skill" && action.skill?.echoSourceSkillId)
         inFlightEchoByActor.set(action.actorId,action.skill.echoSourceSkillId);
       if (action.actionType !== "skill") {
@@ -2577,7 +2643,7 @@ export async function mountCoop2v2Test({
     rosterPanel = mountCaptureCombatRosterPanelV1({ root, controller: rosterController, format, commands, session,
       getControlledActorId: controlledActorId,
       getCreatureDescriptor: creatureId => visuals.getCreatureDescriptor(creatureId),
-      getRuntime: () => runtime, isTransitionPending: () => koTransitions.size > 0, setStatus,
+      getRuntime: () => runtime, isTransitionPending: () => koTransitions.size > 0 || (policy && queue?.selected!==controlledActorId()), setStatus,
       reserveTargetCandidates: () => pendingSkillId === null ? [] : reserveSkillTargetOptions(skillRefs.get(pendingSkillId)?.skill),
       onTargetReserve(targetRef) {
         const skill = pendingSkillId === null ? null : skillRefs.get(pendingSkillId)?.skill;
@@ -2619,6 +2685,7 @@ export async function mountCoop2v2Test({
         return;
       }
       disposed = true;
+      queue?.dispose();orderBar?.remove();
       atbGate?.dispose();
       atbPrompt?.remove();
       hudOwner.dispose();

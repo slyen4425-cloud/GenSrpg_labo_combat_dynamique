@@ -613,6 +613,7 @@ const session = createCaptureEditorPreviewSessionV2({
       arenaLight: readCombatLightEditor(),
       hudLayout:editor.readHudLayout(),
       hudAuthoring:hudAuthoringRequested,
+      initiativeConfig:editor.readInitiative?.(),
       combatStyle:editor.readCombatStyle?.()??"realtime",
       combatResource:editor.readCombatResource?.(),
       onHudLayoutStatus(message){if(layoutWarning){layoutWarning.textContent=message;layoutWarning.hidden=!message;}},

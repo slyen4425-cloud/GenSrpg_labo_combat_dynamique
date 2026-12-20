@@ -1110,7 +1110,7 @@
         <label>Déroulement des combats
           <select data-combat-style>
             <option value="realtime">Temps réel (comme Monster InvoC)</option>
-            <option value="atb-side">Tour par tour cadencé, vu de côté (style Final Fantasy) : 1 tour = 2 s de combat</option>
+            <option value="atb-side">Tour par tour cadencé, vu de côté (style Final Fantasy)</option>
           </select>
         </label>
         <label>Combattants à l'écran par camp (aventure)
@@ -1126,7 +1126,22 @@
           </select>
         </label>
         <p class="note">Par défaut : 4 en tour par tour, 1 en temps réel. Les autres membres de l'équipe attendent en réserve. Ton camp n'aligne jamais plus de membres qu'il n'en a, et les adversaires entrent tous (jusqu'à ce nombre).</p>
-        <p class="note">ATB avec pause : le temps s'arrête dès que ton personnage peut agir, le temps de choisir une compétence (ou « Attendre »). L'équipe est à droite, les ennemis à gauche. Sauvegarde le catalogue pour l'appliquer aux combats de cet univers.</p>
+        <fieldset data-initiative hidden>
+          <legend>Initiative individuelle</legend>
+          <label>Déroulement<select data-initiative-mode><option value="">Cadence historique</option><option value="wait">Attente — pause pendant le choix</option><option value="active">Actif — les jauges continuent</option></select></label>
+          <div data-initiative-fields hidden>
+            <label>Statistique<select data-initiative-stat><option value="fixed">Cadence fixe</option><option value="speed">Vitesse</option></select></label>
+            <label>Durée de base (secondes)<input data-initiative-time type="number" min="0.5" max="10" step="0.1" value="2"></label>
+            <label>Commandes<select data-initiative-control><option value="manual">Toute l’équipe en manuel</option><option value="auto">Toute l’équipe en automatique</option><option value="hybrid">Hybride par place</option></select></label>
+            <div data-initiative-manual hidden>Places manuelles, les autres jouent automatiquement
+              <label><input type="checkbox" checked>1</label><label><input type="checkbox" checked>2</label>
+              <label><input type="checkbox" checked>3</label><label><input type="checkbox" checked>4</label>
+            </div>
+            <label><input data-initiative-free type="checkbox"> Remplacement sans consommer le tour</label>
+            <p class="note">4 actifs maximum. Les remplaçants gardent leur place d’origine. 100 points doublent la cadence, avec un plafond à ×4.</p>
+          </div>
+        </fieldset>
+        <p class="note" data-legacy-note>ATB avec pause : le temps s'arrête dès que ton personnage peut agir, le temps de choisir une compétence (ou « Attendre »). L'équipe est à droite, les ennemis à gauche. Sauvegarde le catalogue pour l'appliquer aux combats de cet univers.</p>
       </details>
       <details class="card" data-combat-resource-editor open>
         <summary><strong>Ressource des compétences de cet univers</strong></summary>
