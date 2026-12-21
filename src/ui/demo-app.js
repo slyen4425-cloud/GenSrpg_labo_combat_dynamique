@@ -289,11 +289,13 @@ export async function mountCombatDemo({
   let disposed = false;
   const arena = requiredElement(root, "[data-combat-arena]");
   // Every combat preview owns its arena visual unit, not only mobile.
+  let refreshSideFacing=()=>{};
   const applyArenaPositionScale = () => {
     arena.style?.setProperty?.(
       CAPTURE_ARENA_AUTHOR_OFFSET_CSS_VAR,
       String(captureArenaAuthorPositionScaleV1(arena))
     );
+    refreshSideFacing();
   };
   // First paint + each resize: the one actual arena owns this scale.
   // CSS-var-based body and shadow timelines automatically follow it.
@@ -444,13 +446,19 @@ export async function mountCombatDemo({
   }
 
   // Target selection and action presentation share the same facing owner.
+  const facingTargets=new Map();
   function faceTargetFor(slotKey,targetSlot) {
     if (!sideSpriteMirror || targetSlot===slotKey || !targetSlot) return false;
     const slot=slotOf(slotKey), target=slotOf(targetSlot);
+    facingTargets.set(slotKey,targetSlot);
     if (!slot.visible || !target.visible) return false;
     return slot.setFacing(sideSpriteFacingV1(slot.motion.getBoundingClientRect(),
       target.motion.getBoundingClientRect(),slot.facing));
   }
+
+  refreshSideFacing=()=>{
+    for(const [key,target] of facingTargets)if(!activeApproachBySlot.has(key)&&!heldAttackBySlot.has(key))faceTargetFor(key,target);
+  };
 
   function cancelDodgeAppearanceFx(
     slotKey
@@ -1241,6 +1249,7 @@ export async function mountCombatDemo({
     }
     slot.setVisible(Boolean(visible));
     if (slot.visible) {
+      refreshSideFacing();
       startIdleFor(slotKey);
     }
   }
@@ -1341,6 +1350,7 @@ export async function mountCombatDemo({
       lightControls?.removeEventListener?.("input", onLightControlInput);
       lightControls?.removeEventListener?.("change", onLightControlInput);
       activeApproachBySlot.clear();
+      facingTargets.clear();
       for (const key of activeBurrowTerrainFxBySlot.keys()) {
         cancelBurrowTerrainFxFor(key);
       }

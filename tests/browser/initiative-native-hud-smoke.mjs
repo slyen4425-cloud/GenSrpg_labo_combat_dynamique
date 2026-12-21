@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded",()=>{
    await until(()=>Math.abs(center(player)-center(enemy))>1 &&
      Math.sign(direction(player))===Math.sign(center(enemy)-center(player)) &&
      Math.sign(direction(enemy))===Math.sign(center(player)-center(enemy)),
-     "ATB fighter artwork does not face the other fighter");
+     "ATB fighter artwork does not face the other fighter "+JSON.stringify([player,enemy].map(e=>({x:center(e),m:getComputedStyle(e).transform,f:e.style.getPropertyValue("--combat-side-sprite-mirror")}))));
    if(!mode){
     await until(()=>prompt()?.textContent.includes("Tour 1"),"historical cadence prompt missing");
     check(!one("[data-initiative-order]"),"historical cadence must not show the initiative order");
