@@ -663,7 +663,7 @@ export async function mountCombatDemo({
     const movementAppearance = slot.playMovementAppearance(
       creatureMovementAppearanceForViewV1(slot.meta, slot.view),
       durationMs,
-      slot.view === "player" ? 1 : -1
+      sideSpriteMirror ? 1 : (slot.view === "player" ? 1 : -1)
     );
     const handle = slot.renderer.play(plan);
     const finished = handle.finished
@@ -777,7 +777,7 @@ export async function mountCombatDemo({
       if(koVisual?.url){
         const authored=planAuthoredCreatureKoV1({actor:slot.actor,visual:koVisual});
         const duration=authored.segments[0].durationMs;
-        const appearance=slot.playMovementAppearance(koVisual,duration,slot.view==="player"?1:-1);
+        const appearance=slot.playMovementAppearance(koVisual,duration,sideSpriteMirror?1:(slot.view==="player"?1:-1));
         let timer;
         const timeout=new Promise(resolve=>{timer=setTimeout(()=>resolve(false),1500);});
         return Promise.race([appearance?.ready??Promise.resolve(false),timeout]).then(ready=>{
@@ -802,7 +802,7 @@ export async function mountCombatDemo({
           ? slot.playMovementAppearance(
               holdAttackPose ? { ...rangedVisual, playbackMode: "hold-last" } : rangedVisual,
               plan.segments.reduce((sum, segment) => sum + segment.durationMs, 0),
-              slot.view === "player" ? 1 : -1
+              sideSpriteMirror ? 1 : (slot.view === "player" ? 1 : -1)
             )
           : null;
 
@@ -970,7 +970,7 @@ export async function mountCombatDemo({
       ? slot.playMovementAppearance(
           approachAppearance,
           approachMode === "aerial" ? planDurationMs : travelMs,
-          targetCenterX >= actorCenterX ? 1 : -1
+          sideSpriteMirror ? 1 : (targetCenterX >= actorCenterX ? 1 : -1)
         )
       : null;
     // This is the same sprite/collision owner as locomotion, not a second
@@ -979,7 +979,7 @@ export async function mountCombatDemo({
     const aerialAttackAppearance = approachMode === "aerial"
       ? creatureAerialAppearanceForPhaseV1(slot.meta, slot.view, "aerial-arc-impact")
       : null;
-    const appearanceDirection = targetCenterX >= actorCenterX ? 1 : -1;
+    const appearanceDirection = sideSpriteMirror ? 1 : (targetCenterX >= actorCenterX ? 1 : -1);
     const handle = slot.renderer.play(plan);
     // Burrow FX follows the same visual travelMs/geometry as Animation Core.
     // It never owns collisions, gameplay presence or impact timing.
@@ -1517,7 +1517,8 @@ function createSlot({
       ? Object.freeze({
           ...normalizedActor,
           positionScaleVar: CAPTURE_ARENA_AUTHOR_OFFSET_CSS_VAR,
-          ...(sideSpriteMirror ? {sideSpriteMirror:true} : {})
+          ...(sideSpriteMirror ? {sideSpriteMirror:true} : {}),
+          get facing(){return sideSpriteMirror?(facing<0?"left":"right"):normalizedActor.facing;}
         })
       : normalizedActor;
 
