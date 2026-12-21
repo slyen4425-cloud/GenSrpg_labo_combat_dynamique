@@ -2513,11 +2513,7 @@ button.reserve-card {
     --atb-enemy-back-y: 30%;
   }
 }
-/* Same face-on art, mirrored so the team looks toward the enemies. */
-.arena.arena--atb-side .fighter--player .fighter__image,
-.arena.arena--atb-side .fighter--ally .fighter__image {
-  transform: scaleX(-1);
-}
+/* Side-facing parity belongs to the shared motion renderer, not team CSS. */
 .arena.arena--atb-side .atb-prompt {
   position: absolute; z-index: 30; left: 50%; top: 8%;
   transform: translateX(-50%);

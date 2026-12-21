@@ -32,6 +32,18 @@ document.addEventListener("DOMContentLoaded",()=>{
    }
    one("[data-editor-test-combat]").click();
    const arena=()=>one("[data-combat-arena]");
+   // The actual editor preview must mirror the existing artwork without
+   // flipping the world-space translation or the actor slot itself.
+   await until(()=>arena()?.classList.contains("arena--atb-side"),"side arena missing");
+   const player=one('.fighter--player[data-demo-slot] [data-demo-motion]');
+   const enemy=one('.fighter--opponent[data-demo-slot] [data-demo-motion]');
+   check(player&&enemy,"actor motion owner missing");
+   const center=e=>{const r=e.getBoundingClientRect();return r.left+r.width/2;};
+   const direction=e=>new DOMMatrix(getComputedStyle(e).transform).a;
+   await until(()=>Math.abs(center(player)-center(enemy))>1 &&
+     Math.sign(direction(player))===Math.sign(center(enemy)-center(player)) &&
+     Math.sign(direction(enemy))===Math.sign(center(player)-center(enemy)),
+     "ATB fighter artwork does not face the other fighter "+JSON.stringify([player,enemy].map(e=>({x:center(e),m:getComputedStyle(e).transform,f:e.style.getPropertyValue("--combat-side-sprite-mirror")}))));
    if(!mode){
     await until(()=>prompt()?.textContent.includes("Tour 1"),"historical cadence prompt missing");
     check(!one("[data-initiative-order]"),"historical cadence must not show the initiative order");

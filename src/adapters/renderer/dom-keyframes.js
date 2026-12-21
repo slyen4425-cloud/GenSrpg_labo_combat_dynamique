@@ -69,7 +69,8 @@ export function composeDomTransform(actor, transient = {}) {
   return [
     `translate3d(${responsivePositionComponent(actor, baseX, translateX)}, ${responsivePositionComponent(actor, baseY, translateY)}, 0)`,
     `rotate(${formatNumber(rotateDeg)}deg)`,
-    `scale(${formatNumber(baseScale * scaleX)}, ${formatNumber(baseScale * scaleY)})`
+    `scale(${formatNumber(baseScale * scaleX)}, ${formatNumber(baseScale * scaleY)})`,
+    ...(actor.sideSpriteMirror ? ["scaleX(var(--combat-side-sprite-mirror, 1))"] : [])
   ].join(" ");
 }
 

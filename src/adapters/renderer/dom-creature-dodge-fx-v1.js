@@ -64,6 +64,7 @@ export function playDomCreatureDodgeFxV1({
   anchor,
   visual,
   durationMs,
+  facing = 1,
   animate = defaultAnimate
 }) {
   if (
@@ -163,7 +164,7 @@ export function playDomCreatureDodgeFxV1({
   node.dataset.assetId =
     visual.assetId ?? "";
   node.style.left =
-    centerX + fxAuthorPixelsV1(arena,offsetX) + "px";
+    centerX + fxAuthorPixelsV1(arena,offsetX)*(facing<0?-1:1) + "px";
   node.style.top =
     centerY + fxAuthorPixelsV1(arena,offsetY) + "px";
   node.style.width =
@@ -213,7 +214,7 @@ export function playDomCreatureDodgeFxV1({
             "translate(-50%, -50%) scale(" +
             DODGE_APPEARANCE_FX_PRESET_V1
               .enterScale +
-            ")"
+            ")" + (facing<0 ? " scaleX(-1)" : "")
         },
         {
           opacity:
@@ -223,7 +224,7 @@ export function playDomCreatureDodgeFxV1({
             "translate(-50%, -50%) scale(" +
             DODGE_APPEARANCE_FX_PRESET_V1
               .activeScale +
-            ")",
+            ")" + (facing<0 ? " scaleX(-1)" : ""),
           offset:
             DODGE_APPEARANCE_FX_PRESET_V1
               .enterOffset
@@ -236,7 +237,7 @@ export function playDomCreatureDodgeFxV1({
             "translate(-50%, -50%) scale(" +
             DODGE_APPEARANCE_FX_PRESET_V1
               .holdScale +
-            ")",
+            ")" + (facing<0 ? " scaleX(-1)" : ""),
           offset:
             DODGE_APPEARANCE_FX_PRESET_V1
               .holdOffset
@@ -249,7 +250,7 @@ export function playDomCreatureDodgeFxV1({
             "translate(-50%, -50%) scale(" +
             DODGE_APPEARANCE_FX_PRESET_V1
               .exitScale +
-            ")"
+            ")" + (facing<0 ? " scaleX(-1)" : "")
         }
       ],
       {

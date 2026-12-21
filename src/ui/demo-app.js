@@ -1,3 +1,4 @@
+import {SIDE_SPRITE_MIRROR_VAR_V1,sideSpriteFacingV1,sideSpriteMirroredMaskV1} from "../adapters/renderer/side-sprite-mirror-v1.js";
 import { normalizeCombatVisualEvent } from "../contracts/combat-visual-event.js";
 import { normalizeVisualActor } from "../contracts/visual-actor.js";
 import { planAnimation,planAuthoredCreatureKoV1 } from "../core/animation/plan-animation.js?v=ground-approach-steps-20261105";
@@ -239,7 +240,8 @@ export async function mountCombatDemo({
   root,
   fetchImpl = fetch,
   nativeVisualSource = null,
-  initialArenaLight = null
+  initialArenaLight = null,
+  sideSpriteMirror = false
 }) {
   if (!root || typeof root.querySelector !== "function") {
     throw new TypeError("root must provide querySelector()");
@@ -287,11 +289,13 @@ export async function mountCombatDemo({
   let disposed = false;
   const arena = requiredElement(root, "[data-combat-arena]");
   // Every combat preview owns its arena visual unit, not only mobile.
+  let refreshSideFacing=()=>{};
   const applyArenaPositionScale = () => {
     arena.style?.setProperty?.(
       CAPTURE_ARENA_AUTHOR_OFFSET_CSS_VAR,
       String(captureArenaAuthorPositionScaleV1(arena))
     );
+    refreshSideFacing();
   };
   // First paint + each resize: the one actual arena owns this scale.
   // CSS-var-based body and shadow timelines automatically follow it.
@@ -379,7 +383,8 @@ export async function mountCombatDemo({
           container,
           initialVisible: container.hidden !== true,
           getArenaLight: () => arenaLight,
-          usePhoneArenaAuthorOffsets: true
+          usePhoneArenaAuthorOffsets: true,
+          sideSpriteMirror
         })
       ];
     })
@@ -412,6 +417,10 @@ export async function mountCombatDemo({
   }
 
   function defaultTargetFor(slot) {
+    if(sideSpriteMirror) {
+      const side=slot.container.dataset.demoSide??"enemy";
+      return Object.values(slots).find(candidate=>candidate.key!==slot.key && candidate.visible && (candidate.container.dataset.demoSide??"enemy")!==side)??null;
+    }
     if (slot.key === "player" && slots.opponent) {
       return slots.opponent;
     }
@@ -435,6 +444,21 @@ export async function mountCombatDemo({
     }
     return defaultTargetFor(slot);
   }
+
+  // Target selection and action presentation share the same facing owner.
+  const facingTargets=new Map();
+  function faceTargetFor(slotKey,targetSlot) {
+    if (!sideSpriteMirror || targetSlot===slotKey || !targetSlot) return false;
+    const slot=slotOf(slotKey), target=slotOf(targetSlot);
+    facingTargets.set(slotKey,targetSlot);
+    if (!slot.visible || !target.visible) return false;
+    return slot.setFacing(sideSpriteFacingV1(slot.motion.getBoundingClientRect(),
+      target.motion.getBoundingClientRect(),slot.facing));
+  }
+
+  refreshSideFacing=()=>{
+    for(const [key,target] of facingTargets)if(!activeApproachBySlot.has(key)&&!heldAttackBySlot.has(key))faceTargetFor(key,target);
+  };
 
   function cancelDodgeAppearanceFx(
     slotKey
@@ -478,7 +502,8 @@ export async function mountCombatDemo({
         arena,
         anchor: slot.motion,
         visual,
-        durationMs
+        durationMs,
+        ...(sideSpriteMirror ? {facing:slot.facing} : {})
       });
 
     if (handle.status !== "running") {
@@ -646,7 +671,7 @@ export async function mountCombatDemo({
     const movementAppearance = slot.playMovementAppearance(
       creatureMovementAppearanceForViewV1(slot.meta, slot.view),
       durationMs,
-      slot.view === "player" ? 1 : -1
+      sideSpriteMirror ? 1 : (slot.view === "player" ? 1 : -1)
     );
     const handle = slot.renderer.play(plan);
     const finished = handle.finished
@@ -734,6 +759,7 @@ export async function mountCombatDemo({
         ? targetFor(slot, targetSlot)
         : null;
 
+    if (target?.visible) faceTargetFor(slotKey,target.key);
     try {
       if (type !== "idle") slot.cancelMovementAppearance();
       const event = normalizeCombatVisualEvent({
@@ -759,7 +785,7 @@ export async function mountCombatDemo({
       if(koVisual?.url){
         const authored=planAuthoredCreatureKoV1({actor:slot.actor,visual:koVisual});
         const duration=authored.segments[0].durationMs;
-        const appearance=slot.playMovementAppearance(koVisual,duration,slot.view==="player"?1:-1);
+        const appearance=slot.playMovementAppearance(koVisual,duration,sideSpriteMirror?1:(slot.view==="player"?1:-1));
         let timer;
         const timeout=new Promise(resolve=>{timer=setTimeout(()=>resolve(false),1500);});
         return Promise.race([appearance?.ready??Promise.resolve(false),timeout]).then(ready=>{
@@ -784,7 +810,7 @@ export async function mountCombatDemo({
           ? slot.playMovementAppearance(
               holdAttackPose ? { ...rangedVisual, playbackMode: "hold-last" } : rangedVisual,
               plan.segments.reduce((sum, segment) => sum + segment.durationMs, 0),
-              slot.view === "player" ? 1 : -1
+              sideSpriteMirror ? 1 : (slot.view === "player" ? 1 : -1)
             )
           : null;
 
@@ -872,6 +898,7 @@ export async function mountCombatDemo({
       return Promise.resolve({ status: "hidden" });
     }
 
+    faceTargetFor(slotKey,target.key);
     slot.cancelMovementAppearance();
     const actorRect = slot.motion.getBoundingClientRect();
     const targetRect = target.motion.getBoundingClientRect();
@@ -951,7 +978,7 @@ export async function mountCombatDemo({
       ? slot.playMovementAppearance(
           approachAppearance,
           approachMode === "aerial" ? planDurationMs : travelMs,
-          targetCenterX >= actorCenterX ? 1 : -1
+          sideSpriteMirror ? 1 : (targetCenterX >= actorCenterX ? 1 : -1)
         )
       : null;
     // This is the same sprite/collision owner as locomotion, not a second
@@ -960,7 +987,7 @@ export async function mountCombatDemo({
     const aerialAttackAppearance = approachMode === "aerial"
       ? creatureAerialAppearanceForPhaseV1(slot.meta, slot.view, "aerial-arc-impact")
       : null;
-    const appearanceDirection = targetCenterX >= actorCenterX ? 1 : -1;
+    const appearanceDirection = sideSpriteMirror ? 1 : (targetCenterX >= actorCenterX ? 1 : -1);
     const handle = slot.renderer.play(plan);
     // Burrow FX follows the same visual travelMs/geometry as Animation Core.
     // It never owns collisions, gameplay presence or impact timing.
@@ -1222,6 +1249,7 @@ export async function mountCombatDemo({
     }
     slot.setVisible(Boolean(visible));
     if (slot.visible) {
+      refreshSideFacing();
       startIdleFor(slotKey);
     }
   }
@@ -1247,6 +1275,10 @@ export async function mountCombatDemo({
 
   return Object.freeze({
     playEventFor,
+    faceTargetFor(slotKey,targetSlot) {
+      if (activeApproachBySlot.has(slotKey) || heldAttackBySlot.has(slotKey)) return false;
+      return faceTargetFor(slotKey,targetSlot);
+    },
     playMovementFor,
     playApproachFor,
     releaseHeldApproachFor,
@@ -1318,6 +1350,7 @@ export async function mountCombatDemo({
       lightControls?.removeEventListener?.("input", onLightControlInput);
       lightControls?.removeEventListener?.("change", onLightControlInput);
       activeApproachBySlot.clear();
+      facingTargets.clear();
       for (const key of activeBurrowTerrainFxBySlot.keys()) {
         cancelBurrowTerrainFxFor(key);
       }
@@ -1352,7 +1385,8 @@ function createSlot({
   container = null,
   initialVisible = true,
   getArenaLight = () => normalizeArenaShadowLightV1(),
-  usePhoneArenaAuthorOffsets = false
+  usePhoneArenaAuthorOffsets = false,
+  sideSpriteMirror = false
 }) {
   const slotContainer =
     container ??
@@ -1376,6 +1410,7 @@ function createSlot({
     motion, image, collisionModel,onAppearanceChange:syncAppearanceShadow
   });
 
+  let facing = 1;
   let meta = null;
   let actor = null;
   let renderer = null;
@@ -1388,21 +1423,32 @@ function createSlot({
 
   // Cache only presentation geometry for each collision-owned first-frame
   // mask. No new image loader, collision model, or per-frame timer.
+  function setFacing(next) {
+    if (!sideSpriteMirror || next===facing) return false;
+    facing=next;
+    motion.style.setProperty(SIDE_SPRITE_MIRROR_VAR_V1,String(facing));
+    applyShadowLight();
+    return true;
+  }
+  function shadowShapeFor(mask) {
+    const actual=facing<0 ? sideSpriteMirroredMaskV1(mask) : mask;
+    let shape=shadowByMask.get(actual);
+    if(!shape){
+      const profileShadow={
+        ...(profiles.get(actor.profile).presentation?.shadow??{}),
+        offsetXPct:(meta.shadowOffset?.x??0)*facing,offsetYPct:meta.shadowOffset?.y??0
+      };
+      shape={layout:groundShadowLayoutFromOpaqueMaskV2(actual,profileShadow),
+        url:shadowSilhouetteUrlFromOpaqueMaskV1(actual)};
+      shadowByMask.set(actual,shape);
+    }
+    return shape;
+  }
   function syncAppearanceShadow(appearance) {
     if(!restingShadow)return;
     if(appearance===null)activeShadow=null;
     else {
-      let shape=shadowByMask.get(appearance.mask);
-      if(!shape){
-        const profileShadow={
-          ...(profiles.get(actor.profile).presentation?.shadow??{}),
-          offsetXPct:meta.shadowOffset?.x??0,offsetYPct:meta.shadowOffset?.y??0
-        };
-        shape={layout:groundShadowLayoutFromOpaqueMaskV2(appearance.mask,profileShadow),
-          url:shadowSilhouetteUrlFromOpaqueMaskV1(appearance.mask)};
-        shadowByMask.set(appearance.mask,shape);
-      }
-      activeShadow={...shape,visual:appearance.visual};
+      activeShadow={mask:appearance.mask,visual:appearance.visual};
     }
     applyShadowLight();
   }
@@ -1413,15 +1459,17 @@ function createSlot({
       const arena=motion.closest?.("[data-combat-arena]")??null;
       const width=motion.clientWidth||motion.offsetWidth||0;
       const height=motion.clientHeight||motion.offsetHeight||0;
-      lastShadowLayout=projectGroundShadowAppearanceV1(activeShadow.layout,{
+      const shape=shadowShapeFor(activeShadow.mask);
+      lastShadowLayout=projectGroundShadowAppearanceV1(shape.layout,{
         scale:Number(activeShadow.visual.displayScale)||1,
-        xPct:width?100*fxAuthorPixelsV1(arena,activeShadow.visual.offsetX)/width:0,
+        xPct:width?100*fxAuthorPixelsV1(arena,activeShadow.visual.offsetX)*facing/width:0,
         yPct:height?100*fxAuthorPixelsV1(arena,activeShadow.visual.offsetY)/height:0
       });
-      silhouetteMaskUrl=activeShadow.url;
+      silhouetteMaskUrl=shape.url;
     }else{
-      lastShadowLayout=restingShadow.layout;
-      silhouetteMaskUrl=restingShadow.url;
+      const shape=shadowShapeFor(restingShadow.mask);
+      lastShadowLayout=shape.layout;
+      silhouetteMaskUrl=shape.url;
     }
     shadowElement.dataset.shadowFootprint=lastShadowLayout.opaqueWidthRatio.toFixed(3);
     shadowElement.dataset.shadowAppearance=activeShadow?"sprite":"base";
@@ -1478,7 +1526,9 @@ function createSlot({
     actor = usePhoneArenaAuthorOffsets
       ? Object.freeze({
           ...normalizedActor,
-          positionScaleVar: CAPTURE_ARENA_AUTHOR_OFFSET_CSS_VAR
+          positionScaleVar: CAPTURE_ARENA_AUTHOR_OFFSET_CSS_VAR,
+          ...(sideSpriteMirror ? {sideSpriteMirror:true} : {}),
+          get facing(){return sideSpriteMirror?(facing<0?"left":"right"):normalizedActor.facing;}
         })
       : normalizedActor;
 
@@ -1545,7 +1595,8 @@ function createSlot({
       );
       lastShadowLayout = layout;
       silhouetteMaskUrl = shadowSilhouetteUrlFromOpaqueMaskV1(opaqueMask);
-      restingShadow={layout,url:silhouetteMaskUrl};
+      restingShadow={mask:opaqueMask};
+      shadowByMask.set(opaqueMask,{layout,url:silhouetteMaskUrl});
       shadowElement.dataset.shadowFootprint = layout.opaqueWidthRatio.toFixed(3);
       applyShadowLight();
       settled = true;
@@ -1636,7 +1687,8 @@ function createSlot({
       { x: 0.5, y: 0.5 };
 
     const rect = motion.getBoundingClientRect();
-    const x = Math.min(1, Math.max(0, Number(point.x) || 0));
+    const sourceX = Math.min(1, Math.max(0, Number(point.x) || 0));
+    const x = facing<0 ? 1-sourceX : sourceX;
     const y = Math.min(1, Math.max(0, Number(point.y) || 0));
 
     return Object.freeze({
@@ -1658,6 +1710,8 @@ function createSlot({
     shadowElement,
     container: slotContainer,
     setCreature,
+    setFacing,
+    get facing(){return facing;},
     setVisible,
     setApproachActive,
     applyShadowLight,
@@ -1681,6 +1735,7 @@ function createSlot({
     dispose() {
       slotContainer.removeAttribute("data-approach-active");
       slotContainer.removeAttribute("data-approach-depth");
+      motion.style?.removeProperty?.(SIDE_SPRITE_MIRROR_VAR_V1);
       renderer?.dispose();
       movementAppearance.dispose();
       collisionModel.dispose();

@@ -1,3 +1,6 @@
+# 2026-12-21 — Miroir des sprites du combat horizontal ATB (NON GREEN)
+Base c2f7706066c04289b1f2dce046bb7c1dfe487d01, lot temporaire work/atb-side-sprite-mirror-20261221. Périmètre et tests : [LAB_ATB_SIDE_SPRITE_MIRROR_20261221.md](LAB_ATB_SIDE_SPRITE_MIRROR_20261221.md). Aucune duplication de média ; direction par cible ; mode temps réel inchangé. Tests unitaires locaux : 3/3 ; test réel Chromium ajouté à la CI, non exécuté localement (binaire absent). Validation du lot et publication Hub en attente.
+
 # 2026-12-19 — Effet de hit : alliés et échelle du modèle (NON GREEN)
 Base a6884666, branche claude/project-thread-mnkv3d. 1) Une compétence sur soi ou un allié sans dégâts réels ne joue plus de pose de hit (indice de relation fourni par l'UI au presenter). 2) L'image fixe du modèle, montrée entre deux apparences (hit, pose de lancement, attaque sans planche), reprend la taille et le décalage de l'idle animé de la vue (champs idle de l'éditeur) ; sans idle animé, taille native inchangée. 3) Voltige : même cause (idle 1,43/1,67, modèle à 1), corrigé par le point 2. Tests combat-hit-presentation-20261219, preuve Chromium locale (hauteur modèle = hauteur idle).
 
