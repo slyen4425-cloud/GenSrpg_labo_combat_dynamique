@@ -35,8 +35,8 @@ document.addEventListener("DOMContentLoaded",()=>{
    // The actual editor preview must mirror the existing artwork without
    // flipping the world-space translation or the actor slot itself.
    await until(()=>arena()?.classList.contains("arena--atb-side"),"side arena missing");
-   const player=one('[data-demo-slot="player"] [data-demo-motion]');
-   const enemy=one('[data-demo-slot="opponent"] [data-demo-motion]');
+   const player=one('.fighter--player[data-demo-slot] [data-demo-motion]');
+   const enemy=one('.fighter--opponent[data-demo-slot] [data-demo-motion]');
    check(player&&enemy,"actor motion owner missing");
    const center=e=>{const r=e.getBoundingClientRect();return r.left+r.width/2;};
    const direction=e=>new DOMMatrix(getComputedStyle(e).transform).a;
