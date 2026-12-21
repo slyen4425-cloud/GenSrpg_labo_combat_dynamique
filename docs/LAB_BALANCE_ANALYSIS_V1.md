@@ -24,3 +24,6 @@ Indépendantes de la simulation : Défense portée à 100 % de réduction, statu
 
 ## Limites
 Ce n'est pas le moteur de combat : pas de placement, de contact visuel, de collision de projectiles ni d'adversaire qui riposte ; la petite IA joue moins bien les créatures à combos. L'indice est un repère de conception, à confirmer en combat.
+
+## Nouvelle mécanique
+Toute nouvelle mécanique (effet ou statut) doit recevoir sa règle de valeur dans l'évaluateur, ses coefficients dans la config et un test : voir [LAB_CHARTE.md § 38](LAB_CHARTE.md). Sans cela, elle est ignorée et notée « Effet non évalué » / « Statut non évalué », ce qui fausse l'indice.

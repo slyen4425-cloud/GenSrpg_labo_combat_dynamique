@@ -844,3 +844,19 @@ La procédure opérationnelle obligatoire est [LAB_DELIVERY_WORKFLOW_V1.md](LAB_
 - Avant toute publication, relire les SHAs distants pour éviter d'écraser les travaux d'autres fils ; tenir `LAB_CURRENT_WORK.md` à jour pour une reprise indépendante de la conversation.
 - Ne pas demander à l'utilisateur de répéter des dépôts déjà accessibles ni publier un rapport d'achèvement sur la seule présence de fichiers.
 - Toute CI rouge reste rouge : un test ciblé réussi ne permet pas d'annoncer GREEN à la place de la suite requise.
+
+## 38. Toute nouvelle mécanique reçoit sa règle d'équilibrage (21 décembre 2026)
+
+**Règle bloquante.** L'indicateur d'équilibrage de l'éditeur (voir [LAB_BALANCE_ANALYSIS_V1.md](LAB_BALANCE_ANALYSIS_V1.md)) simule les effets et statuts des compétences et les convertit en PV-équivalents. Un type qu'il ne connaît pas est **ignoré** (compté 0) et seulement signalé « Effet non évalué : … » ou « Statut non évalué : … » : l'indice de la créature devient faux sans que rien ne casse.
+
+Donc, à chaque création d'une nouvelle mécanique (nouveau `kind` d'effet de compétence ou de statut, par exemple « Confusion », nouveau déclencheur, nouvelle condition) dans le moteur Combat (`src/core/combat/`, notamment `status-effect-runtime-v1.js`, `action-resolver.js`) ou dans l'éditeur, le même lot doit aussi :
+
+1. **Ajouter sa règle de valeur** dans l'évaluateur `src/core/balance/capture-balance-evaluator-v1.js` :
+   - nouveau statut → un `case` dans `applyStatus()` (le `default` écrit « Statut non évalué ») ;
+   - nouvel effet → un `case` dans `applyEffect()` (le `default` écrit « Effet non évalué ») ;
+   - la valeur va dans le bon critère (offensive, résistance, contrôle, énergie, mobilité, synergies) et suit le comportement réel du moteur (durée, cumul `stacking`/`maxStacks`, cible, cible alliée ou ennemie).
+2. **Mettre les coefficients dans les données**, pas en dur : `data/capture/capture-balance-config.v1.json` (même principe que la § 7 de cette charte et la § 24 de la charte centrale).
+3. **Ajouter un test** dans `tests/unit/capture-balance-evaluator-v1.test.mjs` qui prouve, sur une créature utilisant la mécanique : (a) qu'aucune note « non évalué » n'est produite pour ce type ; (b) que la mécanique change bien la valeur dans le critère attendu (créature avec / sans la mécanique).
+4. **Mettre à jour** [LAB_BALANCE_ANALYSIS_V1.md](LAB_BALANCE_ANALYSIS_V1.md) si la mécanique ajoute une hypothèse ou une limite, et ajouter une alerte statique si un réglage de la mécanique peut être abusif (ex. durée de contrôle excessive).
+
+Une mécanique livrée sans sa règle d'équilibrage n'est **pas terminée** (§ 27). Si la valeur est encore incertaine, livrer une première estimation prudente, documentée et testée, jamais l'absence de règle.
