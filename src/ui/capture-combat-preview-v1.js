@@ -71,16 +71,23 @@ export async function mountCaptureCombatPreviewV1({
   }
   // ATB side view: the team uses the same face-on art as the enemies.
   const atbSide = combatStyle === "atb-side" && !hudAuthoring;
-  if (atbSide) for (const slot of root.querySelectorAll?.('.fighter--player[data-demo-slot],.fighter--ally[data-demo-slot]') ?? [])
-    slot.dataset.demoView = "opponent";
-  const visuals = disposableOwner(
-    await mountVisualOwner({
-      root,
-      nativeVisualSource,
-      ...(arenaLight === null ? {} : { initialArenaLight: arenaLight })
-    }),
-    "mountVisuals"
-  );
+  const localSlots = atbSide ? [...(root.querySelectorAll?.('.fighter--player[data-demo-slot],.fighter--ally[data-demo-slot]') ?? [])] : [];
+  const originalViews=localSlots.map(slot=>({slot,view:slot.dataset.demoView,side:slot.dataset.demoSide}));
+  function restoreViews(){
+    for(const {slot,view,side} of originalViews){
+      if(view===undefined)delete slot.dataset.demoView;else slot.dataset.demoView=view;
+      if(side===undefined)delete slot.dataset.demoSide;else slot.dataset.demoSide=side;
+    }
+  }
+  for(const slot of localSlots){slot.dataset.demoSide="local";slot.dataset.demoView="opponent";}
+  let visuals;
+  try {
+    visuals=disposableOwner(await mountVisualOwner({
+      root,nativeVisualSource,
+      ...(atbSide ? {sideSpriteMirror:true} : {}),
+      ...(arenaLight === null ? {} : {initialArenaLight:arenaLight})
+    }),"mountVisuals");
+  } catch(error){restoreViews();throw error;}
 
   let combat;
   let outcomeSoundtrack = null;
@@ -125,6 +132,7 @@ export async function mountCaptureCombatPreviewV1({
   } catch (error) {
     outcomeSoundtrack?.dispose();
     visuals.dispose();
+    restoreViews();
     throw error;
   }
 
@@ -139,6 +147,7 @@ export async function mountCaptureCombatPreviewV1({
       outcomeSoundtrack?.dispose();
       combat.dispose();
       visuals.dispose();
+      restoreViews();
     }
   });
 }

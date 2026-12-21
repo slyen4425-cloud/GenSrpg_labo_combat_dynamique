@@ -1689,11 +1689,20 @@ export async function mountCoop2v2Test({
     renderTargetSelection();
   }
 
+  function orientToTarget(actorId,targetId) {
+    if(atbStyle && actorId!==targetId) visuals.faceTargetFor?.(actorId,targetId);
+  }
+  function orientToEnemy(actorId) {
+    const enemy=format.actors.find(a=>format.teamOf(a.actorId)!==format.teamOf(actorId) && isAlive(a.actorId));
+    if(enemy)orientToTarget(actorId,enemy.actorId);
+  }
+
   function selectDecoy(actorId,decoyId) {
     if(!isAlive(actorId) || !activeDecoyForV1(session.snapshot(),actorId,decoyId))return;
     const armedSkill=pendingSkillId===null?null:skillRefs.get(pendingSkillId)?.skill??null;
     selectedTargetId=actorId;
     selectedDecoyId=decoyId;
+    orientToTarget(controlledActorId(),actorId);
     if(!armedSkill){
       setStatus("Leurre spectral sélectionné. Choisis une attaque ciblée pour essayer de le frapper.","accent");
       renderTargetSelection();
@@ -1732,6 +1741,7 @@ export async function mountCoop2v2Test({
 
     selectedTargetId = actorId;
     selectedDecoyId = null;
+    orientToTarget(controlledActorId(),actorId);
     if(pendingReserveEcho?.sourceActorId!==actorId)pendingReserveEcho=null;
     const relation = targetRelation({
       format,
@@ -2652,6 +2662,7 @@ export async function mountCoop2v2Test({
       cancelActiveActionForForcedSwitch: actorId => runtime?.cancelActionsForActor(actorId,{reason:"forced_switch"}),
       onActorChanged(actorId, result) {
         presenter.presentRosterArrival({ actorSlot: actorId, result });
+        orientToEnemy(actorId);
         const actor = actorMeta(actorId);
         if (result.outcome !== "recalled") for (const element of root.querySelectorAll(`[data-preview-actor-ui="${actorId}"]`)) {
           for (const label of element.querySelectorAll("[data-demo-label], strong")) label.textContent = actor.displayName;
@@ -2677,6 +2688,7 @@ export async function mountCoop2v2Test({
   }
   renderLocalSkills();
   refreshAiControllers();
+  if(atbStyle)for(const actor of format.actors)orientToEnemy(actor.actorId);
 
   renderTargetSelection();
   renderState();
