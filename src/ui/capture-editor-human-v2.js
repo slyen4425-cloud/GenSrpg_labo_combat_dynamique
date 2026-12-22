@@ -84,11 +84,11 @@ import {
 import {
   exportCaptureEditorDraftsToCombatExportV3
 } from "../adapters/input/capture/capture-editor-exporter-v3.js";
-import {captureUiPublishedStatIconV1} from "../assets/capture-ui-stat-icon-bindings-v1.js";
+import {captureStatIconV1} from "../assets/capture-ui-stat-icon-bindings-v1.js";
 import {
   GLOBAL_VISUAL_LIBRARY,
   globalVisualAssetUrl
-} from "../assets/global-visual-library.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-team-max-20261222";
+} from "../assets/global-visual-library.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-team-max-20261222";
 import { captureReactionIconAssetIdV1 } from "../assets/capture-reaction-icon-presets-v1.js";
 import {
   capturePortableNativeSkillDraftsV1
@@ -118,7 +118,7 @@ import {
 import {
   normalizeCaptureCombatRulesEditorDraftV1
 } from "../contracts/capture-combat-rules-editor-draft-v1.js";
-import {normalizeCombatResourceV1,isDefaultCombatResourceV1} from "../contracts/combat-resource-v1.js";
+import {normalizeCombatResourceV1,serializeCombatResourceV1,DEFAULT_COMBAT_RESOURCE_V1} from "../contracts/combat-resource-v1.js";
 import {normalizeUniverseVocabularyV1,storedUniverseVocabularyV1,defaultUniverseWordsV1} from "../contracts/universe-vocabulary-v1.js";
 import {
   CAPTURE_CREATURE_VISUAL_BINDINGS_V1,
@@ -135,11 +135,11 @@ import {
 } from "../catalogs/capture-showcase-creature-movement-audio-v1.js";
 import {
   CAPTURE_SHOWCASE_CREATURE_PRESET_FILES_V1
-} from "../catalogs/capture-showcase-creature-presets-v1.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-team-max-20261222";
+} from "../catalogs/capture-showcase-creature-presets-v1.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-team-max-20261222";
 import {
   CAPTURE_SHOWCASE_SKILL_PRESET_FILES_V1,
   CAPTURE_SHOWCASE_RETIRED_NATIVE_SKILL_IDS_V1
-} from "../catalogs/capture-showcase-skill-presets-v1.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-team-max-20261222";
+} from "../catalogs/capture-showcase-skill-presets-v1.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-team-max-20261222";
 import {
   CAPTURE_FX_STARTER_PROFILES_V1,
   captureFxStarterProfileByIdV1,
@@ -5470,7 +5470,7 @@ function fillStatusStatSelectV1(
       createOption(
         select,
         stat.id,
-        stat.label
+        (stat.icon ? stat.icon + " " : "") + stat.label
       );
     }
   }
@@ -8179,23 +8179,59 @@ function statDefinitionField(caption, input) {
   return field;
 }
 
-// Update only image nodes; never reset unsaved stat input values on hydration.
+// One icon node for a stat (catalog image or emoji), shared by the stat
+// value cards and the stat editor rows. Null when the stat has no icon.
+function humanStatIconNodeV1(media,className){
+  if(!media)return null;
+  if(media.emoji){
+    const span=document.createElement("span");
+    span.className=className+" "+className+"--emoji";
+    span.dataset.statIconEmoji=media.emoji;
+    span.textContent=media.emoji;
+    span.setAttribute("aria-hidden","true");
+    return span;
+  }
+  const img=document.createElement("img");
+  img.className=className;
+  img.dataset.assetId=media.assetId;
+  img.src=media.url??globalVisualAssetUrl(media.file);
+  img.width=25;img.height=25;img.alt="";
+  return img;
+}
+function humanStatIconKeyV1(media){
+  return media?(media.emoji?"emoji:"+media.emoji:"asset:"+media.assetId):"";
+}
+function humanStatDefinitionFromDatasetV1(input,id){
+  return {id,
+    ...(input.dataset.statIcon?{icon:input.dataset.statIcon}:{}),
+    ...(input.dataset.statIconAsset?{iconAssetId:input.dataset.statIconAsset}:{})};
+}
+
+// Update only icon nodes; never reset unsaved stat input values on hydration.
 function refreshHumanStatValueIconsV1(root){
   const assets=EDITOR_VISUAL_ASSETS_BY_ROOT.get(root)??[];
   for(const input of root.querySelectorAll("[data-stat-value]")){
     const title=input.closest(".stat-value-card")?.querySelector(".stat-value-card__title");
     if(!title)continue;
     const current=title.querySelector(".stat-value-card__icon");
-    const media=captureUiPublishedStatIconV1(assets,input.dataset.statValue);
+    const media=captureStatIconV1(assets,humanStatDefinitionFromDatasetV1(input,input.dataset.statValue));
     if(!media){current?.remove();continue;}
-    if(current?.dataset.assetId===media.assetId)continue;
+    if(current?.dataset.iconKey===humanStatIconKeyV1(media))continue;
     current?.remove();
-    const img=document.createElement("img");
-    img.className="stat-value-card__icon";
-    img.dataset.assetId=media.assetId;
-    img.src=globalVisualAssetUrl(media.file);
-    img.width=25;img.height=25;img.alt="";
-    title.prepend(img);
+    const node=humanStatIconNodeV1(media,"stat-value-card__icon");
+    node.dataset.iconKey=humanStatIconKeyV1(media);
+    title.prepend(node);
+  }
+  // Live preview next to each stat in the stat editor.
+  for(const row of root.querySelectorAll("[data-stat-definition]")){
+    const holder=row.querySelector("[data-stat-definition-icon-preview]");
+    if(!holder)continue;
+    const media=captureStatIconV1(assets,{id:row.dataset.statDefinition,
+      icon:row.querySelector("[data-stat-definition-icon]")?.value??"",
+      iconAssetId:row.querySelector("[data-stat-definition-icon-asset]")?.value??""});
+    if(holder.dataset.iconKey===humanStatIconKeyV1(media))continue;
+    holder.dataset.iconKey=humanStatIconKeyV1(media);
+    holder.replaceChildren(...[humanStatIconNodeV1(media,"stat-value-card__icon")].filter(Boolean));
   }
 }
 
@@ -8252,6 +8288,8 @@ function renderHumanStatValuesV1(
     }
     input.dataset.statValue =
       definition.id;
+    if(definition.icon)input.dataset.statIcon=definition.icon;
+    if(definition.iconAssetId)input.dataset.statIconAsset=definition.iconAssetId;
 
     const meta =
       document.createElement("small");
@@ -8290,7 +8328,30 @@ function renderHumanStatRegistryV1(
 
     const id =
       document.createElement("strong");
-    id.textContent = definition.id;
+    const iconPreview=document.createElement("span");
+    iconPreview.className="stat-definition-icon-preview";
+    iconPreview.dataset.statDefinitionIconPreview="true";
+    id.append(iconPreview,document.createTextNode(definition.id));
+
+    // Icon of the stat (21 December 2026): an emoji typed here, or an icon
+    // picked in the shared catalog (never an identifier to type).
+    const iconText=document.createElement("input");
+    iconText.maxLength=8;
+    iconText.placeholder="ex. 🔮";
+    iconText.value=definition.icon??"";
+    iconText.dataset.statDefinitionIcon="true";
+    iconText.setAttribute("aria-label","Icône (emoji) "+definition.id);
+    const iconAsset=document.createElement("select");
+    iconAsset.dataset.statDefinitionIconAsset="true";
+    iconAsset.dataset.assetRole="icon";
+    iconAsset.dataset.emptyLabel="Aucune (emoji ou icône par défaut)";
+    iconAsset.setAttribute("aria-label","Icône du catalogue "+definition.id);
+    if(definition.iconAssetId)createOption(iconAsset,definition.iconAssetId,definition.iconAssetId);
+    iconAsset.value=definition.iconAssetId??"";
+    populateSelect(iconAsset,EDITOR_VISUAL_ASSETS_BY_ROOT.get(root)??[],"icon");
+    const refreshIcon=()=>refreshHumanStatValueIconsV1(root);
+    iconText.addEventListener("input",refreshIcon);
+    iconAsset.addEventListener("change",refreshIcon);
 
     const label =
       document.createElement("input");
@@ -8404,6 +8465,8 @@ function renderHumanStatRegistryV1(
     row.append(
       id,
       statDefinitionField("Nom", label),
+      statDefinitionField("Icône (emoji)", iconText),
+      statDefinitionField("Ou icône du catalogue", iconAsset),
       statDefinitionField(
         "Canal dégâts",
         damageChannel
@@ -8451,6 +8514,14 @@ function renderHumanStatRegistryV1(
   }
   refreshHumanElementChannelSelectsV1(root,normalized);
   captureMarkerRefreshReferenceChoicesV1(root);
+  refreshHumanStatValueIconsV1(root);
+}
+
+// Icon fields of a stat (row or custom-stat form), written only when set.
+function readHumanStatIconFieldsV1(scope,attrPrefix){
+  const icon=scope.querySelector("["+attrPrefix+"icon]")?.value?.trim()??"";
+  const iconAssetId=scope.querySelector("["+attrPrefix+"icon-asset]")?.value?.trim()??"";
+  return {...(icon?{icon}:{}),...(iconAssetId?{iconAssetId}:{})};
 }
 
 // Optional per-point effects (20 December 2026), editable on every stat row
@@ -8497,6 +8568,7 @@ function readHumanStatRegistryV1(root) {
       label: row.querySelector(
         "[data-stat-definition-label]"
       ).value,
+      ...readHumanStatIconFieldsV1(row,"data-stat-definition-"),
       damageChannel,
       resistanceChannel,
       damagePctPerPoint:
@@ -8910,7 +8982,7 @@ function populateSelect(select, assets, role) {
   const reactionIcons =
     select.matches?.("[data-creature-reaction-icon]") === true;
   if (allowEmpty) {
-    createOption(select, "", role==="ko" ? "Automatique (modèle officiel)" : reactionIcons
+    createOption(select, "", select.dataset.emptyLabel ? select.dataset.emptyLabel : role==="ko" ? "Automatique (modèle officiel)" : reactionIcons
       ? "Icône par défaut (Esquive / Défense)" : "Aucun");
     if(role==="ko")createOption(select,"__engine__","Moteur uniquement");
   }
@@ -11780,19 +11852,24 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
   let combatResource=normalizeCombatResourceV1(universeDatabase?.metadata?.combatResourceV1);
   const combatResourceLabelInput=root.querySelector("[data-combat-resource-label]");
   const combatResourceIconInput=root.querySelector("[data-combat-resource-icon]");
+  // « Commencer le combat avec la ressource au maximum » (startFull).
+  const combatResourceStartFullInput=root.querySelector("[data-combat-resource-start-full]");
   const syncCombatResourceInputs=()=>{
-    if(combatResourceLabelInput)combatResourceLabelInput.value=isDefaultCombatResourceV1(combatResource)?"":combatResource.label;
-    if(combatResourceIconInput)combatResourceIconInput.value=isDefaultCombatResourceV1(combatResource)?"":combatResource.icon;
+    if(combatResourceLabelInput)combatResourceLabelInput.value=combatResource.label===DEFAULT_COMBAT_RESOURCE_V1.label?"":combatResource.label;
+    if(combatResourceIconInput)combatResourceIconInput.value=combatResource.icon===DEFAULT_COMBAT_RESOURCE_V1.icon?"":combatResource.icon;
+    if(combatResourceStartFullInput)combatResourceStartFullInput.checked=combatResource.startFull===true;
   };
   syncCombatResourceInputs();
   const readCombatResourceInputs=()=>{
     try{
       combatResource=normalizeCombatResourceV1({
-        label:combatResourceLabelInput?.value??"",icon:combatResourceIconInput?.value??""});
+        label:combatResourceLabelInput?.value??"",icon:combatResourceIconInput?.value??"",
+        startFull:combatResourceStartFullInput?combatResourceStartFullInput.checked:combatResource.startFull===true});
     }catch(error){console.warn(error?.message??error);}
   };
   combatResourceLabelInput?.addEventListener("change",readCombatResourceInputs);
   combatResourceIconInput?.addEventListener("change",readCombatResourceInputs);
+  combatResourceStartFullInput?.addEventListener("change",()=>{readCombatResourceInputs();balancePanel?.refresh?.();});
   // Per-universe composition and words (metadata.universeVocabularyV1).
   let universeVocabulary=normalizeUniverseVocabularyV1(universeDatabase?.metadata?.universeVocabularyV1);
   const vocabularyCompositionSelect=root.querySelector("[data-universe-composition]");
@@ -11880,8 +11957,11 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
   const combatTeamControls = mountCaptureEditorCombatTeamControlsV1({
     root, configuredCreatures,
     getSelectedCreatureId: () => selectedValue(root, "[data-creature-id]"),
-    groupCreatures: humanCreatureSelectorGroupsV1
+    groupCreatures: humanCreatureSelectorGroupsV1,
+    getUniverseActiveSlots: () => combatActiveSlotsForUniverseV1({style:combatStyle,activeSlots:combatActiveSlots})
   });
+  combatStyleSelect?.addEventListener("change",combatTeamControls.syncUniverseRules);
+  activeSlotsSelect?.addEventListener("change",combatTeamControls.syncUniverseRules);
 
   function listen(target, type, handler) {
     if (disposed) {
@@ -11935,6 +12015,8 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
         for (const marker of captureMarkerOptionsV1(root)) if (marker?.id) markersById[marker.id] = marker;
         let combatRules = null;
         try { combatRules = readHumanCombatRulesV1(root); } catch { combatRules = null; }
+        // Universe rule: fights start with the resource at its maximum.
+        if (combatResource.startFull === true) combatRules = { ...(combatRules ?? {}), startFull: true };
         return {
           record, recordError, referenceRecords, skillsById, markersById, statRegistry, combatRules,
           universeLabel: universeDatabase ? "cet univers" : "le bestiaire publié de Monster Invoke"
@@ -13007,7 +13089,7 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
         ...(hudLayoutAuthored?{combatHudLayoutV1:hudLayout}:{}),
         ...(initiative&&combatStyle==="atb-side"?{initiativeV1:initiative}:{}),
         ...(combatStyle!=="realtime"?{combatStyleV1:combatStyle}:{}),
-        ...(!isDefaultCombatResourceV1(combatResource)?{combatResourceV1:{label:combatResource.label,icon:combatResource.icon}}:{}),
+        ...((stored=>stored?{combatResourceV1:stored}:{})(serializeCombatResourceV1(combatResource))),
         ...(combatActiveSlots!==null?{combatActiveSlotsV1:combatActiveSlots}:{}),
         ...((stored=>stored?{universeVocabularyV1:stored}:{})(storedUniverseVocabularyV1(universeVocabulary))),
         ...(heroIds.length?{heroCreatureIdsV1:heroIds}:{}),
@@ -14795,6 +14877,7 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
                 root,
                 "[data-stat-custom-label]"
               ),
+              ...readHumanStatIconFieldsV1(root,"data-stat-custom-"),
               damageChannel:
                 optionalText(
                   selectedValue(
@@ -14865,6 +14948,10 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
           root,
           "[data-stat-custom-label]"
         ).value = "";
+        for(const selector of ["[data-stat-custom-icon]","[data-stat-custom-icon-asset]"]){
+          const field=root.querySelector(selector);
+          if(field)field.value="";
+        }
 
         setStatus(
           root,

@@ -2595,3 +2595,32 @@ button.reserve-card {
     max-height: 3.7rem !important;
   }
 }
+
+/* Opponent resource pool under the enemy life bar. */
+.squad-card__energy {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #9fe8ff;
+  font-variant-numeric: tabular-nums;
+}
+/* Side view: life cards follow the sides of the fighters (team on the RIGHT,
+   enemies on the LEFT). An authored HUD layout (data-hud-box) still wins. */
+.arena.arena.arena--atb-side:is([data-enemy-count="1"], [data-enemy-count="2"]) .squad-card.squad-card--opponent:not([data-hud-box]) {
+  top: 0.45rem !important; left: 8.4rem !important; right: auto !important;
+}
+.arena.arena.arena--atb-side:is([data-enemy-count="1"], [data-enemy-count="2"]) .squad-card.squad-card--opponent-b:not([data-hud-box]) {
+  top: 5.2rem !important; left: 8.4rem !important; right: auto !important;
+}
+.arena.arena.arena--atb-side:is([data-enemy-count="1"], [data-enemy-count="2"]) .squad-card.squad-card--player:not([data-hud-box]) {
+  top: 0.45rem !important; right: 0.45rem !important; bottom: auto !important; left: auto !important;
+}
+@media (max-height: 520px) {
+  /* Phone landscape: a compact turn banner between the two teams, so it no
+     longer hides the life cards at the top. */
+  .arena.arena.arena--atb-side .atb-prompt {
+    top: 30%; max-width: 28%; gap: 0.3rem; padding: 0.3rem 0.5rem; font-size: 0.8rem;
+  }
+  .arena.arena.arena--atb-side .atb-prompt .atb-prompt__wait { min-height: 2rem; padding: 0.15rem 0.6rem; }
+}

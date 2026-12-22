@@ -168,10 +168,9 @@ export function advanceEnergyTicks({
     throw new TypeError("energyStatusEffects must be an array");
   }
 
-  if (interval <= 0) {
-    throw new RangeError("intervalMs must be greater than 0");
-  }
-  if (current >= max || gain === 0 || delta === 0) {
+  // Interval 0 = no automatic recovery, as authored in the editor. Throwing
+  // here froze the whole combat clock (no action, idle AI).
+  if (current >= max || gain === 0 || interval === 0 || delta === 0) {
     return Object.freeze({
       energy: Math.min(current, max),
       progressMs: current >= max ? 0 : progress,

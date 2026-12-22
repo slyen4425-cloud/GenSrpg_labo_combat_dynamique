@@ -27,7 +27,16 @@ function statRulesV1(registry, values) {
     damagePct: ch => Object.values(byId).reduce((a, st) =>
       a + (st.damageChannel && canonicalBalanceChannelV1(st.damageChannel) === ch ? points(st.id) * (st.damagePctPerPoint || 0) : 0), 0),
     damageReduction: sum(st => st.damageReductionPctPerPoint),
-    chargeReduction: sum(st => st.chargeTimeReductionPctPerPoint)
+    chargeReduction: sum(st => st.chargeTimeReductionPctPerPoint),
+    // Generic per-point effects, read on EVERY stat of the registry (custom
+    // stats included, e.g. « Ki » giving mana), exactly like the combat
+    // projection (capture-stat-effects-v1): never by stat name.
+    cooldownReduction: sum(st => st.cooldownReductionPctPerPoint),
+    outgoingDamage: sum(st => st.outgoingDamagePctPerPoint),
+    energyRegen: sum(st => st.energyRegenPerPoint),
+    maxEnergy: sum(st => st.maxEnergyPerPoint),
+    healPct: sum(st => st.healPctPerPoint),
+    movementSpeed: sum(st => st.movementSpeedPctPerPoint)
   };
 }
 
@@ -51,14 +60,19 @@ export function simulateCaptureCreatureBalanceV1({ creature, skillsById, markers
 
 function simulate({ draft, stats, skills, markersById, config, mode, modeId, T, notes, rules, energyRules, REF }) {
   const A = config.assumptions, C = config.control;
-  const EN = energyRules;
+  // The creature's own pool: stat points add to the maximum and to the
+  // amount gained per tick (same as the combat adapter). A full start
+  // (universe rule) fills the stat-boosted maximum.
+  const EN = { ...energyRules, max: energyRules.max + rules.maxEnergy,
+    chargeAmount: energyRules.chargeAmount + rules.energyRegen };
+  EN.initial = energyRules.startFull ? EN.max : Math.min(EN.max, energyRules.initial);
   const step = 100;
   const hp = Number(draft.combat?.maxHp) || Number(stats.health) || 100;
   const baseDR = Math.min(90, rules.damageReduction);
   const speedPct = rules.chargeReduction;
   const defenseRule = Object.values(rules.byId).find(st => st.damageReductionPctPerPoint) ?? null;
   const drPerDefensePoint = defenseRule?.damageReductionPctPerPoint ?? 0.2;
-  const approachPct = draft.combat?.approachTimeModifierPct ?? 0;
+  const approachPct = (draft.combat?.approachTimeModifierPct ?? 0) - rules.movementSpeed;
   const elemRes = (draft.resistances ?? []).map(r => Number(r.value) || 0);
   const avgRes = elemRes.length ? elemRes.reduce((a, b) => a + b, 0) / elemRes.length : 0;
   const enemyDR = REF.enemyDefense * drPerDefensePoint;
@@ -87,7 +101,7 @@ function simulate({ draft, stats, skills, markersById, config, mode, modeId, T, 
 
   function dmgAmount(base, channel, skill, t, eff = {}) {
     const ch = canonicalBalanceChannelV1(channel ?? skill?.element ?? "physical");
-    const mult = (1 + (rules.damagePct(ch) + elemBonus(ch, t)) / 100) * Math.max(0, 1 + outgoingPct(t) / 100);
+    const mult = (1 + (rules.damagePct(ch) + elemBonus(ch, t)) / 100) * Math.max(0, 1 + (outgoingPct(t) + rules.outgoingDamage) / 100);
     const dr = enemyDR * (1 - (eff.ignoreDamageReductionPct ?? 0) / 100);
     return base * mult * (1 + enemyVuln(ch, t) / 100) * (1 - dr / 100);
   }
@@ -576,11 +590,17 @@ function simulate({ draft, stats, skills, markersById, config, mode, modeId, T, 
       timeline.push({ at: resolveAt, fn: tt => castSkill(s, tt) });
     }
     busyUntil = resolveAt + (s.def.recoveryMs ?? 0) + extra;
-    cd.set(s.id, (s.def.cooldownMs ?? 0) + prep + travel);
+    cd.set(s.id, (s.def.cooldownMs ?? 0) * Math.max(0, 1 - rules.cooldownReduction / 100) + prep + travel);
   }
+  // Healing done % per point applies to what this creature heals.
+  const healBonus = 1 + rules.healPct / 100;
+  if (acc.heal > 0) acc.heal *= healBonus;
+  acc.healAllies *= healBonus;
 
   // Components ----------------------------------------------------------------
-  const baseEnergy = EN.initial + T / EN.chargeIntervalMs;
+  // Universe baseline (without this creature's stat bonus), so extra mana
+  // from a stat shows up as more value, not as a bigger divisor.
+  const baseEnergy = (energyRules.startFull ? energyRules.max : energyRules.initial) + T / EN.chargeIntervalMs;
   const energyAvailable = EN.initial + acc.energyTicks * EN.chargeAmount + acc.energyGained;
   const ehp = hp / (1 - baseDR / 100) / (1 - avgRes / 100);
   let resistance = ehp + acc.heal + acc.shield + acc.immunity;
@@ -641,11 +661,16 @@ function finiteOr(value, fallback) {
   return Number.isFinite(n) ? n : fallback;
 }
 
+// `startFull` (universe rule metadata.combatResourceV1.startFull): every
+// fight starts with a full bar, so the simulation does too.
 function energyRulesOf(combatRules) {
+  const max = finiteOr(combatRules?.maxEnergy, 12);
   return {
-    max: finiteOr(combatRules?.maxEnergy, 12),
-    initial: finiteOr(combatRules?.initialEnergy, 0),
-    chargeAmount: finiteOr(combatRules?.energyChargeAmount, 1),
+    max,
+    initial: combatRules?.startFull === true ? max : finiteOr(combatRules?.initialEnergy, 0),
+    startFull: combatRules?.startFull === true,
+    // Interval 0 = no automatic recovery, like the combat runtime.
+    chargeAmount: finiteOr(combatRules?.energyChargeIntervalMs, 1800) === 0 ? 0 : finiteOr(combatRules?.energyChargeAmount, 1),
     chargeIntervalMs: Number(combatRules?.energyChargeIntervalMs) || 1800
   };
 }
@@ -718,13 +743,14 @@ function lintEquippedSkillsV1({ record, skillsById, statRegistry, energyRules })
   const notes = new Set();
   const rules = statRulesV1(statRegistry, record.statValues?.values ?? {});
   const baseDR = rules.damageReduction;
+  const maxEnergy = energyRules.max + rules.maxEnergy;
   for (const slot of record.loadout?.slots ?? []) {
     const def = skillsById[slot.skillId];
     if (!slot.skillId) continue;
     if (!def) { notes.add("Capacité introuvable : " + slot.skillId); continue; }
     const name = def.name ?? def.id;
-    if ((def.energyCost ?? 0) > energyRules.max) notes.add(name + " coûte " + def.energyCost + " énergie, plus que le maximum (" + energyRules.max + ") : jamais utilisable.");
-    else if ((def.energyCost ?? 0) === energyRules.max) notes.add(name + " coûte toute la barre d'énergie (" + energyRules.max + ").");
+    if ((def.energyCost ?? 0) > maxEnergy) notes.add(name + " coûte " + def.energyCost + " énergie, plus que le maximum (" + maxEnergy + ") : jamais utilisable.");
+    else if ((def.energyCost ?? 0) === maxEnergy) notes.add(name + " coûte toute la barre d'énergie (" + maxEnergy + ").");
     const enemyRel = (def.targetRelations ?? ["enemy"]).includes("enemy");
     const walk = list => (list ?? []).forEach(e => {
       const st = e.status;

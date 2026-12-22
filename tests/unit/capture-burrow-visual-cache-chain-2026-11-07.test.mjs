@@ -5,7 +5,7 @@ const read=p=>readFileSync(new URL("../../"+p,import.meta.url),"utf8");
 test("RED: public burrow editor and all shared ESM owners carry one cache revision",()=>{
  const html=read("examples/dom-demo/capture-editor-v2.html");
  const rev=html.match(/src="\.\/capture-editor-v2\.js\?v=([^"]+)"/)?.[1];
- assert.ok(rev?.includes("burrow-visual-fields-20261107") && rev?.endsWith("sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-team-max-20261222"));
+ assert.ok(rev?.includes("burrow-visual-fields-20261107") && rev?.endsWith("sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-team-max-20261222"));
  const owners={
   "examples/dom-demo/capture-editor-v2.js":["capture-editor-human-v2.js","capture-editor-preview-runtime-loader-v1.js","global-visual-library.js"],
   "src/ui/capture-editor-human-v2.js":["capture-showcase-skill-presets-v1.js","global-visual-library.js"],
