@@ -104,3 +104,21 @@ test("explicit zero energy rules are kept, not replaced by defaults", () => {
   assert.equal(ref.energyRules.max, 0);
   assert.equal(ref.energyRules.chargeAmount, 0);
 });
+
+// Charte § 38 (21 December 2026): a custom stat (author's « Ki » giving
+// mana) counts through its generic per-point effects, never by name.
+test("custom « Ki » stat: evaluated without « non évalué » note and raises the energy criterion", () => {
+  const kiRegistry = { ...statRegistry, stats: [...statRegistry.stats, {
+    id: "ki", label: "Ki", damageChannel: null, resistanceChannel: null,
+    damagePctPerPoint: 0, resistancePctPerPoint: 0, chargeTimeReductionPctPerPoint: 0,
+    maxEnergyPerPoint: 0.5, energyRegenPerPoint: 0.05 }] };
+  const kiCtx = { ...ctx, statRegistry: kiRegistry };
+  const ref = buildCaptureBalanceReferenceV1({ records, combatRules, ...kiCtx });
+  const base = byName("Venombre");
+  const withKi = ki => ({ ...base, statValues: { ...base.statValues, values: { ...base.statValues.values, ki } } });
+  const without = evaluateCaptureCreatureBalanceV1({ record: withKi(0), reference: ref, ...kiCtx });
+  const ki = evaluateCaptureCreatureBalanceV1({ record: withKi(40), reference: ref, ...kiCtx });
+  assert.ok(!ki.notes.some(n => /non évalué/.test(n)), ki.notes.join(" | "));
+  assert.ok(ki.byComp.energy > without.byComp.energy, ki.byComp.energy + " > " + without.byComp.energy);
+  assert.ok(ki.score > without.score);
+});

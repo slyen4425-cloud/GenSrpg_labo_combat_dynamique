@@ -2,7 +2,7 @@ import {creatureIdleAssetIdForViewV1,isNativeCreatureIdlePreviewV1} from "../ass
 import {normalizeCaptureActiveSkillLoadoutV1} from "../contracts/capture-active-skill-loadout-v1.js";
 import {projectCaptureOwnedCombatPreviewV1} from "./capture-owned-combat-preview-v1.js";
 import {captureStatEffectSummaryV1} from "./capture-stat-effect-summary-v1.js";
-import {captureUiPublishedStatIconV1,captureSkillDamageChannelsV1} from "../assets/capture-ui-stat-icon-bindings-v1.js";
+import {captureUiPublishedStatIconV1,captureSkillDamageChannelsV1,captureStatIconV1} from "../assets/capture-ui-stat-icon-bindings-v1.js";
 import {describeCaptureSkillV1} from "./capture-skill-explanation-v1.js?v=-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-self-periodic-prose-20261102-veldra-relay-20261117-ephemus-prose-slow20-20261118-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-atb-turns-20261219";
 
 // The existing Capture loadout owns equipment; the Bestiary is read-only.
@@ -163,8 +163,10 @@ export function captureBestiaryCardsV1({
         const definition = definitionsById.get(key);
         return Object.freeze({
           key, label:definition?.label ?? bestiaryElementLabelV1(key), value,
-          ...(captureUiPublishedStatIconV1(assetCatalog,key)
-            ? {icon:captureUiPublishedStatIconV1(assetCatalog,key)} : {}),
+          // Icon chosen in the stat editor (catalog image or emoji), else
+          // the published default icon of a historical stat.
+          ...((icon=>icon?.emoji?{iconEmoji:icon.emoji}:icon?{icon}:{})(
+            captureStatIconV1(assetCatalog,definition??{id:key},key))),
           ...(definition ? {
             effectSummary:captureStatEffectSummaryV1({definition,value})
           } : {})
