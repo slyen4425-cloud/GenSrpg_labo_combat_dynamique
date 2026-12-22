@@ -16164,6 +16164,35 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
     readUniverseVocabulary(){return universeVocabulary;},
     readCombatActiveSlots(){return combatActiveSlotsForUniverseV1({style:combatStyle,activeSlots:combatActiveSlots});},
     writeHudLayout(value){hudLayout=normalizeCaptureHudLayoutV1(value);hudLayoutAuthored=true;},
+    // A universe may take skills from the original game into its own catalog:
+    // only unknown IDs are added, nothing is equipped or replaced, and the
+    // author still saves the universe catalog explicitly.
+    async addOriginSkills(){
+      await ready;
+      if(disposed)throw new Error("Éditeur fermé");
+      if(!universeDatabase)throw new Error("Réservé à un univers indépendant");
+      const [nativeSkills,showcasePresets]=await Promise.all([
+        hydrateNativeSkillCatalog(),hydrateCaptureShowcaseSkillPresetsV1()
+      ]);
+      const origin=new Map();
+      const retired=new Set(CAPTURE_SHOWCASE_RETIRED_NATIVE_SKILL_IDS_V1);
+      for(const draft of [...nativeSkills.values(),...capturePortableNativeSkillDraftsV1(),...captureComplexNativeSkillDraftsV1()])
+        if(!retired.has(draft.id)&&!origin.has(draft.id))origin.set(draft.id,draft);
+      applyCaptureTransferBatchToEditorStateV1({
+        transfers:showcasePresets,configuredCreatures:new Map(),configuredSkills:origin,
+        statRegistry,progressionRules,mode:"replace",
+        metadata:{producer:"capture-universe-origin-skills"}
+      });
+      let added=0;
+      for(const [id,draft] of origin){
+        if(configuredSkills.has(id))continue;
+        configuredSkills.set(id,draft);
+        added+=1;
+      }
+      refreshSkillLibraryOptions(one(root,"[data-skill-library-select]").value);
+      refreshLoadoutOptions();
+      return Object.freeze({added,total:configuredSkills.size});
+    },
     readDatabase({includePendingSpecies = false} = {}){
       if(disposed)throw new Error("Éditeur fermé");
       if (includePendingSpecies && creatureDirty) {
