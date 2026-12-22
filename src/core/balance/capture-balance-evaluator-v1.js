@@ -669,7 +669,8 @@ function energyRulesOf(combatRules) {
     max,
     initial: combatRules?.startFull === true ? max : finiteOr(combatRules?.initialEnergy, 0),
     startFull: combatRules?.startFull === true,
-    chargeAmount: finiteOr(combatRules?.energyChargeAmount, 1),
+    // Interval 0 = no automatic recovery, like the combat runtime.
+    chargeAmount: finiteOr(combatRules?.energyChargeIntervalMs, 1800) === 0 ? 0 : finiteOr(combatRules?.energyChargeAmount, 1),
     chargeIntervalMs: Number(combatRules?.energyChargeIntervalMs) || 1800
   };
 }

@@ -131,7 +131,9 @@ test("Capture editor exposes 1 to 6 fighters per side in the tester", async () =
     /<select data-active-per-team>[\s\S]*?<\/select>/
   )?.[0] ?? "";
 
-  assert.match(select, /<option value="1" selected>1 par camp<\/option>/);
+  // Default = the universe's own « fighters on screen » rule (1 in real time).
+  assert.match(select, /<option value="" selected>Comme l’univers<\/option>/);
+  assert.match(select, /<option value="1">1 par camp<\/option>/);
   assert.match(select, /<option value="4">4 par camp<\/option>/);
   assert.match(select, /<option value="6">6 par camp<\/option>/);
   assert.doesNotMatch(select, /value="8"/);

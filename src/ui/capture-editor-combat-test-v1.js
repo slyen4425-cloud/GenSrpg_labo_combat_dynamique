@@ -167,7 +167,8 @@ export function prepareCaptureEditorCombatEditsV1({
   }
 }
 
-export function mountCaptureEditorCombatTeamControlsV1({ root, configuredCreatures, getSelectedCreatureId, groupCreatures = null }) {
+export function mountCaptureEditorCombatTeamControlsV1({ root, configuredCreatures, getSelectedCreatureId, groupCreatures = null,
+  getUniverseActiveSlots = () => 1 }) {
   const localCount = root.querySelector("[data-test-local-team-size]");
   const opponentCount = root.querySelector("[data-test-opponent-team-size]");
   const active = root.querySelector("[data-active-per-team]");
@@ -180,6 +181,8 @@ export function mountCaptureEditorCombatTeamControlsV1({ root, configuredCreatur
   }
   const listeners = [];
   let disposed = false;
+  // Empty choice = the universe's own « fighters on screen per side » rule.
+  const requestedActive = () => active.value === "" ? Number(getUniverseActiveSlots()) : Number(active.value);
   function syncVisibility() {
     for (const member of members) {
       const size = Number(member.dataset.testTeam === "local" ? localCount.value : opponentCount.value);
@@ -189,8 +192,10 @@ export function mountCaptureEditorCombatTeamControlsV1({ root, configuredCreatur
     const largest = Math.max(Number(localCount.value), Number(opponentCount.value));
     for (const option of active.options) option.disabled = Number(option.value) > largest;
     if (Number(active.value) > largest) active.value = String(largest);
+    const universeOption = [...active.options].find((option) => option.value === "");
+    if (universeOption) universeOption.textContent = "Comme l’univers (" + Number(getUniverseActiveSlots()) + " par camp)";
     // Solo control switches between exactly two local fighters; larger teams keep AI allies.
-    if (allyControl) allyControl.disabled = Math.min(Number(active.value), Number(localCount.value)) !== 2;
+    if (allyControl) allyControl.disabled = Math.min(requestedActive(), Number(localCount.value)) !== 2;
   }
   function refresh() {
     if (disposed) return;
@@ -232,6 +237,7 @@ export function mountCaptureEditorCombatTeamControlsV1({ root, configuredCreatur
   refresh();
   return Object.freeze({
     refresh,
+    syncUniverseRules: syncVisibility,
     renameCreatureId(oldId, newId) {
       const selects = [...localSelects, ...opponentSelects];
       const previous = selects.map((select) => select.value);
@@ -241,8 +247,8 @@ export function mountCaptureEditorCombatTeamControlsV1({ root, configuredCreatur
       });
     },
     read() {
-      const localActive = Math.min(Number(active.value), Number(localCount.value));
-      const opponentActive = Math.min(Number(active.value), Number(opponentCount.value));
+      const localActive = Math.min(requestedActive(), Number(localCount.value));
+      const opponentActive = Math.min(requestedActive(), Number(opponentCount.value));
       return {
         localCreatureIds: [getSelectedCreatureId(), ...localSelects.map(s => s.value)].slice(0, Number(localCount.value)),
         opponentCreatureIds: opponentSelects.map(s => s.value).slice(0, Number(opponentCount.value)),
