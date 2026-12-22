@@ -1,6 +1,7 @@
 import {normalizeUniverseVocabularyV1} from '../../../contracts/universe-vocabulary-v1.js';
 import {normalizeHeroCreatureIdsV1} from '../../../contracts/hero-combatants-v1.js';
 import {combatActiveSlotsForUniverseV1} from '../../../contracts/combat-style-v1.js';
+import {normalizeTeamMaxMembersV1} from '../../../contracts/team-max-v1.js';
 import {createCaptureUniverseDatabaseStoreV1} from '../../../contracts/capture-universe-database-store-v1.js';
 import {normalizeCaptureCreatureTransferV1,CAPTURE_CREATURE_TRANSFER_V1_SCHEMA} from '../../../contracts/capture-creature-transfer-v1.js';
 import {normalizeCaptureSkillTransferV1,CAPTURE_SKILL_TRANSFER_V1_SCHEMA} from '../../../contracts/capture-skill-transfer-v1.js';
@@ -25,6 +26,8 @@ export function readCaptureUniverseEncounterSourceV1({storage,universeId}={}){
     // Fighters on screen per side in Adventure (1 = historical 1 against 1).
     ...((slots=>slots>1?{combatActiveSlots:slots}:{})(combatActiveSlotsForUniverseV1({
       style:project.database.metadata?.combatStyleV1,activeSlots:project.database.metadata?.combatActiveSlotsV1}))),
+    // Largest team of this universe, hero included (absent = historical rule).
+    ...((max=>max===null?{}:{teamMaxMembers:max})(normalizeTeamMaxMembersV1(project.database.metadata?.teamMaxMembersV1))),
     // Composition and words of this universe (« Créature » by default).
     universeVocabulary:normalizeUniverseVocabularyV1(project.database.metadata?.universeVocabularyV1),
     heroCreatureIds:normalizeHeroCreatureIdsV1(project.database.metadata?.heroCreatureIdsV1),
