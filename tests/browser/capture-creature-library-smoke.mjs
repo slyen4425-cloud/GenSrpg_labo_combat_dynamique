@@ -1676,8 +1676,11 @@ const server = createServer(async (req, res) => {
           let attempts = 0;
           const timer = setInterval(() => {
             const select = document.querySelector("[data-skill-library-select]");
-            if (!select || !select.querySelector('option[value="lib_aqua_heal"]')) {
-              if (++attempts > 40) {
+            // The native option exists before the published skill values are applied.
+            const published = document.querySelector("[data-creature-library-state]")
+              ?.textContent?.includes("Créatures publiées chargées");
+            if (!published || !select || !select.querySelector('option[value="lib_aqua_heal"]')) {
+              if (++attempts > 50) {
                 clearInterval(timer);
                 document.body.dataset.hotExportProbe = "timeout";
               }
