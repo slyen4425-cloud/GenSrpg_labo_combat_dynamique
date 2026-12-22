@@ -104,3 +104,49 @@ test("explicit zero energy rules are kept, not replaced by defaults", () => {
   assert.equal(ref.energyRules.max, 0);
   assert.equal(ref.energyRules.chargeAmount, 0);
 });
+
+// Charte § 38 (21 December 2026): a custom stat (author's « Ki » giving
+// mana) counts through its generic per-point effects, never by name.
+test("custom « Ki » stat: evaluated without « non évalué » note and raises the energy criterion", () => {
+  const kiRegistry = { ...statRegistry, stats: [...statRegistry.stats, {
+    id: "ki", label: "Ki", damageChannel: null, resistanceChannel: null,
+    damagePctPerPoint: 0, resistancePctPerPoint: 0, chargeTimeReductionPctPerPoint: 0,
+    maxEnergyPerPoint: 0.5, energyRegenPerPoint: 0.05 }] };
+  const kiCtx = { ...ctx, statRegistry: kiRegistry };
+  const ref = buildCaptureBalanceReferenceV1({ records, combatRules, ...kiCtx });
+  const base = byName("Venombre");
+  const withKi = ki => ({ ...base, statValues: { ...base.statValues, values: { ...base.statValues.values, ki } } });
+  const without = evaluateCaptureCreatureBalanceV1({ record: withKi(0), reference: ref, ...kiCtx });
+  const ki = evaluateCaptureCreatureBalanceV1({ record: withKi(40), reference: ref, ...kiCtx });
+  assert.ok(!ki.notes.some(n => /non évalué/.test(n)), ki.notes.join(" | "));
+  assert.ok(ki.byComp.energy > without.byComp.energy, ki.byComp.energy + " > " + without.byComp.energy);
+  assert.ok(ki.score > without.score);
+});
+
+// Generic rule (author, 22 December 2026): ANY new stat counts through its
+// per-point effects, whatever its name. One arbitrary stat per effect.
+test("any new stat with any name counts in the balance through its per-point effects", () => {
+  const effects = ["maxEnergyPerPoint", "energyRegenPerPoint", "outgoingDamagePctPerPoint",
+    "cooldownReductionPctPerPoint", "healPctPerPoint", "movementSpeedPctPerPoint"];
+  const scoreOf = (record, field, points) => {
+    const registry = { ...statRegistry, stats: [...statRegistry.stats, {
+      id: "zq-stat-auteur", label: "Nom libre", damageChannel: null, resistanceChannel: null,
+      damagePctPerPoint: 0, resistancePctPerPoint: 0, chargeTimeReductionPctPerPoint: 0,
+      [field]: field === "energyRegenPerPoint" ? 0.05 : 0.5 }] };
+    const c = { ...ctx, statRegistry: registry };
+    // A bigger pool only pays when the bar can be full: start full here.
+    const rules = field === "maxEnergyPerPoint" ? { ...combatRules, startFull: true } : combatRules;
+    const ref = buildCaptureBalanceReferenceV1({ records, combatRules: rules, ...c });
+    const r = { ...record, statValues: { ...record.statValues,
+      values: { ...record.statValues.values, "zq-stat-auteur": points } } };
+    return evaluateCaptureCreatureBalanceV1({ record: r, reference: ref, ...c });
+  };
+  for (const field of effects) {
+    const raised = records.some(record => {
+      const before = scoreOf(record, field, 0), after = scoreOf(record, field, 40);
+      assert.ok(!after.notes.some(n => /non évalué/.test(n) && n.includes("zq-stat-auteur")));
+      return after.score > before.score;
+    });
+    assert.ok(raised, field + " must raise the score of at least one creature");
+  }
+});

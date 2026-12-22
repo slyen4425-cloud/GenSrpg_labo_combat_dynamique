@@ -30,13 +30,13 @@ import {
   targetRelation
 } from "../core/combat/targeting.js";
 import { createCombatResolutionPresenter } from "../adapters/renderer/combat-resolution-presenter.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-channel-ground-mine-filter-20261102-wall-channel-loop-audio-20261103-solar-beneficial-contact-20261103";
-import { createDomSkillFxRenderer, applySpriteVisual } from "../adapters/renderer/dom-skill-fx.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220";
+import { createDomSkillFxRenderer, applySpriteVisual } from "../adapters/renderer/dom-skill-fx.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222";
 import { createCombatImpactHealthCueSyncV1 } from "../adapters/renderer/combat-impact-health-cue-v1.js";
 import { createDomStatusFxRenderer } from "../adapters/renderer/dom-status-fx.js";
 import { createDomCombatCalloutsV1 } from "../adapters/renderer/dom-combat-callouts-v1.js";
 import { createDomDamageFeedbackRenderer } from "../adapters/renderer/dom-damage-feedback.js";
 import { createCombatEnergyOrbsRendererV1 } from "../adapters/renderer/combat-energy-orbs-v1.js?v=combat-resource-20261220";
-import { normalizeCombatResourceV1, combatResourceLowerV1, combatResourceShortageV1 } from "../contracts/combat-resource-v1.js";
+import { normalizeCombatResourceV1, combatResourceLowerV1, combatResourceShortageV1, applyCombatResourceStartV1 } from "../contracts/combat-resource-v1.js";
 import { createCombatCastChargePresenterV1 } from "../adapters/renderer/combat-cast-charge-presentation-v1.js";
 import { createDomCombatAudio } from "../adapters/audio/dom-combat-audio.js?v=wall-channel-loop-audio-20261103";
 import { createPersistentZoneAudioSyncV1 } from "../adapters/audio/persistent-zone-audio-sync-v1.js";
@@ -398,15 +398,28 @@ function normalizedInjectedCombatSource(input) {
   });
 }
 
+// Universe rule « commencer le combat avec la ressource au maximum »
+// (metadata.combatResourceV1.startFull): applied by the shared loader, before
+// the single CombatSession and roster exist, so real time and both ATB
+// systems share it, reserve creatures included. Untouched when the universe
+// keeps each creature's own initial energy.
+function withCombatResourceStartV1(source, combatResource) {
+  const fighters = applyCombatResourceStartV1(combatResource, source.fighters);
+  const fighterConfigs = applyCombatResourceStartV1(combatResource, source.fighterConfigs);
+  return fighters === source.fighters && fighterConfigs === source.fighterConfigs
+    ? source : Object.freeze({ ...source, fighters, fighterConfigs });
+}
+
 export async function loadCoop2v2CombatSource({
   nativeCombatSource = null,
   fetchImpl = fetch,
-  formatUrl = DATA_URLS.format
+  formatUrl = DATA_URLS.format,
+  combatResource = nativeCombatSource?.combatResource
 } = {}) {
   if (nativeCombatSource !== null) {
-    return normalizedInjectedCombatSource(
+    return withCombatResourceStartV1(normalizedInjectedCombatSource(
       nativeCombatSource
-    );
+    ), combatResource);
   }
 
   const [
@@ -470,7 +483,7 @@ export async function loadCoop2v2CombatSource({
     "demo skill loadouts"
   );
 
-  return Object.freeze({
+  return withCombatResourceStartV1(Object.freeze({
     format,
     fighters,
     skills,
@@ -479,7 +492,7 @@ export async function loadCoop2v2CombatSource({
     gameOptions:
       normalizeCaptureGameOptionsV1(),
     skillSpeedMultiplier: 1
-  });
+  }), combatResource);
 }
 
 function requiredElement(root, selector) {
@@ -670,7 +683,8 @@ export async function mountCoop2v2Test({
   } = await loadCoop2v2CombatSource({
     nativeCombatSource,
     fetchImpl,
-    formatUrl
+    formatUrl,
+    combatResource: resource
   });
 
   // An embedded host supplies only an already validated, Capture-owned HP
