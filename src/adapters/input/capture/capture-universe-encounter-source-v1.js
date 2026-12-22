@@ -1,4 +1,5 @@
 import {normalizeUniverseVocabularyV1} from '../../../contracts/universe-vocabulary-v1.js';
+import {normalizeNonRecruitableIdsV1} from '../../../contracts/character-roles-v1.js';
 import {normalizeSideViewSeparateCreatureIdsV1} from '../../../contracts/side-view-profiles-v1.js';
 import {normalizeHeroCreatureIdsV1} from '../../../contracts/hero-combatants-v1.js';
 import {combatActiveSlotsForUniverseV1} from '../../../contracts/combat-style-v1.js';
@@ -33,5 +34,7 @@ export function readCaptureUniverseEncounterSourceV1({storage,universeId}={}){
     universeVocabulary:normalizeUniverseVocabularyV1(project.database.metadata?.universeVocabularyV1),
     sideViewSeparateCreatureIds:normalizeSideViewSeparateCreatureIdsV1(project.database.metadata?.sideViewSeparateCreatureIdsV1),
     heroCreatureIds:normalizeHeroCreatureIdsV1(project.database.metadata?.heroCreatureIdsV1),
+    // Sheets that can never join the team (no start pick, no fragment).
+    nonRecruitableCreatureIds:normalizeNonRecruitableIdsV1(project.database.metadata?.nonRecruitableCreatureIdsV1),
     creatureTransfers:Object.freeze(creatureTransfers),skillTransfers:Object.freeze(skillTransfers)});
 }
