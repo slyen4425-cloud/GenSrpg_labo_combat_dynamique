@@ -1387,6 +1387,29 @@ export async function mountCoop2v2Test({
     }
   }
 
+  // The opponents' resource pool is shown under each enemy life bar
+  // (read-only projection of Combat State; crowd clones included).
+  const enemyEnergyNodes=new Map();
+  for(const actorId of previewFormat.enemyActorIds){
+    const hpLine=root.querySelector(`[data-combat-hp="${actorId}"]`)?.closest?.(".squad-card__hp");
+    if(!hpLine?.after)continue;
+    const line=root.ownerDocument.createElement("span");
+    line.className="squad-card__energy";
+    line.dataset.combatEnemyEnergy=actorId;
+    hpLine.after(line);
+    enemyEnergyNodes.set(actorId,line);
+  }
+  function renderEnemyEnergy(state){
+    for(const [actorId,line] of enemyEnergyNodes){
+      const fighter=state.fighters[actorId];
+      if(!fighter)continue;
+      const text=`${resource.icon} ${formatEnergy(fighter.energy)} / ${formatEnergy(fighter.maxEnergy)}`;
+      if(line.textContent===text)continue;
+      line.textContent=text;
+      line.setAttribute("aria-label",resource.label+" adverse : "+formatEnergy(fighter.energy)+" sur "+formatEnergy(fighter.maxEnergy));
+    }
+  }
+
   function renderState(state = session.snapshot()) {
     decoyOverlay.render(state);
     statusFx?.sync(state);
@@ -1421,6 +1444,7 @@ export async function mountCoop2v2Test({
     }
 
     const local = state.fighters[controlledActorId()];
+    renderEnemyEnergy(state);
     energyBar.max = local.maxEnergy;
     energyBar.value = local.energy;
     energyValue.textContent =
@@ -2109,6 +2133,9 @@ export async function mountCoop2v2Test({
     ])
   );
 
+  // Combat State only notifies on change. Without automatic energy recovery
+  // nothing changes by itself, so the combat clock also wakes the AI.
+  let lastAiPollMs=0;
   function queueAiDecisions() {
     if (disposed || hudAuthoring || pendingEncourage || aiDecisionQueued || !runtime) {
       return;
@@ -2317,7 +2344,9 @@ export async function mountCoop2v2Test({
           battleOver: disposed
         });
       }
-      if(aiControllers.some(controller=>controller.pendingCharge()))queueAiDecisions();
+      const aiPoll=!policy&&state.elapsedMs-lastAiPollMs>=500;
+      if(aiPoll)lastAiPollMs=state.elapsedMs;
+      if(aiPoll||aiControllers.some(controller=>controller.pendingCharge()))queueAiDecisions();
       for (const controller of aiControllers) {
         const decision = controller.maybeDodge({ elapsedMs: state.elapsedMs });
         if (decision.status === "dodged" || decision.status === "defended") {
@@ -2725,6 +2754,7 @@ export async function mountCoop2v2Test({
       atbGate?.dispose();
       atbPrompt?.remove();
       hudOwner.dispose();
+      for(const line of enemyEnergyNodes.values())line.remove();
       rosterPanel?.dispose();
       rosterController?.dispose();
       pendingEncourage?.dialog?.close();

@@ -11871,8 +11871,11 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
   const combatTeamControls = mountCaptureEditorCombatTeamControlsV1({
     root, configuredCreatures,
     getSelectedCreatureId: () => selectedValue(root, "[data-creature-id]"),
-    groupCreatures: humanCreatureSelectorGroupsV1
+    groupCreatures: humanCreatureSelectorGroupsV1,
+    getUniverseActiveSlots: () => combatActiveSlotsForUniverseV1({style:combatStyle,activeSlots:combatActiveSlots})
   });
+  combatStyleSelect?.addEventListener("change",combatTeamControls.syncUniverseRules);
+  activeSlotsSelect?.addEventListener("change",combatTeamControls.syncUniverseRules);
 
   function listen(target, type, handler) {
     if (disposed) {

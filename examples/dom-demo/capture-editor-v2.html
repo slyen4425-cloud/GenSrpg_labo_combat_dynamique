@@ -966,9 +966,10 @@
           <label>Énergie au départ<input type="number" min="0" data-initial-energy value="2"></label>
           <label>Énergie récupérée<input type="number" min="0" data-energy-charge-amount value="1"></label>
           <label>Récupération toutes les (ms)<input type="number" min="0" data-energy-charge-interval value="1800"></label>
-          <label>Coût d'un déplacement<input type="number" min="0" data-movement-energy value="2"></label>
+          <label>Énergie par pas de distance<input type="number" min="0" data-movement-energy value="2"></label>
           <label>Vitesse de charge %<input type="number" data-charge-time-modifier value="0"></label>
         </div>
+        <p class="note">Récupération : mets « Énergie récupérée » ou « Récupération toutes les » à 0 pour ne rien récupérer automatiquement. « Énergie par pas de distance » : coût pour se rapprocher ou s’éloigner d’un cran ; le combat actuel ne fait pas de déplacement entre distances, ce réglage n’a donc pas d’effet.</p>
       </article>
 
       <article class="card">
@@ -1037,7 +1038,8 @@
         <p class="note">Ce choix modifie uniquement le décor de la preview. Il ne change aucune règle de combat. <a href="./arena-library-v1.html" target="_blank" rel="noopener">Bibliothèque d’arènes</a></p>
         <label>Créatures actives par équipe
           <select data-active-per-team>
-            <option value="1" selected>1 par camp</option>
+            <option value="" selected>Comme l’univers</option>
+            <option value="1">1 par camp</option>
             <option value="2">2 par camp</option>
             <option value="3">3 par camp</option>
             <option value="4">4 par camp</option>
