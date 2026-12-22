@@ -286,6 +286,33 @@ if(universeSnapshot){
   }
  });
  panel.append(label,save,notice);
+ const skillsPanel=root.querySelector('[data-editor-panel="skills"]');
+ if(skillsPanel){
+  const card=document.createElement("article");
+  card.className="card";
+  const help=document.createElement("p");
+  help.textContent="Ajoute à cet univers les capacités du jeu d’origine qui lui manquent. Aucune n’est équipée, aucune capacité existante n’est remplacée.";
+  const add=document.createElement("button");
+  add.type="button";add.dataset.addOriginSkills="true";
+  add.textContent="Ajouter les capacités du jeu d’origine";
+  const result=document.createElement("p");
+  result.setAttribute("role","status");
+  add.addEventListener("click",async()=>{
+   add.disabled=true;result.textContent="Ajout en cours…";
+   try{
+    const {added,total}=await editor.addOriginSkills();
+    result.textContent=added
+     ?added+" capacités ajoutées ("+total+" au total). Appuie sur « Enregistrer le catalogue de cet univers » en haut pour les garder."
+     :"Aucune capacité manquante ("+total+" au total).";
+    result.dataset.tone="ok";
+   }catch(error){
+    result.textContent="Ajout impossible, catalogue inchangé : "+String(error?.message??error);
+    result.dataset.tone="error";
+   }finally{add.disabled=false;}
+  });
+  card.append(help,add,result);
+  skillsPanel.prepend(card);
+ }
  const nav=root.querySelector(".editor-tabs");
  nav?.insertAdjacentElement("afterend",panel);
  const bestiary=root.querySelector('a.bestiary-link');
