@@ -1,7 +1,7 @@
 // The existing Lab author editor owns the tabs and their state.
 // This only reads an allowlisted deep-link hint and clicks the EXACT native tab.
 // No parallel editor, copied rules, storage, or interaction handlers.
-const VALID_TABS=Object.freeze(["creature","skills","combat"]);
+const VALID_TABS=Object.freeze(["creature","universe","skills","combat"]);
 export function applyCaptureAuthorTabFromUrlV1({root,href}={}){
  if(!root||typeof root.querySelector!=="function")
   throw new TypeError("Existing Lab author root is required");
