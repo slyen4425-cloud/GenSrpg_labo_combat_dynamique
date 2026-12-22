@@ -241,7 +241,7 @@ export async function mountCombatDemo({
   fetchImpl = fetch,
   nativeVisualSource = null,
   initialArenaLight = null,
-  sideSpriteMirror = false,
+  sideSpriteMirror = undefined,
   sideViewSeparateCreatureIds = []
 }) {
   if (!root || typeof root.querySelector !== "function") {
@@ -340,6 +340,15 @@ export async function mountCombatDemo({
 
   if (slotElements.length < 2) {
     throw new Error("Combat demo requires at least two visual slots");
+  }
+
+  // A host (Adventure) that shows the team with the face-on art without saying
+  // so explicitly is in side view: mirror it like the editor preview does.
+  if (sideSpriteMirror === undefined) {
+    const sideTeam = slotElements.filter(slot =>
+      /^(player|ally|local-)/.test(slot.dataset?.demoSlot ?? "") && slot.dataset?.demoView === "opponent");
+    sideSpriteMirror = sideTeam.length > 0;
+    for (const slot of sideTeam) slot.dataset.demoSide = "local";
   }
 
   const slots = Object.fromEntries(

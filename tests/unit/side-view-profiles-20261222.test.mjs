@@ -15,3 +15,9 @@ test("the editor offers the mirror choice per creature, checked by default", asy
   assert.match(html, /\/ profil droit/);
   assert.match(html, /\/ profil gauche/);
 });
+
+test("an Adventure host showing the team face-on gets the side mirror without extra wiring", async () => {
+  const source = await readFile(new URL("../../src/ui/demo-app.js", import.meta.url), "utf8");
+  assert.match(source, /sideSpriteMirror = undefined/);
+  assert.match(source, /slot\.dataset\?\.demoView === "opponent"/);
+});
