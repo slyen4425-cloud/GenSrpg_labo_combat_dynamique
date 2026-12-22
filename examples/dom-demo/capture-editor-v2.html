@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>GenSrpG Lab — Éditeur Capture</title>
-  <link rel="stylesheet" href="./demo.css?v=team-right-20261220-atb-side-20261219-status-model-opacity-20261118-wall-layer-scale-xy-20261101-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-combat-test-20261222">
-  <link rel="stylesheet" href="./capture-editor-v2.css?v=start-full-stat-icons-20261221-combat-test-20261222-side-profiles-20261222-published-list-adventure-mirror-20261222-balance-20261220-phone-pc-arena-parity-20261103-reflection-layout-20261104-barrier-side-layout-20261105-recolor-sliders-20261113-soundtrack-four-tabs-20261115">
+  <link rel="stylesheet" href="./demo.css?v=team-right-20261220-atb-side-20261219-status-model-opacity-20261118-wall-layer-scale-xy-20261101-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-combat-test-20261222-side-profiles-20261222-team-max-20261222-published-list-adventure-mirror-20261222-reglages-univers-20261222">
+  <link rel="stylesheet" href="./capture-editor-v2.css?v=start-full-stat-icons-20261221-combat-test-20261222-side-profiles-20261222-team-max-20261222-published-list-adventure-mirror-20261222-reglages-univers-20261222">
   <style>
     [data-creature-view-settings][hidden] { display: none; }
     [data-skill-charged-effects-config][hidden] { display: none !important; }
@@ -43,9 +43,13 @@
         <span>Créature</span>
         <small>Visuels · sockets · stats</small>
       </button>
+      <button type="button" data-editor-tab="universe">
+        <span>Univers</span>
+        <small>Règles enregistrées</small>
+      </button>
       <button type="button" data-editor-tab="combat">
-        <span>Combat</span>
-        <small>Énergie · format · équipe</small>
+        <span>Combat de test</span>
+        <small>Essai non enregistré</small>
       </button>
       <button type="button" data-editor-tab="skills">
         <span>Capacités</span>
@@ -55,7 +59,7 @@
         <span>Musiques</span>
         <small>Bandes-son · ambiances</small>
       </button>
-      <a class="bestiary-link" href="./bestiary.html?v=carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-side-profiles-20261222-team-max-20261222-published-list-adventure-mirror-20261222" aria-label="Ouvrir le Bestiaire Capture">
+      <a class="bestiary-link" href="./bestiary.html?v=carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-side-profiles-20261222-team-max-20261222-published-list-adventure-mirror-20261222-reglages-univers-20261222" aria-label="Ouvrir le Bestiaire Capture">
         <span>Bestiaire</span>
         <small>Fiches · créatures prêtes</small>
       </a>
@@ -955,162 +959,29 @@
       <a class="balance-badge" href="#creature-balance-title" data-creature-balance-badge hidden></a>
     </section>
 
-    <section class="editor-panel" data-editor-panel="combat" hidden>
-      <article class="card hero-card">
-        <div class="card-title">
-          <span class="step">1</span>
-          <div>
-            <h2>Règles d'énergie du combat</h2>
-            <p>Ces valeurs s’appliquent à la session de combat et restent inchangées quand tu changes de créature.</p>
-          </div>
-        </div>
-
-        <div class="grid two">
-          <label>Énergie max<input type="number" min="0" data-max-energy value="12"></label>
-          <label>Énergie au départ<input type="number" min="0" data-initial-energy value="2"></label>
-          <label>Énergie récupérée<input type="number" min="0" data-energy-charge-amount value="1"></label>
-          <label>Récupération toutes les (ms)<input type="number" min="0" data-energy-charge-interval value="1800"></label>
-          <label>Énergie par pas de distance<input type="number" min="0" data-movement-energy value="2"></label>
-          <label>Vitesse de charge %<input type="number" data-charge-time-modifier value="0"></label>
-        </div>
-        <p class="note">Récupération : mets « Énergie récupérée » ou « Récupération toutes les » à 0 pour ne rien récupérer automatiquement. « Énergie par pas de distance » : coût pour se rapprocher ou s’éloigner d’un cran ; le combat actuel ne fait pas de déplacement entre distances, ce réglage n’a donc pas d’effet.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-title">
-          <span class="step">2</span>
-          <div>
-            <h2>Progression des capacités</h2>
-            <p>Règle générale : combien de slots actifs sont disponibles selon le niveau. Le niveau requis reste propre à chaque capacité.</p>
-          </div>
-        </div>
-
-        <div data-global-editor-control>
-          <label>Maximum de capacités actives
-            <input type="number" min="1" max="5" value="5" data-progression-max-active>
-          </label>
-          <div class="progression-schedule" data-progression-schedule-host>
-            <p class="note">Chargement de la progression…</p>
-          </div>
-          <div class="skill-save-actions">
-            <button type="button" class="secondary-action" data-progression-add-step>
-              Ajouter un palier
-            </button>
-            <button type="button" class="primary-action" data-progression-apply>
-              Appliquer la progression
-            </button>
-          </div>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-title">
-          <span class="step">3</span>
-          <div>
-            <h2>Équipes du test</h2>
-            <p>Choisis les monstres de chaque camp dans ta bibliothèque. Une même créature peut participer plusieurs fois.</p>
-          </div>
-        </div>
-        <label>Niveau des créatures en combat de test uniquement
-          <input type="number" min="1" max="100" step="1" value="20" data-test-creature-level>
-        </label>
-        <p class="note">Par défaut, toutes les créatures du test (alliées, adverses et réserves) sont temporairement au niveau 20 pour essayer les compétences. Les fiches sauvegardées et le démarrage du jeu conservent leur propre niveau (1 pour une nouvelle créature).</p>
-        <div class="grid two test-teams">
-        <fieldset class="test-team"><legend>Ton équipe</legend>
-          <label>Monstres dans ton équipe<select data-test-local-team-size><option value="1">1 monstre</option><option value="2">2 monstres</option><option value="3">3 monstres</option><option value="4">4 monstres</option><option value="5">5 monstres</option><option value="6">6 monstres</option></select></label>
-          <div class="test-team__current" data-test-team-member data-test-team="local" data-test-team-index="0"><span>1. Créature en cours</span><strong data-test-current-creature>Créature en cours d’édition</strong></div>
-          <label data-test-team-member data-test-team="local" data-test-team-index="1" hidden>2. Monstre allié<select data-test-local-creature></select></label>
-          <label data-test-team-member data-test-team="local" data-test-team-index="2" hidden>3. Monstre allié<select data-test-local-creature></select></label>
-          <label data-test-team-member data-test-team="local" data-test-team-index="3" hidden>4. Monstre allié<select data-test-local-creature></select></label>
-          <label data-test-team-member data-test-team="local" data-test-team-index="4" hidden>5. Monstre allié<select data-test-local-creature></select></label>
-          <label data-test-team-member data-test-team="local" data-test-team-index="5" hidden>6. Monstre allié<select data-test-local-creature></select></label>
-        </fieldset>
-        <fieldset class="test-team"><legend>Équipe adverse</legend>
-          <label>Monstres dans l’équipe adverse<select data-test-opponent-team-size><option value="1">1 monstre</option><option value="2">2 monstres</option><option value="3">3 monstres</option><option value="4">4 monstres</option><option value="5">5 monstres</option><option value="6">6 monstres</option></select></label>
-          <label data-test-team-member data-test-team="opponent" data-test-team-index="0">1. Monstre adverse<select data-test-opponent-creature></select></label>
-          <label data-test-team-member data-test-team="opponent" data-test-team-index="1" hidden>2. Monstre adverse<select data-test-opponent-creature></select></label>
-          <label data-test-team-member data-test-team="opponent" data-test-team-index="2" hidden>3. Monstre adverse<select data-test-opponent-creature></select></label>
-          <label data-test-team-member data-test-team="opponent" data-test-team-index="3" hidden>4. Monstre adverse<select data-test-opponent-creature></select></label>
-          <label data-test-team-member data-test-team="opponent" data-test-team-index="4" hidden>5. Monstre adverse<select data-test-opponent-creature></select></label>
-          <label data-test-team-member data-test-team="opponent" data-test-team-index="5" hidden>6. Monstre adverse<select data-test-opponent-creature></select></label>
-        </fieldset>
-        </div>
-        <p class="note">Le premier monstre de ton équipe suit la créature que tu modifies. Les autres choix restent indépendants.</p>
-        <label>Arène du test
-          <select data-test-arena></select>
-        </label>
-        <p class="note">Ce choix modifie uniquement le décor de la preview. Il ne change aucune règle de combat. <a href="./arena-library-v1.html" target="_blank" rel="noopener">Bibliothèque d’arènes</a></p>
-        <label>Créatures actives par équipe
-          <select data-active-per-team>
-            <option value="" selected>Comme l’univers</option>
-            <option value="1">1 par camp</option>
-            <option value="2">2 par camp</option>
-            <option value="3">3 par camp</option>
-            <option value="4">4 par camp</option>
-            <option value="5">5 par camp</option>
-            <option value="6">6 par camp</option>
+    <section class="editor-panel" data-editor-panel="universe" hidden>
+      <p class="note">Tout ce qui est ici est enregistré avec l’univers et s’applique en jeu. Dans un univers à toi, appuie sur « Enregistrer le catalogue de cet univers » après tes changements. Pour essayer un combat, passe par l’onglet « Combat de test ».</p>
+      <details class="card" data-universe-vocabulary-editor open>
+        <summary><strong>Vocabulaire et composition de cet univers</strong></summary>
+        <label>Avec qui part le joueur ?
+          <select data-universe-composition>
+            <option value="creatures">Héros + créatures (comme Monster InvoC)</option>
+            <option value="allies">Héros + alliés</option>
+            <option value="hero-only">Héros seul (pas de compagnons au départ)</option>
           </select>
         </label>
-        <label>Contrôle du deuxième allié (2 contre 2)
-          <select data-test-ally-control-mode disabled>
-            <option value="ai" selected>IA alliée (mode actuel)</option>
-            <option value="solo">Solo : je contrôle mes deux créatures</option>
-          </select>
-        </label>
-        <p class="note">En solo 2v2, touche une créature alliée pour passer instantanément sa barre de capacités, son énergie, son esquive et son Rappel au premier plan. Le mode IA reste disponible. Deux joueurs humains distincts : futur chantier.</p>
-        <p class="note">Les autres monstres restent en réserve : ils peuvent être invoqués ou remplacer un monstre KO. En 2 contre 2, les réserves sont réparties entre les deux actifs.</p>
-      </article>
-
-      <article class="card">
-        <div class="card-title">
-          <span class="step">4</span>
-          <div>
-            <h2>Options de jeu</h2>
-            <p>Règles globales de la session de combat. Elles ne modifient pas les fiches des créatures ou des capacités.</p>
-          </div>
-        </div>
-
-        <div class="grid two">
-          <label>Vitesse globale des attaques
-            <input
-              type="number"
-              min="0.5"
-              max="4"
-              step="0.05"
-              value="1"
-              data-combat-skill-speed
-            >
-          </label>
-          <label>Durée du rappel (secondes)
-            <input type="number" min="0" step="0.1" value="2" data-recall-seconds>
-          </label>
-          <label>Attente entre changements volontaires (secondes)
-            <input type="number" min="0" step="1" value="45" data-game-recall-cooldown-seconds>
+        <div class="grid three">
+          <label>Nom d’un compagnon<input data-universe-word-singular maxlength="24" placeholder="Créature"></label>
+          <label>Au pluriel<input data-universe-word-plural maxlength="24" placeholder="Créatures"></label>
+          <label>Accord
+            <select data-universe-word-gender>
+              <option value="f">Féminin (une créature)</option>
+              <option value="m">Masculin (un allié)</option>
+            </select>
           </label>
         </div>
-        <p class="note">1× est le rythme de référence. Le rappel reste gratuit et prend 2 secondes par défaut. Après un changement volontaire, le prochain est bloqué pendant 45 secondes par défaut (0 = sans délai). Une relève après KO est toujours immédiate et ne subit pas ce verrou.</p>
-
-        <fieldset class="game-option-group">
-          <legend>Esquive — anciennes créatures sans réglage individuel</legend>
-          <label class="switch-line">
-            <input type="checkbox" data-game-dodge-enabled checked>
-            <span>Esquive par défaut pour les créatures anciennes non configurées</span>
-          </label>
-          <div class="grid three">
-            <label>Nombre de charges
-              <input type="number" min="1" step="1" value="2" data-game-dodge-charges>
-            </label>
-            <label>Recharge d’une charge (secondes)
-              <input type="number" min="0" step="0.1" value="30" data-game-dodge-recharge-seconds>
-            </label>
-            <label>Durée active (secondes)
-              <input type="number" min="0.05" step="0.05" value="0.25" data-game-dodge-active-seconds>
-            </label>
-          </div>
-          <p class="note">Compatibilité : ces réglages ne s’appliquent qu’aux anciennes fiches dont la réaction individuelle est encore sur « Ancienne règle globale ». Pour toute nouvelle créature, configure Esquive ou Défense dans son onglet Créature, à côté du sprite. Une activation consomme une charge ; les attaques non esquivables traversent l’Esquive.</p>
-        </fieldset>
-      </article>
-
+        <p class="note">Ces mots remplacent « créature » dans la nouvelle partie et en jeu (choix du nombre au départ, équipe, onglet de la fiche). Vide = mot par défaut du choix ci-dessus. « Héros seul » : la nouvelle partie ne propose plus de compagnons et le héros jouable (case « Héros jouable » d’une fiche) combat seul. Sauvegarde le catalogue pour l’appliquer à cet univers.</p>
+      </details>
       <details class="card" data-combat-style-editor open>
         <summary><strong>Style de combat de cet univers</strong></summary>
         <label>Déroulement des combats
@@ -1171,29 +1042,167 @@
         </div>
         <label><input data-combat-resource-start-full type="checkbox"> Commencer chaque combat avec la ressource au maximum (style Final Fantasy)</label>
         <p class="note">Coché : chaque combattant de cet univers, réserve comprise, entre en combat la barre pleine, en temps réel comme en ATB ; l’équilibrage en tient compte. Décoché : chaque créature garde son « énergie initiale ».</p>
-        <p class="note">Les compétences coûtent cette ressource, qui remonte à chaque tour (règles d’énergie ci-dessus). Exemple : « Mana » et « 🔮 » pour un univers de magie. Vide = « Énergie ⚡ », comme Monster InvoC. Sauvegarde le catalogue pour l’appliquer aux combats de cet univers.</p>
+        <p class="note">Les compétences coûtent cette ressource, qui remonte pendant le combat. Exemple : « Mana » et « 🔮 » pour un univers de magie. Vide = « Énergie ⚡ », comme Monster InvoC. Sauvegarde le catalogue pour l’appliquer aux combats de cet univers.</p>
       </details>
-      <details class="card" data-universe-vocabulary-editor open>
-        <summary><strong>Vocabulaire et composition de cet univers</strong></summary>
-        <label>Avec qui part le joueur ?
-          <select data-universe-composition>
-            <option value="creatures">Héros + créatures (comme Monster InvoC)</option>
-            <option value="allies">Héros + alliés</option>
-            <option value="hero-only">Héros seul (pas de compagnons au départ)</option>
+      <article class="card">
+        <div class="card-title">
+          <span class="step">★</span>
+          <div>
+            <h2>Progression des capacités</h2>
+            <p>Règle générale : combien de slots actifs sont disponibles selon le niveau. Le niveau requis reste propre à chaque capacité.</p>
+          </div>
+        </div>
+
+        <div data-global-editor-control>
+          <label>Maximum de capacités actives
+            <input type="number" min="1" max="5" value="5" data-progression-max-active>
+          </label>
+          <div class="progression-schedule" data-progression-schedule-host>
+            <p class="note">Chargement de la progression…</p>
+          </div>
+          <div class="skill-save-actions">
+            <button type="button" class="secondary-action" data-progression-add-step>
+              Ajouter un palier
+            </button>
+            <button type="button" class="primary-action" data-progression-apply>
+              Appliquer la progression
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="editor-panel" data-editor-panel="combat" hidden>
+      <p class="note">Onglet d’essai : ces valeurs ne sont pas enregistrées avec l’univers, sauf la disposition de l’écran de combat (elle a besoin d’un combat pour s’afficher). Les règles de l’univers se changent dans l’onglet « Univers ».</p>
+      <article class="card hero-card">
+        <div class="card-title">
+          <span class="step">1</span>
+          <div>
+            <h2>Règles d'énergie du combat (test)</h2>
+            <p>Ces valeurs s’appliquent à la session de combat et restent inchangées quand tu changes de créature.</p>
+          </div>
+        </div>
+
+        <div class="grid two">
+          <label>Énergie max<input type="number" min="0" data-max-energy value="12"></label>
+          <label>Énergie au départ<input type="number" min="0" data-initial-energy value="2"></label>
+          <label>Énergie récupérée<input type="number" min="0" data-energy-charge-amount value="1"></label>
+          <label>Récupération toutes les (ms)<input type="number" min="0" data-energy-charge-interval value="1800"></label>
+          <label>Énergie par pas de distance<input type="number" min="0" data-movement-energy value="2"></label>
+          <label>Vitesse de charge %<input type="number" data-charge-time-modifier value="0"></label>
+        </div>
+        <p class="note">Récupération : mets « Énergie récupérée » ou « Récupération toutes les » à 0 pour ne rien récupérer automatiquement. « Énergie par pas de distance » : coût pour se rapprocher ou s’éloigner d’un cran ; le combat actuel ne fait pas de déplacement entre distances, ce réglage n’a donc pas d’effet.</p>
+      </article>
+
+
+      <article class="card">
+        <div class="card-title">
+          <span class="step">2</span>
+          <div>
+            <h2>Équipes du test</h2>
+            <p>Choisis les monstres de chaque camp dans ta bibliothèque. Une même créature peut participer plusieurs fois.</p>
+          </div>
+        </div>
+        <label>Niveau des créatures en combat de test uniquement
+          <input type="number" min="1" max="100" step="1" value="20" data-test-creature-level>
+        </label>
+        <p class="note">Par défaut, toutes les créatures du test (alliées, adverses et réserves) sont temporairement au niveau 20 pour essayer les compétences. Les fiches sauvegardées et le démarrage du jeu conservent leur propre niveau (1 pour une nouvelle créature).</p>
+        <div class="grid two test-teams">
+        <fieldset class="test-team"><legend>Ton équipe</legend>
+          <label>Monstres dans ton équipe<select data-test-local-team-size><option value="1">1 monstre</option><option value="2">2 monstres</option><option value="3">3 monstres</option><option value="4">4 monstres</option><option value="5">5 monstres</option><option value="6">6 monstres</option></select></label>
+          <div class="test-team__current" data-test-team-member data-test-team="local" data-test-team-index="0"><span>1. Créature en cours</span><strong data-test-current-creature>Créature en cours d’édition</strong></div>
+          <label data-test-team-member data-test-team="local" data-test-team-index="1" hidden>2. Monstre allié<select data-test-local-creature></select></label>
+          <label data-test-team-member data-test-team="local" data-test-team-index="2" hidden>3. Monstre allié<select data-test-local-creature></select></label>
+          <label data-test-team-member data-test-team="local" data-test-team-index="3" hidden>4. Monstre allié<select data-test-local-creature></select></label>
+          <label data-test-team-member data-test-team="local" data-test-team-index="4" hidden>5. Monstre allié<select data-test-local-creature></select></label>
+          <label data-test-team-member data-test-team="local" data-test-team-index="5" hidden>6. Monstre allié<select data-test-local-creature></select></label>
+        </fieldset>
+        <fieldset class="test-team"><legend>Équipe adverse</legend>
+          <label>Monstres dans l’équipe adverse<select data-test-opponent-team-size><option value="1">1 monstre</option><option value="2">2 monstres</option><option value="3">3 monstres</option><option value="4">4 monstres</option><option value="5">5 monstres</option><option value="6">6 monstres</option></select></label>
+          <label data-test-team-member data-test-team="opponent" data-test-team-index="0">1. Monstre adverse<select data-test-opponent-creature></select></label>
+          <label data-test-team-member data-test-team="opponent" data-test-team-index="1" hidden>2. Monstre adverse<select data-test-opponent-creature></select></label>
+          <label data-test-team-member data-test-team="opponent" data-test-team-index="2" hidden>3. Monstre adverse<select data-test-opponent-creature></select></label>
+          <label data-test-team-member data-test-team="opponent" data-test-team-index="3" hidden>4. Monstre adverse<select data-test-opponent-creature></select></label>
+          <label data-test-team-member data-test-team="opponent" data-test-team-index="4" hidden>5. Monstre adverse<select data-test-opponent-creature></select></label>
+          <label data-test-team-member data-test-team="opponent" data-test-team-index="5" hidden>6. Monstre adverse<select data-test-opponent-creature></select></label>
+        </fieldset>
+        </div>
+        <p class="note">Le premier monstre de ton équipe suit la créature que tu modifies. Les autres choix restent indépendants.</p>
+        <label>Arène du test
+          <select data-test-arena></select>
+        </label>
+        <p class="note">Ce choix modifie uniquement le décor de la preview. Il ne change aucune règle de combat. <a href="./arena-library-v1.html" target="_blank" rel="noopener">Bibliothèque d’arènes</a></p>
+        <label>Créatures actives par équipe
+          <select data-active-per-team>
+            <option value="" selected>Comme l’univers</option>
+            <option value="1">1 par camp</option>
+            <option value="2">2 par camp</option>
+            <option value="3">3 par camp</option>
+            <option value="4">4 par camp</option>
+            <option value="5">5 par camp</option>
+            <option value="6">6 par camp</option>
           </select>
         </label>
-        <div class="grid three">
-          <label>Nom d’un compagnon<input data-universe-word-singular maxlength="24" placeholder="Créature"></label>
-          <label>Au pluriel<input data-universe-word-plural maxlength="24" placeholder="Créatures"></label>
-          <label>Accord
-            <select data-universe-word-gender>
-              <option value="f">Féminin (une créature)</option>
-              <option value="m">Masculin (un allié)</option>
-            </select>
+        <label>Contrôle du deuxième allié (2 contre 2)
+          <select data-test-ally-control-mode disabled>
+            <option value="ai" selected>IA alliée (mode actuel)</option>
+            <option value="solo">Solo : je contrôle mes deux créatures</option>
+          </select>
+        </label>
+        <p class="note">En solo 2v2, touche une créature alliée pour passer instantanément sa barre de capacités, son énergie, son esquive et son Rappel au premier plan. Le mode IA reste disponible. Deux joueurs humains distincts : futur chantier.</p>
+        <p class="note">Les autres monstres restent en réserve : ils peuvent être invoqués ou remplacer un monstre KO. En 2 contre 2, les réserves sont réparties entre les deux actifs.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-title">
+          <span class="step">3</span>
+          <div>
+            <h2>Options de jeu (test)</h2>
+            <p>Règles globales de la session de combat. Elles ne modifient pas les fiches des créatures ou des capacités.</p>
+          </div>
+        </div>
+
+        <div class="grid two">
+          <label>Vitesse globale des attaques
+            <input
+              type="number"
+              min="0.5"
+              max="4"
+              step="0.05"
+              value="1"
+              data-combat-skill-speed
+            >
+          </label>
+          <label>Durée du rappel (secondes)
+            <input type="number" min="0" step="0.1" value="2" data-recall-seconds>
+          </label>
+          <label>Attente entre changements volontaires (secondes)
+            <input type="number" min="0" step="1" value="45" data-game-recall-cooldown-seconds>
           </label>
         </div>
-        <p class="note">Ces mots remplacent « créature » dans la nouvelle partie et en jeu (choix du nombre au départ, équipe, onglet de la fiche). Vide = mot par défaut du choix ci-dessus. « Héros seul » : la nouvelle partie ne propose plus de compagnons et le héros jouable (case « Héros jouable » d’une fiche) combat seul. Sauvegarde le catalogue pour l’appliquer à cet univers.</p>
-      </details>
+        <p class="note">1× est le rythme de référence. Le rappel reste gratuit et prend 2 secondes par défaut. Après un changement volontaire, le prochain est bloqué pendant 45 secondes par défaut (0 = sans délai). Une relève après KO est toujours immédiate et ne subit pas ce verrou.</p>
+
+        <fieldset class="game-option-group">
+          <legend>Esquive — anciennes créatures sans réglage individuel</legend>
+          <label class="switch-line">
+            <input type="checkbox" data-game-dodge-enabled checked>
+            <span>Esquive par défaut pour les créatures anciennes non configurées</span>
+          </label>
+          <div class="grid three">
+            <label>Nombre de charges
+              <input type="number" min="1" step="1" value="2" data-game-dodge-charges>
+            </label>
+            <label>Recharge d’une charge (secondes)
+              <input type="number" min="0" step="0.1" value="30" data-game-dodge-recharge-seconds>
+            </label>
+            <label>Durée active (secondes)
+              <input type="number" min="0.05" step="0.05" value="0.25" data-game-dodge-active-seconds>
+            </label>
+          </div>
+          <p class="note">Compatibilité : ces réglages ne s’appliquent qu’aux anciennes fiches dont la réaction individuelle est encore sur « Ancienne règle globale ». Pour toute nouvelle créature, configure Esquive ou Défense dans son onglet Créature, à côté du sprite. Une activation consomme une charge ; les attaques non esquivables traversent l’Esquive.</p>
+        </fieldset>
+      </article>
+
       <details class="card" data-combat-hud-layout-editor>
         <summary><strong>Interface de combat · Disposition</strong></summary>
         <p class="note">Choisis un élément ou un volet, déplace-le et tire ses bords. Les chevauchements temporaires restent visibles pendant l’aménagement. Applique ou teste uniquement une disposition valide, puis sauvegarde le catalogue de ton univers.</p>
@@ -1202,7 +1211,7 @@
       </details>
       <article class="card" data-combat-light-settings>
         <div class="card-title">
-          <span class="step">5</span>
+          <span class="step">4</span>
           <div>
             <h2>Éclairage et ombres de l'arène</h2>
             <p>Une seule lumière commune à tous les combattants, au sol comme en vol.</p>
@@ -3026,6 +3035,6 @@
     </template>
   </section>
 
-  <script type="module" src="./capture-editor-v2.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-side-profiles-20261222-team-max-20261222-published-list-adventure-mirror-20261222"></script>
+  <script type="module" src="./capture-editor-v2.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-side-profiles-20261222-team-max-20261222-published-list-adventure-mirror-20261222-reglages-univers-20261222"></script>
 </body>
 </html>
