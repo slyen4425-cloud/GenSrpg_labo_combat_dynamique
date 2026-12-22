@@ -168,7 +168,7 @@ export function prepareCaptureEditorCombatEditsV1({
 }
 
 export function mountCaptureEditorCombatTeamControlsV1({ root, configuredCreatures, getSelectedCreatureId, groupCreatures = null,
-  getUniverseActiveSlots = () => 1 }) {
+  getUniverseActiveSlots = () => 1, isListed = () => true }) {
   const localCount = root.querySelector("[data-test-local-team-size]");
   const opponentCount = root.querySelector("[data-test-opponent-team-size]");
   const active = root.querySelector("[data-active-per-team]");
@@ -202,10 +202,11 @@ export function mountCaptureEditorCombatTeamControlsV1({ root, configuredCreatur
     for (const select of [...localSelects, ...opponentSelects]) {
       const previous = select.value;
       select.textContent = "";
+      const listed = [...configuredCreatures.values()].filter(record => isListed(record.draft.id));
       // Reuse the creature-library grouping owner; no parallel type catalog.
       // The optional flat mode preserves older standalone clients.
       if (groupCreatures) {
-        for (const group of groupCreatures([...configuredCreatures.values()])) {
+        for (const group of groupCreatures(listed)) {
           const optgroup = root.ownerDocument.createElement("optgroup");
           optgroup.label = group.label;
           for (const entry of group.entries) {
@@ -217,14 +218,14 @@ export function mountCaptureEditorCombatTeamControlsV1({ root, configuredCreatur
           select.append(optgroup);
         }
       } else {
-        for (const record of configuredCreatures.values()) {
+        for (const record of listed) {
           const option = root.ownerDocument.createElement("option");
           option.value = record.draft.id;
           option.textContent = record.draft.displayName + " · " + record.draft.id;
           select.append(option);
         }
       }
-      select.value = configuredCreatures.has(previous) ? previous : configuredCreatures.keys().next().value ?? "";
+      select.value = listed.some(record => record.draft.id === previous) ? previous : listed[0]?.draft.id ?? "";
     }
     const current = root.querySelector("[data-test-current-creature]");
     if (current) current.textContent = configuredCreatures.get(getSelectedCreatureId())?.draft.displayName ?? "Créature en cours d’édition";

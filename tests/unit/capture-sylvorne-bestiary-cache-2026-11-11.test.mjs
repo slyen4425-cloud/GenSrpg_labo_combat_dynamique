@@ -35,7 +35,7 @@ test("official Showcase Bestiary projects Sylvorne with all 3 canonical visuals 
   assert.equal(card.measures.find(s=>s.key==="physical")?.value,0);
 });
 test("public editor and Bestiary explicitly refresh the published Sylvorne module graph",()=>{
-  const token="carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222";
+  const token="carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-published-list";
   const bestiaryHtml=read("examples/dom-demo/bestiary.html");
   const bestiaryEntry=read("examples/dom-demo/bestiary.js");
   const editorHtml=read("examples/dom-demo/capture-editor-v2.html");

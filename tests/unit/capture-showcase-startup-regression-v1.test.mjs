@@ -365,7 +365,7 @@ test("Human Editor publishes the stable creature library before awaiting showcas
 
   const stableLibraryMessage =
     source.indexOf(
-      "Catalogue Monster Capture historique chargé. Chargement des modèles vitrine"
+      "Chargement des créatures publiées"
     );
   const presetAwait =
     source.indexOf(
@@ -373,7 +373,7 @@ test("Human Editor publishes the stable creature library before awaiting showcas
     );
   const visiblePresetError =
     source.indexOf(
-      "Bibliothèque historique conservée ; erreur modèles vitrine"
+      "Erreur de chargement des créatures publiées"
     );
 
   assert.ok(

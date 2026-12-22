@@ -174,7 +174,7 @@ const server = createServer(async (req, res) => {
           const face=q("[data-creature-front-select]");
           const back=q("[data-creature-back-select]");
           const icon=q("[data-creature-icon-select]");
-          const ready=state.includes("modèles vitrine chargés") &&
+          const ready=state.includes("Créatures publiées chargées") &&
             library?.querySelector('option[value="crea_sylvorne"]') &&
             face?.querySelector('option[value="pack:capture:creature-sylvorne-opponent-01"]') &&
             back?.querySelector('option[value="pack:capture:creature-sylvorne-player-01"]') &&
@@ -455,14 +455,14 @@ const server = createServer(async (req, res) => {
             const select=q("[data-creature-library-select]");
             if(!select?.querySelector('option[value="veuve-jaune"]') ||
                !select?.querySelector('option[value="crea_lumilo"]') ||
-               !q("[data-creature-library-state]")?.textContent?.includes("modèles vitrine chargés")){
+               !q("[data-creature-library-state]")?.textContent?.includes("Créatures publiées chargées")){
               if(++attempts>100){clearInterval(timer);document.body.dataset.creatureIdRenameProbe="timeout";}
               return;
             }
             clearInterval(timer);
             try{
               const original=[...select.options].map(x=>x.value).filter(Boolean);
-              if(original.length!==118)throw Error("expected 118 before rename, got "+original.length);
+              if(original.length!==29)throw Error("expected 29 before rename, got "+original.length);
               const change=(element,value)=>{
                 element.value=value;
                 element.dispatchEvent(new Event("input",{bubbles:true}));
@@ -496,7 +496,7 @@ const server = createServer(async (req, res) => {
               if(q("[data-editor-status]")?.dataset.tone==="error")
                 throw Error("save rejected: "+q("[data-editor-status]").textContent);
               const saved=[...select.options].map(x=>x.value).filter(Boolean);
-              if(saved.length!==118 || new Set(saved).size!==118 ||
+              if(saved.length!==29 || new Set(saved).size!==29 ||
                  saved.includes("veuve-jaune") || !saved.includes("veuve-jaune-auteur"))
                 throw Error("rename duplicated or lost species");
               if(id.value!=="veuve-jaune-auteur" || !id.readOnly)
@@ -515,12 +515,12 @@ const server = createServer(async (req, res) => {
               change(id,"crea_lumilo");
               q("[data-creature-update]").click();
               const after=[...select.options].map(x=>x.value).filter(Boolean);
-              if(after.length!==118 || !after.includes("veuve-jaune-auteur") ||
+              if(after.length!==29 || !after.includes("veuve-jaune-auteur") ||
                  after.filter(x=>x==="crea_lumilo").length!==1)
                 throw Error("collision unexpectedly overwrote a creature");
               if(!/déjà utilisé/i.test(q("[data-editor-status]").textContent))
                 throw Error("collision was not explained");
-              document.body.dataset.creatureIdRenameProbe="ok:rename:reload:collision:118";
+              document.body.dataset.creatureIdRenameProbe="ok:rename:reload:collision:29";
             }catch(error){
               document.body.dataset.creatureIdRenameProbe="fail:"+error.message;
             }
@@ -541,7 +541,7 @@ const server = createServer(async (req, res) => {
             const q=(s)=>document.querySelector(s);
             const creature=q("[data-creature-library-select]");
             const skill=q("[data-skill-library-select]");
-            if(!q("[data-creature-library-state]")?.textContent?.includes("3 modèles vitrine chargés") ||
+            if(!q("[data-creature-library-state]")?.textContent?.includes("Créatures publiées chargées") ||
                !creature?.querySelector('option[value="crea_lumilo"]') ||
                !skill?.querySelector('option[value="cap_light_special_1"]')){
               if(++polls>100){clearInterval(timer);document.body.dataset.healEvolutionProbe="timeout";}
@@ -588,7 +588,7 @@ const server = createServer(async (req, res) => {
             const back=get("[data-creature-movement-back-visual]");
             const choices=[...face?.querySelectorAll('optgroup[data-asset-kind="movement"] option')??[]]
               .map(n=>n.value).filter(Boolean);
-            if(!get("[data-creature-library-state]")?.textContent?.includes("3 modèles vitrine chargés") ||
+            if(!get("[data-creature-library-state]")?.textContent?.includes("Créatures publiées chargées") ||
                !lib?.querySelector('option[value="crea-loup"]') || !face || !back ||
                choices.length < 2 || ![...back.options].some(n=>n.value===choices[1])){
               if(++attempts>95){clearInterval(timer);document.body.dataset.movementFaceBackProbe="timeout:missing-real-catalog"; }
@@ -673,7 +673,7 @@ const server = createServer(async (req, res) => {
           const timer=setInterval(async()=>{
             const get=s=>document.querySelector(s);
             const lib=get("[data-creature-library-select]");
-            if(!get("[data-creature-library-state]")?.textContent?.includes("3 modèles vitrine chargés") ||
+            if(!get("[data-creature-library-state]")?.textContent?.includes("Créatures publiées chargées") ||
                !lib?.querySelector('option[value="crea_foudrillon"]')){
               if(++attempts>95){clearInterval(timer);document.body.dataset.creatureSpriteModeProbe="timeout:showcase"; }
               return;
@@ -787,7 +787,7 @@ const server = createServer(async (req, res) => {
           const timer=setInterval(()=>{
             const creature=q("[data-creature-library-select]");
             const skill=q("[data-skill-library-select]");
-            if(!q("[data-creature-library-state]")?.textContent?.includes("3 modèles vitrine chargés") ||
+            if(!q("[data-creature-library-state]")?.textContent?.includes("Créatures publiées chargées") ||
                !creature?.querySelector('option[value="crea_lumilo"]') ||
                !skill?.querySelector('option[value="cap_light_atk_3"]')) {
               if(++polls>100){clearInterval(timer);document.body.dataset.solarReserveProbe="timeout";}
@@ -831,7 +831,7 @@ const server = createServer(async (req, res) => {
           const timer=setInterval(async()=>{
             const lib=document.querySelector("[data-skill-library-select]");
             const ready=document.querySelector("[data-creature-library-state]")
-              ?.textContent?.includes("3 modèles vitrine chargés");
+              ?.textContent?.includes("Créatures publiées chargées");
             if(!ready || !lib?.querySelector('option[value="lib_aqua_heal"]')){
               if(++attempts>70){clearInterval(timer);document.body.dataset.markerProbe="timeout";}
               return;
@@ -1417,7 +1417,7 @@ const server = createServer(async (req, res) => {
         const timer=setInterval(()=>{
           const library=document.querySelector("[data-skill-library-select]");
           const ready=document.querySelector("[data-creature-library-state]")
-            ?.textContent?.includes("3 modèles vitrine chargés");
+            ?.textContent?.includes("Créatures publiées chargées");
           if(!ready || !library?.querySelector('option[value="cap_earth_atk_4"]')){
             if(++attempts>70){clearInterval(timer);document.body.dataset.fxQuickProbe="timeout";}
             return;
@@ -1505,7 +1505,7 @@ const server = createServer(async (req, res) => {
           const library=document.querySelector("[data-skill-library-select]");
           const defense=document.querySelector('[data-stat-value="defense"]');
           const showcaseReady = document.querySelector("[data-creature-library-state]")
-            ?.textContent?.includes("3 modèles vitrine chargés");
+            ?.textContent?.includes("Créatures publiées chargées");
           if (!showcaseReady || !library?.querySelector('option[value="cap_fire_atk_6"]') ||
               !library?.querySelector('option[value="lib_aqua_heal"]') || !defense) {
             if (++attempts > 50) {clearInterval(timer);document.body.dataset.contextHelpProbe="timeout";}
@@ -1564,7 +1564,7 @@ const server = createServer(async (req, res) => {
           const library=document.querySelector("[data-skill-library-select]");
           const option=library?.querySelector('option[value="cap_water_special_2"]');
           const showcaseReady=document.querySelector("[data-creature-library-state]")
-            ?.textContent?.includes("3 modèles vitrine chargés");
+            ?.textContent?.includes("Créatures publiées chargées");
           if(!showcaseReady || !option){
             if(++attempts>80){clearInterval(timer);document.body.dataset.waterVeilUltimateProbe="timeout";}
             return;
@@ -1833,7 +1833,7 @@ const server = createServer(async (req, res) => {
             }
             clearInterval(timer);
             try {
-              for (const id of ["crea_aquafin","crea_maraileron","crea_mossback","crea-loup"]) {
+              for (const id of ["crea_nat_1","crea_maraileron","crea_mossback","crea-loup"]) {
                 creature.value=id;
                 creature.dispatchEvent(new Event("change",{bubbles:true}));
                 const level=document.querySelector("[data-creature-level]").value;
@@ -1866,8 +1866,8 @@ const server = createServer(async (req, res) => {
             const creature=document.querySelector("[data-creature-library-select]");
             const skill=document.querySelector("[data-skill-library-select]");
             const state=document.querySelector("[data-creature-library-state]");
-            if (!state?.textContent?.includes("3 modèles vitrine chargés") ||
-                !creature?.querySelector('option[value="crea_aquafin"]') ||
+            if (!state?.textContent?.includes("Créatures publiées chargées") ||
+                !creature?.querySelector('option[value="crea_maraileron"]') ||
                 !skill?.querySelector('option[value="lib_tidal_bite"]')) {
               if (++attempts > 50) {clearInterval(timer);document.body.dataset.elementLibraryProbe="timeout";}
               return;
@@ -1882,11 +1882,11 @@ const server = createServer(async (req, res) => {
               if (!["Feu","Eau"].every(x=>skillGroups.includes(x)))
                 throw Error("skill groups: "+skillGroups.join(","));
               const ids=[...creature.options].map(x=>x.value).filter(Boolean);
-              if(ids.length!==118 || new Set(ids).size!==118)
+              if(ids.length!==29 || new Set(ids).size!==29)
                 throw Error("creature identity count "+ids.length);
-              creature.value="crea_aquafin";
+              creature.value="crea_maraileron";
               creature.dispatchEvent(new Event("change",{bubbles:true}));
-              if(document.querySelector("[data-creature-id]").value!=="crea_aquafin")
+              if(document.querySelector("[data-creature-id]").value!=="crea_maraileron")
                 throw Error("creature selection lost ID");
               creature.value="crea_dracendre";
               creature.dispatchEvent(new Event("change",{bubbles:true}));
@@ -1933,7 +1933,7 @@ const server = createServer(async (req, res) => {
         const timer=setInterval(()=>{
           const library=document.querySelector("[data-skill-library-select]");
           const state=document.querySelector("[data-creature-library-state]");
-          if(!state?.textContent?.includes("3 modèles vitrine chargés") ||
+          if(!state?.textContent?.includes("Créatures publiées chargées") ||
              !library?.querySelector('option[value="lib_aqua_heal"]')){
             if(++attempts>70){clearInterval(timer);document.body.dataset.damageReflectionProbe="fail:timeout";}
             return;
@@ -2001,7 +2001,7 @@ const server = createServer(async (req, res) => {
         let attempts=0;
         const timer=setInterval(()=>{
           const library=document.querySelector("[data-skill-library-select]");
-          if(!document.querySelector("[data-creature-library-state]")?.textContent?.includes("3 modèles vitrine chargés") ||
+          if(!document.querySelector("[data-creature-library-state]")?.textContent?.includes("Créatures publiées chargées") ||
               !library?.querySelector('option[value="lib_aqua_heal"]')){
             if(++attempts>70){clearInterval(timer);document.body.dataset.zoneStatusProbe="fail:timeout";}
             return;
@@ -2093,7 +2093,7 @@ const server = createServer(async (req, res) => {
         const timer=setInterval(()=>{
           const library=document.querySelector("[data-skill-library-select]");
           const status=document.querySelector("[data-creature-library-state]")?.textContent??"";
-          if(!status.includes("3 modèles vitrine chargés") ||
+          if(!status.includes("Créatures publiées chargées") ||
               !library?.querySelector('option[value="lib_aqua_heal"]')){
             if(++attempts>85){clearInterval(timer);document.body.dataset.zoneMarkerProbe="fail:timeout";}
             return;
@@ -2205,7 +2205,7 @@ const server = createServer(async (req, res) => {
           // Catalog options appear *before* asynchronously loaded authored Showcase
           // creature transfers replace the historical drafts. Only probe the
           // final official author state, otherwise Moussados reads as "legacy".
-          const showcaseReady=libraryState?.textContent?.includes("3 modèles vitrine chargés")===true;
+          const showcaseReady=libraryState?.textContent?.includes("Créatures publiées chargées")===true;
           if(!showcaseReady ||
              !library?.querySelector('option[value="crea_foudrillon"]') ||
              !library?.querySelector('option[value="crea_mossback"]')){
@@ -2349,10 +2349,13 @@ function assertCreatures(dom, scenario) {
         "; jsError=" + error.slice(0,600));
     }
   }
-  if (options.length !== 118 || new Set(options).size !== 118) {
-    throw new Error(scenario + ": expected 118 unique creature ids; got " + options.length);
+  if (options.length !== 29 || new Set(options).size !== 29) {
+    throw new Error(scenario + ": expected 29 unique creature ids; got " + options.length);
   }
-  console.log(scenario + ": " + options.length + " active creatures, all required IDs present");
+  for (const ghost of ["crea_braiseau", "crea_aquafin"]) {
+    if (options.includes(ghost)) throw new Error(scenario + ": unpublished creature is listed: " + ghost);
+  }
+  console.log(scenario + ": " + options.length + " published creatures, no unpublished one listed");
 }
 
 function assertAquaHealSkill(dom, scenario) {
@@ -2388,7 +2391,7 @@ try {
   assertCreatures(normalDom, "normal browser bootstrap");
   const renameDom=await dumpDom(url+"?verify-creature-id-rename=1");
   const renameProbe=renameDom.match(/data-creature-id-rename-probe="([^"]+)"/)?.[1]??"missing";
-  if(renameProbe!=="ok:rename:reload:collision:118")
+  if(renameProbe!=="ok:rename:reload:collision:29")
     throw Error("Real Chrome creature ID change/collision regression: "+renameProbe+
       " JS="+(renameDom.match(/data-bootstrap-error="([^"]+)"/)?.[1]??"none"));
   console.log("Veuve jaune ID: actual editor rename, reload and conflicting ID rejection verified in Chromium");
@@ -2532,13 +2535,13 @@ try {
   const elementProbe=elementDom.match(/data-element-library-probe="([^"]+)"/)?.[1] ?? "missing";
   if(elementProbe!=="ok:106:multi:skill:asset")
     throw Error("Real editor element grouping / identity regression: "+elementProbe);
-  console.log("Element library UI: 106 unique creatures, fire/water/air groups, multi-element and same-name IDs retained, asset groups");
+  console.log("Element library UI: published creatures only, fire/water/air groups, multi-element and same-name IDs retained, asset groups");
   const markerDom=await dumpDom(url+"?verify-markers=1");
   assertCreatures(markerDom,"marker library and active skill editor real browser bootstrap");
   const markerProbe=markerDom.match(/data-marker-probe="([^"]+)"/)?.[1] ?? "missing";
   if(markerProbe!=="ok:library:periodic:cost:placement:consume:roundtrip:combat-export:permanent")
     throw Error("Native marker authoring / skill roundtrip regression: "+markerProbe);
-  console.log("Shared marker library and skill UI: real Chrome authoring, 106 creatures, placement/consume and combat export");
+  console.log("Shared marker library and skill UI: real Chrome authoring, published creatures, placement/consume and combat export");
   const guardDom=await dumpDom(url+"?verify-creature-reaction=1");
   assertCreatures(guardDom,"per-creature reaction real browser bootstrap");
   const guardProbe=guardDom.match(/data-creature-reaction-probe="([^"]+)"/)?.[1] ?? "missing";
@@ -2569,7 +2572,7 @@ try {
   const reflectionProbe=reflectionDom.match(/data-damage-reflection-probe="([^"]+)"/)?.[1] ?? "missing";
   if(reflectionProbe!=="ok:35:12000")
     throw Error("Human Editor saved reflection status is missing from real export: "+reflectionProbe);
-  console.log("Damage reflection real editor: 35% during 12s saved and exported, 106 creatures retained");
+  console.log("Damage reflection real editor: 35% during 12s saved and exported, published creatures retained");
   const zoneStatusDom=await dumpDom(url+"?verify-zone-status=1");
   assertCreatures(zoneStatusDom,"zone status actual editor bootstrap");
   const zoneStatusProbe=zoneStatusDom.match(/data-zone-status-probe="([^"]+)"/)?.[1] ?? "missing";
