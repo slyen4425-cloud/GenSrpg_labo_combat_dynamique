@@ -1,5 +1,6 @@
 import {normalizeInitiativeV1} from './initiative-v1.js';
 import {normalizeNonRecruitableIdsV1} from './character-roles-v1.js';
+import {normalizeHeroAppearancesV1} from './hero-appearance-v1.js';
 import {normalizeHeroCreatureIdsV1} from './hero-combatants-v1.js';
 import {normalizeCaptureHudLayoutV1} from './capture-hud-layout-v1.js';
 import {normalizeCombatStyleV1,normalizeCombatActiveSlotsV1} from './combat-style-v1.js';
@@ -399,6 +400,7 @@ export function normalizeCaptureDatabaseV1(
   // Playable heroes of this universe: existing creature sheets only.
   if(rawMetadata?.nonRecruitableCreatureIdsV1!==undefined)
     normalizeNonRecruitableIdsV1(rawMetadata.nonRecruitableCreatureIdsV1);
+  if(rawMetadata?.heroAppearancesV1!==undefined)normalizeHeroAppearancesV1(rawMetadata.heroAppearancesV1);
   if(rawMetadata?.heroCreatureIdsV1!==undefined)
     normalizeHeroCreatureIdsV1(rawMetadata.heroCreatureIdsV1,{creatureIds});
   const metadata=normalizeJsonValue(
