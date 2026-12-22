@@ -192,3 +192,4 @@ body:has(.bestiary[data-embedded="true"]){min-height:0;background:#101d2e}
  .bestiary[data-embedded="true"] .portrait-frame{width:min(40%,200px);min-height:120px;aspect-ratio:1.4;margin-inline:auto}
  .bestiary[data-embedded="true"] .information-grid{gap:8px}
 }
+.stat__icon--emoji{display:inline-flex;align-items:center;justify-content:center;font-size:19px;line-height:1}

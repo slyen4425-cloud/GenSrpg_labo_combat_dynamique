@@ -2489,3 +2489,7 @@ html {
 .balance-badge[data-verdict="strong"] { background: #b5452f; }
 .balance-badge[data-verdict="weak"] { background: #2f5fa8; }
 .balance-badge[hidden] { display: none; }
+/* Stat icon chosen in the stat editor (emoji form) and its live preview. */
+.stat-value-card__icon--emoji{display:inline-flex;align-items:center;justify-content:center;font-size:19px;line-height:1}
+.stat-definition-icon-preview{display:inline-flex;align-items:center;margin-right:6px;vertical-align:middle}
+.stat-definition-icon-preview:empty{display:none}

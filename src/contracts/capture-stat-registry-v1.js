@@ -22,7 +22,9 @@ const STAT_FIELDS = new Set([
   "maxEnergyPerPoint",
   "healPctPerPoint",
   "movementSpeedPctPerPoint",
-  "maxValue"
+  "maxValue",
+  "icon",
+  "iconAssetId"
 ]);
 
 const OPTIONAL_PER_POINT_FIELDS = Object.freeze([
@@ -78,6 +80,32 @@ function positiveNumber(value, field) {
   return number;
 }
 
+const STAT_ICON_MAX_CODE_POINTS = 8;
+
+function optionalIconFields(value, field) {
+  const out = {};
+  if (value.icon != null) {
+    if (typeof value.icon !== "string") {
+      throw new TypeError(field + ".icon must be a string");
+    }
+    const icon = value.icon.trim();
+    if ([...icon].length > STAT_ICON_MAX_CODE_POINTS) {
+      throw new RangeError(
+        field + ".icon is too long (" + STAT_ICON_MAX_CODE_POINTS + " max)"
+      );
+    }
+    if (icon !== "") out.icon = icon;
+  }
+  if (value.iconAssetId != null) {
+    if (typeof value.iconAssetId !== "string") {
+      throw new TypeError(field + ".iconAssetId must be a string");
+    }
+    const assetId = value.iconAssetId.trim();
+    if (assetId !== "") out.iconAssetId = assetId;
+  }
+  return out;
+}
+
 function normalizeStat(raw, index) {
   const field = "stats[" + index + "]";
   const value = objectValue(raw, field);
@@ -125,6 +153,11 @@ function normalizeStat(raw, index) {
         field + ".maxHpPerPoint",
         0
       ),
+    // Optional icon chosen in the stat editor (21 December 2026): a short
+    // emoji/text (« 🔮 ») and/or an icon of the shared asset catalog. Written
+    // only when set, so older registries keep their exact shape. Display
+    // order: catalog icon, then emoji, then the published default icon.
+    ...optionalIconFields(value, field),
     // Optional author cap on the stat value (e.g. endurance 100). Absent or
     // null = no limit. The stat-values contract applies it everywhere.
     ...(value.maxValue != null

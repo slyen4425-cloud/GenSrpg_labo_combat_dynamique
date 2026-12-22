@@ -30,6 +30,28 @@ export function captureUiPublishedStatIconV1(catalogOrAssets,id){
     Number(a.resource?.frameCount??1)!==1)return null;
  return Object.freeze({assetId,file});
 }
+// Icon of one stat as the author set it in the stat editor (21 December
+// 2026). Order: catalog icon chosen for the stat (iconAssetId), then its
+// emoji/text (icon), then the published default icon of a historical stat.
+// Returns {assetId,file} or {assetId,url} for an image, {emoji} for text,
+// or null. Never invents an icon for a new stat that has none.
+export function captureStatIconV1(catalogOrAssets,definition,statId=definition?.id){
+ const assets=Array.isArray(catalogOrAssets)?catalogOrAssets:
+   Array.isArray(catalogOrAssets?.assets)?catalogOrAssets.assets:[];
+ const chosen=typeof definition?.iconAssetId==="string"&&definition.iconAssetId
+   ? assets.find(x=>x?.id===definition.iconAssetId) : null;
+ if(chosen?.assetType==="icon"&&chosen.mediaType!=="audio"){
+   const file=chosen.resource?.file;
+   if(typeof file==="string"&&/^[\w][\w./-]*\.(?:webp|png|gif|jpe?g|svg)$/i.test(file)&&!file.includes(".."))
+     return Object.freeze({assetId:chosen.id,file});
+   const url=chosen.resource?.runtimeUrl;
+   if(typeof url==="string"&&/^(?:blob:|data:image\/|https:\/\/)/.test(url))
+     return Object.freeze({assetId:chosen.id,url});
+ }
+ if(typeof definition?.icon==="string"&&definition.icon.trim())
+   return Object.freeze({emoji:definition.icon.trim()});
+ return captureUiPublishedStatIconV1(assets,statId);
+}
 // Discover true damage channels by reading authored nested effects, never by
 // interpreting text or manufacturing gameplay damage.
 export function captureSkillDamageChannelsV1(definition){
