@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>GenSrpG Lab — Éditeur Capture</title>
   <link rel="stylesheet" href="./demo.css?v=team-right-20261220-atb-side-20261219-status-model-opacity-20261118-wall-layer-scale-xy-20261101-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-combat-test-20261222">
-  <link rel="stylesheet" href="./capture-editor-v2.css?v=start-full-stat-icons-20261221-combat-test-20261222-team-max-20261222-balance-20261220-phone-pc-arena-parity-20261103-reflection-layout-20261104-barrier-side-layout-20261105-recolor-sliders-20261113-soundtrack-four-tabs-20261115">
+  <link rel="stylesheet" href="./capture-editor-v2.css?v=start-full-stat-icons-20261221-combat-test-20261222-side-profiles-20261222-balance-20261220-phone-pc-arena-parity-20261103-reflection-layout-20261104-barrier-side-layout-20261105-recolor-sliders-20261113-soundtrack-four-tabs-20261115">
   <style>
     [data-creature-view-settings][hidden] { display: none; }
     [data-skill-charged-effects-config][hidden] { display: none !important; }
@@ -55,7 +55,7 @@
         <span>Musiques</span>
         <small>Bandes-son · ambiances</small>
       </button>
-      <a class="bestiary-link" href="./bestiary.html?v=carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-team-max-20261222" aria-label="Ouvrir le Bestiaire Capture">
+      <a class="bestiary-link" href="./bestiary.html?v=carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-side-profiles-20261222-team-max-20261222" aria-label="Ouvrir le Bestiaire Capture">
         <span>Bestiaire</span>
         <small>Fiches · créatures prêtes</small>
       </a>
@@ -389,6 +389,8 @@
         <details class="creature-appearance-group" data-creature-appearance-group="animations" open>
           <summary><strong>3. Animations</strong><small>Idle · déplacement · attaques · KO</small></summary>
           <div class="creature-appearance-group__body">
+        <label class="switch-line"><input type="checkbox" data-creature-side-mirror checked><span>Vue de côté : profil gauche automatique (miroir)</span></label>
+        <p class="note">Combat vu de côté : la case FACE reçoit un profil qui regarde à <strong>droite</strong>. Coché, ton équipe l’utilise en miroir et la case DOS ne sert pas. Décoché, ton équipe utilise la case DOS : mets-y un profil qui regarde à <strong>gauche</strong>. En temps réel, FACE et DOS restent la face et le dos.</p>
         <section class="creature-animation-chapter" aria-label="Réglages idle">
           <h3 class="creature-animation-title">REPOS (IDLE) <small>moteur · GIF · combinaison</small></h3>
           <fieldset data-creature-idle-settings>
@@ -401,10 +403,10 @@
                   <option value="both">Moteur + GIF simultanément</option>
                 </select>
               </label>
-              <label>Idle — FACE (adversaire)
+              <label>Idle — FACE (adversaire) / profil droit
                 <select data-creature-idle-front-visual data-asset-role="idle"><option value="">Aucune animation</option></select>
               </label>
-              <label>Idle — DOS (joueur)
+              <label>Idle — DOS (joueur) / profil gauche
                 <select data-creature-idle-back-visual data-asset-role="idle"><option value="">Même animation que face si définie</option></select>
               </label>
               <label>Taille réelle idle FACE (×)
@@ -440,10 +442,10 @@
         <fieldset data-creature-movement-appearance>
           <legend>Animation de déplacement (propre à la créature)</legend>
           <div class="grid two">
-            <label>Sprite de déplacement — FACE (adversaire)
+            <label>Sprite de déplacement — FACE (adversaire) / profil droit
               <select data-creature-movement-visual data-asset-role="movement"><option value="">Apparence normale</option></select>
             </label>
-            <label>Sprite de déplacement — DOS (joueur)
+            <label>Sprite de déplacement — DOS (joueur) / profil gauche
               <select data-creature-movement-back-visual data-asset-role="movement"><option value="">Même sprite que la face (si défini)</option></select>
             </label>
             <label>Mode d'animation
@@ -493,10 +495,10 @@
         <fieldset data-creature-ranged-attack-appearance>
           <legend>Animation de la créature — attaque à distance</legend>
           <div class="grid two">
-            <label>Sprite d'attaque — FACE (adversaire)
+            <label>Sprite d'attaque — FACE (adversaire) / profil droit
               <select data-creature-ranged-attack-visual data-asset-role="attack"><option value="">Animation normale de combat</option></select>
             </label>
-            <label>Sprite d'attaque — DOS (joueur)
+            <label>Sprite d'attaque — DOS (joueur) / profil gauche
               <select data-creature-ranged-attack-back-visual data-asset-role="attack"><option value="">Même sprite que la face (si défini)</option></select>
             </label>
             <label>Position FACE — horizontal X (px)
@@ -546,7 +548,7 @@
             <legend>Animation de défaite — une lecture, dernière pose conservée</legend>
             <div class="grid two">
               <div>
-                <label>KO — FACE (adversaire)
+                <label>KO — FACE (adversaire) / profil droit
                   <select data-creature-ko-front-visual data-asset-role="ko" data-ko-view="opponent"><option value="">Automatique (modèle officiel)</option><option value="__engine__">Moteur uniquement</option></select>
                 </label>
                 <label>Taille réelle KO (0 = automatique)
@@ -560,7 +562,7 @@
                 <div style="width:160px;height:160px;overflow:hidden;display:grid;place-items:center"><canvas data-creature-ko-front-preview hidden style="width:100%;height:100%;object-fit:contain;transform-origin:50% 82%"></canvas></div>
               </div>
               <div>
-                <label>KO — DOS (joueur)
+                <label>KO — DOS (joueur) / profil gauche
                   <select data-creature-ko-back-visual data-asset-role="ko" data-ko-view="player"><option value="">Automatique (modèle officiel)</option><option value="__engine__">Moteur uniquement</option></select>
                 </label>
                 <label>Taille réelle KO (0 = automatique)
@@ -3024,6 +3026,6 @@
     </template>
   </section>
 
-  <script type="module" src="./capture-editor-v2.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-team-max-20261222"></script>
+  <script type="module" src="./capture-editor-v2.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-side-profiles-20261222-team-max-20261222"></script>
 </body>
 </html>

@@ -241,7 +241,8 @@ export async function mountCombatDemo({
   fetchImpl = fetch,
   nativeVisualSource = null,
   initialArenaLight = null,
-  sideSpriteMirror = false
+  sideSpriteMirror = false,
+  sideViewSeparateCreatureIds = []
 }) {
   if (!root || typeof root.querySelector !== "function") {
     throw new TypeError("root must provide querySelector()");
@@ -384,7 +385,8 @@ export async function mountCombatDemo({
           initialVisible: container.hidden !== true,
           getArenaLight: () => arenaLight,
           usePhoneArenaAuthorOffsets: true,
-          sideSpriteMirror
+          sideSpriteMirror,
+          sideViewSeparateCreatureIds
         })
       ];
     })
@@ -671,7 +673,7 @@ export async function mountCombatDemo({
     const movementAppearance = slot.playMovementAppearance(
       creatureMovementAppearanceForViewV1(slot.meta, slot.view),
       durationMs,
-      sideSpriteMirror ? 1 : (slot.view === "player" ? 1 : -1)
+      sideSpriteMirror ? slot.sideDirection : (slot.view === "player" ? 1 : -1)
     );
     const handle = slot.renderer.play(plan);
     const finished = handle.finished
@@ -785,7 +787,7 @@ export async function mountCombatDemo({
       if(koVisual?.url){
         const authored=planAuthoredCreatureKoV1({actor:slot.actor,visual:koVisual});
         const duration=authored.segments[0].durationMs;
-        const appearance=slot.playMovementAppearance(koVisual,duration,sideSpriteMirror?1:(slot.view==="player"?1:-1));
+        const appearance=slot.playMovementAppearance(koVisual,duration,sideSpriteMirror?slot.sideDirection:(slot.view==="player"?1:-1));
         let timer;
         const timeout=new Promise(resolve=>{timer=setTimeout(()=>resolve(false),1500);});
         return Promise.race([appearance?.ready??Promise.resolve(false),timeout]).then(ready=>{
@@ -810,7 +812,7 @@ export async function mountCombatDemo({
           ? slot.playMovementAppearance(
               holdAttackPose ? { ...rangedVisual, playbackMode: "hold-last" } : rangedVisual,
               plan.segments.reduce((sum, segment) => sum + segment.durationMs, 0),
-              sideSpriteMirror ? 1 : (slot.view === "player" ? 1 : -1)
+              sideSpriteMirror ? slot.sideDirection : (slot.view === "player" ? 1 : -1)
             )
           : null;
 
@@ -978,7 +980,7 @@ export async function mountCombatDemo({
       ? slot.playMovementAppearance(
           approachAppearance,
           approachMode === "aerial" ? planDurationMs : travelMs,
-          sideSpriteMirror ? 1 : (targetCenterX >= actorCenterX ? 1 : -1)
+          sideSpriteMirror ? slot.sideDirection : (targetCenterX >= actorCenterX ? 1 : -1)
         )
       : null;
     // This is the same sprite/collision owner as locomotion, not a second
@@ -987,7 +989,7 @@ export async function mountCombatDemo({
     const aerialAttackAppearance = approachMode === "aerial"
       ? creatureAerialAppearanceForPhaseV1(slot.meta, slot.view, "aerial-arc-impact")
       : null;
-    const appearanceDirection = sideSpriteMirror ? 1 : (targetCenterX >= actorCenterX ? 1 : -1);
+    const appearanceDirection = sideSpriteMirror ? slot.sideDirection : (targetCenterX >= actorCenterX ? 1 : -1);
     const handle = slot.renderer.play(plan);
     // Burrow FX follows the same visual travelMs/geometry as Animation Core.
     // It never owns collisions, gameplay presence or impact timing.
@@ -1386,7 +1388,8 @@ function createSlot({
   initialVisible = true,
   getArenaLight = () => normalizeArenaShadowLightV1(),
   usePhoneArenaAuthorOffsets = false,
-  sideSpriteMirror = false
+  sideSpriteMirror = false,
+  sideViewSeparateCreatureIds = []
 }) {
   const slotContainer =
     container ??
@@ -1410,6 +1413,9 @@ function createSlot({
     motion, image, collisionModel,onAppearanceChange:syncAppearanceShadow
   });
 
+  // A team creature with its own left profile shows its DOS art, unmirrored.
+  const declaredView = view;
+  let separateProfile = false;
   let facing = 1;
   let meta = null;
   let actor = null;
@@ -1424,7 +1430,7 @@ function createSlot({
   // Cache only presentation geometry for each collision-owned first-frame
   // mask. No new image loader, collision model, or per-frame timer.
   function setFacing(next) {
-    if (!sideSpriteMirror || next===facing) return false;
+    if (!sideSpriteMirror || separateProfile || next===facing) return false;
     facing=next;
     motion.style.setProperty(SIDE_SPRITE_MIRROR_VAR_V1,String(facing));
     applyShadowLight();
@@ -1528,7 +1534,7 @@ function createSlot({
           ...normalizedActor,
           positionScaleVar: CAPTURE_ARENA_AUTHOR_OFFSET_CSS_VAR,
           ...(sideSpriteMirror ? {sideSpriteMirror:true} : {}),
-          get facing(){return sideSpriteMirror?(facing<0?"left":"right"):normalizedActor.facing;}
+          get facing(){return !sideSpriteMirror?normalizedActor.facing:(separateProfile||facing<0?"left":"right");}
         })
       : normalizedActor;
 
@@ -1624,6 +1630,13 @@ function createSlot({
     }
 
     meta = nextMeta;
+    separateProfile = sideSpriteMirror && slotContainer.dataset?.demoSide === "local" &&
+      sideViewSeparateCreatureIds.includes(meta.id);
+    view = separateProfile ? "player" : declaredView;
+    if (separateProfile && facing !== 1) {
+      facing = 1;
+      motion.style.setProperty(SIDE_SPRITE_MIRROR_VAR_V1, "1");
+    }
     label.textContent = displayName ?? meta.name;
     if (profileLabel) {
       profileLabel.textContent = meta.profile;
@@ -1704,7 +1717,10 @@ function createSlot({
 
   return {
     key,
-    view,
+    get view(){return view;},
+    // Side view: authored motion is mirrored with the sprite (1); an
+    // unmirrored left profile moves leftwards (-1).
+    get sideDirection(){return separateProfile?-1:1;},
     image,
     motion,
     shadowElement,
