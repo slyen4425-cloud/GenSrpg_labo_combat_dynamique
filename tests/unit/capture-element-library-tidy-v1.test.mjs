@@ -73,7 +73,7 @@ test("historical 110 sources and eight aliases still yield 102 canonical unique 
 
 test("editor grouping remains a read-only projection of active owners and retains asset role filters", async () => {
   const source=await read("src/ui/capture-editor-human-v2.js");
-  assert.match(source,/humanCreatureSelectorGroupsV1\(\s*\[\.\.\.configuredCreatures\.values\(\)\]/);
+  assert.match(source,/humanCreatureSelectorGroupsV1\(\s*listedCreatureRecords\(\)/);
   assert.match(source,/humanVisualAssetGroupsV1\(\s*groupAssets\s*\)/);
   assert.match(source,/captureEditorAssetMatchesRoleV1/);
   assert.match(source,/humanSkillDuplicateNameIdsV1/);
