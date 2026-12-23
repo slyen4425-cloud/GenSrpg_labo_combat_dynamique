@@ -1,3 +1,7 @@
+# 2026-12-23 — Créatures énormes au début du combat et pendant les compétences
+
+Cause : le modèle fixe (montré avant le chargement de l'idle, à la pose de lancement, au hit) recopiait l'échelle de l'idle animé, alors que les deux dessins n'ont pas les mêmes marges (jusqu'à 2,16 fois trop grand : Dracendre dos). Correction : `src/assets/creature-rest-pose-v1.js` mesure le corps visible des deux images et cale le modèle fixe (taille et sol) sur l'idle ; la taille et le décalage d'idle de l'éditeur pilotent toujours les deux. Modèle non peint pendant la mesure (4 s au plus). Aucune donnée ni média modifié.
+
 # 2026-12-21 — Miroir des sprites du combat horizontal ATB (NON GREEN)
 Base c2f7706066c04289b1f2dce046bb7c1dfe487d01, lot temporaire work/atb-side-sprite-mirror-20261221. Périmètre et tests : [LAB_ATB_SIDE_SPRITE_MIRROR_20261221.md](LAB_ATB_SIDE_SPRITE_MIRROR_20261221.md). Aucune duplication de média ; direction par cible ; mode temps réel inchangé. Tests unitaires locaux : 3/3 ; test réel Chromium ajouté à la CI, non exécuté localement (binaire absent). Validation du lot et publication Hub en attente.
 

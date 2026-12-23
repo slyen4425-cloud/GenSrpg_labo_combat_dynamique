@@ -3,6 +3,10 @@
 import { applySpriteVisual,fxAuthorPixelsV1 } from "./dom-skill-fx.js";
 import {playCreatureIdleStripV1} from "../../assets/creature-idle-preview-v1.js";
 import {composeCreatureMovementPoseV1} from "./dom-keyframes.js";
+import {matchRestPoseToIdleV1,measureCreatureBodyV1} from "../../assets/creature-rest-pose-v1.js?v=rest-size-20261223";
+
+// Beyond this delay the model is shown at its native size rather than stay hidden.
+const REST_MEASURE_TIMEOUT_MS = 4000;
 
 export function createDomCreatureMovementVisualV1({ motion, image, collisionModel, onAppearanceChange = () => {} }) {
   if (!motion || !image || !collisionModel) throw new TypeError("motion/image/collisionModel required");
@@ -88,26 +92,62 @@ export function createDomCreatureMovementVisualV1({ motion, image, collisionMode
   }
 
   // The fixed model shown between appearances (hit, cast pose, attack
-  // without an authored strip) uses the SAME authored size/offset as the
-  // creature's idle animation, so the body never jumps in scale. Without an
-  // animated idle the historic native size is kept. Edited via idle fields.
+  // without an authored strip) keeps the VISIBLE size of the animated idle, so
+  // the body never jumps. It follows the idle size and offsets of the editor.
+  // Without an animated idle the historic native size is kept.
   let restPose = null;
+  let restToken = 0;
+  const originalClipPath = image.style.clipPath ?? "";
   function applyRestPose() {
     if (restPose) {
       const arena=motion.closest?.("[data-combat-arena]") ?? null;
-      image.style.transform = composeCreatureMovementPoseV1({arena,visual:restPose,authorPixels:fxAuthorPixelsV1});
-      collisionModel.setPresentationScale(Number(restPose.displayScale) > 0 ? Number(restPose.displayScale) : 1);
+      const pose=composeCreatureMovementPoseV1({arena,visual:restPose,authorPixels:fxAuthorPixelsV1});
+      const shift=restPose.shiftXPct||restPose.shiftYPct
+        ? "translate("+restPose.shiftXPct.toFixed(2)+"%, "+restPose.shiftYPct.toFixed(2)+"%) " : "";
+      image.style.transform = shift+pose;
+      collisionModel.setPresentationScale(restPose.displayScale);
     } else {
       image.style.transform = originalTransform;
       collisionModel.setPresentationScale(1);
     }
   }
   function setRestPose(visual) {
-    restPose = visual && (Number(visual.displayScale) > 0 || visual.offsetX || visual.offsetY)
-      ? Object.freeze({displayScale:Number(visual.displayScale) > 0 ? Number(visual.displayScale) : 1,
-        offsetX:Number(visual.offsetX)||0, offsetY:Number(visual.offsetY)||0})
-      : null;
+    const token = ++restToken;
+    image.style.clipPath = originalClipPath;
+    const authored = visual ? Object.freeze({
+      displayScale:Number(visual.displayScale) > 0 ? Number(visual.displayScale) : 1,
+      offsetX:Number(visual.offsetX)||0, offsetY:Number(visual.offsetY)||0}) : null;
+    const documentRef = image.ownerDocument;
+    if (!visual?.url || !sourceUrl || typeof documentRef?.createElement !== "function") {
+      restPose = authored;
+      if (!active) applyRestPose();
+      return;
+    }
+    // Never paint the model at a guessed size: keep it unpainted (collision
+    // mask and layout untouched) while both pictures are being measured.
+    restPose = null;
     if (!active) applyRestPose();
+    image.style.clipPath = "inset(50%)";
+    const reveal = () => { image.style.clipPath = originalClipPath; };
+    const win = documentRef.defaultView;
+    const timer = win?.setTimeout?.(() => { if (token === restToken) reveal(); }, REST_MEASURE_TIMEOUT_MS);
+    Promise.all([
+      measureCreatureBodyV1(documentRef, visual.url, visual.frameCount),
+      measureCreatureBodyV1(documentRef, sourceUrl)
+    ]).then(([idleBody, modelBody]) => {
+      if (disposed || token !== restToken) return;
+      win?.clearTimeout?.(timer);
+      restPose = matchRestPoseToIdleV1(authored, idleBody, modelBody);
+      if (!active) {
+        applyRestPose();
+        onAppearanceChange(null);
+      }
+      reveal();
+    });
+  }
+  // Ground shadow of the standing model, in the same place and size as its body.
+  function restShadowPose() {
+    return restPose;
   }
 
   function preparedKey(visual) {
@@ -266,7 +306,7 @@ export function createDomCreatureMovementVisualV1({ motion, image, collisionMode
   }
 
   return Object.freeze({
-    prepare, play, cancel, setRestPose,
+    prepare, play, cancel, setRestPose, restShadowPose,
     tintTarget() {
       return active?.node
         ? Object.freeze({ host: active.node, maskUrl: active.tintMaskUrl })
