@@ -124,6 +124,8 @@ export function applyCombatCrowdLayoutV1({ root, localActorIds, enemyActorIds })
     card.style.setProperty("--crowd-card-row", String(Math.floor(index / 3)));
     card.style.setProperty("--crowd-card-col2", String(index % 2));
     card.style.setProperty("--crowd-card-row2", String(Math.floor(index / 2)));
+    card.style.setProperty("--crowd-card-col4", String(index % 4));
+    card.style.setProperty("--crowd-card-row4", String(Math.floor(index / 4)));
   });
 }
 

@@ -1,6 +1,6 @@
 import {normalizeInitiativeV1} from '../contracts/initiative-v1.js';
 import {captureHudSkillRoleV1,normalizeCaptureHudLayoutV1} from '../contracts/capture-hud-layout-v1.js';
-import {ensureCombatCrowdSlotsV1,applyCombatCrowdLayoutV1,applyCombatPlacementsV1} from "./combat-crowd-slots-v1.js?v=placements-20261223-summon-20261223-team-left-20261223";
+import {ensureCombatCrowdSlotsV1,applyCombatCrowdLayoutV1,applyCombatPlacementsV1} from "./combat-crowd-slots-v1.js?v=placements-20261223-summon-20261223-team-left-20261223-turns-20261223";
 import {mountCaptureHudLayoutPreviewV1} from './capture-hud-layout-preview-v1.js';
 import {resolveCaptureCombatBattleOutcomeV1} from "./capture-combat-battle-outcome-v1.js";
 import {createDomDecoyOverlayV1} from "../adapters/renderer/dom-decoy-overlay-v1.js";
@@ -30,7 +30,7 @@ import {
   targetRelation
 } from "../core/combat/targeting.js";
 import { createCombatResolutionPresenter } from "../adapters/renderer/combat-resolution-presenter.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-channel-ground-mine-filter-20261102-wall-channel-loop-audio-20261103-solar-beneficial-contact-20261103";
-import { createDomSkillFxRenderer, applySpriteVisual } from "../adapters/renderer/dom-skill-fx.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-side-profiles-20261222-team-max-20261222-published-list-adventure-mirror-20261222-reglages-univers-20261222-roles-20261222-hero-look-20261222-published-retry-20261222-regles-univers-20261223-univers-mots-20261223-side-placement-20261223-stat-save-20261223-personnages-20261223-placements-20261223-summon-20261223-team-left-20261223";
+import { createDomSkillFxRenderer, applySpriteVisual } from "../adapters/renderer/dom-skill-fx.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-side-profiles-20261222-team-max-20261222-published-list-adventure-mirror-20261222-reglages-univers-20261222-roles-20261222-hero-look-20261222-published-retry-20261222-regles-univers-20261223-univers-mots-20261223-side-placement-20261223-stat-save-20261223-personnages-20261223-placements-20261223-summon-20261223-team-left-20261223-turns-20261223";
 import { createCombatImpactHealthCueSyncV1 } from "../adapters/renderer/combat-impact-health-cue-v1.js";
 import { createDomStatusFxRenderer } from "../adapters/renderer/dom-status-fx.js";
 import { createDomCombatCalloutsV1 } from "../adapters/renderer/dom-combat-callouts-v1.js";
@@ -204,6 +204,8 @@ export function resolveCombatPresentationViewV1({
     ? "player"
     : "opponent";
 }
+
+export const AI_START_SPACING_MS = 400;
 
 export function resolveCombatPreviewFormatV1(format) {
   if (!format || typeof format !== "object" || Array.isArray(format)) {
@@ -995,6 +997,14 @@ export async function mountCoop2v2Test({
     );
     allyIcon.src = allyDescriptor.iconUrl;
     allyIcon.dataset.assetId = allyDescriptor.id;
+  }
+  // Crowded side: the cloned ally cards (third fighter and up) get their portrait too.
+  for (const actorId of previewFormat.localActorIds) {
+    const icon = root.querySelector(`.squad-card--command-ally[data-preview-actor-ui="${actorId}"] .squad-card__creature-icon`);
+    if (!icon || actorId === allyActorId) continue;
+    const descriptor = visuals.getCreatureDescriptor(format.actor(actorId).creatureId);
+    icon.src = descriptor.iconUrl;
+    icon.dataset.assetId = descriptor.id;
   }
 
   function presentationForActorSkill(
@@ -2178,6 +2188,9 @@ export async function mountCoop2v2Test({
     ])
   );
 
+  // Real-time and cadenced turns: opponents and AI allies act one after the
+  // other, never on the same instant. The one who waited longest goes first.
+  let aiNextStartMs=0;
   // Combat State only notifies on change. Without automatic energy recovery
   // nothing changes by itself, so the combat clock also wakes the AI.
   let lastAiPollMs=0;
@@ -2195,7 +2208,8 @@ export async function mountCoop2v2Test({
 
       const state = session.snapshot();
       if (runtime.activeActions.some(action => action.actionType === "command" && action.command.kind !== "switch")) return;
-      for (const controller of aiControllers) {
+      const waiting = controller => Number(aiReadyAt.get(controller.snapshot().actorId) ?? 0);
+      for (const controller of policy ? aiControllers : [...aiControllers].sort((a,b) => waiting(a) - waiting(b))) {
         const actorId = controller.snapshot().actorId;
         if (!aiMayPlay(actorId)) continue;
         if(policy){
@@ -2208,13 +2222,14 @@ export async function mountCoop2v2Test({
         }
         if (
           Number(state.elapsedMs) <
-          Number(aiReadyAt.get(actorId) ?? 0) && !controller.pendingCharge()
+          Math.max(aiNextStartMs, Number(aiReadyAt.get(actorId) ?? 0)) && !controller.pendingCharge()
         ) {
           continue;
         }
 
         const decision = controller.takeTurn();
         if (decision.status === "skill_started") {
+          aiNextStartMs = Number(state.elapsedMs) + AI_START_SPACING_MS;
           aiReadyAt.set(
             actorId,
             Number(state.elapsedMs) + 2200
