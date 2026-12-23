@@ -4,7 +4,7 @@ import { normalizeVisualActor } from "../contracts/visual-actor.js";
 import { planAnimation,planAuthoredCreatureKoV1 } from "../core/animation/plan-animation.js?v=ground-approach-steps-20261105";
 import { createProfileRegistry } from "../core/profiles/profile-registry.js";
 import { createDomActorRenderer } from "../adapters/renderer/dom-actor-renderer.js";
-import { createDomCreatureMovementVisualV1 } from "../adapters/renderer/dom-creature-movement-visual-v1.js?v=idle-exclusive-20261215-manteor-20261218";
+import { createDomCreatureMovementVisualV1 } from "../adapters/renderer/dom-creature-movement-visual-v1.js?v=idle-exclusive-20261215-manteor-20261218-rest-size-20261223";
 import {
   groundShadowLayoutFromOpaqueMaskV2,projectGroundShadowAppearanceV1
 } from "../adapters/renderer/dom-ground-shadow-v2.js";
@@ -1483,7 +1483,15 @@ function createSlot({
       silhouetteMaskUrl=shape.url;
     }else{
       const shape=shadowShapeFor(restingShadow.mask);
-      lastShadowLayout=shape.layout;
+      const rest=movementAppearance.restShadowPose();
+      const width=motion.clientWidth||motion.offsetWidth||0;
+      const height=motion.clientHeight||motion.offsetHeight||0;
+      const arena=motion.closest?.("[data-combat-arena]")??null;
+      lastShadowLayout=rest?projectGroundShadowAppearanceV1(shape.layout,{
+        scale:rest.displayScale,
+        xPct:((rest.shiftXPct||0)+(width?100*fxAuthorPixelsV1(arena,rest.offsetX)/width:0))*facing,
+        yPct:(rest.shiftYPct||0)+(height?100*fxAuthorPixelsV1(arena,rest.offsetY)/height:0)
+      }):shape.layout;
       silhouetteMaskUrl=shape.url;
     }
     shadowElement.dataset.shadowFootprint=lastShadowLayout.opaqueWidthRatio.toFixed(3);
