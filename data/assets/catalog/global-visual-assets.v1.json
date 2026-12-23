@@ -14,13 +14,13 @@
     "workBranchesAreNotRuntimeSources": true
   },
   "counts": {
-    "assets": 696,
+    "assets": 702,
     "icons": 217,
-    "sprites": 413,
+    "sprites": 419,
     "fx": 2,
     "portraits": 34,
     "backgrounds": 30,
-    "creatures": 96
+    "creatures": 102
   },
   "assets": [
     {
@@ -22641,6 +22641,42 @@
       }
     },
     {
+      "id": "pack:capture:creature-gravok-special-attack-opponent-v1",
+      "label": "Gravok V1 — attaque spéciale opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "gravok",
+        "attack",
+        "special-attack",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/gravok/release-v1/special-attack-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 31,
+        "frameMs": 63,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
       "id": "pack:capture:creature-gravok-ko-opponent-v1",
       "label": "Gravok V1 — ko opponent",
       "assetType": "sprite",
@@ -22798,6 +22834,42 @@
         "format": "sprite-strip",
         "mime": "image/webp",
         "frameCount": 28,
+        "frameMs": 63,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-gravok-special-attack-player-v1",
+      "label": "Gravok V1 — attaque spéciale player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "gravok",
+        "attack",
+        "special-attack",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/gravok/release-v1/special-attack-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 31,
         "frameMs": 63,
         "playbackMode": "once"
       },
@@ -23006,6 +23078,42 @@
       }
     },
     {
+      "id": "pack:capture:creature-astrolithe-special-attack-opponent-v1",
+      "label": "Astrolithe V1 — attaque spéciale opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "astrolithe",
+        "attack",
+        "special-attack",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/astrolithe/release-v1/special-attack-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 31,
+        "frameMs": 63,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
       "id": "pack:capture:creature-astrolithe-ko-opponent-v1",
       "label": "Astrolithe V1 — ko opponent",
       "assetType": "sprite",
@@ -23163,6 +23271,42 @@
         "format": "sprite-strip",
         "mime": "image/webp",
         "frameCount": 28,
+        "frameMs": 63,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-astrolithe-special-attack-player-v1",
+      "label": "Astrolithe V1 — attaque spéciale player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "astrolithe",
+        "attack",
+        "special-attack",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/astrolithe/release-v1/special-attack-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 31,
         "frameMs": 63,
         "playbackMode": "once"
       },
@@ -23371,6 +23515,42 @@
       }
     },
     {
+      "id": "pack:capture:creature-fonderak-special-attack-opponent-v1",
+      "label": "Fonderak V1 — attaque spéciale opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "fonderak",
+        "attack",
+        "special-attack",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/fonderak/release-v1/special-attack-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 31,
+        "frameMs": 63,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
       "id": "pack:capture:creature-fonderak-ko-opponent-v1",
       "label": "Fonderak V1 — ko opponent",
       "assetType": "sprite",
@@ -23528,6 +23708,42 @@
         "format": "sprite-strip",
         "mime": "image/webp",
         "frameCount": 28,
+        "frameMs": 63,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-fonderak-special-attack-player-v1",
+      "label": "Fonderak V1 — attaque spéciale player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "fonderak",
+        "attack",
+        "special-attack",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/fonderak/release-v1/special-attack-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 31,
         "frameMs": 63,
         "playbackMode": "once"
       },
