@@ -80,7 +80,8 @@ test("every combat style reads the rule before the single session and roster", (
   assert.ok(loader > 0 && wrap > loader && mount > 0 && session > mount);
   assert.match(ui, /applyCombatResourceStartV1\(combatResource, source\.fighterConfigs\)/);
   const html = fs.readFileSync(path.join(root, "examples/dom-demo/capture-editor-v2.html"), "utf8");
-  assert.match(html, /data-combat-resource-start-full type="checkbox"/);
+  assert.match(html, /<option value="startFull">/);
+  assert.match(html, /<option value="carryOver">/);
 });
 
 test("a stat keeps its editor icon; absent icon keeps the registry shape", () => {

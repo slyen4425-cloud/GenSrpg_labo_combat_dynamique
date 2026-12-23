@@ -28,6 +28,15 @@ Cette règle prévaut sur les workflows de copie historiques et ne permet pas au
 
 
 
+## Règle d’ergonomie des éditeurs (décision auteur du 23 décembre 2026)
+
+**Toute nouvelle option d’éditeur va dans un volet replié, à côté des options du même sujet. Jamais de gros bloc ouvert au milieu de l’écran.**
+
+- Volet fermé à l’ouverture de la page (carte `.card` avec `.card-title`, ou `<details>` sans `open`).
+- Champs compacts, dans le style existant ; une case à cocher reste petite, son texte à côté.
+- Un choix parmi plusieurs comportements = une liste déroulante, pas un nouveau bloc.
+- Vérifier le rendu sur téléphone paysage et sur PC avant de livrer.
+
 Cette charte est la référence obligatoire avant chaque travail sur le dépôt `GenSrpg_labo_combat_dynamique`.
 
 Elle est inspirée de la charte permanente de GenSrpG, mais adaptée à un laboratoire autonome.

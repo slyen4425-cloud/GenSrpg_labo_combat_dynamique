@@ -282,10 +282,39 @@ function buildCaptureEncounterRosterSourceV1({local,opponent,localReserve,oppone
   fighters:Object.freeze(nativeFighters)}),{local,opponent,localReserve,opponentReserve});
 }
 
+// Energy the host saved at the end of the previous combat, by instance. Only a
+// universe whose resource is « conservée » reads it (applyCombatResourceStartV1).
+function attachCarriedEnergyV1(source,participants){
+  const saved=new Map();
+  for(const member of participants){
+    const energy=member?.energy;
+    if(energy===undefined||energy===null)continue;
+    if(typeof energy!=='number'||!Number.isFinite(energy)||energy<0)
+      throw new RangeError('Invalid saved Adventure member energy');
+    saved.set(member.instanceId,energy);
+  }
+  if(!saved.size||!source.localInstanceIdsByMemberId)return source;
+  const configs={...source.fighterConfigs},active=new Map();
+  for(const actorId of source.battleFormat.teams['local-team']){
+    const team=source.roster?.teams?.[actorId];
+    for(const member of team?.members??[]){
+      const instanceId=source.localInstanceIdsByMemberId[member.id];
+      if(!saved.has(instanceId))continue;
+      const carriedEnergy=saved.get(instanceId);
+      configs[member.fighterConfigId]=Object.freeze({...configs[member.fighterConfigId],carriedEnergy});
+      if(member.id===team.activeMemberId)active.set(actorId,carriedEnergy);
+    }
+  }
+  return Object.freeze({...source,fighterConfigs:Object.freeze(configs),
+    fighters:Object.freeze(source.fighters.map(fighter=>active.has(fighter.id)
+      ?Object.freeze({...fighter,carriedEnergy:active.get(fighter.id)}):fighter))});
+}
+
 // Guests (PNJ, e.g. an escorted one) and creatures summoned by a skill join the
 // finished encounter. They never enter the saved party or its persistence.
 export function buildCaptureEncounterCombatSourceV1({guests,...input}={}){
-  const source=buildEncounterBaseV1(input);
+  const source=attachCarriedEnergyV1(buildEncounterBaseV1(input),
+    [input.local,...(input.localReserve??[])]);
   const {local,opponent,localReserve,opponentReserve,hpMultiplier=1,wildStatProfile,
     activeSlots,...options}=input;
   const scaleFighter=fighter=>hpMultiplier===1?fighter:Object.freeze({...fighter,
