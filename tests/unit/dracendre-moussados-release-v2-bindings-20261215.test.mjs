@@ -15,7 +15,7 @@ test('Two Release V2 creatures retain valid exact frame metadata',()=>{
 test('Both new creature paths resolve to the one published library; old paths unchanged',()=>{
  for(const slug of ['braisombre','golem-moussu']){
  const rel='capture/creatures/'+slug+'/release-v2/model-player.webp';
- assert.equal(globalVisualAssetUrl(rel),'https://slyen4425-cloud.github.io/Zombicide-40k/preview/capture-v2-pr225/vendor/exploration-lab/capture-assets/assets/library/'+rel);
+ assert.equal(globalVisualAssetUrl(rel),'https://slyen4425-cloud.github.io/gensrpg-media/assets/library/'+rel);
  assert.throws(()=>globalVisualAssetUrl('capture/creatures/'+slug+'/release-v2/../other.webp'),/Invalid/);
  }
  assert.ok(globalVisualAssetUrl('capture/creatures/braisombre/runtime/old.webp').startsWith('https://raw.githubusercontent.com/'));

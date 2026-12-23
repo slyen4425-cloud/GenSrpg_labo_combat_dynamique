@@ -2,6 +2,18 @@
 
 # Laboratoire Combat Dynamique — Charte permanente de développement
 
+## Site médias `gensrpg-media` (23 décembre 2026)
+
+Les médias Capture publiés (créatures, effets, décors de combat) sont servis par un second site, `https://slyen4425-cloud.github.io/gensrpg-media/`, et non plus par le site du Hub. La source ne change pas : Releases et branche `global-assets`, aucun binaire ajouté dans Git.
+
+Pour ce labo :
+- un média nouveau ou modifié n'est en jeu qu'après la republication de `gensrpg-media`, **avant** la PR du Hub ;
+- un site Pages est limité à 1 Go (la construction du site médias s'arrête à 900 Mio) ;
+- dans `global-visual-library.js`, les médias venus d'une Release (`release-vN`) pointent vers le site médias : leur ancienne adresse sur le site du Hub n'existe plus ;
+
+La procédure complète, et quoi faire quand le site est plein, sont dans la [charte du Hub, règle 0 quater](https://github.com/slyen4425-cloud/Zombicide-40k/blob/main/docs/GENSRPG_CHARTE.md), qui fait foi.
+
+
 ## RÈGLE 0 — CRITIQUE : une bibliothèque canonique et aucune publication complète dupliquée (5 novembre 2026)
 
 **Règle bloquante commune GenSRPG, Combat et Exploration, appliquée dans chaque dépôt par son propre propriétaire.**

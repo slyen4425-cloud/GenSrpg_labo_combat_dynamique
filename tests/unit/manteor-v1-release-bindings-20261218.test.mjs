@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import {globalVisualAssetUrl} from '../../src/assets/global-visual-library.js';
 
 test('Manteor V1 animations resolve through the one Release-backed media publisher',()=>{
- const prefix='https://slyen4425-cloud.github.io/Zombicide-40k/preview/capture-v2-pr225/vendor/exploration-lab/capture-assets/assets/library/';
+ const prefix='https://slyen4425-cloud.github.io/gensrpg-media/assets/library/';
  for(const path of ['capture/creatures/manteor/release-v1/idle-opponent.webp','capture/creatures/manteor/release-v1/movement-player-strip.webp','capture/creatures/manteor/release-v1/attack-opponent-strip.webp'])
   assert.equal(globalVisualAssetUrl(path),prefix+path);
  assert.throws(()=>globalVisualAssetUrl('capture/creatures/manteor/release-v1/../old.webp'),/Invalid/);
