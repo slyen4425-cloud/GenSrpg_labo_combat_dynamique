@@ -20,6 +20,7 @@ test("V12 adds the special attack views and leaves the rest of the fiche unchang
     specialAttackScaleByView: { player: 2 }
   } });
   const before = normalizeCreaturePresentationBinding(gravok);
+  assert.equal(before.visual.specialAttack.assetId, "pack:capture:creature-gravok-special-attack-opponent-v1");
   assert.equal(parsed.version, 12);
   assert.equal(parsed.visual.specialAttack.assetId, "pack:capture:x-special-opponent");
   assert.equal(parsed.visual.specialAttackBack.assetId, "pack:capture:x-special-player");
@@ -28,7 +29,7 @@ test("V12 adds the special attack views and leaves the rest of the fiche unchang
   assert.deepEqual(parsed.visual.idle, before.visual.idle);
   assert.deepEqual(parsed.visual.ko, before.visual.ko);
   // Still valid without idle/KO, and settings alone are refused.
-  const { idle, ko, ...plain } = gravok.visual;
+  const { idle, ko, specialAttack, specialAttackBack, ...plain } = gravok.visual;
   assert.equal(normalizeCreaturePresentationBinding({ ...gravok, version: 12,
     visual: { ...plain, specialAttack: sprite("pack:capture:x-special-opponent") } }).visual.idle, undefined);
   assert.throws(() => normalizeCreaturePresentationBinding({ ...gravok, version: 12,

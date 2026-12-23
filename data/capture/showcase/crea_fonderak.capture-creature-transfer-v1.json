@@ -110,7 +110,7 @@
     ],
     "presentation": {
       "id": "creature:crea_fonderak",
-      "version": 11,
+      "version": 12,
       "subjectType": "creature",
       "subjectId": "crea_fonderak",
       "profileId": "massive",
@@ -228,6 +228,22 @@
           "durationMs": 500,
           "offsetX": 0,
           "offsetY": 0
+        },
+        "specialAttack": {
+          "assetId": "pack:capture:creature-fonderak-special-attack-opponent-v1",
+          "mode": "sprite",
+          "displayScale": 1,
+          "rotationTurns": 0,
+          "frameCount": 31,
+          "transitionMs": 80
+        },
+        "specialAttackBack": {
+          "assetId": "pack:capture:creature-fonderak-special-attack-player-v1",
+          "mode": "sprite",
+          "displayScale": 1,
+          "rotationTurns": 0,
+          "frameCount": 31,
+          "transitionMs": 80
         }
       },
       "sockets": [
