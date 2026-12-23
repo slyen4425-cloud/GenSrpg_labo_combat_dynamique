@@ -14,11 +14,11 @@
     "workBranchesAreNotRuntimeSources": true
   },
   "counts": {
-    "assets": 663,
+    "assets": 696,
     "icons": 217,
-    "sprites": 383,
+    "sprites": 413,
     "fx": 2,
-    "portraits": 31,
+    "portraits": 34,
     "backgrounds": 30,
     "creatures": 96
   },
@@ -22504,6 +22504,1101 @@
           "combat",
           "capture",
           "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-gravok-opponent-01",
+      "label": "Gravok V1 — model opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "gravok",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/gravok/release-v1/model-opponent.webp",
+        "mime": "image/webp"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-gravok-idle-opponent-gif-v1",
+      "label": "Gravok V1 — idle opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "gravok",
+        "idle",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/gravok/release-v1/idle-opponent.webp",
+        "format": "animated-image",
+        "mime": "image/webp",
+        "frameCount": 1,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-gravok-movement-opponent-v1",
+      "label": "Gravok V1 — movement opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "gravok",
+        "movement",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/gravok/release-v1/movement-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 24,
+        "frameMs": 42,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-gravok-attack-opponent-v1",
+      "label": "Gravok V1 — attack opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "gravok",
+        "attack",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/gravok/release-v1/attack-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 28,
+        "frameMs": 63,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-gravok-ko-opponent-v1",
+      "label": "Gravok V1 — ko opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "gravok",
+        "ko",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/gravok/release-v1/ko-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 31,
+        "frameMs": 63,
+        "playbackMode": "hold-last"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-gravok-player-01",
+      "label": "Gravok V1 — model player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "gravok",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/gravok/release-v1/model-player.webp",
+        "mime": "image/webp"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-gravok-idle-player-gif-v1",
+      "label": "Gravok V1 — idle player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "gravok",
+        "idle",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/gravok/release-v1/idle-player.webp",
+        "format": "animated-image",
+        "mime": "image/webp",
+        "frameCount": 1,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-gravok-movement-player-v1",
+      "label": "Gravok V1 — movement player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "gravok",
+        "movement",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/gravok/release-v1/movement-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 24,
+        "frameMs": 42,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-gravok-attack-player-v1",
+      "label": "Gravok V1 — attack player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "gravok",
+        "attack",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/gravok/release-v1/attack-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 28,
+        "frameMs": 63,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-gravok-ko-player-v1",
+      "label": "Gravok V1 — ko player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "gravok",
+        "ko",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/gravok/release-v1/ko-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 30,
+        "frameMs": 63,
+        "playbackMode": "hold-last"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-gravok-icon-01",
+      "label": "Gravok V1 — icon opponent",
+      "assetType": "portrait",
+      "mediaType": "image",
+      "category": "ui",
+      "tags": [
+        "capture",
+        "creature",
+        "gravok",
+        "icon"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/gravok/release-v1/icon-opponent.webp",
+        "mime": "image/webp"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-astrolithe-opponent-01",
+      "label": "Astrolithe V1 — model opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "astrolithe",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/astrolithe/release-v1/model-opponent.webp",
+        "mime": "image/webp"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-astrolithe-idle-opponent-gif-v1",
+      "label": "Astrolithe V1 — idle opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "astrolithe",
+        "idle",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/astrolithe/release-v1/idle-opponent.webp",
+        "format": "animated-image",
+        "mime": "image/webp",
+        "frameCount": 1,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-astrolithe-movement-opponent-v1",
+      "label": "Astrolithe V1 — movement opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "astrolithe",
+        "movement",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/astrolithe/release-v1/movement-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 24,
+        "frameMs": 42,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-astrolithe-attack-opponent-v1",
+      "label": "Astrolithe V1 — attack opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "astrolithe",
+        "attack",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/astrolithe/release-v1/attack-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 28,
+        "frameMs": 63,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-astrolithe-ko-opponent-v1",
+      "label": "Astrolithe V1 — ko opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "astrolithe",
+        "ko",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/astrolithe/release-v1/ko-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 36,
+        "frameMs": 63,
+        "playbackMode": "hold-last"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-astrolithe-player-01",
+      "label": "Astrolithe V1 — model player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "astrolithe",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/astrolithe/release-v1/model-player.webp",
+        "mime": "image/webp"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-astrolithe-idle-player-gif-v1",
+      "label": "Astrolithe V1 — idle player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "astrolithe",
+        "idle",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/astrolithe/release-v1/idle-player.webp",
+        "format": "animated-image",
+        "mime": "image/webp",
+        "frameCount": 1,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-astrolithe-movement-player-v1",
+      "label": "Astrolithe V1 — movement player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "astrolithe",
+        "movement",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/astrolithe/release-v1/movement-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 24,
+        "frameMs": 42,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-astrolithe-attack-player-v1",
+      "label": "Astrolithe V1 — attack player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "astrolithe",
+        "attack",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/astrolithe/release-v1/attack-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 28,
+        "frameMs": 63,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-astrolithe-ko-player-v1",
+      "label": "Astrolithe V1 — ko player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "astrolithe",
+        "ko",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/astrolithe/release-v1/ko-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 36,
+        "frameMs": 63,
+        "playbackMode": "hold-last"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-astrolithe-icon-01",
+      "label": "Astrolithe V1 — icon opponent",
+      "assetType": "portrait",
+      "mediaType": "image",
+      "category": "ui",
+      "tags": [
+        "capture",
+        "creature",
+        "astrolithe",
+        "icon"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/astrolithe/release-v1/icon-opponent.webp",
+        "mime": "image/webp"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-fonderak-opponent-01",
+      "label": "Fonderak V1 — model opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "fonderak",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/fonderak/release-v1/model-opponent.webp",
+        "mime": "image/webp"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-fonderak-idle-opponent-gif-v1",
+      "label": "Fonderak V1 — idle opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "fonderak",
+        "idle",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/fonderak/release-v1/idle-opponent.webp",
+        "format": "animated-image",
+        "mime": "image/webp",
+        "frameCount": 1,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-fonderak-movement-opponent-v1",
+      "label": "Fonderak V1 — movement opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "fonderak",
+        "movement",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/fonderak/release-v1/movement-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 24,
+        "frameMs": 42,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-fonderak-attack-opponent-v1",
+      "label": "Fonderak V1 — attack opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "fonderak",
+        "attack",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/fonderak/release-v1/attack-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 28,
+        "frameMs": 63,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-fonderak-ko-opponent-v1",
+      "label": "Fonderak V1 — ko opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "fonderak",
+        "ko",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/fonderak/release-v1/ko-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 31,
+        "frameMs": 63,
+        "playbackMode": "hold-last"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-fonderak-player-01",
+      "label": "Fonderak V1 — model player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "fonderak",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/fonderak/release-v1/model-player.webp",
+        "mime": "image/webp"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-fonderak-idle-player-gif-v1",
+      "label": "Fonderak V1 — idle player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "fonderak",
+        "idle",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/fonderak/release-v1/idle-player.webp",
+        "format": "animated-image",
+        "mime": "image/webp",
+        "frameCount": 1,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-fonderak-movement-player-v1",
+      "label": "Fonderak V1 — movement player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "fonderak",
+        "movement",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/fonderak/release-v1/movement-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 24,
+        "frameMs": 42,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-fonderak-attack-player-v1",
+      "label": "Fonderak V1 — attack player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "fonderak",
+        "attack",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/fonderak/release-v1/attack-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 28,
+        "frameMs": 63,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-fonderak-ko-player-v1",
+      "label": "Fonderak V1 — ko player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "fonderak",
+        "ko",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/fonderak/release-v1/ko-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 30,
+        "frameMs": 63,
+        "playbackMode": "hold-last"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-fonderak-icon-01",
+      "label": "Fonderak V1 — icon opponent",
+      "assetType": "portrait",
+      "mediaType": "image",
+      "category": "ui",
+      "tags": [
+        "capture",
+        "creature",
+        "fonderak",
+        "icon"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/fonderak/release-v1/icon-opponent.webp",
+        "mime": "image/webp"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
         ]
       }
     }
