@@ -24,3 +24,13 @@ test("character roles are authored, saved and forwarded to Adventure", async () 
   assert.match(database, /normalizeNonRecruitableIdsV1\(rawMetadata\.nonRecruitableCreatureIdsV1\)/);
   assert.match(encounter, /nonRecruitableCreatureIds:/);
 });
+
+test('an AI ally acts on its own only in an allied place other than the first',async()=>{
+  const {isAiAllyPlaceV1}=await import('../../src/ui/combat-2v2-test-ui.js');
+  const format={localActorId:'p1',teamOf:id=>id[0],actor:()=>({controllerId:'human-local'})};
+  const aiAllies=new Set(['wolf']);
+  assert.equal(isAiAllyPlaceV1({format,actorId:'p2',creatureId:'wolf',aiAllies}),true);
+  assert.equal(isAiAllyPlaceV1({format,actorId:'p1',creatureId:'wolf',aiAllies}),false);
+  assert.equal(isAiAllyPlaceV1({format,actorId:'e1',creatureId:'wolf',aiAllies}),false);
+  assert.equal(isAiAllyPlaceV1({format,actorId:'p2',creatureId:'cat',aiAllies}),false);
+});

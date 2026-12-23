@@ -30,7 +30,7 @@ import {
   targetRelation
 } from "../core/combat/targeting.js";
 import { createCombatResolutionPresenter } from "../adapters/renderer/combat-resolution-presenter.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-channel-ground-mine-filter-20261102-wall-channel-loop-audio-20261103-solar-beneficial-contact-20261103";
-import { createDomSkillFxRenderer, applySpriteVisual } from "../adapters/renderer/dom-skill-fx.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-side-profiles-20261222-team-max-20261222-published-list-adventure-mirror-20261222-reglages-univers-20261222-roles-20261222-hero-look-20261222-published-retry-20261222-regles-univers-20261223-univers-mots-20261223-side-placement-20261223-stat-save-20261223";
+import { createDomSkillFxRenderer, applySpriteVisual } from "../adapters/renderer/dom-skill-fx.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-side-profiles-20261222-team-max-20261222-published-list-adventure-mirror-20261222-reglages-univers-20261222-roles-20261222-hero-look-20261222-published-retry-20261222-regles-univers-20261223-univers-mots-20261223-side-placement-20261223-stat-save-20261223-personnages-20261223";
 import { createCombatImpactHealthCueSyncV1 } from "../adapters/renderer/combat-impact-health-cue-v1.js";
 import { createDomStatusFxRenderer } from "../adapters/renderer/dom-status-fx.js";
 import { createDomCombatCalloutsV1 } from "../adapters/renderer/dom-combat-callouts-v1.js";
@@ -257,6 +257,15 @@ export function resolveCombatPreviewFormatV1(format) {
       ) ?? null,
     initialTargetId: enemyActorIds[0]
   });
+}
+
+// A character flagged « allié dirigé par l'IA » acts on its own while it holds
+// any allied place except the player's first one. Read at each use, because the
+// member standing in a place changes with switches and replacements.
+export function isAiAllyPlaceV1({format,actorId,creatureId,aiAllies}) {
+  if (!aiAllies.size || actorId === format.localActorId || !aiAllies.has(creatureId)) return false;
+  return format.teamOf(actorId) === format.teamOf(format.localActorId) &&
+    format.actor(actorId)?.controllerId !== "human-remote";
 }
 
 export function buildCoop2v2AiControllerSpecs({
@@ -643,8 +652,10 @@ export async function mountCoop2v2Test({
   onBattleOutcome = () => {},
   initiativeConfig = nativeCombatSource?.initiativeConfig,
   combatStyle = nativeCombatSource?.combatStyle ?? "realtime",
-  combatResource = nativeCombatSource?.combatResource
+  combatResource = nativeCombatSource?.combatResource,
+  aiAllyCreatureIds = nativeCombatSource?.aiAllyCreatureIds ?? []
 }) {
+  const aiAllies = new Set(aiAllyCreatureIds);
   const atbStyle = normalizeCombatStyleV1(combatStyle) === "atb-side";
   // Per-universe words for the skill resource (« Énergie ⚡ » by default).
   const policy=atbStyle?normalizeInitiativeV1(initiativeConfig):null;
@@ -819,6 +830,8 @@ export async function mountCoop2v2Test({
     }
   });
   const controlledActorId = () => localControl.actorId;
+  const isAiAlly = actorId => isAiAllyPlaceV1({
+    format, actorId, creatureId: actorMeta(actorId)?.creatureId, aiAllies });
   root.dataset.localControlMode = localControl.mode;
   const allyActorId = previewFormat.allyActorId;
   const allyIcon =
@@ -2132,13 +2145,19 @@ export async function mountCoop2v2Test({
 
 
   const aiControllerSpecs = policy ? format.actors
-    .filter(a=>!manualIds.includes(a.actorId)&&a.controllerId!=="human-remote")
-    .map(a=>({actorId:a.actorId,skillIds:skillIdsByActor[a.actorId],
+    .filter(a=>a.controllerId!=="human-remote"&&(!manualIds.includes(a.actorId)||
+      // A commanded ally place also gets a controller; it only acts while an AI ally holds it.
+      (aiAllies.size>0&&a.actorId!==format.localActorId&&format.teamOf(a.actorId)===format.teamOf(format.localActorId))))
+    .map(a=>({actorId:a.actorId,skillIds:skillIdsByActor[a.actorId],alliedPlace:manualIds.includes(a.actorId),
       targetIds:format.actors.filter(b=>b.teamId!==a.teamId).map(b=>b.actorId)})) :
     buildCoop2v2AiControllerSpecs({
       format,
       skillIdsByActor
     });
+
+  // Places the player commands stay silent for the AI until an AI ally holds them.
+  const aiMayPlay = actorId => !aiControllerSpecs.some(spec => spec.actorId === actorId && spec.alliedPlace) ||
+    isAiAlly(actorId);
 
   const aiReadyAt = new Map(
     aiControllerSpecs.map((spec, index) => [
@@ -2166,6 +2185,7 @@ export async function mountCoop2v2Test({
       if (runtime.activeActions.some(action => action.actionType === "command" && action.command.kind !== "switch")) return;
       for (const controller of aiControllers) {
         const actorId = controller.snapshot().actorId;
+        if (!aiMayPlay(actorId)) continue;
         if(policy){
           if(controller.pendingCharge()){controller.takeTurn();continue;}
           if(aiTurn!==actorId||runtime.activeActions.length||koTransitions.size)continue;
@@ -2209,7 +2229,7 @@ export async function mountCoop2v2Test({
   // Every fighter has a gauge, including another player's (coop/PvP): its turn
   // waits for its own command and never moves this device's HUD.
   if(policy)queue=createInitiativeQueueV1({ids:format.actors.map(a=>a.actorId),
-    human:id=>manualIds.includes(id),remote:id=>format.actor(id)?.controllerId==="human-remote",policy,clock:atbClock});
+    human:id=>manualIds.includes(id)&&!isAiAlly(id),remote:id=>format.actor(id)?.controllerId==="human-remote",policy,clock:atbClock});
   let atbPrompt = null;
   let orderBar=null;
   function consumeTurn(id){
@@ -2362,6 +2382,7 @@ export async function mountCoop2v2Test({
       if(aiPoll)lastAiPollMs=state.elapsedMs;
       if(aiPoll||aiControllers.some(controller=>controller.pendingCharge()))queueAiDecisions();
       for (const controller of aiControllers) {
+        if (!aiMayPlay(controller.snapshot().actorId)) continue;
         const decision = controller.maybeDodge({ elapsedMs: state.elapsedMs });
         if (decision.status === "dodged" || decision.status === "defended") {
           combatAudio.play({type:decision.status === "defended"?"defense":"dodge",actorSlot:decision.actorId,loop:false});

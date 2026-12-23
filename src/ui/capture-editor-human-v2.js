@@ -89,7 +89,7 @@ import {captureStatIconV1} from "../assets/capture-ui-stat-icon-bindings-v1.js";
 import {
   GLOBAL_VISUAL_LIBRARY,
   globalVisualAssetUrl
-} from "../assets/global-visual-library.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-side-profiles-20261222-team-max-20261222-published-list-adventure-mirror-20261222-reglages-univers-20261222-roles-20261222-hero-look-20261222-published-retry-20261222-regles-univers-20261223-univers-mots-20261223-side-placement-20261223-stat-save-20261223";
+} from "../assets/global-visual-library.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-side-profiles-20261222-team-max-20261222-published-list-adventure-mirror-20261222-reglages-univers-20261222-roles-20261222-hero-look-20261222-published-retry-20261222-regles-univers-20261223-univers-mots-20261223-side-placement-20261223-stat-save-20261223-personnages-20261223";
 import { captureReactionIconAssetIdV1 } from "../assets/capture-reaction-icon-presets-v1.js";
 import {
   capturePortableNativeSkillDraftsV1
@@ -136,11 +136,11 @@ import {
 } from "../catalogs/capture-showcase-creature-movement-audio-v1.js";
 import {
   CAPTURE_SHOWCASE_CREATURE_PRESET_FILES_V1
-} from "../catalogs/capture-showcase-creature-presets-v1.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-side-profiles-20261222-team-max-20261222-published-list-adventure-mirror-20261222-reglages-univers-20261222-roles-20261222-hero-look-20261222-published-retry-20261222-regles-univers-20261223-univers-mots-20261223-side-placement-20261223-stat-save-20261223";
+} from "../catalogs/capture-showcase-creature-presets-v1.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-side-profiles-20261222-team-max-20261222-published-list-adventure-mirror-20261222-reglages-univers-20261222-roles-20261222-hero-look-20261222-published-retry-20261222-regles-univers-20261223-univers-mots-20261223-side-placement-20261223-stat-save-20261223-personnages-20261223";
 import {
   CAPTURE_SHOWCASE_SKILL_PRESET_FILES_V1,
   CAPTURE_SHOWCASE_RETIRED_NATIVE_SKILL_IDS_V1
-} from "../catalogs/capture-showcase-skill-presets-v1.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-side-profiles-20261222-team-max-20261222-published-list-adventure-mirror-20261222-reglages-univers-20261222-roles-20261222-hero-look-20261222-published-retry-20261222-regles-univers-20261223-univers-mots-20261223-side-placement-20261223-stat-save-20261223";
+} from "../catalogs/capture-showcase-skill-presets-v1.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-side-profiles-20261222-team-max-20261222-published-list-adventure-mirror-20261222-reglages-univers-20261222-roles-20261222-hero-look-20261222-published-retry-20261222-regles-univers-20261223-univers-mots-20261223-side-placement-20261223-stat-save-20261223-personnages-20261223";
 import {
   CAPTURE_FX_STARTER_PROFILES_V1,
   captureFxStarterProfileByIdV1,
@@ -200,7 +200,8 @@ import {normalizeCombatStyleV1,combatTurnMsForStyleV1,normalizeCombatActiveSlots
 import {normalizeTeamMaxMembersV1} from '../contracts/team-max-v1.js';
 import {normalizeUniverseCombatRulesV1} from "../contracts/universe-combat-rules-v1.js";
 import {mountUniverseCombatRulesPanelV1} from "./universe-combat-rules-panel-v1.js";
-import {normalizeNonRecruitableIdsV1} from '../contracts/character-roles-v1.js';
+import {normalizeNonRecruitableIdsV1,normalizeAiAllyIdsV1} from '../contracts/character-roles-v1.js';
+import {listUniverseAppearancesV1} from '../adapters/input/capture/exploration-appearance-library-v1.js';
 import {normalizeHeroAppearancesV1} from '../contracts/hero-appearance-v1.js';
 import {normalizeHeroCreatureIdsV1} from '../contracts/hero-combatants-v1.js';
 import {
@@ -4986,6 +4987,10 @@ function prepareNewCreatureDraftFields(
 
   syncHumanCreatureReactionControlsV1(root);
   one(root, "[data-capturable]").checked = true;
+  const aiAllyBox = root.querySelector("[data-creature-ai-ally]");
+  if (aiAllyBox) aiAllyBox.checked = false;
+  const aiAllyNote = root.querySelector("[data-creature-ai-note]");
+  if (aiAllyNote) aiAllyNote.hidden = true;
   const recruitableBox = root.querySelector("[data-creature-recruitable]");
   if (recruitableBox) recruitableBox.checked = true;
   const appearanceBox = root.querySelector("[data-creature-hero-appearance]");
@@ -11862,13 +11867,18 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
   // Roles and the word « Personnage » only exist in an own universe.
   if(universeDatabase!==null){
     for(const [selector,text] of [['[data-editor-tab="creature"] span',"Personnage"],
-      ["[data-creature-library-title]","Bibliothèque de personnages"]]){
+      ["[data-creature-library-title]","Bibliothèque de personnages"],
+      ["[data-creature-new]","Nouveau personnage"],
+      ["[data-creature-create]","Enregistrer comme nouveau"],
+      ["[data-creature-update]","Mettre à jour ce personnage"]]){
       const node=root.querySelector(selector);
       if(node)node.textContent=text;
     }
   }else{
-    const row=root.querySelector("[data-creature-recruitable]")?.closest("label");
-    if(row)row.hidden=true;
+    for(const selector of ["[data-creature-recruitable]","[data-creature-ai-ally]"]){
+      const row=root.querySelector(selector)?.closest("label");
+      if(row)row.hidden=true;
+    }
   }
   // Playable heroes of this universe (metadata.heroCreatureIdsV1): a hero is
   // an ordinary creature sheet ticked « Héros jouable » in the Créature tab.
@@ -11884,15 +11894,27 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
   // Role « allié recrutable » (metadata.nonRecruitableCreatureIdsV1 lists the others).
   const nonRecruitableIds=new Set(normalizeNonRecruitableIdsV1(universeDatabase?.metadata?.nonRecruitableCreatureIdsV1));
   const recruitableCheckbox=()=>root.querySelector("[data-creature-recruitable]");
+  // Role « allié dirigé par l'IA » (metadata.aiAllyCreatureIdsV1).
+  const aiAllyIds=new Set(normalizeAiAllyIdsV1(universeDatabase?.metadata?.aiAllyCreatureIdsV1));
+  const aiAllyCheckbox=()=>root.querySelector("[data-creature-ai-ally]");
+  const syncAiNoteV1=()=>{
+    const note=root.querySelector("[data-creature-ai-note]");
+    if(note)note.hidden=!aiAllyCheckbox()?.checked;
+  };
+  aiAllyCheckbox()?.addEventListener("change",syncAiNoteV1);
   // Map model of each playable hero (metadata.heroAppearancesV1). The list of
   // models belongs to Exploration; without it (lab alone) the field stays hidden
   // and stored choices are kept.
   const heroAppearances=new Map(Object.entries(normalizeHeroAppearancesV1(universeDatabase?.metadata?.heroAppearancesV1)));
   const appearanceSelect=()=>root.querySelector("[data-creature-hero-appearance]");
   let appearanceModels=false;
+  const universeIdV1=universeDatabase===null?null:
+    new URLSearchParams(globalThis.location?.search??"").get("universe");
   const syncAppearanceRowV1=()=>{
     const row=appearanceSelect()?.closest("label");
     if(row)row.hidden=!(appearanceModels&&heroCheckbox()?.checked);
+    const open=root.querySelector("[data-hero-appearance-editor]");
+    if(open)open.hidden=!(appearanceModels&&universeIdV1&&heroCheckbox()?.checked);
   };
   const syncAppearanceV1=id=>{
     const select=appearanceSelect();
@@ -11900,6 +11922,49 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
     syncAppearanceRowV1();
   };
   heroCheckbox()?.addEventListener("change",syncAppearanceRowV1);
+  // Appearances drawn by this universe's author (Exploration owns them).
+  async function userAppearancesV1(){
+    if(!universeIdV1)return [];
+    return listUniverseAppearancesV1(universeIdV1);
+  }
+  async function addUserAppearancesV1(){
+    const select=appearanceSelect();
+    const added=[];
+    if(!select)return added;
+    for(const hero of await userAppearancesV1()){
+      if([...select.options].some(option=>option.value===hero.id))continue;
+      select.add(new Option("Mon apparence : "+(hero.name??hero.id),hero.id));
+      added.push(hero.id);
+    }
+    return added;
+  }
+  // The map appearance editor opens over the sheet, which stays as it is.
+  function openAppearanceEditorV1(){
+    const doc=root.ownerDocument??globalThis.document;
+    const overlay=doc.createElement("div");
+    overlay.setAttribute("data-hero-appearance-overlay","");
+    overlay.style.cssText="position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;background:#0d1720";
+    const back=doc.createElement("button");
+    back.type="button";back.className="primary-action";back.textContent="← Revenir à la fiche";
+    const frame=doc.createElement("iframe");
+    frame.title="Apparence sur la carte";
+    frame.style.cssText="flex:1;width:100%;border:0";
+    const url=new URL("../../../exploration-lab/hero-editor.html",import.meta.url);
+    url.searchParams.set("universe",universeIdV1);
+    frame.src=url.href;
+    back.addEventListener("click",async()=>{
+      overlay.remove();
+      const added=await addUserAppearancesV1();
+      if(added.length){
+        appearanceSelect().value=added[added.length-1];
+        creatureDirty=true;
+        setStatus(root,"Nouvelle apparence choisie pour ce héros. Enregistre la fiche puis le catalogue.","ok");
+      }
+    });
+    overlay.append(back,frame);
+    doc.body.append(overlay);
+  }
+  root.querySelector("[data-hero-appearance-editor]")?.addEventListener("click",openAppearanceEditorV1);
   async function loadAppearanceModelsV1(){
     const select=appearanceSelect();
     if(!select||universeDatabase===null||typeof fetch!=="function")return;
@@ -11910,6 +11975,7 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
       const catalog=await response.json();
       const selected=selectedCreatureId?heroAppearances.get(selectedCreatureId)??"":select.value;
       for(const hero of catalog.heroes??[])select.add(new Option(hero.name,hero.id));
+      await addUserAppearancesV1();
       select.value=selected;
       appearanceModels=select.options.length>1;
       syncAppearanceRowV1();
@@ -11921,6 +11987,8 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
       if(appearance.value&&heroCheckbox()?.checked)heroAppearances.set(id,appearance.value);
       else heroAppearances.delete(id);
     }
+    const ai=aiAllyCheckbox();
+    if(ai&&universeDatabase!==null){if(ai.checked)aiAllyIds.add(id);else aiAllyIds.delete(id);}
     const box=recruitableCheckbox();
     if(!box||universeDatabase===null)return;
     if(box.checked)nonRecruitableIds.delete(id);else nonRecruitableIds.add(id);
@@ -13206,7 +13274,7 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
 
   function currentEditorDatabaseV1() {
     ensureTransferOwnersReadyV1();
-    const {initiativeV1:previousInitiative,combatHudLayoutV1:previousHudLayout,combatStyleV1:previousCombatStyle,combatResourceV1:previousCombatResource,combatActiveSlotsV1:previousActiveSlots,universeVocabularyV1:previousVocabulary,heroCreatureIdsV1:previousHeroes,teamMaxMembersV1:previousTeamMax,sideViewSeparateCreatureIdsV1:previousSideSeparate,nonRecruitableCreatureIdsV1:previousNonRecruitable,heroAppearancesV1:previousAppearances,balanceSettingsV1:previousBalanceSettings,combatRulesV1:previousCombatRules,...baseMetadata}=universeDatabase?.metadata??{};
+    const {initiativeV1:previousInitiative,combatHudLayoutV1:previousHudLayout,combatStyleV1:previousCombatStyle,combatResourceV1:previousCombatResource,combatActiveSlotsV1:previousActiveSlots,universeVocabularyV1:previousVocabulary,heroCreatureIdsV1:previousHeroes,teamMaxMembersV1:previousTeamMax,sideViewSeparateCreatureIdsV1:previousSideSeparate,nonRecruitableCreatureIdsV1:previousNonRecruitable,heroAppearancesV1:previousAppearances,balanceSettingsV1:previousBalanceSettings,combatRulesV1:previousCombatRules,aiAllyCreatureIdsV1:previousAiAllies,...baseMetadata}=universeDatabase?.metadata??{};
     const heroIds=[...heroCreatureIds].filter(id=>configuredCreatures.has(id));
     const nonRecruitable=[...nonRecruitableIds].filter(id=>configuredCreatures.has(id));
     const appearances=Object.fromEntries([...heroAppearances].filter(([id])=>configuredCreatures.has(id)&&heroCreatureIds.has(id)));
@@ -13226,6 +13294,7 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
         ...((stored=>stored?{universeVocabularyV1:stored}:{})(storedUniverseVocabularyV1(universeVocabulary))),
         ...(heroIds.length?{heroCreatureIdsV1:heroIds}:{}),
         ...(nonRecruitable.length?{nonRecruitableCreatureIdsV1:nonRecruitable}:{}),
+        ...((ids=>ids.length?{aiAllyCreatureIdsV1:ids}:{})([...aiAllyIds].filter(id=>configuredCreatures.has(id)))),
         ...(Object.keys(appearances).length?{heroAppearancesV1:appearances}:{}),
         ...(teamMaxMembers!==null?{teamMaxMembersV1:teamMaxMembers}:{}),
         ...(universeCombatRules?{combatRulesV1:{...universeCombatRules}}:{}),
@@ -13746,7 +13815,7 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
         record
       );
     }
-    if(saveMode.mode==="rename"){heroCreatureIds.delete(saveMode.previousId);nonRecruitableIds.delete(saveMode.previousId);heroAppearances.delete(saveMode.previousId);sideSeparateIds.delete(saveMode.previousId);}
+    if(saveMode.mode==="rename"){heroCreatureIds.delete(saveMode.previousId);nonRecruitableIds.delete(saveMode.previousId);heroAppearances.delete(saveMode.previousId);sideSeparateIds.delete(saveMode.previousId);aiAllyIds.delete(saveMode.previousId);}
     stageSideMirrorV1(record.draft.id);
     if(heroCheckbox()?.checked)heroCreatureIds.add(record.draft.id);
     else heroCreatureIds.delete(record.draft.id);
@@ -13822,6 +13891,8 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
     syncLoadoutAvailability();
     if(heroCheckbox())heroCheckbox().checked=heroCreatureIds.has(creatureId);
     if(recruitableCheckbox())recruitableCheckbox().checked=!nonRecruitableIds.has(creatureId);
+    if(aiAllyCheckbox())aiAllyCheckbox().checked=aiAllyIds.has(creatureId);
+    syncAiNoteV1();
     syncAppearanceV1(creatureId);
     if(sideMirrorCheckbox())sideMirrorCheckbox().checked=!sideSeparateIds.has(creatureId);
     root.dispatchEvent(new Event("capture-visual-assets-changed"));
@@ -14207,6 +14278,15 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
     );
   });
 
+  const newHeroButton=root.querySelector("[data-creature-new-hero]");
+  if(newHeroButton&&universeDatabase!==null){
+    newHeroButton.hidden=false;
+    newHeroButton.addEventListener("click",()=>{
+      newCreatureButton.click();
+      const hero=heroCheckbox();
+      if(hero){hero.checked=true;hero.dispatchEvent(new Event("change",{bubbles:true}));}
+    });
+  }
   listen(newCreatureButton, "click", () => {
     const nextId =
       nextCaptureCreatureDraftIdV1({
@@ -15817,6 +15897,8 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
           for(const [id,model] of Object.entries(normalizeHeroAppearancesV1(transfer.value.metadata?.heroAppearancesV1)))heroAppearances.set(id,model);
           nonRecruitableIds.clear();
           for(const id of normalizeNonRecruitableIdsV1(transfer.value.metadata?.nonRecruitableCreatureIdsV1))nonRecruitableIds.add(id);
+          aiAllyIds.clear();
+          for(const id of normalizeAiAllyIdsV1(transfer.value.metadata?.aiAllyCreatureIdsV1))aiAllyIds.add(id);
           teamMaxMembers=normalizeTeamMaxMembersV1(transfer.value.metadata?.teamMaxMembersV1);syncTeamMaxSelect();
           universeCombatRules=normalizeUniverseCombatRulesV1(transfer.value.metadata?.combatRulesV1);universeRulesPanel.sync();
           sideSeparateIds=new Set(normalizeSideViewSeparateCreatureIdsV1(transfer.value.metadata?.sideViewSeparateCreatureIdsV1));
@@ -16380,6 +16462,11 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
       return [...sideSeparateIds];
     },
     readUniverseVocabulary(){return universeVocabulary;},
+    readAiAllyIds(){
+      const id=selectedCreatureId??selectedValue(root,"[data-creature-id]");
+      if(id&&aiAllyCheckbox()){if(aiAllyCheckbox().checked)aiAllyIds.add(id);else aiAllyIds.delete(id);}
+      return [...aiAllyIds];
+    },
     readCombatActiveSlots(){return combatActiveSlotsForUniverseV1({style:combatStyle,activeSlots:combatActiveSlots});},
     writeHudLayout(value){hudLayout=normalizeCaptureHudLayoutV1(value);hudLayoutAuthored=true;},
     // A universe may take skills from the original game into its own catalog:
