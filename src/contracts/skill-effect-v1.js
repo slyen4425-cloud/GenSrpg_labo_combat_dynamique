@@ -121,7 +121,8 @@ const FIELDS_BY_KIND = Object.freeze({
     "opponentPlacementMode", "opponentArenaXPct", "opponentArenaYPct",
     "opponentOffsetForwardPx", "opponentOffsetUpPx",
     "durationMs","contactDamage","contactDamageIntervalMs",
-    "contactImmobilizeMs","contactImmobilizeCooldownMs","label"
+    "contactImmobilizeMs","contactImmobilizeCooldownMs","label",
+    "creatureId","count"
   ])
 });
 
@@ -320,9 +321,26 @@ export function normalizeSkillEffectV1(input) {
       ...(values===null?{}:{values}),minimum,...(c.invert===true?{invert:true}:{})});
   }
 
-  if (kind === "summon_entity") {
+  if (kind === "summon_entity" && value.entityKind === "creature") {
+    // Invocation d'une créature : une place du camp, réservée au départ du
+    // combat, accueille le combattant au moment où la compétence aboutit.
     if (value.condition != null) throw new RangeError("summon_entity conditions are unsupported");
-    if (value.entityKind !== "barrier") throw new RangeError("summon_entity.entityKind only supports barrier in V1");
+    if (targetScope !== "self") throw new RangeError("Invoquer une créature vise le lanceur (targetScope self)");
+    for (const field of Object.keys(value))
+      if (!["kind","targetScope","entityKind","creatureId","count","durationMs","label"].includes(field))
+        throw new TypeError("summon_entity creature does not support " + field);
+    output.entityKind = "creature";
+    output.creatureId = requiredString(value.creatureId, "summon_entity.creatureId");
+    const count = value.count ?? 1;
+    if (!Number.isInteger(count) || count < 1 || count > 3)
+      throw new RangeError("summon_entity.count must be 1, 2 or 3");
+    output.count = count;
+    if (value.durationMs != null) output.durationMs = positiveNumber(value.durationMs, "summon_entity.durationMs");
+    if (value.label != null) output.label = requiredString(value.label, "summon_entity.label");
+  } else if (kind === "summon_entity") {
+    if (value.condition != null) throw new RangeError("summon_entity conditions are unsupported");
+    if (value.entityKind !== "barrier") throw new RangeError("summon_entity.entityKind supports barrier or creature");
+    if (value.creatureId != null || value.count != null) throw new TypeError("creatureId/count require entityKind creature");
     output.entityKind = "barrier";
     output.statId = requiredString(value.statId, "summon_entity.statId");
     output.hpPerStatPoint = positiveNumber(value.hpPerStatPoint, "summon_entity.hpPerStatPoint");

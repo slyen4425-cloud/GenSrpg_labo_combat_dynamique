@@ -1,3 +1,4 @@
+import {countsForBattleOutcomeV1} from "../contracts/battle-format-definition.js";
 // Read-only terminal signal from the existing BattleFormat and RosterSession.
 // Never decide HP, trigger KO, invent survivors or become a second battle owner.
 export function resolveCaptureCombatBattleOutcomeV1({format,rosterSnapshot,defeatedActorId}) {
@@ -13,6 +14,7 @@ export function resolveCaptureCombatBattleOutcomeV1({format,rosterSnapshot,defea
   const liveFor=actors=>{
     let alive=false;
     for(const actorId of actors){
+      if(!countsForBattleOutcomeV1(format,actorId))continue;
       const members=rosterSnapshot[actorId]?.members;
       if(!Array.isArray(members))return null; // Do not guess from missing reserves.
       if(members.some(member=>Number(member.hp)>0))alive=true;

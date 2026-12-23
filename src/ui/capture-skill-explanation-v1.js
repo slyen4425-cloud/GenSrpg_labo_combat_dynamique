@@ -245,7 +245,10 @@ function effectSentence(e,{perCharge=false,markerNames={}}={}){
     case "life_steal":return [finish("Récupère "+num(e.percent)+" % des dégâts infligés sous forme de PV"+
       (e.maxHeal!=null?" (maximum "+num(e.maxHeal)+" PV)":""))];
     case "knockout":return [finish("Met "+subject(e.targetScope)+" K.O.")];
-    case "summon_entity":return [finish("Invoque une barrière destructible protégeant "+
+    case "summon_entity":if(e.entityKind==="creature")return [finish("Invoque "+e.count+" créature"+(e.count>1?"s":"")+
+      " « "+(e.label??e.creatureId)+" » qui combat"+(e.count>1?"ent":"")+" à vos côtés, dirigée"+(e.count>1?"s":"")+" par l'IA, "+
+      (e.durationMs?"pendant "+num(e.durationMs/1000)+" secondes":"jusqu'au K.O."))];
+      return [finish("Invoque une barrière destructible protégeant "+
       (e.targetScope==="self"?"la créature":"sa cible")+
       " : "+num(e.hpPerStatPoint)+" PV par point de la statistique "+
       (e.statId==="glace"?"Glace":e.statId)+

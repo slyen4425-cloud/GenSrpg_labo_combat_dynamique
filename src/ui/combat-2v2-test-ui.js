@@ -1,6 +1,6 @@
 import {normalizeInitiativeV1} from '../contracts/initiative-v1.js';
 import {captureHudSkillRoleV1,normalizeCaptureHudLayoutV1} from '../contracts/capture-hud-layout-v1.js';
-import {ensureCombatCrowdSlotsV1,applyCombatCrowdLayoutV1,applyCombatPlacementsV1} from "./combat-crowd-slots-v1.js?v=placements-20261223";
+import {ensureCombatCrowdSlotsV1,applyCombatCrowdLayoutV1,applyCombatPlacementsV1} from "./combat-crowd-slots-v1.js?v=placements-20261223-summon-20261223";
 import {mountCaptureHudLayoutPreviewV1} from './capture-hud-layout-preview-v1.js';
 import {resolveCaptureCombatBattleOutcomeV1} from "./capture-combat-battle-outcome-v1.js";
 import {createDomDecoyOverlayV1} from "../adapters/renderer/dom-decoy-overlay-v1.js";
@@ -18,7 +18,7 @@ import {
 import { captureCreatureReactionActionIdV1 } from "../contracts/capture-creature-defensive-reaction-v1.js";
 import { captureReactionIconAssetIdV1 } from "../assets/capture-reaction-icon-presets-v1.js";
 import { configureCombatRecallCommandsV1 } from "../contracts/combat-command-definition.js";
-import { createCaptureCombatRosterControllerV1, mountCaptureCombatRosterPanelV1 } from "./capture-combat-roster-controller-v1.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-sylvorne-fx-size-20261111-shared-reserve-20261220";
+import { createCaptureCombatRosterControllerV1, mountCaptureCombatRosterPanelV1 } from "./capture-combat-roster-controller-v1.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-sylvorne-fx-size-20261111-shared-reserve-20261220-summon-20261223";
 import { createCombatSession } from "../core/combat/combat-session.js";
 import {skillCooldownRemainingMs} from "../core/combat/combat-state.js";
 import { createEmbeddedCombatLifecycleV1 } from "./embedded-combat-lifecycle-v1.js";
@@ -30,7 +30,7 @@ import {
   targetRelation
 } from "../core/combat/targeting.js";
 import { createCombatResolutionPresenter } from "../adapters/renderer/combat-resolution-presenter.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-channel-ground-mine-filter-20261102-wall-channel-loop-audio-20261103-solar-beneficial-contact-20261103";
-import { createDomSkillFxRenderer, applySpriteVisual } from "../adapters/renderer/dom-skill-fx.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-side-profiles-20261222-team-max-20261222-published-list-adventure-mirror-20261222-reglages-univers-20261222-roles-20261222-hero-look-20261222-published-retry-20261222-regles-univers-20261223-univers-mots-20261223-side-placement-20261223-stat-save-20261223-personnages-20261223-placements-20261223";
+import { createDomSkillFxRenderer, applySpriteVisual } from "../adapters/renderer/dom-skill-fx.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-side-profiles-20261222-team-max-20261222-published-list-adventure-mirror-20261222-reglages-univers-20261222-roles-20261222-hero-look-20261222-published-retry-20261222-regles-univers-20261223-univers-mots-20261223-side-placement-20261223-stat-save-20261223-personnages-20261223-placements-20261223-summon-20261223";
 import { createCombatImpactHealthCueSyncV1 } from "../adapters/renderer/combat-impact-health-cue-v1.js";
 import { createDomStatusFxRenderer } from "../adapters/renderer/dom-status-fx.js";
 import { createDomCombatCalloutsV1 } from "../adapters/renderer/dom-combat-callouts-v1.js";
@@ -253,7 +253,8 @@ export function resolveCombatPreviewFormatV1(format) {
     enemyActorIds: Object.freeze([...enemyActorIds]),
     allyActorId:
       localActorIds.find(
-        (actorId) => actorId !== format.localActorId
+        (actorId) => actorId !== format.localActorId &&
+          !format.actors?.find(actor => actor.actorId === actorId)?.support
       ) ?? null,
     initialTargetId: enemyActorIds[0]
   });
@@ -708,14 +709,18 @@ export async function mountCoop2v2Test({
   if(embeddedBattle!==null&&(!initialHpByActor||
      typeof initialHpByActor!=="object"||Array.isArray(initialHpByActor)||
      Object.keys(initialHpByActor).length!==fighters.length||
-     fighters.some(fighter=>!Object.prototype.hasOwnProperty.call(initialHpByActor,fighter.id)||
+     fighters.some(fighter=>format.actor(fighter.id).support!=="summon"&&(!Object.prototype.hasOwnProperty.call(initialHpByActor,fighter.id)||
        !Number.isFinite(initialHpByActor[fighter.id])||
        initialHpByActor[fighter.id]<=0||
-       initialHpByActor[fighter.id]>fighter.maxHp))) {
+       initialHpByActor[fighter.id]>fighter.maxHp)))) {
     throw new TypeError("Embedded native Combat HP snapshot must match every active Lab fighter");
   }
-  const nativeFighters = initialHpByActor===null ? fighters :
-    fighters.map(fighter=>({...fighter,initialHp:initialHpByActor[fighter.id]}));
+  // A reserved summon place starts empty, whatever HP a host computed for it.
+  const emptyPlaces = new Set(format.actors.filter(actor=>actor.support==="summon")
+    .map(actor=>actor.actorId));
+  const nativeFighters = (initialHpByActor===null ? fighters :
+    fighters.map(fighter=>({...fighter,initialHp:initialHpByActor[fighter.id]})))
+    .map(fighter=>emptyPlaces.has(fighter.id)?{...fighter,initialHp:0}:fighter);
   const session = createCombatSession({
     distance: "medium",
     battleFormat: format,
@@ -820,7 +825,7 @@ export async function mountCoop2v2Test({
   // UI ownership only: the same two actor slots keep separate state/actions.
   const controlledLabel = root.querySelector("[data-combat-controlled-name]");
   const manualIds=policy?previewFormat.localActorIds.filter((id,i)=>
-    format.actor(id).controllerId!=="human-remote" && (policy.control==="manual" ||
+    !format.actor(id).support && format.actor(id).controllerId!=="human-remote" && (policy.control==="manual" ||
       (policy.control==="hybrid" && policy.manual[i]))):null;
   const localControl = createLocalControlSelectionV1({
     manualIds,
@@ -1507,8 +1512,9 @@ export async function mountCoop2v2Test({
   // appareil partagent leurs bancs. Le banc d'un joueur distant reste le sien.
   function sharedReserveFrom(actorId){
     if(!policy?.sharedReserve)return [];
+    if(format.actor(actorId)?.support)return [];
     const side=format.teamOf(actorId);
-    return format.actors.filter(a=>a.actorId!==actorId&&format.teamOf(a.actorId)===side&&
+    return format.actors.filter(a=>!a.support&&a.actorId!==actorId&&format.teamOf(a.actorId)===side&&
       a.controllerId!=="human-remote"&&format.actor(actorId)?.controllerId!=="human-remote").map(a=>a.actorId);
   }
 
@@ -2001,6 +2007,7 @@ export async function mountCoop2v2Test({
     if (!result.ok) {
       setStatus(result.outcome === "insufficient_energy"
         ? combatResourceShortageV1(resource) + "."
+        : result.outcome === "no_free_place" ? "Aucune place libre pour invoquer."
         : "Action impossible : " + result.outcome + ".", "warn");
       renderAvailability();
       return;
@@ -2371,6 +2378,7 @@ export async function mountCoop2v2Test({
       queueAiDecisions();
     },
     onClock(state) {
+      expireSupports();
       if(queue)advanceInitiative(state);
       statusFx?.syncCountdowns(state);
       renderAvailability();
@@ -2717,6 +2725,33 @@ export async function mountCoop2v2Test({
     });
   }
 
+  // Summon places: nothing is shown while empty, and the arena is laid out for
+  // the fighters actually present.
+  function syncSupportPlaces() {
+    if (!rosterController || emptyPlaces.size === 0) return;
+    const present = id => !emptyPlaces.has(id) || rosterController.isPresent(id);
+    for (const actorId of emptyPlaces) {
+      const hidden = !present(actorId);
+      for (const element of root.querySelectorAll(`[data-preview-actor-ui="${actorId}"]`)) {
+        if (hidden) element.setAttribute("data-support-empty", "true");
+        else { element.removeAttribute("data-support-empty"); element.hidden = false; }
+      }
+      if (hidden) visuals.setSlotVisible(actorId, false);
+    }
+    const localActorIds = previewFormat.localActorIds.filter(present);
+    const enemyActorIds = previewFormat.enemyActorIds.filter(present);
+    applyCombatCrowdLayoutV1({root,localActorIds,enemyActorIds});
+    applyCombatPlacementsV1({root,localActorIds,enemyActorIds,placements:combatPlacements,arenaId});
+    arena.dataset.localCount=String(localActorIds.length);
+    arena.dataset.enemyCount=String(enemyActorIds.length);
+  }
+  function expireSupports() {
+    for (const actorId of rosterController?.expiredSupports() ?? []) {
+      runtime.cancelActionsForActor(actorId, { includeTargeted: true, reason: "ko" });
+      rosterController.dismissSupport(actorId);
+    }
+  }
+
   if (rosterDefinition && Object.keys(rosterDefinition.teams ?? {}).length > 0) {
     const commands = configureCombatRecallCommandsV1(
       Object.fromEntries(await Promise.all(Object.entries(DATA_URLS.commands).map(async ([kind, url]) => [kind, await fetchJson(url, fetchImpl)]))),
@@ -2730,16 +2765,19 @@ export async function mountCoop2v2Test({
       beforeActorChanged: actorId => presenter.cancelActionPresentation(actorId),
       cancelActiveActionForForcedSwitch: actorId => runtime?.cancelActionsForActor(actorId,{reason:"forced_switch"}),
       onActorChanged(actorId, result) {
-        presenter.presentRosterArrival({ actorSlot: actorId, result });
-        orientToEnemy(actorId);
+        syncSupportPlaces();
+        if (result.outcome !== "dismissed") {
+          presenter.presentRosterArrival({ actorSlot: actorId, result });
+          orientToEnemy(actorId);
+        }
         const actor = actorMeta(actorId);
-        if (result.outcome !== "recalled") for (const element of root.querySelectorAll(`[data-preview-actor-ui="${actorId}"]`)) {
+        if (!["recalled","dismissed"].includes(result.outcome)) for (const element of root.querySelectorAll(`[data-preview-actor-ui="${actorId}"]`)) {
           for (const label of element.querySelectorAll("[data-demo-label], strong")) label.textContent = actor.displayName;
         }
         if (!isAlive(selectedTargetId)) selectedTargetId = previewFormat.enemyActorIds.find(id => isAlive(id)) ?? selectedTargetId;
         renderLocalSkills();
         refreshAiControllers();
-        setStatus(result.outcome === "recalled" ? "Créature rappelée. Choisis une réserve puis Invocation." : `${result.displayName ?? actor.displayName} entre en combat.`, "accent");
+        setStatus(result.outcome === "dismissed" ? "Le renfort invoqué disparaît." : result.outcome === "recalled" ? "Créature rappelée. Choisis une réserve puis Invocation." : `${result.displayName ?? actor.displayName} entre en combat.`, "accent");
         renderState();
       }
     });
@@ -2755,6 +2793,7 @@ export async function mountCoop2v2Test({
       }
     });
   }
+  syncSupportPlaces();
   renderLocalSkills();
   refreshAiControllers();
   if(atbStyle)for(const actor of format.actors)orientToEnemy(actor.actorId);

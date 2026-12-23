@@ -176,6 +176,12 @@ export function mountCaptureEditorCombatTeamControlsV1({ root, configuredCreatur
   const localSelects = [...root.querySelectorAll("[data-test-local-creature]")];
   const opponentSelects = [...root.querySelectorAll("[data-test-opponent-creature]")];
   const members = [...root.querySelectorAll("[data-test-team-member]")];
+  // Optional PNJ guests (pages without these fields simply have none).
+  const guestControls = ["local","opponent"].map(side => ({side,
+    count: root.querySelector(`[data-test-guest-count="${side}"]`),
+    creature: root.querySelector(`[data-test-guest-creature="${side}"]`),
+    member: root.querySelector(`[data-test-guest-member="${side}"]`)
+  })).filter(control => control.count && control.creature);
   if (!localCount || !opponentCount || !active || localSelects.length !== 5 || opponentSelects.length !== 6) {
     throw new Error("Contrôles des équipes de test incomplets.");
   }
@@ -184,6 +190,8 @@ export function mountCaptureEditorCombatTeamControlsV1({ root, configuredCreatur
   // Empty choice = the universe's own « fighters on screen per side » rule.
   const requestedActive = () => Math.min(active.value === "" ? Number(getUniverseActiveSlots()) : Number(active.value), getMaxActive());
   function syncVisibility() {
+    for (const control of guestControls)
+      if (control.member) control.member.hidden = Number(control.count.value) === 0;
     for (const member of members) {
       const size = Number(member.dataset.testTeam === "local" ? localCount.value : opponentCount.value);
       member.hidden = Number(member.dataset.testTeamIndex) >= size;
@@ -203,7 +211,7 @@ export function mountCaptureEditorCombatTeamControlsV1({ root, configuredCreatur
   }
   function refresh() {
     if (disposed) return;
-    for (const select of [...localSelects, ...opponentSelects]) {
+    for (const select of [...localSelects, ...opponentSelects, ...guestControls.map(c => c.creature)]) {
       const previous = select.value;
       select.textContent = "";
       const listed = [...configuredCreatures.values()].filter(record => isListed(record.draft.id));
@@ -235,7 +243,7 @@ export function mountCaptureEditorCombatTeamControlsV1({ root, configuredCreatur
     if (current) current.textContent = configuredCreatures.get(getSelectedCreatureId())?.draft.displayName ?? "Créature en cours d’édition";
     syncVisibility();
   }
-  for (const select of [localCount, opponentCount, active]) {
+  for (const select of [localCount, opponentCount, active, ...guestControls.map(c => c.count)]) {
     select.addEventListener("change", syncVisibility);
     listeners.push(() => select.removeEventListener("change", syncVisibility));
   }
@@ -244,12 +252,16 @@ export function mountCaptureEditorCombatTeamControlsV1({ root, configuredCreatur
     refresh,
     syncUniverseRules: syncVisibility,
     renameCreatureId(oldId, newId) {
-      const selects = [...localSelects, ...opponentSelects];
+      const selects = [...localSelects, ...opponentSelects, ...guestControls.map(c => c.creature)];
       const previous = selects.map((select) => select.value);
       refresh();
       selects.forEach((select, index) => {
         if (previous[index] === oldId) select.value = newId;
       });
+    },
+    readGuests() {
+      return Object.fromEntries(guestControls.map(control => [control.side,
+        Array.from({length: Number(control.count.value)}, () => ({speciesId: control.creature.value}))]));
     },
     read() {
       const localActive = Math.min(requestedActive(), Number(localCount.value));

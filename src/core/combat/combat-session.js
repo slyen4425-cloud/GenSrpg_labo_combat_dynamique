@@ -107,6 +107,17 @@ export function createCombatSession({
   // used in reserve cannot count as an attack actually received.
   function recordRosterSkillCommit(actorId,skill){return false;}
   let reserveSkillResolver = null;
+  // Single roster owner of summoned creatures (registered by its UI controller).
+  let summonResolver = null;
+  function registerSummonResolver(resolver) {
+    if (typeof resolver?.canSummon !== "function" || typeof resolver?.summon !== "function")
+      throw new TypeError("Summon resolver must provide canSummon and summon");
+    if (summonResolver !== null) return false;
+    summonResolver = resolver;
+    return true;
+  }
+  const creatureSummons = skill => skill?.effects?.filter(effect =>
+    effect.kind === "summon_entity" && effect.entityKind === "creature") ?? [];
   let rosterDefeatCount = null;
   function registerRosterDefeatCount(resolver) {
     if (typeof resolver !== "function") throw new TypeError("Roster defeat resolver must be a function");
@@ -130,6 +141,12 @@ export function createCombatSession({
     if (reserveSkillResolver !== null) return false;
     reserveSkillResolver = resolver;
     return true;
+  }
+  function summonGuard(actorId, skill) {
+    const effects = creatureSummons(skill);
+    if (effects.length === 0) return null;
+    return summonResolver !== null && effects.some(effect => summonResolver.canSummon({ actorId, effect }))
+      ? null : Object.freeze({ ok: false, outcome: "no_free_place", skillId: skill.id, state, events: Object.freeze([]) });
   }
   function reserveSkillGuard(skill) {
     return hasReserveSplash(skill) && reserveSkillResolver === null
@@ -202,7 +219,7 @@ export function createCombatSession({
   function previewSkill({ actorId, targetId, skill, reactionSkill = null, decoyId = null }) {
     const copy=projectEcho({actorId,targetId,skill});
     if(!copy.ok)return Object.freeze({...copy,state});
-    const guard=reserveSkillGuard(copy.skill);
+    const guard=reserveSkillGuard(copy.skill) ?? summonGuard(actorId,copy.skill);
     if(guard)return guard;
     return resolveSkill({
       state,
@@ -234,7 +251,7 @@ export function createCombatSession({
   function startSkill({ actorId, targetId, skill, decoyId = null }) {
     const copy=projectEcho({actorId,targetId,skill});
     if(!copy.ok)return Object.freeze({...copy,state});
-    const guard=reserveSkillGuard(copy.skill);
+    const guard=reserveSkillGuard(copy.skill) ?? summonGuard(actorId,copy.skill);
     if(guard)return guard;
     const result = resolveSkillStart({
       state,
@@ -411,6 +428,11 @@ export function createCombatSession({
   }
 
   function withReserveSkillEffects(committed, actorId, skill) {
+    if (committed.ok && committed.outcome === "hit" && summonResolver !== null &&
+        creatureSummons(skill).length > 0) {
+      const summoned = creatureSummons(skill).map(effect => summonResolver.summon({ actorId, effect }));
+      committed = Object.freeze({ ...committed, state, summonResults: Object.freeze(summoned) });
+    }
     if (committed.ok && committed.outcome === "hit" && hasReserveSplash(skill)) {
       if (reserveSkillResolver === null) throw new Error("Missing roster owner during skill completion");
       const reserve = reserveSkillResolver({actorId,skill});
@@ -755,6 +777,7 @@ export function createCombatSession({
     setMovementActiveV1,
     payChargedActivationEnergy,
     registerReserveSkillResolver,
+    registerSummonResolver,
     registerRosterDefeatCount,
     previewMovement,
     previewSkill,
