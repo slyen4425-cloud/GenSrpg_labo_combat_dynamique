@@ -2493,3 +2493,13 @@ html {
 .stat-value-card__icon--emoji{display:inline-flex;align-items:center;justify-content:center;font-size:19px;line-height:1}
 .stat-definition-icon-preview{display:inline-flex;align-items:center;margin-right:6px;vertical-align:middle}
 .stat-definition-icon-preview:empty{display:none}
+
+/* Side view mirror choice: right above the two images it changes. */
+.side-mirror-choice { border: 2px solid #f3d27a; border-radius: 0.7rem; padding: 0.55rem 0.7rem; margin-bottom: 0.7rem; background: rgba(243, 210, 122, 0.1); }
+.side-mirror-choice .switch-line { font-weight: 700; font-size: 1.02rem; }
+.side-mirror-choice .switch-line input { width: 1.35rem; height: 1.35rem; flex: none; }
+.side-mirror-choice .note { margin: 0.35rem 0 0; }
+.preview-box img[data-preview-mirror] { transform: scaleX(-1); }
+.preview-box img[data-preview-mirror][hidden] { display: none; }
+.preview-box[data-mirrored="true"] > img[data-preview-back],
+.preview-box[data-mirrored="true"] > canvas { display: none !important; }

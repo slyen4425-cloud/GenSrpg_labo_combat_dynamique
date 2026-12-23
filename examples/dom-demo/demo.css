@@ -2539,6 +2539,10 @@ button.reserve-card {
   width: var(--crowd-width) !important;
   z-index: var(--crowd-z) !important;
 }
+/* Phone landscape: lift both rows above the skill bar. */
+@media (max-height: 520px) {
+  .arena.arena .fighter.fighter[data-crowd] { top: calc(36% + (var(--crowd-top) - 50%) * 0.5) !important; }
+}
 .arena.arena--atb-side .fighter[data-crowd="local"] .fighter__image {
   transform: scaleX(-1);
 }
@@ -2546,9 +2550,6 @@ button.reserve-card {
    est à gauche »): the team stands clearly on the RIGHT, as in the 1-2 fighter
    side view. The ally cards of the command column become compact so the two
    team columns fit between the middle and the right-hand HUD. */
-.arena.arena.arena--atb-side .fighter.fighter[data-crowd="local"] {
-  left: calc(var(--crowd-left) + 14%) !important;
-}
 .arena.arena--atb-side[data-crowd-local="true"] .coop-command-stack .squad-card--command-ally {
   position: relative !important;
   inset: auto !important;

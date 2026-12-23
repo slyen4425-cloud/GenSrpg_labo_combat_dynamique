@@ -168,7 +168,7 @@ export function prepareCaptureEditorCombatEditsV1({
 }
 
 export function mountCaptureEditorCombatTeamControlsV1({ root, configuredCreatures, getSelectedCreatureId, groupCreatures = null,
-  getUniverseActiveSlots = () => 1, isListed = () => true }) {
+  getUniverseActiveSlots = () => 1, getMaxActive = () => CAPTURE_MAX_ACTIVE_SLOTS_V1, isListed = () => true }) {
   const localCount = root.querySelector("[data-test-local-team-size]");
   const opponentCount = root.querySelector("[data-test-opponent-team-size]");
   const active = root.querySelector("[data-active-per-team]");
@@ -182,7 +182,7 @@ export function mountCaptureEditorCombatTeamControlsV1({ root, configuredCreatur
   const listeners = [];
   let disposed = false;
   // Empty choice = the universe's own « fighters on screen per side » rule.
-  const requestedActive = () => active.value === "" ? Number(getUniverseActiveSlots()) : Number(active.value);
+  const requestedActive = () => Math.min(active.value === "" ? Number(getUniverseActiveSlots()) : Number(active.value), getMaxActive());
   function syncVisibility() {
     for (const member of members) {
       const size = Number(member.dataset.testTeam === "local" ? localCount.value : opponentCount.value);
@@ -190,8 +190,12 @@ export function mountCaptureEditorCombatTeamControlsV1({ root, configuredCreatur
     }
     // Fighters on screen per side, capped by each team's size (4 against 1 is valid).
     const largest = Math.max(Number(localCount.value), Number(opponentCount.value));
-    for (const option of active.options) option.disabled = Number(option.value) > largest;
-    if (Number(active.value) > largest) active.value = String(largest);
+    const most = getMaxActive();
+    for (const option of active.options) {
+      option.disabled = Number(option.value) > Math.min(largest, most);
+      option.hidden = Number(option.value) > most;
+    }
+    if (Number(active.value) > Math.min(largest, most)) active.value = String(Math.min(largest, most));
     const universeOption = [...active.options].find((option) => option.value === "");
     if (universeOption) universeOption.textContent = "Comme l’univers (" + Number(getUniverseActiveSlots()) + " par camp)";
     // Solo control switches between exactly two local fighters; larger teams keep AI allies.
@@ -250,8 +254,12 @@ export function mountCaptureEditorCombatTeamControlsV1({ root, configuredCreatur
     read() {
       const localActive = Math.min(requestedActive(), Number(localCount.value));
       const opponentActive = Math.min(requestedActive(), Number(opponentCount.value));
+      // A universe without the form's default creature: the first listed one fights.
+      const current = getSelectedCreatureId();
+      const first = configuredCreatures.has(current) ? current
+        : [...configuredCreatures.keys()].find(id => isListed(id)) ?? current;
       return {
-        localCreatureIds: [getSelectedCreatureId(), ...localSelects.map(s => s.value)].slice(0, Number(localCount.value)),
+        localCreatureIds: [first, ...localSelects.map(s => s.value)].slice(0, Number(localCount.value)),
         opponentCreatureIds: opponentSelects.map(s => s.value).slice(0, Number(opponentCount.value)),
         // A plain number when both sides field as many fighters (4 against 1 otherwise).
         activePerTeam: localActive === opponentActive ? localActive : { local: localActive, opponent: opponentActive },
