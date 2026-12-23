@@ -30,6 +30,8 @@ export function readCaptureUniverseEncounterSourceV1({storage,universeId}={}){
     // Fighters on screen per side in Adventure (1 = historical 1 against 1).
     ...((slots=>slots>1?{combatActiveSlots:slots}:{})(combatActiveSlotsForUniverseV1({
       style:project.database.metadata?.combatStyleV1,activeSlots:project.database.metadata?.combatActiveSlotsV1}))),
+    // Fighter positions authored per arena (absent = automatic).
+    ...(project.database.metadata?.combatPlacementsV1===undefined?{}:{combatPlacements:project.database.metadata.combatPlacementsV1}),
     // Largest team of this universe, hero included (absent = historical rule).
     ...((max=>max===null?{}:{teamMaxMembers:max})(normalizeTeamMaxMembersV1(project.database.metadata?.teamMaxMembersV1))),
     // Energy, pace, recall and dodge authored for this universe.

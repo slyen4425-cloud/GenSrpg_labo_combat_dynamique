@@ -1,3 +1,4 @@
+import {normalizeCombatPlacementsV1} from "./combat-placements-v1.js";
 import {normalizeInitiativeV1} from './initiative-v1.js';
 import {normalizeNonRecruitableIdsV1} from './character-roles-v1.js';
 import {normalizeHeroAppearancesV1} from './hero-appearance-v1.js';
@@ -394,6 +395,7 @@ export function normalizeCaptureDatabaseV1(
   // Per-universe name/icon of the skill resource (« Énergie ⚡ » by default).
   if(rawMetadata?.combatResourceV1!==undefined)normalizeCombatResourceV1(rawMetadata.combatResourceV1);
   if(rawMetadata?.combatActiveSlotsV1!==undefined)normalizeCombatActiveSlotsV1(rawMetadata.combatActiveSlotsV1);
+  if(rawMetadata?.combatPlacementsV1!==undefined)normalizeCombatPlacementsV1(rawMetadata.combatPlacementsV1);
   if(rawMetadata?.teamMaxMembersV1!==undefined)normalizeTeamMaxMembersV1(rawMetadata.teamMaxMembersV1);
   // Per-universe composition (creatures / allies / hero alone) and words.
   if(rawMetadata?.universeVocabularyV1!==undefined)normalizeUniverseVocabularyV1(rawMetadata.universeVocabularyV1);

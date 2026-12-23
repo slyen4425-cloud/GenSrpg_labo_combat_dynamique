@@ -2503,3 +2503,17 @@ html {
 .preview-box img[data-preview-mirror][hidden] { display: none; }
 .preview-box[data-mirrored="true"] > img[data-preview-back],
 .preview-box[data-mirrored="true"] > canvas { display: none !important; }
+
+/* Fighter positions per arena: draggable markers over the arena picture. */
+.arena-placement__stage {
+  position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 0.5rem 0;
+  border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 0.5rem; overflow: hidden;
+  background: #16212a center / cover no-repeat;
+}
+.arena-placement__marker {
+  position: absolute; transform: translate(-50%, -50%); touch-action: none; cursor: grab;
+  min-width: 2.4rem; min-height: 2.4rem; margin: 0; padding: 0.15rem 0.35rem;
+  border: 2px solid #fff; border-radius: 999px; font-size: 0.72rem; font-weight: 700; color: #fff;
+  background: rgba(30, 110, 210, 0.9);
+}
+.arena-placement__marker[data-side="enemy"] { background: rgba(200, 50, 50, 0.9); }
