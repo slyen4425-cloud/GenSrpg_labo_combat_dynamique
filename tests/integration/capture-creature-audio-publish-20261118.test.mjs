@@ -88,7 +88,7 @@ test("single canonical preset hydration uses policy once; 1v1 and 2v2 audio stil
   const audio = read("src/adapters/audio/dom-combat-audio.js");
   const entry = read("examples/dom-demo/capture-editor-v2.js");
   const html = read("examples/dom-demo/capture-editor-v2.html");
-  assert.match(editor, /return applyCaptureShowcaseCreatureMovementAudioV1\(\s*transfer,\s*statRegistry\s*\)/);
+  assert.match(editor, /return applyCaptureShowcaseAudioV1\(\s*transfer,\s*statRegistry\s*\)/);
   assert.match(adapter, /audio: binding\.audio/);
   assert.match(demo, /getCreatureAudioFor\(slotKey\)/);
   assert.match(audio, /presentationForCreature\(actorSlot/);
