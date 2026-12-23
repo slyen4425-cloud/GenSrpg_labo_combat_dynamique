@@ -16,10 +16,6 @@ test("every published creature with a certified idle pair has its own FACE and D
    // Separate #398 owns the as-yet unpublished Ephemus animation media.
    waiting++;continue;
   }
-  if(/\/crea_(gravok|fonderak|astrolithe)\./.test(path)){
-   // Golems: their own animations are not delivered yet, so none is borrowed.
-   assert.equal(p.visual.idle,undefined,path);waiting++;continue;
-  }
   const normalized=normalizeCreaturePresentationBinding(p);
   assert.equal(normalized.version,11,path);
   const idle=normalized.visual.idle;
@@ -43,7 +39,7 @@ test("every published creature with a certified idle pair has its own FACE and D
   assert.deepEqual(normalizeCreaturePresentationBinding(normalized),normalized,path);
   configured++;
  }
- assert.equal(configured,28);assert.equal(ids.size,56);assert.equal(waiting,4);
+ assert.equal(configured,31);assert.equal(ids.size,62);assert.equal(waiting,1);
 });
 
 
