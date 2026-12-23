@@ -9,7 +9,7 @@ Les médias Capture publiés (créatures, effets, décors de combat) sont servis
 Pour ce labo :
 - un média nouveau ou modifié n'est en jeu qu'après la republication de `gensrpg-media`, **avant** la PR du Hub ;
 - un site Pages est limité à 1 Go (la construction du site médias s'arrête à 900 Mio) ;
-- `global-visual-library.js` garde ses adresses actuelles : la publication du Hub les redirige vers le site médias. Ne pas écrire l'adresse du site médias en dur dans ce dépôt ;
+- dans `global-visual-library.js`, les médias venus d'une Release (`release-vN`) pointent vers le site médias : leur ancienne adresse sur le site du Hub n'existe plus ;
 
 La procédure complète, et quoi faire quand le site est plein, sont dans la [charte du Hub, règle 0 quater](https://github.com/slyen4425-cloud/Zombicide-40k/blob/main/docs/GENSRPG_CHARTE.md), qui fait foi.
 

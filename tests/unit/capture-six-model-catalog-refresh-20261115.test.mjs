@@ -25,7 +25,7 @@ test("one canonical global-assets owner refreshes the Polocendre and Voltige med
  assert.doesNotMatch(GLOBAL_VISUAL_LIBRARY.baseUrl,/Zombicide-40k|gh-pages/);
  const releasePath="capture/creatures/veldra/release-v2/idle-opponent.gif";
  assert.equal(globalVisualAssetUrl(releasePath),
-   "https://slyen4425-cloud.github.io/Zombicide-40k/preview/capture-v2-pr225/vendor/exploration-lab/capture-assets/assets/library/"+releasePath);
+   "https://slyen4425-cloud.github.io/gensrpg-media/assets/library/"+releasePath);
  for(const legacy of [sprite,veuveIcon,veuveWall,ephemusIcon])
    assert.doesNotMatch(legacy,/Zombicide-40k|gh-pages/);
  assert.throws(()=>globalVisualAssetUrl("capture/creatures/veldra/release-v2/../legacy.webp"),/Invalid/);

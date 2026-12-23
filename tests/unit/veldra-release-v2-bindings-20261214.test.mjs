@@ -17,7 +17,7 @@ test('Veldra keeps the immutable historical author data and binds all six releas
 });
 test('release media use the sole canonical Pages copy, legacy media still use raw Git',()=>{
  const rel='capture/creatures/veldra/release-v2/attack-opponent-strip.webp';
- assert.equal(globalVisualAssetUrl(rel),'https://slyen4425-cloud.github.io/Zombicide-40k/preview/capture-v2-pr225/vendor/exploration-lab/capture-assets/assets/library/'+rel);
+ assert.equal(globalVisualAssetUrl(rel),'https://slyen4425-cloud.github.io/gensrpg-media/assets/library/'+rel);
  assert.throws(()=>globalVisualAssetUrl('capture/creatures/veldra/release-v2/../other.webp'),/Invalid/);
  assert.ok(globalVisualAssetUrl('capture/creatures/veldra/runtime/old.png').startsWith('https://raw.githubusercontent.com/'));
 });

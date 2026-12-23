@@ -25,7 +25,7 @@ export function globalVisualAssetUrl(relativePath) {
   if (/^capture\/creatures\/(?:(?:veldra|braisombre|golem-moussu)\/release-v2|voltige\/release-v3|cheval-de-feu\/release-v8|manteor\/release-v1|(?:gravok|fonderak|astrolithe)\/release-v1)\//.test(relativePath)) {
     if (!/^capture\/creatures\/(?:(?:veldra|braisombre|golem-moussu)\/release-v2|voltige\/release-v3|cheval-de-feu\/release-v8|manteor\/release-v1|(?:gravok|fonderak|astrolithe)\/release-v1)\/[a-z0-9.-]+$/.test(relativePath))
       throw new TypeError("Invalid creature release media path");
-    return new URL(relativePath,"https://slyen4425-cloud.github.io/Zombicide-40k/preview/capture-v2-pr225/vendor/exploration-lab/capture-assets/assets/library/").href;
+    return new URL(relativePath,"https://slyen4425-cloud.github.io/gensrpg-media/assets/library/").href;
   }
   const url = new URL(relativePath, GLOBAL_VISUAL_LIBRARY.baseUrl);
   url.searchParams.set("v", GLOBAL_VISUAL_LIBRARY.revision);
