@@ -3,7 +3,7 @@ const BRANCH = "global-assets";
 // Cache revision for the one canonical global-assets catalog and its image URLs.
 // Delivery must wait until the authoritative branch has propagated; the REAL
 // browser test now checks its metadata rather than inventing directional assets.
-const REVISION = "2026-12-16-v77-polocendre-voltige-release-media";
+const REVISION = "2026-12-23-v78-golems-release-media";
 
 export const GLOBAL_VISUAL_LIBRARY = Object.freeze({
   repository: REPOSITORY,
@@ -22,8 +22,8 @@ export function globalVisualAssetUrl(relativePath) {
   // A Release-backed file is physically staged exactly once by the canonical
   // Pages publisher; the catalogue still owns its stable ID and logical path.
   // Never try raw Git for these new media (no binaries committed there).
-  if (/^capture\/creatures\/(?:(?:veldra|braisombre|golem-moussu)\/release-v2|voltige\/release-v3|cheval-de-feu\/release-v8|manteor\/release-v1)\//.test(relativePath)) {
-    if (!/^capture\/creatures\/(?:(?:veldra|braisombre|golem-moussu)\/release-v2|voltige\/release-v3|cheval-de-feu\/release-v8|manteor\/release-v1)\/[a-z0-9.-]+$/.test(relativePath))
+  if (/^capture\/creatures\/(?:(?:veldra|braisombre|golem-moussu)\/release-v2|voltige\/release-v3|cheval-de-feu\/release-v8|manteor\/release-v1|(?:gravok|fonderak|astrolithe)\/release-v1)\//.test(relativePath)) {
+    if (!/^capture\/creatures\/(?:(?:veldra|braisombre|golem-moussu)\/release-v2|voltige\/release-v3|cheval-de-feu\/release-v8|manteor\/release-v1|(?:gravok|fonderak|astrolithe)\/release-v1)\/[a-z0-9.-]+$/.test(relativePath))
       throw new TypeError("Invalid creature release media path");
     return new URL(relativePath,"https://slyen4425-cloud.github.io/Zombicide-40k/preview/capture-v2-pr225/vendor/exploration-lab/capture-assets/assets/library/").href;
   }

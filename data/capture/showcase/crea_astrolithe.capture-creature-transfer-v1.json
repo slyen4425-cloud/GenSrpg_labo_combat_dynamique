@@ -75,7 +75,7 @@
     "capture": {
       "capturable": true,
       "captureRate": 10,
-      "spawnChance": 0,
+      "spawnChance": 2,
       "rarity": "legendary",
       "spawnTags": [
         "spirit"
@@ -108,7 +108,7 @@
     ],
     "presentation": {
       "id": "creature:crea_astrolithe",
-      "version": 10,
+      "version": 11,
       "subjectType": "creature",
       "subjectId": "crea_astrolithe",
       "profileId": "massive",
@@ -126,10 +126,10 @@
           }
         },
         "opponent": {
-          "displayScale": 0.9,
+          "displayScale": 1,
           "position": {
-            "x": -30,
-            "y": 35
+            "x": 0,
+            "y": 40
           }
         }
       },
@@ -139,13 +139,86 @@
       },
       "visual": {
         "front": {
-          "assetId": "pack:capture:creature-golem-moussu-opponent-01"
+          "assetId": "pack:capture:creature-astrolithe-opponent-01"
         },
         "back": {
-          "assetId": "pack:capture:creature-golem-moussu-player-01"
+          "assetId": "pack:capture:creature-astrolithe-player-01"
         },
         "icon": {
-          "assetId": "pack:capture:creature-golem-moussu-icon-01"
+          "assetId": "pack:capture:creature-astrolithe-icon-01"
+        },
+        "movement": {
+          "assetId": "pack:capture:creature-astrolithe-movement-opponent-v1",
+          "mode": "sprite",
+          "displayScale": 1,
+          "rotationTurns": 0,
+          "frameCount": 24,
+          "transitionMs": 80
+        },
+        "movementBack": {
+          "assetId": "pack:capture:creature-astrolithe-movement-player-v1",
+          "mode": "sprite",
+          "displayScale": 1,
+          "rotationTurns": 0,
+          "frameCount": 24,
+          "transitionMs": 80
+        },
+        "rangedAttack": {
+          "assetId": "pack:capture:creature-astrolithe-attack-opponent-v1",
+          "mode": "sprite",
+          "displayScale": 1,
+          "rotationTurns": 0,
+          "frameCount": 28,
+          "transitionMs": 80
+        },
+        "rangedAttackBack": {
+          "assetId": "pack:capture:creature-astrolithe-attack-player-v1",
+          "mode": "sprite",
+          "displayScale": 1,
+          "rotationTurns": 0,
+          "frameCount": 28,
+          "transitionMs": 80
+        },
+        "movementScaleByView": {
+          "player": 1.5,
+          "opponent": 1.5
+        },
+        "rangedAttackScaleByView": {
+          "player": 1.5,
+          "opponent": 1.5
+        },
+        "movementPlayback": {
+          "frameMs": 0,
+          "mode": "loop"
+        },
+        "idle": {
+          "mode": "both",
+          "frontAssetId": "pack:capture:creature-astrolithe-idle-opponent-gif-v1",
+          "backAssetId": "pack:capture:creature-astrolithe-idle-player-gif-v1",
+          "front": {
+            "displayScale": 1.5,
+            "offsetX": 0,
+            "offsetY": 0,
+            "frameSpeedMultiplier": 1
+          },
+          "back": {
+            "displayScale": 1.5,
+            "offsetX": 0,
+            "offsetY": 0,
+            "frameSpeedMultiplier": 1
+          }
+        },
+        "ko": {
+          "front": {
+            "mode": "sprite",
+            "assetId": "pack:capture:creature-astrolithe-ko-opponent-v1",
+            "displayScale": 1.5
+          },
+          "back": {
+            "mode": "sprite",
+            "assetId": "pack:capture:creature-astrolithe-ko-player-v1",
+            "displayScale": 1.5
+          }
         },
         "dodge": {
           "assetId": "pack:capture:sprite-teleportation-1",
@@ -160,60 +233,48 @@
           "id": "mouth",
           "label": "Bouche",
           "front": {
-            "x": 0.10053788768847613,
-            "y": 0.6934029261271158
+            "x": 0.41,
+            "y": 0.4
           },
           "back": {
-            "x": 0.9318691325306842,
-            "y": 0.5627603530883789
+            "x": 0.45,
+            "y": 0.38
           }
         },
         {
           "id": "head",
           "label": "Tête",
           "front": {
-            "x": 0.18,
-            "y": 0.5
+            "x": 0.44,
+            "y": 0.25
           },
           "back": {
-            "x": 0.86,
-            "y": 0.48
+            "x": 0.45,
+            "y": 0.25
           }
         },
         {
           "id": "left-hand",
           "label": "Main / patte gauche",
           "front": {
-            "x": 0.3,
-            "y": 0.77
+            "x": 0.29,
+            "y": 0.62
           },
           "back": {
-            "x": 0.62,
-            "y": 0.76
+            "x": 0.29,
+            "y": 0.6
           }
         },
         {
           "id": "right-hand",
           "label": "Main / patte droite",
           "front": {
-            "x": 0.56,
-            "y": 0.79
+            "x": 0.66,
+            "y": 0.61
           },
           "back": {
-            "x": 0.84,
-            "y": 0.78
-          }
-        },
-        {
-          "id": "tail",
-          "label": "Queue",
-          "front": {
-            "x": 0.78,
-            "y": 0.63
-          },
-          "back": {
-            "x": 0.22,
-            "y": 0.63
+            "x": 0.7,
+            "y": 0.6
           }
         }
       ],
