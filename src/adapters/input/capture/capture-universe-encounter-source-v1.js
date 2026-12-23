@@ -4,6 +4,7 @@ import {normalizeHeroAppearancesV1} from '../../../contracts/hero-appearance-v1.
 import {normalizeSideViewSeparateCreatureIdsV1} from '../../../contracts/side-view-profiles-v1.js';
 import {normalizeHeroCreatureIdsV1} from '../../../contracts/hero-combatants-v1.js';
 import {combatActiveSlotsForUniverseV1} from '../../../contracts/combat-style-v1.js';
+import {universeCombatOverrideV1} from '../../../contracts/universe-combat-rules-v1.js';
 import {normalizeTeamMaxMembersV1} from '../../../contracts/team-max-v1.js';
 import {createCaptureUniverseDatabaseStoreV1} from '../../../contracts/capture-universe-database-store-v1.js';
 import {normalizeCaptureCreatureTransferV1,CAPTURE_CREATURE_TRANSFER_V1_SCHEMA} from '../../../contracts/capture-creature-transfer-v1.js';
@@ -31,6 +32,8 @@ export function readCaptureUniverseEncounterSourceV1({storage,universeId}={}){
       style:project.database.metadata?.combatStyleV1,activeSlots:project.database.metadata?.combatActiveSlotsV1}))),
     // Largest team of this universe, hero included (absent = historical rule).
     ...((max=>max===null?{}:{teamMaxMembers:max})(normalizeTeamMaxMembersV1(project.database.metadata?.teamMaxMembersV1))),
+    // Energy, pace, recall and dodge authored for this universe.
+    ...((override=>override===null?{}:{combatOverride:override})(universeCombatOverrideV1(project.database.metadata?.combatRulesV1))),
     // Composition and words of this universe (« Créature » by default).
     universeVocabulary:normalizeUniverseVocabularyV1(project.database.metadata?.universeVocabularyV1),
     sideViewSeparateCreatureIds:normalizeSideViewSeparateCreatureIdsV1(project.database.metadata?.sideViewSeparateCreatureIdsV1),
