@@ -1676,8 +1676,11 @@ const server = createServer(async (req, res) => {
           let attempts = 0;
           const timer = setInterval(() => {
             const select = document.querySelector("[data-skill-library-select]");
-            if (!select || !select.querySelector('option[value="lib_aqua_heal"]')) {
-              if (++attempts > 40) {
+            // The native option exists before the published skill values are applied.
+            const published = document.querySelector("[data-creature-library-state]")
+              ?.textContent?.includes("Créatures publiées chargées");
+            if (!published || !select || !select.querySelector('option[value="lib_aqua_heal"]')) {
+              if (++attempts > 50) {
                 clearInterval(timer);
                 document.body.dataset.hotExportProbe = "timeout";
               }
@@ -1773,10 +1776,11 @@ const server = createServer(async (req, res) => {
             const library = document.querySelector("[data-skill-library-select]");
             const cast = document.querySelector("[data-skill-cast-fx]");
             const aura = document.querySelector("[data-skill-zone-fx]");
-            if (!library?.querySelector('option[value="lib_aqua_heal"]') ||
+            if (!document.querySelector("[data-creature-library-state]")?.textContent?.includes("Créatures publiées chargées") ||
+                !library?.querySelector('option[value="lib_aqua_heal"]') ||
                 ![...cast.options].some(option => option.value) ||
                 ![...aura.options].some(option => option.value)) {
-              if (++attempts > 40) {
+              if (++attempts > 50) {
                 clearInterval(timer);
                 document.body.dataset.spriteOpacityProbe = "timeout";
               }
@@ -1826,7 +1830,8 @@ const server = createServer(async (req, res) => {
           const timer=setInterval(() => {
             const creature=document.querySelector("[data-creature-library-select]");
             const skill=document.querySelector("[data-skill-library-select]");
-            if (!creature?.querySelector('option[value="crea-loup"]') ||
+            if (!document.querySelector("[data-creature-library-state]")?.textContent?.includes("Créatures publiées chargées") ||
+                !creature?.querySelector('option[value="crea-loup"]') ||
                 !skill?.querySelector('option[value="cap_fire_atk_6"]')) {
               if (++attempts>40){clearInterval(timer);document.body.dataset.authorDefaultsProbe="timeout";}
               return;
