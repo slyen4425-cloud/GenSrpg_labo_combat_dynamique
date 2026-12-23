@@ -1,5 +1,5 @@
 import {withCombatPlacementV1,combatPlacementForV1} from '../contracts/combat-placements-v1.js';
-import {combatCrowdFormationV1} from './combat-crowd-slots-v1.js?v=placements-20261223-summon-20261223-team-left-20261223-turns-20261223-rest-size-20261223';
+import {combatCrowdFormationV1} from './combat-crowd-slots-v1.js?v=placements-20261223-summon-20261223-team-left-20261223-turns-20261223-rest-size-20261223-sons-20261223';
 
 // Where the automatic layout puts 1 or 2 fighters (mirrors demo.css); from 3 on
 // the shared crowd formation is used.
