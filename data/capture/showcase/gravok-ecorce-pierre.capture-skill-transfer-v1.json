@@ -1,0 +1,109 @@
+{
+  "schema": "capture-skill-transfer-v1",
+  "version": 1,
+  "draft": {
+    "schema": "capture-skill-editor-draft-v1",
+    "id": "gravok-ecorce-pierre",
+    "description": "+150 Défense pendant 15 s. Coût 3 énergie, recharge 30 s.",
+    "requiredLevel": 10,
+    "usageScopes": [
+      "capture",
+      "combat"
+    ],
+    "definition": {
+      "id": "gravok-ecorce-pierre",
+      "name": "Peau de granit",
+      "category": "defensive",
+      "form": "self",
+      "projectileTargeting": "direct",
+      "loadoutSlot": "standard",
+      "element": "earth",
+      "approachMode": "none",
+      "energyCost": 3,
+      "preparationMs": 800,
+      "travelMs": 0,
+      "recoveryMs": 250,
+      "cooldownMs": 30000,
+      "maxUsesPerCombat": null,
+      "interruptibleDuringPreparation": true,
+      "allowedDistances": [
+        "short",
+        "medium",
+        "long"
+      ],
+      "targetRelations": [
+        "self"
+      ],
+      "targetLocations": [
+        "active"
+      ],
+      "hitPresenceStates": null,
+      "dodgeable": false,
+      "hitsIntangible": false,
+      "activationRequirements": {
+        "mode": "all",
+        "conditions": []
+      },
+      "evasion": {
+        "window": null,
+        "incomingForms": []
+      },
+      "projectileClash": {
+        "power": 0
+      },
+      "reaction": {
+        "blockForms": [],
+        "reflectForms": [],
+        "immuneElements": [],
+        "counterForms": [],
+        "evadeForms": [],
+        "evadeApproaches": []
+      },
+      "effect": {
+        "damage": 0,
+        "heal": 0,
+        "interruptsPreparation": false,
+        "stunMs": 0,
+        "tags": []
+      },
+      "effects": [
+        {
+          "kind": "apply_status",
+          "targetScope": "self",
+          "status": {
+            "id": "gravok-granit",
+            "kind": "stat_modifier",
+            "polarity": "beneficial",
+            "durationModel": "time_ms",
+            "durationMs": 15000,
+            "stacking": "refresh",
+            "maxStacks": 1,
+            "tags": [],
+            "statId": "defense",
+            "modifierMode": "points",
+            "deltaPoints": 150
+          }
+        }
+      ]
+    },
+    "presentation": {
+      "id": "skill:gravok-ecorce-pierre",
+      "version": 3,
+      "subjectType": "skill",
+      "subjectId": "gravok-ecorce-pierre",
+      "visual": {
+        "icon": {
+          "assetId": "pack:capture:icon-skill-earth-carapace-01"
+        }
+      },
+      "audio": {
+        "cast": {
+          "assetId": "gensrpg:sound:genrpg-pack2-2f09138e",
+          "volume": 1,
+          "loop": false
+        }
+      },
+      "statusVisuals": {}
+    }
+  }
+}

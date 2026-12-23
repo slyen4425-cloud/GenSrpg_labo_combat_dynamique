@@ -138,6 +138,21 @@ export const CAPTURE_SHOWCASE_SKILL_PRESET_FILES_V1 =
     "data/capture/showcase/manteor-plongeon-des-ailes.capture-skill-transfer-v1.json",
     "data/capture/showcase/manteor-poussiere-d-ailes.capture-skill-transfer-v1.json",
     "data/capture/showcase/manteor-moisson-des-sept-lames.capture-skill-transfer-v1.json",
+    "data/capture/showcase/gravok-poing-roche.capture-skill-transfer-v1.json",
+    "data/capture/showcase/gravok-etreinte-racines.capture-skill-transfer-v1.json",
+    "data/capture/showcase/gravok-ecorce-pierre.capture-skill-transfer-v1.json",
+    "data/capture/showcase/gravok-jet-rocher.capture-skill-transfer-v1.json",
+    "data/capture/showcase/gravok-eboulement.capture-skill-transfer-v1.json",
+    "data/capture/showcase/fonderak-marteau-piston.capture-skill-transfer-v1.json",
+    "data/capture/showcase/fonderak-jet-chaudiere.capture-skill-transfer-v1.json",
+    "data/capture/showcase/fonderak-blindage-rivete.capture-skill-transfer-v1.json",
+    "data/capture/showcase/fonderak-purge-vapeur.capture-skill-transfer-v1.json",
+    "data/capture/showcase/fonderak-surcharge-fonderie.capture-skill-transfer-v1.json",
+    "data/capture/showcase/astrolithe-eclat-runique.capture-skill-transfer-v1.json",
+    "data/capture/showcase/astrolithe-egide-anciens.capture-skill-transfer-v1.json",
+    "data/capture/showcase/astrolithe-sceau-silence.capture-skill-transfer-v1.json",
+    "data/capture/showcase/astrolithe-lance-astrale.capture-skill-transfer-v1.json",
+    "data/capture/showcase/astrolithe-jugement-ages.capture-skill-transfer-v1.json",
   ]);
 
 // Author-approved retirement from the ACTIVE Capture skill library.

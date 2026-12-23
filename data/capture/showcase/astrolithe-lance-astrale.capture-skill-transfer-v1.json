@@ -1,0 +1,136 @@
+{
+  "schema": "capture-skill-transfer-v1",
+  "version": 1,
+  "draft": {
+    "schema": "capture-skill-editor-draft-v1",
+    "id": "astrolithe-lance-astrale",
+    "description": "24 dégâts Esprit, +10 par Rune consommée (54 maximum). Coût 5 énergie, recharge 18 s.",
+    "requiredLevel": 15,
+    "usageScopes": [
+      "capture",
+      "combat"
+    ],
+    "definition": {
+      "id": "astrolithe-lance-astrale",
+      "name": "Lance astrale",
+      "category": "offensive",
+      "form": "projectile",
+      "projectileTargeting": "direct",
+      "loadoutSlot": "standard",
+      "element": "spirit",
+      "approachMode": "none",
+      "energyCost": 5,
+      "preparationMs": 1100,
+      "travelMs": 700,
+      "recoveryMs": 250,
+      "cooldownMs": 18000,
+      "maxUsesPerCombat": null,
+      "interruptibleDuringPreparation": true,
+      "allowedDistances": [
+        "short",
+        "medium",
+        "long"
+      ],
+      "targetRelations": [
+        "enemy"
+      ],
+      "targetLocations": [
+        "active"
+      ],
+      "hitPresenceStates": null,
+      "dodgeable": true,
+      "hitsIntangible": false,
+      "activationRequirements": {
+        "mode": "all",
+        "conditions": []
+      },
+      "evasion": {
+        "window": null,
+        "incomingForms": []
+      },
+      "projectileClash": {
+        "power": 4
+      },
+      "reaction": {
+        "blockForms": [],
+        "reflectForms": [],
+        "immuneElements": [],
+        "counterForms": [],
+        "evadeForms": [],
+        "evadeApproaches": []
+      },
+      "effect": {
+        "damage": 0,
+        "heal": 0,
+        "interruptsPreparation": false,
+        "stunMs": 0,
+        "tags": []
+      },
+      "effects": [
+        {
+          "kind": "damage",
+          "targetScope": "target",
+          "amount": 24,
+          "channel": "spirit"
+        },
+        {
+          "kind": "consume_marker",
+          "targetScope": "self",
+          "markerId": "astrolithe-rune",
+          "count": 3,
+          "minimum": 1,
+          "perCharge": true,
+          "effects": [
+            {
+              "kind": "damage",
+              "targetScope": "target",
+              "amount": 10,
+              "channel": "spirit"
+            }
+          ]
+        }
+      ]
+    },
+    "presentation": {
+      "id": "skill:astrolithe-lance-astrale",
+      "version": 9,
+      "subjectType": "skill",
+      "subjectId": "astrolithe-lance-astrale",
+      "visual": {
+        "icon": {
+          "assetId": "pack:capture:icon-skill-ephemus-battement-limbes-v1"
+        },
+        "travel": {
+          "assetId": "pack:capture:sprite-skill-ephemus-battement-limbes-v1",
+          "displayScale": 1,
+          "attachment": "trajectory",
+          "anchor": "mouth",
+          "offsetX": 0,
+          "offsetY": 0,
+          "trigger": "travel-start",
+          "playbackMode": "once",
+          "rotationDeg": 0,
+          "opacity": 1
+        }
+      },
+      "audio": {
+        "cast": {
+          "assetId": "gensrpg:sound:genrpg-pack2-cc66c3dd",
+          "volume": 1,
+          "loop": false
+        },
+        "travel": {
+          "assetId": "gensrpg:sound:genrpg-pack2-9291c6e4",
+          "volume": 1,
+          "loop": true
+        },
+        "impact": {
+          "assetId": "gensrpg:sound:tower-d4a4ecd5",
+          "volume": 1,
+          "loop": false
+        }
+      },
+      "statusVisuals": {}
+    }
+  }
+}

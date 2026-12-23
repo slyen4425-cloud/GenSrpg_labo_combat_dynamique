@@ -462,7 +462,7 @@ const server = createServer(async (req, res) => {
             clearInterval(timer);
             try{
               const original=[...select.options].map(x=>x.value).filter(Boolean);
-              if(original.length!==29)throw Error("expected 29 before rename, got "+original.length);
+              if(original.length!==32)throw Error("expected 32 before rename, got "+original.length);
               const change=(element,value)=>{
                 element.value=value;
                 element.dispatchEvent(new Event("input",{bubbles:true}));
@@ -496,7 +496,7 @@ const server = createServer(async (req, res) => {
               if(q("[data-editor-status]")?.dataset.tone==="error")
                 throw Error("save rejected: "+q("[data-editor-status]").textContent);
               const saved=[...select.options].map(x=>x.value).filter(Boolean);
-              if(saved.length!==29 || new Set(saved).size!==29 ||
+              if(saved.length!==32 || new Set(saved).size!==32 ||
                  saved.includes("veuve-jaune") || !saved.includes("veuve-jaune-auteur"))
                 throw Error("rename duplicated or lost species");
               if(id.value!=="veuve-jaune-auteur" || !id.readOnly)
@@ -515,12 +515,12 @@ const server = createServer(async (req, res) => {
               change(id,"crea_lumilo");
               q("[data-creature-update]").click();
               const after=[...select.options].map(x=>x.value).filter(Boolean);
-              if(after.length!==29 || !after.includes("veuve-jaune-auteur") ||
+              if(after.length!==32 || !after.includes("veuve-jaune-auteur") ||
                  after.filter(x=>x==="crea_lumilo").length!==1)
                 throw Error("collision unexpectedly overwrote a creature");
               if(!/déjà utilisé/i.test(q("[data-editor-status]").textContent))
                 throw Error("collision was not explained");
-              document.body.dataset.creatureIdRenameProbe="ok:rename:reload:collision:29";
+              document.body.dataset.creatureIdRenameProbe="ok:rename:reload:collision:32";
             }catch(error){
               document.body.dataset.creatureIdRenameProbe="fail:"+error.message;
             }
@@ -1887,7 +1887,7 @@ const server = createServer(async (req, res) => {
               if (!["Feu","Eau"].every(x=>skillGroups.includes(x)))
                 throw Error("skill groups: "+skillGroups.join(","));
               const ids=[...creature.options].map(x=>x.value).filter(Boolean);
-              if(ids.length!==29 || new Set(ids).size!==29)
+              if(ids.length!==32 || new Set(ids).size!==32)
                 throw Error("creature identity count "+ids.length);
               creature.value="crea_maraileron";
               creature.dispatchEvent(new Event("change",{bubbles:true}));
@@ -2354,8 +2354,8 @@ function assertCreatures(dom, scenario) {
         "; jsError=" + error.slice(0,600));
     }
   }
-  if (options.length !== 29 || new Set(options).size !== 29) {
-    throw new Error(scenario + ": expected 29 unique creature ids; got " + options.length);
+  if (options.length !== 32 || new Set(options).size !== 32) {
+    throw new Error(scenario + ": expected 32 unique creature ids; got " + options.length);
   }
   for (const ghost of ["crea_braiseau", "crea_aquafin"]) {
     if (options.includes(ghost)) throw new Error(scenario + ": unpublished creature is listed: " + ghost);
@@ -2396,7 +2396,7 @@ try {
   assertCreatures(normalDom, "normal browser bootstrap");
   const renameDom=await dumpDom(url+"?verify-creature-id-rename=1");
   const renameProbe=renameDom.match(/data-creature-id-rename-probe="([^"]+)"/)?.[1]??"missing";
-  if(renameProbe!=="ok:rename:reload:collision:29")
+  if(renameProbe!=="ok:rename:reload:collision:32")
     throw Error("Real Chrome creature ID change/collision regression: "+renameProbe+
       " JS="+(renameDom.match(/data-bootstrap-error="([^"]+)"/)?.[1]??"none"));
   console.log("Veuve jaune ID: actual editor rename, reload and conflicting ID rejection verified in Chromium");

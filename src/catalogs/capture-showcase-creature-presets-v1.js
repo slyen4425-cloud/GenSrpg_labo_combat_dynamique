@@ -29,4 +29,7 @@ export const CAPTURE_SHOWCASE_CREATURE_PRESET_FILES_V1 =
     "data/capture/showcase/lupacier.capture-creature-transfer-v1.json",
     "data/capture/showcase/feralune.capture-creature-transfer-v1.json",
     "data/capture/showcase/manteor.capture-creature-transfer-v1.json",
+    "data/capture/showcase/crea_gravok.capture-creature-transfer-v1.json",
+    "data/capture/showcase/crea_fonderak.capture-creature-transfer-v1.json",
+    "data/capture/showcase/crea_astrolithe.capture-creature-transfer-v1.json",
   ]);

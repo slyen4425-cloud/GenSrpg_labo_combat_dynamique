@@ -1,0 +1,127 @@
+{
+  "schema": "capture-skill-transfer-v1",
+  "version": 1,
+  "draft": {
+    "schema": "capture-skill-editor-draft-v1",
+    "id": "fonderak-blindage-rivete",
+    "description": "+200 Défense pendant 12 s et renvoie 40 % des dégâts de contact. Coût 3 énergie, recharge 30 s.",
+    "requiredLevel": 10,
+    "usageScopes": [
+      "capture",
+      "combat"
+    ],
+    "definition": {
+      "id": "fonderak-blindage-rivete",
+      "name": "Blindage riveté",
+      "category": "defensive",
+      "form": "self",
+      "projectileTargeting": "direct",
+      "loadoutSlot": "standard",
+      "element": "steel",
+      "approachMode": "none",
+      "energyCost": 3,
+      "preparationMs": 800,
+      "travelMs": 0,
+      "recoveryMs": 250,
+      "cooldownMs": 30000,
+      "maxUsesPerCombat": null,
+      "interruptibleDuringPreparation": true,
+      "allowedDistances": [
+        "short",
+        "medium",
+        "long"
+      ],
+      "targetRelations": [
+        "self"
+      ],
+      "targetLocations": [
+        "active"
+      ],
+      "hitPresenceStates": null,
+      "dodgeable": false,
+      "hitsIntangible": false,
+      "activationRequirements": {
+        "mode": "all",
+        "conditions": []
+      },
+      "evasion": {
+        "window": null,
+        "incomingForms": []
+      },
+      "projectileClash": {
+        "power": 0
+      },
+      "reaction": {
+        "blockForms": [],
+        "reflectForms": [],
+        "immuneElements": [],
+        "counterForms": [],
+        "evadeForms": [],
+        "evadeApproaches": []
+      },
+      "effect": {
+        "damage": 0,
+        "heal": 0,
+        "interruptsPreparation": false,
+        "stunMs": 0,
+        "tags": []
+      },
+      "effects": [
+        {
+          "kind": "apply_status",
+          "targetScope": "self",
+          "status": {
+            "id": "fonderak-blindage",
+            "kind": "stat_modifier",
+            "polarity": "beneficial",
+            "durationModel": "time_ms",
+            "durationMs": 12000,
+            "stacking": "refresh",
+            "maxStacks": 1,
+            "tags": [],
+            "statId": "defense",
+            "modifierMode": "points",
+            "deltaPoints": 200
+          }
+        },
+        {
+          "kind": "apply_status",
+          "targetScope": "self",
+          "status": {
+            "id": "fonderak-renvoi",
+            "kind": "damage_reflection",
+            "polarity": "beneficial",
+            "durationModel": "time_ms",
+            "durationMs": 12000,
+            "stacking": "refresh",
+            "maxStacks": 1,
+            "tags": [],
+            "percent": 40,
+            "incomingKinds": [
+              "contact"
+            ]
+          }
+        }
+      ]
+    },
+    "presentation": {
+      "id": "skill:fonderak-blindage-rivete",
+      "version": 3,
+      "subjectType": "skill",
+      "subjectId": "fonderak-blindage-rivete",
+      "visual": {
+        "icon": {
+          "assetId": "pack:capture:icon-skill-armure-de-pointe-01"
+        }
+      },
+      "audio": {
+        "cast": {
+          "assetId": "gensrpg:sound:effect-ad54aecf",
+          "volume": 1,
+          "loop": false
+        }
+      },
+      "statusVisuals": {}
+    }
+  }
+}

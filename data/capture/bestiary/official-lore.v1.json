@@ -89,6 +89,18 @@
     {
       "creatureId": "polocendre",
       "text": "Polocendre est un cheval de feu à la silhouette ardente et aux mouvements puissants. Habitué à la chaleur, il résiste aux flammes, mais l'eau reste son point faible. Son allure vive annonce une créature difficile à ignorer."
+    },
+    {
+      "creatureId": "crea_gravok",
+      "text": "Gravok sommeille au fond des carrières oubliées, si immobile que la mousse le recouvre et que les voyageurs le prennent pour un éboulis. Quand le sol tremble sous des pas trop lourds, ses veines d'ambre s'allument et la colline se relève."
+    },
+    {
+      "creatureId": "crea_fonderak",
+      "text": "Fonderak est né d'une forge abandonnée dont le feu ne s'est jamais éteint. Plaque après plaque, il a assemblé son propre corps ; quand la pression monte dans ses chaudières, mieux vaut ne pas se trouver devant lui."
+    },
+    {
+      "creatureId": "crea_astrolithe",
+      "text": "Astrolithe veille sur des sanctuaires dont plus personne ne connaît le nom. Les flammes bleues qui flottent autour de sa pierre claire portent la mémoire des anciens gardiens, et ses runes réduisent au silence ceux qui troublent leur repos."
     }
   ]
 }

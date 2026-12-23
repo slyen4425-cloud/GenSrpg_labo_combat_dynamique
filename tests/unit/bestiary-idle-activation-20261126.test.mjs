@@ -7,7 +7,7 @@ import {normalizeCreaturePresentationBinding} from "../../src/contracts/creature
 const read=path=>JSON.parse(readFileSync(new URL("../../"+path,import.meta.url),"utf8"));
 test("every published creature with a certified idle pair has its own FACE and DOS, combined engine mode and authored idle scale",()=>{
  const files=CAPTURE_SHOWCASE_CREATURE_PRESET_FILES_V1;
- assert.equal(files.length,29);
+ assert.equal(files.length,32);
  const ids=new Set();
  let configured=0,waiting=0;
  for(const path of files){
@@ -15,6 +15,10 @@ test("every published creature with a certified idle pair has its own FACE and D
   if(path.endsWith("/Ephemus.capture-creature-transfer-v1.json")){
    // Separate #398 owns the as-yet unpublished Ephemus animation media.
    waiting++;continue;
+  }
+  if(/\/crea_(gravok|fonderak|astrolithe)\./.test(path)){
+   // Golems: their own animations are not delivered yet, so none is borrowed.
+   assert.equal(p.visual.idle,undefined,path);waiting++;continue;
   }
   const normalized=normalizeCreaturePresentationBinding(p);
   assert.equal(normalized.version,11,path);
@@ -39,7 +43,7 @@ test("every published creature with a certified idle pair has its own FACE and D
   assert.deepEqual(normalizeCreaturePresentationBinding(normalized),normalized,path);
   configured++;
  }
- assert.equal(configured,28);assert.equal(ids.size,56);assert.equal(waiting,1);
+ assert.equal(configured,28);assert.equal(ids.size,56);assert.equal(waiting,4);
 });
 
 
