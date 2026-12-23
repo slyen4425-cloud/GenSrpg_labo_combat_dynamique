@@ -79,7 +79,7 @@ test("Ground shadow geometry sees the actual feet of a trimmed sprite rather tha
 test("Appearance clearly splits movement and attack and keeps larger touch typography",()=>{
  const html=readFileSync(new URL("../../examples/dom-demo/capture-editor-v2.html",import.meta.url),"utf8");
  const css=readFileSync(new URL("../../examples/dom-demo/capture-editor-v2.css",import.meta.url),"utf8");
- const group=html.split('data-creature-appearance-group="animations"')[1].split("</details>")[0];
+ const group=html.split('data-creature-appearance-group="animations"')[1].split('data-creature-appearance-group="imports"')[0];
  for(const x of ["movement-player-scale","movement-opponent-scale","movement-frame-ms","movement-playback",
   "ranged-attack-player-scale","ranged-attack-opponent-scale"])assert.match(group,new RegExp("data-creature-"+x));
  assert.match(group,/DÉPLACEMENT/);assert.match(group,/ATTAQUE À DISTANCE/);

@@ -4,7 +4,7 @@ import { normalizeVisualActor } from "../contracts/visual-actor.js";
 import { planAnimation,planAuthoredCreatureKoV1 } from "../core/animation/plan-animation.js?v=ground-approach-steps-20261105";
 import { createProfileRegistry } from "../core/profiles/profile-registry.js";
 import { createDomActorRenderer } from "../adapters/renderer/dom-actor-renderer.js";
-import { createDomCreatureMovementVisualV1 } from "../adapters/renderer/dom-creature-movement-visual-v1.js?v=idle-exclusive-20261215-manteor-20261218-rest-size-20261223-sons-20261223-sons2-20261223-golems-20261223-visuels-20261223";
+import { createDomCreatureMovementVisualV1 } from "../adapters/renderer/dom-creature-movement-visual-v1.js?v=idle-exclusive-20261215-manteor-20261218-rest-size-20261223-sons-20261223-sons2-20261223-golems-20261223-visuels-20261223-speciale-20261223";
 import {
   groundShadowLayoutFromOpaqueMaskV2,projectGroundShadowAppearanceV1
 } from "../adapters/renderer/dom-ground-shadow-v2.js";
@@ -58,6 +58,27 @@ export function creatureRangedAppearanceForViewV1(meta, view) {
   if (view === "player") return meta?.rangedAttackBackFx ?? meta?.rangedAttackFx ?? null;
   if (view === "opponent") return meta?.rangedAttackFx ?? null;
   throw new RangeError("unknown creature view");
+}
+
+// Only the special attack sprite itself; null when the creature has none.
+export function creatureSpecialOnlyAppearanceForViewV1(meta, view) {
+  if (view === "player") return meta?.specialAttackBackFx ?? meta?.specialAttackFx ?? null;
+  if (view === "opponent") return meta?.specialAttackFx ?? null;
+  throw new RangeError("unknown creature view");
+}
+
+// Ultimate: special attack, else attack, else the still model (null).
+export function creatureSpecialAppearanceForViewV1(meta, view) {
+  return creatureSpecialOnlyAppearanceForViewV1(meta, view) ??
+    creatureRangedAppearanceForViewV1(meta, view);
+}
+
+// An ultimate strip keeps its own length, inside readable bounds, instead of
+// being cut by the short engine lunge.
+export function creatureSpecialAttackDurationMsV1(visual) {
+  const frames = Number(visual?.frameCount) || 1;
+  const frameMs = Number(visual?.frameMs) || 80;
+  return frames > 1 ? Math.min(2400, Math.max(600, Math.round(frames * frameMs))) : 600;
 }
 
 // Generic aerial presentation policy: only the view/phase decides which
@@ -410,6 +431,14 @@ export async function mountCombatDemo({
   const activeApproachBySlot = new Map();
   // Visual State owns ONE retained attack pose per slot; Runtime owns its lifetime.
   const heldAttackBySlot = new Map();
+  // Bumped by every new gesture: a long ultimate animation that was replaced
+  // must not restart the idle pose over its successor.
+  const gestureBySlot = new Map();
+  const nextGesture = slotKey => {
+    const next = (gestureBySlot.get(slotKey) ?? 0) + 1;
+    gestureBySlot.set(slotKey, next);
+    return next;
+  };
   const activeDodgeFxBySlot = new Map();
   const activeBurrowTerrainFxBySlot = new Map();
 
@@ -679,6 +708,7 @@ export async function mountCombatDemo({
 
     // End previous idle artwork before a real travel animation takes ownership.
     slot.cancelMovementAppearance();
+    nextGesture(slotKey);
     const movementAppearance = slot.playMovementAppearance(
       creatureMovementAppearanceForViewV1(slot.meta, slot.view),
       durationMs,
@@ -727,6 +757,7 @@ export async function mountCombatDemo({
       // Public idle event uses the same mode selector as startup/recovery.
       return Promise.resolve(startIdleFor(slotKey));
     }
+    const gesture = nextGesture(slotKey);
     if (type === "defense") {
       slot.cancelMovementAppearance();
       // Defense is presentation-only, but the authored GIF must resume after it.
@@ -812,15 +843,25 @@ export async function mountCombatDemo({
 
       // The slot's real camera view chooses the pose. A V5 single-sprite
       // creature continues using its original rangedAttackFx for both sides.
-      const rangedVisual = creatureRangedAppearanceForViewV1(slot.meta, slot.view);
+      const useSpecial = metadata?.useSpecialAppearance === true;
+      const rangedVisual = useSpecial
+        ? creatureSpecialAppearanceForViewV1(slot.meta, slot.view)
+        : creatureRangedAppearanceForViewV1(slot.meta, slot.view);
       const holdAttackPose = type === "attack" && metadata?.holdAttackPose === true;
+      const planMs = plan.segments.reduce((sum, segment) => sum + segment.durationMs, 0);
+      // Only a real special sprite gets the longer, whole-strip playback.
+      const specialMs = useSpecial && !holdAttackPose &&
+        creatureSpecialOnlyAppearanceForViewV1(slot.meta, slot.view)?.url
+          ? Math.max(planMs, creatureSpecialAttackDurationMsV1(rangedVisual))
+          : 0;
       const rangedAppearance =
         type === "attack" &&
         metadata?.useRangedAppearance === true &&
         rangedVisual?.url
           ? slot.playMovementAppearance(
-              holdAttackPose ? { ...rangedVisual, playbackMode: "hold-last" } : rangedVisual,
-              plan.segments.reduce((sum, segment) => sum + segment.durationMs, 0),
+              holdAttackPose ? { ...rangedVisual, playbackMode: "hold-last" }
+                : specialMs ? { ...rangedVisual, playbackMode: "stretch" } : rangedVisual,
+              specialMs || planMs,
               sideSpriteMirror ? slot.sideDirection : (slot.view === "player" ? 1 : -1)
             )
           : null;
@@ -845,7 +886,13 @@ export async function mountCombatDemo({
       if (holdAttackPose) {
         heldAttackBySlot.set(slotKey, { appearance: rangedAppearance });
       }
-      return handle.finished.then((result) => {
+      const finished = specialMs && rangedAppearance
+        ? Promise.all([handle.finished,
+            new Promise(resolve => globalThis.setTimeout(resolve, specialMs))])
+            .then(([result]) => gestureBySlot.get(slotKey) === gesture
+              ? result : { status: "cancelled" })
+        : handle.finished;
+      return finished.then((result) => {
         if (
           result?.status === "finished" &&
           !disposed &&
@@ -877,7 +924,8 @@ export async function mountCombatDemo({
       obstacleRectsFor = null,
       onFootfall = null,
       holdOnContact = false,
-      burrowTerrainSprites = null
+      burrowTerrainSprites = null,
+      useSpecialAppearance = false
     } = {}
   ) {
     if (disposed) {
@@ -910,6 +958,7 @@ export async function mountCombatDemo({
     }
 
     faceTargetFor(slotKey,target.key);
+    nextGesture(slotKey);
     slot.cancelMovementAppearance();
     const actorRect = slot.motion.getBoundingClientRect();
     const targetRect = target.motion.getBoundingClientRect();
@@ -985,10 +1034,17 @@ export async function mountCombatDemo({
     const approachAppearance = creatureMovementAppearanceForApproachV1(
       slot.meta, slot.view, approachMode
     );
-    let activeAppearance = approachAppearance
+    // A contact ultimate with its own sprite shows it for the whole approach;
+    // without one the authored movement pose stays, as for any approach.
+    const specialApproach = useSpecialAppearance
+      ? creatureSpecialOnlyAppearanceForViewV1(slot.meta, slot.view) : null;
+    const flightSpecial = approachMode === "aerial";
+    const firstAppearance = specialApproach?.url && !flightSpecial
+      ? { ...specialApproach, playbackMode: "stretch" } : approachAppearance;
+    let activeAppearance = firstAppearance
       ? slot.playMovementAppearance(
-          approachAppearance,
-          approachMode === "aerial" ? planDurationMs : travelMs,
+          firstAppearance,
+          specialApproach?.url ? planDurationMs : approachMode === "aerial" ? planDurationMs : travelMs,
           sideSpriteMirror ? slot.sideDirection : (targetCenterX >= actorCenterX ? 1 : -1)
         )
       : null;
@@ -996,7 +1052,8 @@ export async function mountCombatDemo({
     // animation system. During a flight, the authored attack pose is shown
     // for the dive; outside that phase the movement pose remains active.
     const aerialAttackAppearance = approachMode === "aerial"
-      ? creatureAerialAppearanceForPhaseV1(slot.meta, slot.view, "aerial-arc-impact")
+      ? specialApproach ??
+        creatureAerialAppearanceForPhaseV1(slot.meta, slot.view, "aerial-arc-impact")
       : null;
     const appearanceDirection = sideSpriteMirror ? slot.sideDirection : (targetCenterX >= actorCenterX ? 1 : -1);
     const handle = slot.renderer.play(plan);
@@ -1120,9 +1177,9 @@ export async function mountCombatDemo({
         const presentPhase = () => {
           if (approachMode === "aerial" && aerialAttackAppearance?.url &&
               ["aerial-arc-impact", "aerial-home"].includes(payload.label)) {
-            const phaseAppearance = creatureAerialAppearanceForPhaseV1(
-              slot.meta, slot.view, payload.label
-            );
+            const phaseAppearance = payload.label === "aerial-arc-impact"
+              ? aerialAttackAppearance
+              : creatureAerialAppearanceForPhaseV1(slot.meta, slot.view, payload.label);
             activeAppearance?.cancel?.();
             activeAppearance = phaseAppearance?.url
               ? slot.playMovementAppearance(
@@ -1206,6 +1263,7 @@ export async function mountCombatDemo({
 
   function cancelFor(slotKey) {
     const slot = slotOf(slotKey);
+    nextGesture(slotKey);
     heldAttackBySlot.delete(slotKey);
     const activeApproach =
       activeApproachBySlot.get(slotKey) ?? null;
@@ -1673,6 +1731,8 @@ function createSlot({
       runtimeUrl,
       meta.rangedAttackFx ?? null,
       meta.rangedAttackBackFx ?? null,
+      meta.specialAttackFx ?? null,
+      meta.specialAttackBackFx ?? null,
       meta.idleFxByView?.[view] ?? null,
       meta.koFxByView?.[view] ?? null
     );
