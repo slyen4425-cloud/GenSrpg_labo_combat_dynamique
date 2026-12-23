@@ -38,6 +38,7 @@ function tacticalValue(skill, target, actor, enemy, recentSkillIds, profile, var
     if (effect.kind === "damage_over_time" || effect.kind === "stack_counter") value += 2;
     if (effect.kind === "stat_modifier" || effect.kind === "shield") value += 2;
     if (effect.kind === "persistent_zone") value += 5;
+    if (effect.kind === "summon_entity" && effect.entityKind === "creature") value += 9;
     if (effect.status?.kind === "stun" || effect.status?.kind === "stack_counter") value += 3;
   }
   damaging += Math.max(0, Number(skill.effect?.damage) || 0);

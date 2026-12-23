@@ -27,6 +27,7 @@ import {
   restoreCaptureBeamPresetControlsV1
 } from "./capture-editor-beam-visual-pack-v1.js";
 import { normalizeSideViewSeparateCreatureIdsV1 } from "../contracts/side-view-profiles-v1.js";
+import { attachCaptureSupportCombatantsV1 } from "./capture-support-combatants-v1.js";
 import { buildCaptureEditorCombatTestV1, prepareCaptureEditorCombatEditsV1, mountCaptureEditorCombatTeamControlsV1, shouldTestSavedCreatureWhenEvolutionIncompleteV1 } from "./capture-editor-combat-test-v1.js";
 import {
   skillSpriteControlsFromFieldsV1,
@@ -89,7 +90,7 @@ import {captureStatIconV1} from "../assets/capture-ui-stat-icon-bindings-v1.js";
 import {
   GLOBAL_VISUAL_LIBRARY,
   globalVisualAssetUrl
-} from "../assets/global-visual-library.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-side-profiles-20261222-team-max-20261222-published-list-adventure-mirror-20261222-reglages-univers-20261222-roles-20261222-hero-look-20261222-published-retry-20261222-regles-univers-20261223-univers-mots-20261223-side-placement-20261223-stat-save-20261223-personnages-20261223-placements-20261223";
+} from "../assets/global-visual-library.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-side-profiles-20261222-team-max-20261222-published-list-adventure-mirror-20261222-reglages-univers-20261222-roles-20261222-hero-look-20261222-published-retry-20261222-regles-univers-20261223-univers-mots-20261223-side-placement-20261223-stat-save-20261223-personnages-20261223-placements-20261223-summon-20261223";
 import { captureReactionIconAssetIdV1 } from "../assets/capture-reaction-icon-presets-v1.js";
 import {
   capturePortableNativeSkillDraftsV1
@@ -136,11 +137,11 @@ import {
 } from "../catalogs/capture-showcase-creature-movement-audio-v1.js";
 import {
   CAPTURE_SHOWCASE_CREATURE_PRESET_FILES_V1
-} from "../catalogs/capture-showcase-creature-presets-v1.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-side-profiles-20261222-team-max-20261222-published-list-adventure-mirror-20261222-reglages-univers-20261222-roles-20261222-hero-look-20261222-published-retry-20261222-regles-univers-20261223-univers-mots-20261223-side-placement-20261223-stat-save-20261223-personnages-20261223-placements-20261223";
+} from "../catalogs/capture-showcase-creature-presets-v1.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-side-profiles-20261222-team-max-20261222-published-list-adventure-mirror-20261222-reglages-univers-20261222-roles-20261222-hero-look-20261222-published-retry-20261222-regles-univers-20261223-univers-mots-20261223-side-placement-20261223-stat-save-20261223-personnages-20261223-placements-20261223-summon-20261223";
 import {
   CAPTURE_SHOWCASE_SKILL_PRESET_FILES_V1,
   CAPTURE_SHOWCASE_RETIRED_NATIVE_SKILL_IDS_V1
-} from "../catalogs/capture-showcase-skill-presets-v1.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-side-profiles-20261222-team-max-20261222-published-list-adventure-mirror-20261222-reglages-univers-20261222-roles-20261222-hero-look-20261222-published-retry-20261222-regles-univers-20261223-univers-mots-20261223-side-placement-20261223-stat-save-20261223-personnages-20261223-placements-20261223";
+} from "../catalogs/capture-showcase-skill-presets-v1.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-side-profiles-20261222-team-max-20261222-published-list-adventure-mirror-20261222-reglages-univers-20261222-roles-20261222-hero-look-20261222-published-retry-20261222-regles-univers-20261223-univers-mots-20261223-side-placement-20261223-stat-save-20261223-personnages-20261223-placements-20261223-summon-20261223";
 import {
   CAPTURE_FX_STARTER_PROFILES_V1,
   captureFxStarterProfileByIdV1,
@@ -5329,7 +5330,7 @@ function tacticalEffectKindLabelV1(kind) {
     dispel: "Dissipation",
     persistent_zone: "Zone persistante",
     scheduled_effect: "Effet différé",
-    summon_entity: "Invoquer un mur / obstacle destructible"
+    summon_entity: "Invoquer (mur ou créature)"
   }[kind] ?? kind;
 }
 
@@ -6036,6 +6037,43 @@ export function nextHumanTacticalZoneIdV1(existingIds = []) {
   let next = 1;
   while (taken.has("zone-" + next)) next += 1;
   return "zone-" + next;
+}
+
+// Creatures of the active universe, offered by « Invoquer une créature ».
+let summonCreatureChoicesV1 = () => [];
+function fillSummonCreatureSelectV1(select, selected = select.value) {
+  const choices = summonCreatureChoicesV1();
+  if (selected && !choices.some(choice => choice.id === selected))
+    choices.push({id:selected,name:selected+" (introuvable)"});
+  select.textContent = "";
+  for (const choice of choices) createOption(select, choice.id, choice.name);
+  if (selected) select.value = selected;
+}
+
+function summonCreatureFieldsV1(effect) {
+  const box = document.createElement("div");
+  box.className = "skill-status-config__grid";
+  box.dataset.skillSummonCreatureBox = "true";
+  const creature = document.createElement("select");
+  creature.dataset.skillSummonCreature = "true";
+  fillSummonCreatureSelectV1(creature, effect?.creatureId ?? "");
+  creature.addEventListener("focus", () => fillSummonCreatureSelectV1(creature));
+  const count = document.createElement("select");
+  count.dataset.skillSummonCount = "true";
+  for (const value of [1,2,3]) createOption(count, String(value), String(value));
+  count.value = String(effect?.count ?? 1);
+  const note = document.createElement("p");
+  note.className = "note";
+  note.textContent = "La créature rejoint ton camp au niveau du lanceur, dirigée par l'IA (3 renforts au plus par camp). Elle n'est pas capturable et ne compte pas pour la victoire.";
+  box.append(
+    tacticalFieldV1("Créature invoquée", creature),
+    tacticalFieldV1("Combien", count),
+    tacticalFieldV1("Durée en secondes (0 = jusqu'au K.O.)",
+      tacticalNumberInputV1("skillSummonDurationSeconds",
+        effect?.durationMs && effect?.entityKind === "creature" ? effect.durationMs/1000 : 0,{min:0,step:1})),
+    note
+  );
+  return box;
 }
 
 function appendHumanSkillEffectV1(
@@ -7150,6 +7188,23 @@ function appendHumanSkillEffectV1(
   barrierHelp.textContent="PV = statistique × coefficient. Une attaque interceptée s'arrête sur le mur, même détruit ; les zones et effets périodiques ne sont pas interceptés. Réinvoquer remplace le mur précédent.";
   barrierBox.append(barrierVitals,playerArt,playerPosition,opponentDetails,barrierKinds,barrierHelp);
 
+  // « Invoquer » : a destructible wall, or 1 to 3 creatures fighting along.
+  const summonBox=document.createElement("div");
+  summonBox.dataset.skillEffectConfigKind="summon_entity";
+  const summonType=document.createElement("select");
+  summonType.dataset.skillSummonType="true";
+  createOption(summonType,"barrier","Un mur destructible");
+  createOption(summonType,"creature","Des créatures qui combattent");
+  summonType.value=effect?.entityKind==="creature"?"creature":"barrier";
+  const creatureBox=summonCreatureFieldsV1(effect);
+  const syncSummonType=()=>{
+    barrierBox.style.display=summonType.value==="barrier"?"":"none";
+    creatureBox.style.display=summonType.value==="creature"?"":"none";
+  };
+  summonType.addEventListener("change",syncSummonType);
+  syncSummonType();
+  summonBox.append(tacticalFieldV1("Que faut-il invoquer ?",summonType),creatureBox);
+
   const scheduledBox =
     document.createElement("div");
   scheduledBox.className =
@@ -7561,7 +7616,7 @@ function appendHumanSkillEffectV1(
     slowOnlyField,
     statusBox,
     scheduledBox,
-    barrierBox,
+    summonBox,barrierBox,
     zoneBox,
     markerFields.applyBox,
     markerFields.consumeBox
@@ -7677,6 +7732,15 @@ function readHumanSkillEffectsV1(root, hostSelector = "[data-skill-effects-host]
       healAmount:Number(row.querySelector("[data-skill-effect-relay-heal]").value),
       outgoingDamagePct:Number(row.querySelector("[data-skill-effect-relay-damage-pct]").value),
       durationMs:Math.round(Number(row.querySelector("[data-skill-effect-relay-duration-seconds]").value)*1000)};
+    if (kind === "summon_entity" && row.querySelector("[data-skill-summon-type]").value === "creature") {
+      const seconds=Number(row.querySelector("[data-skill-summon-duration-seconds]").value);
+      const creature=row.querySelector("[data-skill-summon-creature]");
+      return {kind,targetScope:"self",entityKind:"creature",
+        creatureId:creature.value,
+        count:Number(row.querySelector("[data-skill-summon-count]").value),
+        label:creature.options[creature.selectedIndex]?.textContent,
+        ...(seconds>0?{durationMs:Math.round(seconds*1000)}:{})};
+    }
     if (kind === "summon_entity") return {
       kind,targetScope,entityKind:"barrier",
       statId:row.querySelector("[data-skill-barrier-stat-id]").value,
@@ -12097,6 +12161,8 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
   const sockets = initialSocketStore();
   const configuredSkills = new Map();
   const configuredCreatures = new Map();
+  summonCreatureChoicesV1 = () => [...configuredCreatures.values()]
+    .map(record => ({id:record.draft.id,name:record.draft.displayName}));
   // Monster Invoke: historical species that were never published stay in the
   // database (evolution targets, exports, saves) but appear in no list.
   const unpublishedCreatureIds = new Set();
@@ -12108,6 +12174,7 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
   let selectedLegacyState = null;
   let disposed = false;
   let lastExport = null;
+  let lastSupportOptions = null;
   let statRegistry = null;
   let initiative=normalizeInitiativeV1(universeDatabase?.metadata?.initiativeV1);
   const panel=root.querySelector("[data-initiative]");
@@ -13818,6 +13885,12 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
         previousId: saveMode.previousId,
         record
       });
+      for (const [skillId, draft] of configuredSkills) {
+        const effects = draft.definition?.effects ?? [];
+        if (!effects.some(e => e.kind === "summon_entity" && e.creatureId === saveMode.previousId)) continue;
+        configuredSkills.set(skillId, {...draft, definition: {...draft.definition,
+          effects: effects.map(e => e.creatureId === saveMode.previousId ? {...e, creatureId: record.draft.id} : e)}});
+      }
       combatTeamControls.renameCreatureId(
         saveMode.previousId,
         record.draft.id
@@ -14555,7 +14628,7 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
       contactHoldEnabled.checked;
     if(!onlyWall||otherMechanics){
       setStatus(root,
-        "Mur ajouté. Cette capacité comporte d'autres effets ou mécaniques : vérifie la forme et les cibles dans les réglages avancés.",
+        "Invocation ajoutée. Cette capacité comporte d'autres effets ou mécaniques : vérifie la forme et les cibles dans les réglages avancés.",
         "warn");
       return false;
     }
@@ -14571,6 +14644,10 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
       box.checked=box.value==="active";
     beamStageLayout.sync();
     updateBurrowStageVisibilityV1(root);
+    if(rows[0].querySelector("[data-skill-summon-type]")?.value==="creature"){
+      setStatus(root,"Invocation configurée : Protection · Sur soi · Aucun déplacement.","ok");
+      return true;
+    }
     setStatus(root,
       "Mur configuré automatiquement : Protection · Sur soi · Aucun déplacement. Choisis la statistique, le coefficient de PV et le sprite. Pour qu'il apparaisse, la créature doit avoir des points dans cette statistique.",
       "ok");
@@ -14605,7 +14682,7 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
       row.querySelector("[data-skill-effect-kind]")?.focus?.();
       return;
     }
-    if(["charged","charged-effects","mine","wall"].includes(choice.value) &&
+    if(["charged","charged-effects","mine","wall","summon-creature"].includes(choice.value) &&
        (channelingEnabled.checked ||
         (contactHoldEnabled.checked && ["charged","charged-effects"].includes(choice.value)))){
       choice.value="standard";
@@ -14685,6 +14762,16 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
       syncGuidedEffectPanelsV1("stampede");
       syncSkillIllusionHerdControlsV1(root);
       guideEffectV1("Charge de troupeau : les vagues, créatures et pauses se règlent dans le panneau. Les dégâts sont dans l'unique ligne Dégâts.");
+      return;
+    }
+    if (choice.value === "summon-creature") {
+      const first=summonCreatureChoicesV1()[0];
+      if(!first){setStatus(root,"Crée d'abord la créature à invoquer.","warn");return;}
+      appendHumanSkillEffectV1(root,{kind:"summon_entity",targetScope:"self",
+        entityKind:"creature",creatureId:first.id,count:1},statRegistry);
+      choice.value="standard";
+      guideEffectV1("Invocation ajoutée : choisis la créature, combien et la durée dans la ligne « Invoquer ».");
+      autoConfigureStandaloneWallV1();
       return;
     }
     if (choice.value === "wall") {
@@ -15593,7 +15680,10 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
           if(!first)throw new Error("Crée ou importe une créature avant d’aménager le combat.");
           teams.localCreatureIds[0]=first;
         }
-        return buildCaptureEditorCombatTestV1({
+        const supportOptions={configuredCreatures, configuredSkills,
+          previewLevel: numericValue(root, "[data-test-creature-level]")};
+        lastSupportOptions=supportOptions;
+        const options={
           configuredCreatures, configuredSkills,
           ...teams,
           arenaId: selectedValue(root, "[data-test-arena]"),
@@ -15603,7 +15693,10 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
           recallPreparationMs: numericValue(root, "[data-recall-seconds]") * 1000,
           statRegistry, progressionRules,
           previewLevel: numericValue(root, "[data-test-creature-level]")
-        });
+        };
+        const {localCreatureIds,opponentCreatureIds,activePerTeam,allyControlMode,...shared}=options;
+        Object.assign(supportOptions,shared);
+        return buildCaptureEditorCombatTestV1(options);
       };
       const result = hudAuthoring
         ? {exported:buildExport(),skillDraft:null,creatureRecord:null}
@@ -16531,6 +16624,11 @@ export function mountCaptureEditorHumanV2({ root, creatorVisualAssets = null, cr
     },
     getLastExport() {
       return lastExport;
+    },
+    // PNJ guests and summonable creatures of the combat test.
+    attachSupportCombatants(source) {
+      return lastSupportOptions === null ? source : attachCaptureSupportCombatantsV1(source,
+        {...lastSupportOptions, guests: combatTeamControls.readGuests()});
     },
     dispose() {
       if (disposed) {

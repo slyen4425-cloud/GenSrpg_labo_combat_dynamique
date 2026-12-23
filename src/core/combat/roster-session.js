@@ -148,7 +148,10 @@ export function createRosterSession({
       members,
       activeMemberId,
       selectedReserveMemberId: firstReserve,
-      nextVoluntarySwitchAtMs: 0
+      nextVoluntarySwitchAtMs: 0,
+      // « summon » : place vide au départ, ses membres sont des modèles.
+      support: rawTeam.support ?? null,
+      expiresAtMs: null
     });
   }
 
@@ -620,8 +623,59 @@ export function createRosterSession({
     return Object.freeze({ ok: true, outcome: "transferred", fromTeamId, toTeamId, memberId: member.id });
   }
 
+  // Summoned creatures: each place of the caster's side holds one template per
+  // summonable species. A summon always brings a fresh creature.
+  function summonPlaces(actorId, creatureId) {
+    return [...teams.values()].filter(team => team.support === "summon" &&
+      relationToReserveTeam(actorId, team) === "ally" &&
+      [...team.members.values()].some(member => member.creatureId === creatureId));
+  }
+  function canSummon({ actorId, effect }) {
+    return summonPlaces(actorId, effect.creatureId).some(team => !team.activeMemberId);
+  }
+  function summonSupport({ actorId, effect }) {
+    const arrivals = [];
+    const free = summonPlaces(actorId, effect.creatureId).filter(team => !team.activeMemberId);
+    for (const team of free.slice(0, effect.count ?? 1)) {
+      const member = [...team.members.values()].find(entry => entry.creatureId === effect.creatureId);
+      const now = combatSession.snapshot().elapsedMs;
+      combatSession.replaceFighter(team.slotId,
+        cloneFighterForSlot(member.fighterConfig, team.slotId,
+          { hp: member.fighterConfig.maxHp }, now), { clearSourceZones: true });
+      member.savedFighter = null;
+      team.activeMemberId = member.id;
+      team.expiresAtMs = effect.durationMs ? now + effect.durationMs : null;
+      arrivals.push(Object.freeze({ ok: true, outcome: "summoned", teamId: team.id, slotId: team.slotId,
+        memberId: member.id, creatureId: member.creatureId, displayName: member.displayName }));
+    }
+    return Object.freeze({ ok: arrivals.length > 0, outcome: arrivals.length ? "summoned" : "no_free_place",
+      arrivals: Object.freeze(arrivals) });
+  }
+  // KO or end of duration: the place becomes empty (and targetable by nobody).
+  function dismissSupport(teamId) {
+    const team = teamOf(teamId);
+    if (team.support !== "summon" || !team.activeMemberId)
+      return Object.freeze({ ok: false, outcome: "no_summon_present" });
+    const memberId = team.activeMemberId;
+    const fighter = combatSession.snapshot().fighters[team.slotId];
+    combatSession.departFighter(team.slotId, { departingMemberId: memberId });
+    if (fighter.hp > 0) combatSession.replaceFighter(team.slotId,
+      cloneFighterForSlot(team.members.get(memberId).fighterConfig, team.slotId,
+        { hp: 0 }, combatSession.snapshot().elapsedMs), { clearSourceZones: true, departingMemberId: memberId });
+    team.members.get(memberId).savedFighter = null;
+    team.activeMemberId = null;
+    team.expiresAtMs = null;
+    return Object.freeze({ ok: true, outcome: "dismissed", teamId, slotId: team.slotId, memberId });
+  }
+  function expiredSupports() {
+    const now = combatSession.snapshot().elapsedMs;
+    return [...teams.values()].filter(team => team.activeMemberId && team.expiresAtMs !== null &&
+      team.expiresAtMs <= now).map(team => team.id);
+  }
+
   function replaceKnockedOut(teamId, { borrowFromTeamIds = [] } = {}) {
     const team = teamOf(teamId);
+    if (team.support === "summon") return dismissSupport(teamId);
     if (!team.activeMemberId) {
       return Object.freeze({ ok: false, outcome: "no_active_member" });
     }
@@ -649,7 +703,7 @@ export function createRosterSession({
     let replacement = living(team.members, null);
     // Réserve commune : la place vidée puise dans le banc d'une place alliée.
     for (const otherId of replacement ? [] : borrowFromTeamIds) {
-      if (otherId === teamId || !teams.has(otherId)) continue;
+      if (otherId === teamId || !teams.has(otherId) || teams.get(otherId).support === "summon") continue;
       const other = teamOf(otherId);
       const candidate = living(other.members, other.activeMemberId);
       if (candidate && transferReserveMember(otherId, teamId, candidate.id).ok) {
@@ -722,7 +776,7 @@ export function createRosterSession({
     for (const effect of effects) {
       const relation = effect.targetScope === "all_enemy_reserves" ? "enemy" : "ally";
       for (const team of teams.values()) {
-        if (relationToReserveTeam(actorId, team) !== relation) continue;
+        if (team.support === "summon" || relationToReserveTeam(actorId, team) !== relation) continue;
         for (const member of team.members.values()) {
           if (member.id === team.activeMemberId) continue;
           const reserveFighter = materializeReserveFighter(team, member, now);
@@ -1107,7 +1161,7 @@ export function createRosterSession({
     const live = combatSession.snapshot().fighters;
     let total = 0;
     for (const team of teams.values()) {
-      if (relationToReserveTeam(actorId, team) !== relation) continue;
+      if (team.support === "summon" || relationToReserveTeam(actorId, team) !== relation) continue;
       for (const member of team.members.values()) {
         if (team.slotId === actorId && member.id === team.activeMemberId) continue;
         const hp = member.id === team.activeMemberId
@@ -1135,6 +1189,10 @@ export function createRosterSession({
     previewSwitch,
     switchMember,
     replaceKnockedOut,
+    canSummon,
+    summonSupport,
+    dismissSupport,
+    expiredSupports,
     transferReserveMember,
     encourageKnockedOut,
     applyCommandResolution
