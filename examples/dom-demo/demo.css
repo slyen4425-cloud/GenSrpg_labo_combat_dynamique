@@ -2507,10 +2507,10 @@ button.reserve-card {
    behind the HUD. */
 @media (max-height: 520px) {
   .arena.arena--atb-side {
-    --atb-team-front-y: 40%;
-    --atb-team-back-y: 30%;
-    --atb-enemy-front-y: 40%;
-    --atb-enemy-back-y: 30%;
+    --atb-team-front-y: 48%;
+    --atb-team-back-y: 40%;
+    --atb-enemy-front-y: 48%;
+    --atb-enemy-back-y: 40%;
   }
 }
 /* Side-facing parity belongs to the shared motion renderer, not team CSS. */
@@ -2619,6 +2619,47 @@ button.reserve-card {
     top: 30%; max-width: 28%; gap: 0.3rem; padding: 0.3rem 0.5rem; font-size: 0.8rem;
   }
   .arena.arena.arena--atb-side .atb-prompt .atb-prompt__wait { min-height: 2rem; padding: 0.15rem 0.6rem; }
+}
+
+/* Side view, 3 enemies and more: their life cards line up from the RIGHT edge,
+   above their own side; the reserve and skill buttons move to the left. */
+.arena.arena.arena--atb-side .squad-card.squad-card[data-crowd-card="enemy"]:not([data-hud-box]) {
+  left: auto !important;
+  right: calc(0.45rem + var(--crowd-card-col) * 19%) !important;
+}
+.capture-preview-shell .arena.arena--atb-side:not([data-enemy-count="1"]):not([data-enemy-count="2"]) > .combat-test-enemy-reserves:not([data-hud-box]) {
+  top: 0.45rem !important; left: 8.5rem !important; right: auto !important;
+}
+.capture-preview-shell .arena.arena--atb-side:not([data-enemy-count="1"]):not([data-enemy-count="2"]) > .combat-test-enemy-skills:not([data-hud-box]) {
+  top: 3.15rem !important; left: 8.5rem !important; right: auto !important;
+}
+@media (max-width: 1000px) {
+  .arena.arena.arena--atb-side .squad-card.squad-card[data-crowd-card="enemy"]:not([data-hud-box]) {
+    left: auto !important;
+    right: calc(0.45rem + var(--crowd-card-col2) * 17%) !important;
+  }
+}
+/* Phone landscape: four narrow columns, so seven enemy cards hold in two rows
+   above the ally cards, and each card keeps its status line visible. */
+@media (max-height: 520px) {
+  .arena.arena.arena--atb-side .squad-card.squad-card[data-crowd-card="enemy"]:not([data-hud-box]) {
+    top: calc(0.3rem + var(--crowd-card-row4) * 4rem) !important;
+    right: calc(0.3rem + var(--crowd-card-col4) * 14%) !important;
+    width: 13.5% !important;
+    max-height: 3.85rem !important;
+    line-height: 1.05 !important;
+  }
+  .arena.arena.arena--atb-side .squad-card.squad-card[data-crowd-card="enemy"]:not([data-hud-box]) * {
+    font-size: 0.64rem !important; line-height: 1.05 !important;
+  }
+}
+/* The short status line stays between the player's card and the command panel. */
+.arena.arena--atb-side .live-status:not([data-hud-box]) { top: auto; bottom: 0.45rem; left: 38%; }
+/* Phone landscape, side view: fighters stand on the floor, not against the wall. */
+@media (max-height: 520px) {
+  .arena.arena.arena--atb-side .fighter.fighter[data-crowd]:not([data-placed]) {
+    top: calc(49% + (var(--crowd-top) - 50%) * 0.6) !important;
+  }
 }
 
 /* Summon place still empty: neither fighter nor life card. */

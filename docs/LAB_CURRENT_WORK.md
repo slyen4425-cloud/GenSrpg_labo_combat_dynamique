@@ -5225,3 +5225,9 @@ La CI du correctif ciblé relève deux assertions anciennes à `2.5` désormais 
 - **Exclusion d’auteur** : aucun sprite humain pour Étreinte d’acier ni Broyeur serpentin. Icônes conservées ; aucun remplacement inventé. Le gameplay précédent des cinq compétences n’est pas altéré, les IDs inchangés.
 - Preview réelle : `examples/dom-demo/vipfer-skill-media-preview-20261123.html`, alimentée par le résolveur officiel + vrais octets WebP. Test unité et Chrome réel obligatoires avant promotion sur `main`. Une PR/CI verte ne vaut pas validation Android et HTTPS.
 
+
+## 23 décembre 2026 — IA une par une, combat vu de côté sur téléphone
+
+- Les combattants dirigés par l’IA ne démarrent plus au même instant (400 ms entre deux, le plus ancien d’abord).
+- Portraits des cartes alliées à partir du 3e combattant.
+- Vu de côté : cartes adverses à droite, réserves à gauche, combattants sur le sol en téléphone paysage.
