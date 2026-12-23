@@ -282,6 +282,27 @@ export function adaptCaptureExportToNativeVisualSourceV1({
     });
   }
 
+  // The ultimate has its own appearance. Size and offsets follow the attack
+  // ones unless the author gave this view its own.
+  function specialAttackFxFor(binding, view = "front") {
+    if (binding.version < 12) return null;
+    const slot = view === "back"
+      ? binding.visual?.specialAttackBack ?? null
+      : binding.visual?.specialAttack ?? null;
+    if (!slot) return null;
+    const camera = view === "back" ? "player" : "opponent";
+    const source = movementFxFor({ version: 4, visual: { movement: slot } });
+    const placement = binding.visual?.specialAttackPlacement?.[view] ??
+      binding.visual?.rangedAttackPlacement?.[view] ?? null;
+    const scale = binding.visual?.specialAttackScaleByView?.[camera] ??
+      binding.visual?.rangedAttackScaleByView?.[camera];
+    return Object.freeze({
+      ...source,
+      ...(placement === null ? {} : { offsetX: placement.x, offsetY: placement.y }),
+      ...(scale === undefined ? {} : { displayScale: scale })
+    });
+  }
+
   const creatureById = new Map(
     captureExport.creatures.map((creature) => [
       creature.id,
@@ -320,7 +341,9 @@ export function adaptCaptureExportToNativeVisualSourceV1({
         movementFx: null,
         idleMode: "engine",idleFxByView:Object.freeze({player:null,opponent:null}),
         rangedAttackFx: null,
-        rangedAttackBackFx: null
+        rangedAttackBackFx: null,
+        specialAttackFx: null,
+        specialAttackBackFx: null
       });
     }
 
@@ -434,7 +457,9 @@ export function adaptCaptureExportToNativeVisualSourceV1({
         opponent: movementFxForView(binding, "opponent")
       }),
       rangedAttackFx: rangedAttackFxFor(binding),
-      rangedAttackBackFx: rangedAttackFxFor(binding, "back")
+      rangedAttackBackFx: rangedAttackFxFor(binding, "back"),
+      specialAttackFx: specialAttackFxFor(binding),
+      specialAttackBackFx: specialAttackFxFor(binding, "back")
     });
   });
 

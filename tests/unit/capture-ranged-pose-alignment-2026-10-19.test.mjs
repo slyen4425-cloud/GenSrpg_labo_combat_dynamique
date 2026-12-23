@@ -102,7 +102,7 @@ test("Renderer offsets only the transient sprite shell, preserving actor and nor
 });
 test("Appearance UI allows precise per-view X/Y adjustment",()=>{
  const html=readFileSync(new URL("../../examples/dom-demo/capture-editor-v2.html",import.meta.url),"utf8");
- const group=html.split('data-creature-appearance-group="animations"')[1].split("</details>")[0];
+ const group=html.split('data-creature-appearance-group="animations"')[1].split('data-creature-appearance-group="imports"')[0];
  for(const key of ["front-offset-x","front-offset-y","back-offset-x","back-offset-y"]){
   assert.match(group,new RegExp("data-creature-ranged-"+key));
  }

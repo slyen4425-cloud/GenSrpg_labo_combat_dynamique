@@ -131,7 +131,7 @@ test("Appearance has five accessible disclosure chapters, with both motion contr
     "data-creature-ranged-attack-turns","data-creature-ranged-attack-transition"]){
     assert.equal((html.match(new RegExp(marker,"g"))??[]).length,1,marker);
   }
-  const group=html.split('data-creature-appearance-group="animations"')[1].split("</details>")[0];
+  const group=html.split('data-creature-appearance-group="animations"')[1].split('data-creature-appearance-group="imports"')[0];
   assert.match(group,/data-creature-movement-visual/);
   assert.match(group,/data-creature-ranged-attack-visual/);
   assert.match(css,/creature-appearance-group > summary:focus-visible/);
@@ -331,7 +331,7 @@ test("native Capture export resolves both assets and the actual slot camera sele
 
 test("the two new selectors share the attack-only asset catalog, remain inside Animations", () => {
   const html = readFileSync(new URL("../../examples/dom-demo/capture-editor-v2.html", import.meta.url), "utf8");
-  const fragment = html.split('data-creature-appearance-group="animations"')[1].split("</details>")[0];
+  const fragment = html.split('data-creature-appearance-group="animations"')[1].split('data-creature-appearance-group="imports"')[0];
   assert.match(fragment, /data-creature-ranged-attack-visual data-asset-role="attack"/);
   assert.match(fragment, /data-creature-ranged-attack-back-visual data-asset-role="attack"/);
   assert.equal((html.match(/data-creature-ranged-attack-back-visual/g) ?? []).length, 1);

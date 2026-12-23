@@ -8,6 +8,8 @@ import {
 
 // Presentation anticipation only: Combat Runtime retains exclusive ownership of hit timing.
 const DEFAULT_INSTANT_ATTACK_ANTICIPATION_MS = 250;
+// Part of the ultimate animation shown before the release.
+const ULTIMATE_LEAD_MS = 900;
 
 function defaultSetTimer(callback, delayMs) {
   return setTimeout(callback, delayMs);
@@ -269,12 +271,14 @@ export function createCombatResolutionPresenter({
     playOnce();
   }
 
+  const ultimateCastByActor = new Set();
+
   function releaseAttackPose(actorSlot) {
     heldAttackPoseByActor.delete(actorSlot);
     return visuals.releaseHeldAttackPoseFor?.(actorSlot) === true;
   }
 
-  function beginAttackPose({ actorSlot, targetSlot }) {
+  function beginAttackPose({ actorSlot, targetSlot, special = false }) {
     if (heldAttackPoseByActor.has(actorSlot) && visuals.hasHeldAttackPoseFor?.(actorSlot)) return false;
     if (typeof visuals.hasHeldAttackPoseFor !== "function") return false;
     // An old animation promise may reject after this actor has started a NEW
@@ -283,7 +287,8 @@ export function createCombatResolutionPresenter({
     heldAttackPoseByActor.set(actorSlot, poseToken);
     Promise.resolve(visuals.playEventFor(actorSlot, "attack", {
       targetSlot,
-      metadata: { useRangedAppearance: true, holdAttackPose: true }
+      metadata: { useRangedAppearance: true, holdAttackPose: true,
+        ...(special ? { useSpecialAppearance: true } : {}) }
     })).catch(() => {
       if (heldAttackPoseByActor.get(actorSlot) === poseToken) releaseAttackPose(actorSlot);
     });
@@ -293,7 +298,9 @@ export function createCombatResolutionPresenter({
   // A channel starts at native arrival, which may follow a contact approach.
   function presentChannelStart({ actorSlot = "player", targetSlot = "opponent" }) {
     if (disposed) return false;
-    return beginAttackPose({ actorSlot, targetSlot });
+    // The native channel event names no skill: the preparation of this same
+    // cast recorded whether it is the ultimate.
+    return beginAttackPose({ actorSlot, targetSlot, special: ultimateCastByActor.has(actorSlot) });
   }
 
   function endChannelPose({ actorSlot = "player" }) {
@@ -352,13 +359,35 @@ export function createCombatResolutionPresenter({
     if (action?.actionType === "skill" &&
         (action.chargeState || action.skill?.channeling) &&
         (action.skill?.approachMode ?? "none") === "none") {
-      beginAttackPose({ actorSlot, targetSlot: action.targetId });
+      beginAttackPose({ actorSlot, targetSlot: action.targetId,
+        special: action.skill?.loadoutSlot === "ultimate" });
+    }
+
+    // The ultimate shows its own animation whatever its form: it starts near
+    // the end of the preparation so the gesture unfolds into the release.
+    const ultimate = action?.actionType === "skill" && action.skill?.loadoutSlot === "ultimate";
+    if (ultimate) ultimateCastByActor.add(actorSlot);
+    else ultimateCastByActor.delete(actorSlot);
+    if (ultimate && (action.skill?.approachMode ?? "none") === "none" &&
+        !action.chargeState && !action.skill?.channeling &&
+        Number(action.preparationMs) > 0) {
+      const cue = { timerId: null, started: false };
+      preparedAttacksByActor.set(actorSlot, cue);
+      cue.timerId = schedule(() => {
+        cue.timerId = null;
+        if (preparedAttacksByActor.get(actorSlot) !== cue) return;
+        cue.started = true;
+        Promise.resolve(visuals.playEventFor(actorSlot, "attack", {
+          targetSlot: action.targetId,
+          metadata: { useRangedAppearance: true, useSpecialAppearance: true }
+        })).catch(() => {});
+      }, Math.max(0, Number(action.releaseAtMs ?? action.preparationMs) - ULTIMATE_LEAD_MS));
     }
 
     // For an instant-impact ranged attack, release and damage occur on the
     // same native combat tick. Start its creature pose near the end of the
     // existing preparation, before the hit. Do not postpone gameplay damage.
-    if (action?.actionType === "skill" &&
+    if (action?.actionType === "skill" && !ultimate &&
         ["projectile", "beam", "area"].includes(action.skill?.form) &&
         (action.skill?.approachMode ?? "none") === "none" &&
         !action.chargeState &&
@@ -499,6 +528,7 @@ export function createCombatResolutionPresenter({
           // duration: use a 1ms visual-only envelope, never mutate action.
           travelMs: Math.max(1, Number(action.travelMs) || 0),
           holdOnContact: Boolean(action.skill?.contactHold),
+          useSpecialAppearance: action.skill?.loadoutSlot === "ultimate",
           obstacleRectsFor: approachMode === "ground" &&
             action.skill?.form === "contact" && barrierRectsFor
               ? () => barrierRectsFor({
@@ -582,7 +612,9 @@ export function createCombatResolutionPresenter({
         .playEventFor(actorSlot, "attack", {
           targetSlot,
           metadata: {
-            useRangedAppearance: ["projectile", "beam", "area"].includes(action.skill?.form)
+            useRangedAppearance: action.skill?.loadoutSlot === "ultimate" ||
+              ["projectile", "beam", "area"].includes(action.skill?.form),
+            ...(action.skill?.loadoutSlot === "ultimate" ? { useSpecialAppearance: true } : {})
           }
         })
         .catch(() => {});

@@ -15,6 +15,7 @@ import { normalizeCreaturePresentationBindingV8 } from "./creature-presentation-
 import { normalizeCreaturePresentationBindingV9 } from "./creature-presentation-binding-v9.js";
 import { normalizeCreaturePresentationBindingV10 } from "./creature-presentation-binding-v10.js";
 import { normalizeCreaturePresentationBindingV11 } from "./creature-presentation-binding-v11.js";
+import { normalizeCreaturePresentationBindingV12 } from "./creature-presentation-binding-v12.js";
 
 export function normalizeCreaturePresentationBinding(
   input
@@ -55,6 +56,7 @@ export function normalizeCreaturePresentationBinding(
   if (input.version === 9) return normalizeCreaturePresentationBindingV9(input);
   if (input.version === 10) return normalizeCreaturePresentationBindingV10(input);
   if (input.version === 11) return normalizeCreaturePresentationBindingV11(input);
+  if (input.version === 12) return normalizeCreaturePresentationBindingV12(input);
 
   throw new RangeError(
     "Unsupported creature presentation version: " +
