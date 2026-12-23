@@ -1,3 +1,4 @@
+import { combatPlacementForV1 } from "../contracts/combat-placements-v1.js";
 // More than two fighters on one side (up to 7, as in old school side-view RPGs).
 // The page template only carries two slots per side; each extra actor gets a
 // clone of the last templated actor of its team (arena slot + HUD card), with
@@ -123,4 +124,27 @@ export function applyCombatCrowdLayoutV1({ root, localActorIds, enemyActorIds })
     card.style.setProperty("--crowd-card-col2", String(index % 2));
     card.style.setProperty("--crowd-card-row2", String(Math.floor(index / 2)));
   });
+}
+
+// Positions authored for this arena replace the automatic ones (any style and
+// head count). Inline « important » wins over every layout rule of demo.css.
+export function applyCombatPlacementsV1({ root, localActorIds, enemyActorIds, placements, arenaId }) {
+  for (const [ids, side] of [[localActorIds, "local"], [enemyActorIds, "enemy"]]) {
+    const places = combatPlacementForV1(placements, { arenaId, side, count: ids.length });
+    ids.forEach((actorId, index) => {
+      const slot = root.querySelector(`[data-demo-slot="${actorId}"]`);
+      if (!slot) return;
+      if (!places) {
+        if (slot.hasAttribute?.("data-placed")) {
+          slot.removeAttribute("data-placed");
+          slot.style.removeProperty("left");
+          slot.style.removeProperty("top");
+        }
+        return;
+      }
+      slot.setAttribute("data-placed", side);
+      slot.style.setProperty("left", places[index].x + "%", "important");
+      slot.style.setProperty("top", places[index].y + "%", "important");
+    });
+  }
 }
