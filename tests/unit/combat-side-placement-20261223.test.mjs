@@ -16,7 +16,7 @@ test("a universe without the form default creature still launches the test", asy
   assert.match(controls, /configuredCreatures\.has\(current\) \? current/);
 });
 
-test("arranging the screen of a side-view universe keeps the team on the right", async () => {
+test("arranging the screen of a side-view universe keeps the side view classes", async () => {
   const preview = await read("src/ui/capture-combat-preview-v1.js");
   assert.match(preview, /hudAuthoring && combatStyle === "atb-side"\)\s*root\.querySelector\?\.\("\[data-combat-arena\]"\)\?\.classList\.add\("arena--atb-side"\)/);
 });

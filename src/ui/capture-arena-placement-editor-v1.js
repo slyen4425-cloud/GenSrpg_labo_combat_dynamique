@@ -1,10 +1,10 @@
 import {withCombatPlacementV1,combatPlacementForV1} from '../contracts/combat-placements-v1.js';
-import {combatCrowdFormationV1} from './combat-crowd-slots-v1.js?v=placements-20261223-summon-20261223';
+import {combatCrowdFormationV1} from './combat-crowd-slots-v1.js?v=placements-20261223-summon-20261223-team-left-20261223';
 
 // Where the automatic layout puts 1 or 2 fighters (mirrors demo.css); from 3 on
 // the shared crowd formation is used.
 const SMALL={
-  'atb-side':{local:{1:[[68,56]],2:[[68,56],[84,44]]},enemy:{1:[[24,56]],2:[[24,56],[10,44]]}},
+  'atb-side':{local:{1:[[22,50]],2:[[22,50],[9,40]]},enemy:{1:[[78,50]],2:[[78,50],[90,40]]}},
   realtime:{local:{1:[[28,62]],2:[[26,67],[66,64]]},enemy:{1:[[72,38]],2:[[74,36],[31,37]]}}
 };
 export function automaticCombatPlacesV1({style,side,count}){
