@@ -1,0 +1,146 @@
+{
+  "schema": "capture-skill-transfer-v1",
+  "version": 1,
+  "draft": {
+    "schema": "capture-skill-editor-draft-v1",
+    "id": "gravok-eboulement",
+    "description": "Ultime, une fois par combat : 55 dégâts Terre à la cible et 15 à chaque adversaire en réserve. Coût 8 énergie.",
+    "requiredLevel": 20,
+    "usageScopes": [
+      "capture",
+      "combat"
+    ],
+    "definition": {
+      "id": "gravok-eboulement",
+      "name": "Éboulement",
+      "category": "offensive",
+      "form": "projectile",
+      "projectileTargeting": "direct",
+      "loadoutSlot": "ultimate",
+      "element": "earth",
+      "approachMode": "none",
+      "energyCost": 8,
+      "preparationMs": 2200,
+      "travelMs": 600,
+      "recoveryMs": 250,
+      "cooldownMs": 0,
+      "maxUsesPerCombat": 1,
+      "interruptibleDuringPreparation": true,
+      "allowedDistances": [
+        "short",
+        "medium",
+        "long"
+      ],
+      "targetRelations": [
+        "enemy"
+      ],
+      "targetLocations": [
+        "active"
+      ],
+      "hitPresenceStates": null,
+      "dodgeable": true,
+      "hitsIntangible": false,
+      "activationRequirements": {
+        "mode": "all",
+        "conditions": []
+      },
+      "evasion": {
+        "window": null,
+        "incomingForms": []
+      },
+      "projectileClash": {
+        "power": 6
+      },
+      "reaction": {
+        "blockForms": [],
+        "reflectForms": [],
+        "immuneElements": [],
+        "counterForms": [],
+        "evadeForms": [],
+        "evadeApproaches": []
+      },
+      "effect": {
+        "damage": 0,
+        "heal": 0,
+        "interruptsPreparation": false,
+        "stunMs": 0,
+        "tags": []
+      },
+      "effects": [
+        {
+          "kind": "damage",
+          "targetScope": "target",
+          "amount": 55,
+          "channel": "earth"
+        },
+        {
+          "kind": "damage",
+          "targetScope": "all_enemy_reserves",
+          "amount": 15,
+          "channel": "earth"
+        }
+      ]
+    },
+    "presentation": {
+      "id": "skill:gravok-eboulement",
+      "version": 9,
+      "subjectType": "skill",
+      "subjectId": "gravok-eboulement",
+      "visual": {
+        "icon": {
+          "assetId": "pack:capture:icon-skill-seismic-shock-01"
+        },
+        "impact": {
+          "assetId": "pack:capture:sprite-rock-impact-upward-01",
+          "displayScale": 1,
+          "displayScaleX": 1,
+          "displayScaleY": 1,
+          "attachment": "fixed-target",
+          "anchor": null,
+          "offsetX": 0,
+          "offsetY": 0,
+          "trigger": "impact",
+          "playbackMode": "once",
+          "durationMs": 500,
+          "rotationDeg": 0,
+          "opacity": 0.004,
+          "layerByView": {
+            "player": "front",
+            "opponent": "front"
+          },
+          "offsetMode": "same"
+        }
+      },
+      "audio": {
+        "cast": {
+          "assetId": "gensrpg:sound:genrpg-pack2-2f09138e",
+          "volume": 1,
+          "loop": false
+        },
+        "impact": {
+          "assetId": "gensrpg:sound:genrpg-pack2-a3d02c0f",
+          "volume": 1,
+          "loop": false
+        }
+      },
+      "statusVisuals": {},
+      "feedback": {
+        "glow": null,
+        "impactFlash": {
+          "color": "#ffffff",
+          "opacity": 1,
+          "durationMs": 250,
+          "scale": 3
+        },
+        "cameraShake": {
+          "amplitudePx": 50,
+          "durationMs": 1200
+        },
+        "projectileTrail": null,
+        "impactBurst": null,
+        "aftermathSmoke": null,
+        "castBurst": null
+      }
+    }
+  }
+}

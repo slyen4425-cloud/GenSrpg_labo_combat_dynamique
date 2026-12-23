@@ -1,0 +1,140 @@
+{
+  "schema": "capture-skill-transfer-v1",
+  "version": 1,
+  "draft": {
+    "schema": "capture-skill-editor-draft-v1",
+    "id": "fonderak-marteau-piston",
+    "description": "18 dégâts Acier au contact. Fonderak gagne 1 Pression (3 maximum, 30 s). Coût 2 énergie, recharge 7 s.",
+    "requiredLevel": 1,
+    "usageScopes": [
+      "capture",
+      "combat"
+    ],
+    "definition": {
+      "id": "fonderak-marteau-piston",
+      "name": "Marteau-piston",
+      "category": "offensive",
+      "form": "contact",
+      "projectileTargeting": "direct",
+      "loadoutSlot": "standard",
+      "element": "steel",
+      "approachMode": "ground",
+      "energyCost": 2,
+      "preparationMs": 700,
+      "travelMs": 1200,
+      "recoveryMs": 250,
+      "cooldownMs": 7000,
+      "maxUsesPerCombat": null,
+      "interruptibleDuringPreparation": true,
+      "allowedDistances": [
+        "short",
+        "medium",
+        "long"
+      ],
+      "targetRelations": [
+        "enemy"
+      ],
+      "targetLocations": [
+        "active"
+      ],
+      "hitPresenceStates": null,
+      "dodgeable": true,
+      "hitsIntangible": false,
+      "activationRequirements": {
+        "mode": "all",
+        "conditions": []
+      },
+      "evasion": {
+        "window": null,
+        "incomingForms": []
+      },
+      "projectileClash": {
+        "power": 0
+      },
+      "reaction": {
+        "blockForms": [],
+        "reflectForms": [],
+        "immuneElements": [],
+        "counterForms": [],
+        "evadeForms": [],
+        "evadeApproaches": []
+      },
+      "effect": {
+        "damage": 0,
+        "heal": 0,
+        "interruptsPreparation": false,
+        "stunMs": 0,
+        "tags": []
+      },
+      "effects": [
+        {
+          "kind": "damage",
+          "targetScope": "target",
+          "amount": 18,
+          "channel": "steel"
+        },
+        {
+          "kind": "apply_marker",
+          "targetScope": "self",
+          "marker": {
+            "id": "fonderak-pression",
+            "name": "Pression",
+            "polarity": "beneficial",
+            "durationMs": 30000,
+            "maxStacks": 3,
+            "iconAssetId": "pack:capture:icon-skill-explosion-flammes-01"
+          },
+          "charges": 1
+        }
+      ]
+    },
+    "presentation": {
+      "id": "skill:fonderak-marteau-piston",
+      "version": 9,
+      "subjectType": "skill",
+      "subjectId": "fonderak-marteau-piston",
+      "visual": {
+        "icon": {
+          "assetId": "core:icon-skill-rock-smash-01"
+        },
+        "impact": {
+          "assetId": "pack:capture:sprite-impact-nature-01",
+          "displayScale": 2,
+          "displayScaleX": 1,
+          "displayScaleY": 1,
+          "attachment": "fixed-target",
+          "anchor": null,
+          "offsetX": 0,
+          "offsetY": 0,
+          "trigger": "impact",
+          "playbackMode": "stretch",
+          "durationMs": 500,
+          "rotationDeg": 0,
+          "opacity": 1,
+          "layerByView": {
+            "player": "front",
+            "opponent": "front"
+          },
+          "offsetMode": "same"
+        }
+      },
+      "audio": {
+        "impact": {
+          "assetId": "gensrpg:sound:effect-ff9cee8c",
+          "volume": 1,
+          "loop": false
+        }
+      },
+      "statusVisuals": {},
+      "feedback": {
+        "glow": null,
+        "impactFlash": null,
+        "cameraShake": null,
+        "projectileTrail": null,
+        "impactBurst": null,
+        "aftermathSmoke": null,
+        "castBurst": null
+      }
+    }
+  }
+}

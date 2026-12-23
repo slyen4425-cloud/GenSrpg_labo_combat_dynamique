@@ -26,7 +26,7 @@ const expected = new Map([
 ]);
 
 test("author originals remain unchanged while Showcase hydration gives 8 sound choices with 3 stable official IDs", () => {
-  assert.equal(CAPTURE_SHOWCASE_CREATURE_PRESET_FILES_V1.length, 29);
+  assert.equal(CAPTURE_SHOWCASE_CREATURE_PRESET_FILES_V1.length, 32);
   const seen = new Set();
   for (const filename of CAPTURE_SHOWCASE_CREATURE_PRESET_FILES_V1) {
     const archive = read(filename);
@@ -61,7 +61,7 @@ test("author originals remain unchanged while Showcase hydration gives 8 sound c
     assert.equal(reapplied, applied, id + " is idempotent without a second audio owner");
     assert.equal(applied === original, snapshot.draft.presentation.audio?.movement?.assetId === expectedSound[1], id + ": preserve matching authored sound, hydrate only when needed");
   }
-  assert.equal(seen.size, 29);
+  assert.equal(seen.size, 32);
 
 });
 

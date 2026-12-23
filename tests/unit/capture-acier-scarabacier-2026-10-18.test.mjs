@@ -41,7 +41,7 @@ test("Acier 2026-10-18 preserved; Nature 2026-10-21 appended without changing ea
 });
 
 test("Scarabacier author preset and immutable historical archive remain unique",async()=>{
- assert.equal(catalog.length,29);
+ assert.equal(catalog.length,32);
   for(const id of ["Ephemus","Veldra_crea","raiiven","Vipfer","polocendre","carglasse","lupacier","feralune"])
     assert.equal(catalog.filter(p=>p.endsWith("/"+id+".capture-creature-transfer-v1.json")).length,1,id+" registered once");
  assert.equal(catalog.filter(p=>p.endsWith("/veuve-jaune.capture-creature-transfer-v1.json")).length,1,"Veuve jaune must exist exactly once");

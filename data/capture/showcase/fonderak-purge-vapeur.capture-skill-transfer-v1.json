@@ -1,0 +1,141 @@
+{
+  "schema": "capture-skill-transfer-v1",
+  "version": 1,
+  "draft": {
+    "schema": "capture-skill-editor-draft-v1",
+    "id": "fonderak-purge-vapeur",
+    "description": "20 dégâts Feu, +8 par Pression consommée (44 maximum). Coût 4 énergie, recharge 15 s.",
+    "requiredLevel": 15,
+    "usageScopes": [
+      "capture",
+      "combat"
+    ],
+    "definition": {
+      "id": "fonderak-purge-vapeur",
+      "name": "Purge de vapeur",
+      "category": "offensive",
+      "form": "projectile",
+      "projectileTargeting": "direct",
+      "loadoutSlot": "standard",
+      "element": "fire",
+      "approachMode": "none",
+      "energyCost": 4,
+      "preparationMs": 1000,
+      "travelMs": 700,
+      "recoveryMs": 250,
+      "cooldownMs": 15000,
+      "maxUsesPerCombat": null,
+      "interruptibleDuringPreparation": true,
+      "allowedDistances": [
+        "short",
+        "medium",
+        "long"
+      ],
+      "targetRelations": [
+        "enemy"
+      ],
+      "targetLocations": [
+        "active"
+      ],
+      "hitPresenceStates": null,
+      "dodgeable": true,
+      "hitsIntangible": false,
+      "activationRequirements": {
+        "mode": "all",
+        "conditions": []
+      },
+      "evasion": {
+        "window": null,
+        "incomingForms": []
+      },
+      "projectileClash": {
+        "power": 3
+      },
+      "reaction": {
+        "blockForms": [],
+        "reflectForms": [],
+        "immuneElements": [],
+        "counterForms": [],
+        "evadeForms": [],
+        "evadeApproaches": []
+      },
+      "effect": {
+        "damage": 0,
+        "heal": 0,
+        "interruptsPreparation": false,
+        "stunMs": 0,
+        "tags": []
+      },
+      "effects": [
+        {
+          "kind": "damage",
+          "targetScope": "target",
+          "amount": 20,
+          "channel": "fire"
+        },
+        {
+          "kind": "consume_marker",
+          "targetScope": "self",
+          "markerId": "fonderak-pression",
+          "count": 3,
+          "minimum": 1,
+          "perCharge": true,
+          "effects": [
+            {
+              "kind": "damage",
+              "targetScope": "target",
+              "amount": 8,
+              "channel": "fire"
+            }
+          ]
+        }
+      ]
+    },
+    "presentation": {
+      "id": "skill:fonderak-purge-vapeur",
+      "version": 2,
+      "subjectType": "skill",
+      "subjectId": "fonderak-purge-vapeur",
+      "visual": {
+        "icon": {
+          "assetId": "pack:capture:icon-skill-fireball-01"
+        },
+        "travel": {
+          "assetId": "pack:capture:sprite-fire-bubble-expansion-01",
+          "displayScale": 5,
+          "displayScaleX": 1,
+          "displayScaleY": 1,
+          "attachment": "trajectory",
+          "anchor": null,
+          "offsetX": 0,
+          "offsetY": 0,
+          "trigger": "travel-start",
+          "playbackMode": "stretch",
+          "rotationDeg": 0,
+          "opacity": 1,
+          "layerByView": {
+            "player": "front",
+            "opponent": "front"
+          }
+        }
+      },
+      "audio": {
+        "cast": {
+          "assetId": "gensrpg:sound:effect-135ee2ed",
+          "volume": 1,
+          "loop": false
+        },
+        "travel": {
+          "assetId": "gensrpg:sound:genrpg-pack2-a30f1071",
+          "volume": 1,
+          "loop": true
+        },
+        "impact": {
+          "assetId": "gensrpg:sound:genrpg-pack2-a3d02c0f",
+          "volume": 1,
+          "loop": false
+        }
+      }
+    }
+  }
+}

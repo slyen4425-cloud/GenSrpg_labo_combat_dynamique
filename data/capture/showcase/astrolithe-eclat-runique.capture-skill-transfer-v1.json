@@ -1,0 +1,128 @@
+{
+  "schema": "capture-skill-transfer-v1",
+  "version": 1,
+  "draft": {
+    "schema": "capture-skill-editor-draft-v1",
+    "id": "astrolithe-eclat-runique",
+    "description": "16 dégâts Esprit. Astrolithe gagne 1 Rune (3 maximum, 30 s). Coût 2 énergie, recharge 6 s.",
+    "requiredLevel": 1,
+    "usageScopes": [
+      "capture",
+      "combat"
+    ],
+    "definition": {
+      "id": "astrolithe-eclat-runique",
+      "name": "Éclat runique",
+      "category": "offensive",
+      "form": "projectile",
+      "projectileTargeting": "direct",
+      "loadoutSlot": "standard",
+      "element": "spirit",
+      "approachMode": "none",
+      "energyCost": 2,
+      "preparationMs": 500,
+      "travelMs": 600,
+      "recoveryMs": 250,
+      "cooldownMs": 6000,
+      "maxUsesPerCombat": null,
+      "interruptibleDuringPreparation": true,
+      "allowedDistances": [
+        "short",
+        "medium",
+        "long"
+      ],
+      "targetRelations": [
+        "enemy"
+      ],
+      "targetLocations": [
+        "active"
+      ],
+      "hitPresenceStates": null,
+      "dodgeable": true,
+      "hitsIntangible": false,
+      "activationRequirements": {
+        "mode": "all",
+        "conditions": []
+      },
+      "evasion": {
+        "window": null,
+        "incomingForms": []
+      },
+      "projectileClash": {
+        "power": 2
+      },
+      "reaction": {
+        "blockForms": [],
+        "reflectForms": [],
+        "immuneElements": [],
+        "counterForms": [],
+        "evadeForms": [],
+        "evadeApproaches": []
+      },
+      "effect": {
+        "damage": 0,
+        "heal": 0,
+        "interruptsPreparation": false,
+        "stunMs": 0,
+        "tags": []
+      },
+      "effects": [
+        {
+          "kind": "damage",
+          "targetScope": "target",
+          "amount": 16,
+          "channel": "spirit"
+        },
+        {
+          "kind": "apply_marker",
+          "targetScope": "self",
+          "marker": {
+            "id": "astrolithe-rune",
+            "name": "Rune",
+            "polarity": "beneficial",
+            "durationMs": 30000,
+            "maxStacks": 3,
+            "iconAssetId": "pack:capture:icon-skill-sceau-ethere-01"
+          },
+          "charges": 1
+        }
+      ]
+    },
+    "presentation": {
+      "id": "skill:astrolithe-eclat-runique",
+      "version": 9,
+      "subjectType": "skill",
+      "subjectId": "astrolithe-eclat-runique",
+      "visual": {
+        "icon": {
+          "assetId": "pack:capture:icon-skill-ephemus-battement-limbes-v1"
+        },
+        "travel": {
+          "assetId": "pack:capture:sprite-skill-ephemus-battement-limbes-v1",
+          "displayScale": 1,
+          "attachment": "trajectory",
+          "anchor": "mouth",
+          "offsetX": 0,
+          "offsetY": 0,
+          "trigger": "travel-start",
+          "playbackMode": "once",
+          "rotationDeg": 0,
+          "opacity": 1
+        }
+      },
+      "audio": {
+        "travel": {
+          "assetId": "gensrpg:sound:genrpg-pack2-9291c6e4",
+          "volume": 1,
+          "loop": true
+        },
+        "impact": {
+          "assetId": "gensrpg:sound:tower-d4a4ecd5",
+          "volume": 1,
+          "loop": false
+        }
+      },
+      "statusVisuals": {}
+    }
+  }
+}

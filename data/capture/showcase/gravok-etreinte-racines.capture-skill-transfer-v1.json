@@ -1,0 +1,136 @@
+{
+  "schema": "capture-skill-transfer-v1",
+  "version": 1,
+  "draft": {
+    "schema": "capture-skill-editor-draft-v1",
+    "id": "gravok-etreinte-racines",
+    "description": "10 dégâts Terre et immobilise la cible 5 s. Coût 3 énergie, recharge 20 s.",
+    "requiredLevel": 5,
+    "usageScopes": [
+      "capture",
+      "combat"
+    ],
+    "definition": {
+      "id": "gravok-etreinte-racines",
+      "name": "Étreinte des racines",
+      "category": "offensive",
+      "form": "area",
+      "projectileTargeting": "direct",
+      "loadoutSlot": "standard",
+      "element": "earth",
+      "approachMode": "none",
+      "energyCost": 3,
+      "preparationMs": 900,
+      "travelMs": 0,
+      "recoveryMs": 250,
+      "cooldownMs": 20000,
+      "maxUsesPerCombat": null,
+      "interruptibleDuringPreparation": true,
+      "allowedDistances": [
+        "short",
+        "medium",
+        "long"
+      ],
+      "targetRelations": [
+        "enemy"
+      ],
+      "targetLocations": [
+        "active"
+      ],
+      "hitPresenceStates": null,
+      "dodgeable": true,
+      "hitsIntangible": false,
+      "activationRequirements": {
+        "mode": "all",
+        "conditions": []
+      },
+      "evasion": {
+        "window": null,
+        "incomingForms": []
+      },
+      "projectileClash": {
+        "power": 0
+      },
+      "reaction": {
+        "blockForms": [],
+        "reflectForms": [],
+        "immuneElements": [],
+        "counterForms": [],
+        "evadeForms": [],
+        "evadeApproaches": []
+      },
+      "effect": {
+        "damage": 0,
+        "heal": 0,
+        "interruptsPreparation": false,
+        "stunMs": 0,
+        "tags": []
+      },
+      "effects": [
+        {
+          "kind": "damage",
+          "targetScope": "target",
+          "amount": 10,
+          "channel": "earth"
+        },
+        {
+          "kind": "apply_status",
+          "targetScope": "target",
+          "status": {
+            "id": "gravok-racines",
+            "kind": "immobilize",
+            "polarity": "detrimental",
+            "durationModel": "time_ms",
+            "durationMs": 5000,
+            "stacking": "refresh",
+            "maxStacks": 1,
+            "tags": []
+          }
+        }
+      ]
+    },
+    "presentation": {
+      "id": "skill:gravok-etreinte-racines",
+      "version": 9,
+      "subjectType": "skill",
+      "subjectId": "gravok-etreinte-racines",
+      "visual": {
+        "icon": {
+          "assetId": "pack:capture:icon-skill-ronce-01"
+        },
+        "impact": {
+          "assetId": "pack:capture:sprite-impact-nature-01",
+          "displayScale": 1.9,
+          "displayScaleX": 1,
+          "displayScaleY": 1,
+          "attachment": "fixed-target",
+          "anchor": null,
+          "offsetX": 0,
+          "offsetY": 0,
+          "trigger": "impact",
+          "playbackMode": "once",
+          "rotationDeg": 0,
+          "opacity": 0.95,
+          "layerByView": {
+            "player": "front",
+            "opponent": "front"
+          },
+          "offsetMode": "same"
+        }
+      },
+      "audio": {
+        "cast": {
+          "assetId": "gensrpg:sound:genrpg-pack2-2f09138e",
+          "volume": 1,
+          "loop": false
+        },
+        "impact": {
+          "assetId": "gensrpg:sound:genrpg-pack2-a3d02c0f",
+          "volume": 1,
+          "loop": false
+        }
+      },
+      "statusVisuals": {}
+    }
+  }
+}

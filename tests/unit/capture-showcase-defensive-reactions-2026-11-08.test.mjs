@@ -14,11 +14,11 @@ const transfers=CAPTURE_SHOWCASE_CREATURE_PRESET_FILES_V1.map(path=>
 const byId=new Map(transfers.map(record=>[record.draft.id,record]));
 const legacyIds=["crea-loup","crea_ailevent","crea_dracendre",
  "crea_foudrillon","crea_maraileron","crea_voltik"];
-const defenseIds=["crea_crys_2","crea_mossback","crea_nat_1","crea_scar_2","gorice","crea_sylvorne","crea_vyrame","polocendre"];
+const defenseIds=["crea_crys_2","crea_mossback","crea_nat_1","crea_scar_2","gorice","crea_sylvorne","crea_vyrame","polocendre","crea_gravok","crea_fonderak","crea_astrolithe"];
 const ownDodgeIds=["crea_lumilo","crea_ombre_2","crea_tox_2","kitsune_lunaire","crea_selachombre","veuve-jaune","Ephemus","Veldra_crea","raiiven","Vipfer","carglasse","lupacier","feralune","manteor"];
 
 test("every published Showcase creature has an explicit combat-owned defensive action",()=>{
- assert.equal(transfers.length,29,"29 authored Showcase species including Feralune remain unique");
+ assert.equal(transfers.length,32,"32 authored Showcase species including Feralune remain unique");
  assert.equal(byId.size,transfers.length,"one authority per species");
  assert.deepEqual([...byId.keys()].sort(),
   [...legacyIds,...defenseIds,...ownDodgeIds,"crea_mer_3"].sort());

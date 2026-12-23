@@ -1,0 +1,156 @@
+{
+  "schema": "capture-skill-transfer-v1",
+  "version": 1,
+  "draft": {
+    "schema": "capture-skill-editor-draft-v1",
+    "id": "fonderak-jet-chaudiere",
+    "description": "12 dégâts Feu puis brûlure (5 toutes les 2 s pendant 10 s). +1 Pression. Coût 3 énergie, recharge 14 s.",
+    "requiredLevel": 5,
+    "usageScopes": [
+      "capture",
+      "combat"
+    ],
+    "definition": {
+      "id": "fonderak-jet-chaudiere",
+      "name": "Jet de chaudière",
+      "category": "offensive",
+      "form": "projectile",
+      "projectileTargeting": "direct",
+      "loadoutSlot": "standard",
+      "element": "fire",
+      "approachMode": "none",
+      "energyCost": 3,
+      "preparationMs": 900,
+      "travelMs": 900,
+      "recoveryMs": 250,
+      "cooldownMs": 14000,
+      "maxUsesPerCombat": null,
+      "interruptibleDuringPreparation": true,
+      "allowedDistances": [
+        "short",
+        "medium",
+        "long"
+      ],
+      "targetRelations": [
+        "enemy"
+      ],
+      "targetLocations": [
+        "active"
+      ],
+      "hitPresenceStates": null,
+      "dodgeable": true,
+      "hitsIntangible": false,
+      "activationRequirements": {
+        "mode": "all",
+        "conditions": []
+      },
+      "evasion": {
+        "window": null,
+        "incomingForms": []
+      },
+      "projectileClash": {
+        "power": 2
+      },
+      "reaction": {
+        "blockForms": [],
+        "reflectForms": [],
+        "immuneElements": [],
+        "counterForms": [],
+        "evadeForms": [],
+        "evadeApproaches": []
+      },
+      "effect": {
+        "damage": 0,
+        "heal": 0,
+        "interruptsPreparation": false,
+        "stunMs": 0,
+        "tags": []
+      },
+      "effects": [
+        {
+          "kind": "damage",
+          "targetScope": "target",
+          "amount": 12,
+          "channel": "fire"
+        },
+        {
+          "kind": "apply_status",
+          "targetScope": "target",
+          "status": {
+            "id": "fonderak-brulure",
+            "kind": "damage_over_time",
+            "polarity": "detrimental",
+            "durationModel": "time_ms",
+            "durationMs": 10000,
+            "stacking": "refresh",
+            "maxStacks": 1,
+            "tags": [],
+            "amount": 5,
+            "channel": "fire",
+            "damageMode": "combat",
+            "tickIntervalMs": 2000
+          }
+        },
+        {
+          "kind": "apply_marker",
+          "targetScope": "self",
+          "marker": {
+            "id": "fonderak-pression",
+            "name": "Pression",
+            "polarity": "beneficial",
+            "durationMs": 30000,
+            "maxStacks": 3,
+            "iconAssetId": "pack:capture:icon-skill-explosion-flammes-01"
+          },
+          "charges": 1
+        }
+      ]
+    },
+    "presentation": {
+      "id": "skill:fonderak-jet-chaudiere",
+      "version": 2,
+      "subjectType": "skill",
+      "subjectId": "fonderak-jet-chaudiere",
+      "visual": {
+        "icon": {
+          "assetId": "pack:capture:icon-skill-fireball-01"
+        },
+        "travel": {
+          "assetId": "pack:capture:sprite-fire-bubble-expansion-01",
+          "displayScale": 5,
+          "displayScaleX": 1,
+          "displayScaleY": 1,
+          "attachment": "trajectory",
+          "anchor": null,
+          "offsetX": 0,
+          "offsetY": 0,
+          "trigger": "travel-start",
+          "playbackMode": "stretch",
+          "rotationDeg": 0,
+          "opacity": 1,
+          "layerByView": {
+            "player": "front",
+            "opponent": "front"
+          }
+        }
+      },
+      "audio": {
+        "cast": {
+          "assetId": "gensrpg:sound:effect-135ee2ed",
+          "volume": 1,
+          "loop": false
+        },
+        "travel": {
+          "assetId": "gensrpg:sound:genrpg-pack2-a30f1071",
+          "volume": 1,
+          "loop": true
+        },
+        "impact": {
+          "assetId": "gensrpg:sound:genrpg-pack2-a3d02c0f",
+          "volume": 1,
+          "loop": false
+        }
+      }
+    }
+  }
+}

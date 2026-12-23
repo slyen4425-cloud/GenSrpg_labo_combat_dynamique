@@ -1,0 +1,130 @@
+{
+  "schema": "capture-skill-transfer-v1",
+  "version": 1,
+  "draft": {
+    "schema": "capture-skill-editor-draft-v1",
+    "id": "astrolithe-jugement-ages",
+    "description": "Ultime, une fois par combat : 45 dégâts Esprit à tous les adversaires actifs, 20 aux réserves, et soigne Astrolithe de 30 PV. Coût 8 énergie.",
+    "requiredLevel": 20,
+    "usageScopes": [
+      "capture",
+      "combat"
+    ],
+    "definition": {
+      "id": "astrolithe-jugement-ages",
+      "name": "Jugement des âges",
+      "category": "offensive",
+      "form": "area",
+      "projectileTargeting": "direct",
+      "loadoutSlot": "ultimate",
+      "element": "spirit",
+      "approachMode": "none",
+      "energyCost": 8,
+      "preparationMs": 1600,
+      "travelMs": 0,
+      "recoveryMs": 250,
+      "cooldownMs": 0,
+      "maxUsesPerCombat": 1,
+      "interruptibleDuringPreparation": true,
+      "allowedDistances": [
+        "short",
+        "medium",
+        "long"
+      ],
+      "targetRelations": [
+        "enemy"
+      ],
+      "targetLocations": [
+        "active"
+      ],
+      "hitPresenceStates": null,
+      "dodgeable": true,
+      "hitsIntangible": false,
+      "activationRequirements": {
+        "mode": "all",
+        "conditions": []
+      },
+      "evasion": {
+        "window": null,
+        "incomingForms": []
+      },
+      "projectileClash": {
+        "power": 0
+      },
+      "reaction": {
+        "blockForms": [],
+        "reflectForms": [],
+        "immuneElements": [],
+        "counterForms": [],
+        "evadeForms": [],
+        "evadeApproaches": []
+      },
+      "effect": {
+        "damage": 0,
+        "heal": 0,
+        "interruptsPreparation": false,
+        "stunMs": 0,
+        "tags": []
+      },
+      "effects": [
+        {
+          "kind": "damage",
+          "targetScope": "all_enemies",
+          "amount": 45,
+          "channel": "spirit"
+        },
+        {
+          "kind": "damage",
+          "targetScope": "all_enemy_reserves",
+          "amount": 20,
+          "channel": "spirit"
+        },
+        {
+          "kind": "heal",
+          "targetScope": "self",
+          "amount": 30
+        }
+      ]
+    },
+    "presentation": {
+      "id": "skill:astrolithe-jugement-ages",
+      "version": 9,
+      "subjectType": "skill",
+      "subjectId": "astrolithe-jugement-ages",
+      "visual": {
+        "icon": {
+          "assetId": "pack:capture:icon-skill-ephemus-lanterne-ames-v1"
+        },
+        "aura": {
+          "assetId": "pack:capture:sprite-skill-ephemus-lanterne-ames-v1",
+          "displayScale": 1,
+          "attachment": "fixed-source",
+          "anchor": null,
+          "offsetX": 0,
+          "offsetY": 0,
+          "trigger": "impact",
+          "playbackMode": "loop",
+          "rotationDeg": 0,
+          "opacity": 1,
+          "layerByView": {
+            "player": "behind",
+            "opponent": "behind"
+          }
+        }
+      },
+      "audio": {
+        "cast": {
+          "assetId": "gensrpg:sound:genrpg-pack2-cc66c3dd",
+          "volume": 1,
+          "loop": false
+        },
+        "impact": {
+          "assetId": "gensrpg:sound:tower-d4a4ecd5",
+          "volume": 1,
+          "loop": false
+        }
+      },
+      "statusVisuals": {}
+    }
+  }
+}
