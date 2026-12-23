@@ -18,6 +18,24 @@ function requiredStringArray(value, field) {
   return Object.freeze(normalized);
 }
 
+// Extra combatants next to the real team: « guest » (PNJ present from the start)
+// or « summon » (empty place filled by a skill).
+export const COMBAT_SUPPORT_KINDS_V1 = Object.freeze(["guest", "summon"]);
+function supportKind(value, index) {
+  if (!COMBAT_SUPPORT_KINDS_V1.includes(value))
+    throw new RangeError(`actors[${index}].support must be guest or summon`);
+  return value;
+}
+
+// Who keeps a side in the fight: summoned creatures never do, and a guest on the
+// player's side cannot save the team. An opposing guest is a normal opponent.
+export function countsForBattleOutcomeV1(format, actorId) {
+  const support = format?.actor?.(actorId)?.support ??
+    format?.actors?.find(actor => actor.actorId === actorId)?.support;
+  if (support === "summon") return false;
+  return !(support === "guest" && format.teamOf(actorId) === format.teamOf(format.localActorId));
+}
+
 export function normalizeBattleFormatDefinition(input) {
   if (!input || typeof input !== "object" || Array.isArray(input)) {
     throw new TypeError("BattleFormatDefinition must be an object");
@@ -95,7 +113,8 @@ export function normalizeBattleFormatDefinition(input) {
       controllerId: requiredString(
         raw.controllerId,
         `actors[${index}].controllerId`
-      )
+      ),
+      ...(raw.support === undefined ? {} : { support: supportKind(raw.support, index) })
     });
   });
 

@@ -6,6 +6,8 @@ import {allocateCaptureWildLevelStatsV1} from "../adapters/input/capture/capture
 import {projectCapturePlannedLoadoutsToCombatV1} from "../adapters/input/capture/capture-planned-loadout-to-combat-v1.js";
 import {normalizeCaptureNpcOpponentInstanceV1,applyCaptureNpcOpponentSkillSelectionV1} from "../adapters/input/capture/capture-npc-opponent-instance-v1.js";
 
+import {attachCaptureSupportCombatantsV1} from "./capture-support-combatants-v1.js";
+
 function requireParticipant(participant, side) {
   if (typeof participant?.speciesId !== "string" || !participant.speciesId.trim()) {
     throw new TypeError(side + " speciesId is required");
@@ -197,7 +199,7 @@ function buildCaptureEncounterRosterSourceV1({local,opponent,localReserve,oppone
  const fighterConfigs={...full.fighterConfigs};
  const skills={...full.skills};
  const skillPresentations={...full.skillPresentations};
- const primary=buildCaptureEncounterCombatSourceV1({...builderOptions,local,opponent,hpMultiplier:1});
+ const primary=buildEncounterBaseV1({...builderOptions,local,opponent,hpMultiplier:1});
  const memberIndex=member=>Number(String(member.id).split('-member-')[1])-1;
 
  // Each member is projected by the single (1 against 1) builder, whose
@@ -235,10 +237,10 @@ function buildCaptureEncounterRosterSourceV1({local,opponent,localReserve,oppone
    throw new RangeError('Official Combat roster does not match the encounter party');
   return {teams,activeFighters,memberSkills};
  }
- const own=projectSide(localIds,'local-1',players,member=>buildCaptureEncounterCombatSourceV1({
+ const own=projectSide(localIds,'local-1',players,member=>buildEncounterBaseV1({
   ...builderOptions,local:member,opponent,hpMultiplier:1
  }));
- const enemy=projectSide(enemyIds,'opponent-1',rivals,member=>buildCaptureEncounterCombatSourceV1({
+ const enemy=projectSide(enemyIds,'opponent-1',rivals,member=>buildEncounterBaseV1({
   ...builderOptions,local,opponent:member,hpMultiplier:1
  }));
  const teams={...own.teams,...enemy.teams};
@@ -280,7 +282,21 @@ function buildCaptureEncounterRosterSourceV1({local,opponent,localReserve,oppone
   fighters:Object.freeze(nativeFighters)}),{local,opponent,localReserve,opponentReserve});
 }
 
-export function buildCaptureEncounterCombatSourceV1({
+// Guests (PNJ, e.g. an escorted one) and creatures summoned by a skill join the
+// finished encounter. They never enter the saved party or its persistence.
+export function buildCaptureEncounterCombatSourceV1({guests,...input}={}){
+  const source=buildEncounterBaseV1(input);
+  const {local,opponent,localReserve,opponentReserve,hpMultiplier=1,wildStatProfile,
+    activeSlots,...options}=input;
+  const scaleFighter=fighter=>hpMultiplier===1?fighter:Object.freeze({...fighter,
+    maxHp:projectCaptureEncounterMaxHpV1(fighter.maxHp,hpMultiplier),
+    ...(Object.hasOwn(fighter,'initialHp')
+      ?{initialHp:projectCaptureEncounterMaxHpV1(fighter.initialHp,hpMultiplier)}:{})});
+  const level=Math.max(local?.level??1,opponent?.level??1);
+  return attachCaptureSupportCombatantsV1(source,{...options,guests,scaleFighter,previewLevel:level});
+}
+
+function buildEncounterBaseV1({
  local,opponent,localReserve=[],opponentReserve=[],hpMultiplier=1,...options
 }={}){
   if(!Array.isArray(localReserve)||!Array.isArray(opponentReserve))

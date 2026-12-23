@@ -406,6 +406,10 @@ export function applyImmediateTacticalEffectsV1({
           continue;
         }
       }
+      if (effect.kind === "summon_entity" && effect.entityKind === "creature") {
+        // The roster owner places the fighter once the action has succeeded.
+        continue;
+      }
       if (effect.kind === "summon_entity") {
         const summoned=createCombatBarrierV1({state:nextState,sourceActorId:actorId,
           protectedActorId:affectedId,sourceSkillId:skill.id,effect,atMs:combatAtMs});

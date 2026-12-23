@@ -1,4 +1,4 @@
-import { createRosterSession } from "../core/combat/roster-session.js?v=shared-reserve-20261220";
+import { createRosterSession } from "../core/combat/roster-session.js?v=summon-20261223";
 import { normalizeCombatCommandDefinition } from "../contracts/combat-command-definition.js";
 
 export function createCaptureCombatRosterControllerV1({
@@ -13,7 +13,7 @@ export function createCaptureCombatRosterControllerV1({
   function project(actorId, result) {
     if (!result?.ok) return result;
     beforeActorChanged(actorId, result);
-    if (result.outcome === "recalled" || result.outcome === "team_defeated") {
+    if (["recalled", "team_defeated", "dismissed"].includes(result.outcome)) {
       visuals.setSlotVisible(actorId, false);
     } else if (["summoned", "ko_replaced", "switched", "forced_switched", "allied_relay", "encouraged"].includes(result.outcome)) {
       visuals.setCreatureFor(actorId, result.creatureId, { displayName: result.displayName });
@@ -22,8 +22,21 @@ export function createCaptureCombatRosterControllerV1({
     onActorChanged(actorId, result);
     return result;
   }
+  // Arrivals are projected after the resolving action has fully settled.
+  session.registerSummonResolver?.({
+    canSummon: options => !disposed && roster.canSummon(options),
+    summon(options) {
+      const result = roster.summonSupport(options);
+      queueMicrotask(() => { if (!disposed) for (const arrival of result.arrivals) project(arrival.slotId, arrival); });
+      return result;
+    }
+  });
   return Object.freeze({
     snapshot: () => roster.snapshot(),
+    expiredSupports: () => disposed ? [] : roster.expiredSupports(),
+    dismissSupport(actorId) {
+      return disposed ? { ok: false, outcome: "disposed" } : project(actorId, roster.dismissSupport(actorId));
+    },
     previewSkillOnTarget(options) { return disposed ? {ok:false,outcome:"disposed"} : roster.previewSkillOnTarget(options); },
     prepareSkillOnTarget(options) { return disposed ? {ok:false,outcome:"disposed"} : roster.prepareSkillOnTarget(options); },
     useSkillOnTarget(options) {
@@ -158,7 +171,7 @@ export function mountCaptureCombatRosterPanelV1({
   for (const actor of format.actors) {
     // The Rappel menu only owns our team's benches. Enemy reserves already
     // have their own distinct panel for skills that can legitimately hit them.
-    if (format.teamOf(actor.actorId) !== alliedBattleTeam) continue;
+    if (actor.support || format.teamOf(actor.actorId) !== alliedBattleTeam) continue;
     const team = initial[actor.actorId];
     if (!team) continue;
     const group = root.ownerDocument.createElement("section");
@@ -190,7 +203,7 @@ export function mountCaptureCombatRosterPanelV1({
   if (enemyPanel) {
     enemyHost.replaceChildren();
     for (const actor of format.actors) {
-      if (actor.teamId === format.teamOf(getControlledActorId())) continue;
+      if (actor.support === "summon" || actor.teamId === format.teamOf(getControlledActorId())) continue;
       const team = initial[actor.actorId];
       if (!team) continue;
       const group = root.ownerDocument.createElement("section");
@@ -248,7 +261,7 @@ export function mountCaptureCombatRosterPanelV1({
       candidate.targetRef.teamId + ":" + candidate.targetRef.memberId
     ));
     const localTeamId = format.teamOf(getControlledActorId());
-    const count = format.actors.filter(actor => actor.teamId === localTeamId)
+    const count = format.actors.filter(actor => !actor.support && actor.teamId === localTeamId)
       .reduce((n, actor) => n + (state[actor.actorId]?.members.length ?? 0), 0);
     summaryLabel.textContent = "Rappel · " + count + " monstre" + (count > 1 ? "s" : "");
     for (const team of Object.values(state)) for (const member of team.members) {

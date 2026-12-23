@@ -394,6 +394,7 @@ function simulate({ draft, stats, skills, markersById, config, mode, modeId, T, 
         if (mode.allyReserves) { acc.healAllies += e.healAmount ?? 0; acc.allyBuff += ((e.outgoingDamagePct ?? 0) / 100) * REF.allyDps * Math.min((e.durationMs ?? 0), T - t) / 1000; }
         return 0;
       case "summon_entity": {
+        if (e.entityKind === "creature") { notes.add("Invocation de créature non évaluée"); return 0; }
         const hpPts = rules.points(e.statId) * (e.hpPerStatPoint ?? 1);
         acc.shield += hpPts;
         if (e.contactDamage) acc.dmgMain += e.contactDamage * Math.min(e.durationMs ?? 0, T - t) / (e.contactDamageIntervalMs ?? 1000) * 0.25;

@@ -2620,3 +2620,6 @@ button.reserve-card {
   }
   .arena.arena.arena--atb-side .atb-prompt .atb-prompt__wait { min-height: 2rem; padding: 0.15rem 0.6rem; }
 }
+
+/* Summon place still empty: neither fighter nor life card. */
+[data-support-empty] { display: none !important; }

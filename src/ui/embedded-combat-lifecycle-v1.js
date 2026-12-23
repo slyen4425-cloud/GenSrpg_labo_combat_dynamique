@@ -1,3 +1,5 @@
+import {countsForBattleOutcomeV1} from "../contracts/battle-format-definition.js";
+
 // Presentation lifecycle for an embedded native Combat Lab session.
 // It never owns combat rules, timers, AI, damage or a second CombatSession.
 export function createEmbeddedCombatLifecycleV1({format}) {
@@ -51,15 +53,19 @@ export function createEmbeddedCombatLifecycleV1({format}) {
     lastState=validate(state);
     const snapshot=validateRoster(roster);
     settled=true;
+    // Hosts persist their own saved party: guests and summons never reach it.
+    const owned=snapshot===null?null:Object.fromEntries(Object.entries(snapshot)
+      .filter(([actorId])=>!actors.some(actor=>actor.actorId===actorId&&actor.support)));
     resolveCompletion(Object.freeze({outcome,state:lastState,
-      ...(snapshot===null?{}:{roster:snapshot})}));
+      ...(owned===null?{}:{roster:Object.freeze(owned)})}));
     return true;
   }
   function observe(state,roster=null){
     if(settled)return false;
     lastState=validate(state);
     const snapshot=validateRoster(roster);
-    const allDown=team=>actors.filter(actor=>format.teamOf(actor.actorId)===team)
+    const allDown=team=>actors.filter(actor=>format.teamOf(actor.actorId)===team&&
+        countsForBattleOutcomeV1(format,actor.actorId))
       .every(actor=>{
         if(state.fighters[actor.actorId].hp>0)return false;
         // A single active creature KO is NOT a team defeat while the native

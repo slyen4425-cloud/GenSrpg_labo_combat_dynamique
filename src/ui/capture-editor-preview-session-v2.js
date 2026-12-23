@@ -85,8 +85,15 @@ export function createCaptureEditorPreviewSessionV2({
       });
     }
 
-    const nativeCombatSource = adaptCombat(exported);
-    const nativeVisualSource = adaptVisual(exported);
+    let nativeCombatSource = adaptCombat(exported);
+    let visualExport = exported;
+    if (!hudAuthoring && editorController.attachSupportCombatants) {
+      const completed = editorController.attachSupportCombatants(
+        Object.freeze({...nativeCombatSource, exported}));
+      nativeCombatSource = completed;
+      visualExport = completed.exported;
+    }
+    const nativeVisualSource = adaptVisual(visualExport);
 
     disposePreview();
 

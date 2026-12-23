@@ -569,7 +569,7 @@ export function resolveSkillStart({
   // Reject zero-HP summons before spending the skill's energy or registering
   // cooldown/use. The barrier's own native stat budget is the only authority.
   for (const effect of skill.effects ?? []) {
-    if (effect.kind !== "summon_entity") continue;
+    if (effect.kind !== "summon_entity" || effect.entityKind !== "barrier") continue;
     const budget = previewCombatBarrierStatsV1({state,sourceActorId:actorId,effect});
     if (budget.canCreate) continue;
     return Object.freeze({
