@@ -41,6 +41,8 @@ jobs:
         run: node tests/browser/capture-creature-library-smoke.mjs
       - name: Real Chromium real-time creature balance panel (base = published bestiary)
         run: node tests/browser/capture-creature-balance-panel-smoke.mjs
+      - name: Real Chromium stat registry edits kept without « Appliquer » (icon, mana per point)
+        run: node tests/browser/capture-stat-registry-save-smoke.mjs
       - name: Real Chromium Voltige KO face/dos preview and save
         run: node tests/browser/capture-creature-ko-editor-smoke.mjs
       - name: Real Chromium main Adventure author deep-link to skills and combat
