@@ -14,8 +14,8 @@ test("crowd formation places up to 7 fighters per side on the floor", () => {
   }
   const local = combatCrowdFormationV1({ count: 4, side: "local" });
   const enemy = combatCrowdFormationV1({ count: 4, side: "enemy" });
-  assert.ok(Math.min(...local.map((p) => p.left)) > Math.max(...enemy.map((p) => p.left + p.width)),
-    "my side stays right of the enemies");
+  assert.ok(Math.max(...local.map((p) => p.left)) + 25 < Math.min(...enemy.map((p) => p.left)),
+    "my side stays on the left, well apart from the enemies");
   assert.throws(() => combatCrowdFormationV1({ count: 8, side: "local" }), RangeError);
 });
 
@@ -27,7 +27,7 @@ test("cloned life cards are labelled with their own fighter", async () => {
   assert.match(preview, /displayNameByActor: Object\.fromEntries/);
 });
 
-test("side view: a crowded team (3 to 7) stands on the right with compact ally cards", async () => {
+test("side view: a crowded team (3 to 7) stands on the left with compact ally cards", async () => {
   const { readFile } = await import("node:fs/promises");
   const { applyCombatCrowdLayoutV1 } = await import("../../src/ui/combat-crowd-slots-v1.js");
   const attrs = new Map();
@@ -42,9 +42,9 @@ test("side view: a crowded team (3 to 7) stands on the right with compact ally c
   for (let count = 3; count <= 7; count += 1) {
     const local = combatCrowdFormationV1({ count, side: "local" });
     const enemy = combatCrowdFormationV1({ count, side: "enemy" });
-    assert.ok(Math.min(...local.map((p) => p.left)) > 50, "the team is right of the middle");
-    assert.ok(Math.max(...local.map((p) => p.left + p.width / 2)) <= 80, "clear of the compact ally cards");
-    assert.ok(Math.max(...enemy.map((p) => p.left)) < 50, "enemies stay on the left");
+    assert.ok(Math.max(...local.map((p) => p.left)) < 40, "the team is left of the middle");
+    assert.ok(Math.max(...enemy.map((p) => p.left + p.width / 2)) <= 88, "clear of the compact ally cards");
+    assert.ok(Math.min(...enemy.map((p) => p.left)) > 60, "enemies stay on the right");
     assert.equal(new Set(local.map((p) => p.left)).size, count, "no fighter stands right behind another");
     assert.ok(local.every((p) => p.top >= 44), "feet on the floor, not on the back wall");
   }

@@ -2482,26 +2482,26 @@ button.reserve-card {
 
 /* ATB avec pause, vu de côté (style Final Fantasy, réglage par univers).
    Presentation only: the native Combat runtime, FX anchors and hit tests read
-   the real slot boxes. Team on the right facing left, enemies on the left, about half the arena
-   apart so both sides read clearly (Arcanes Manga feedback). */
+   the real slot boxes. Team on the LEFT facing right, enemies on the RIGHT, well over half the
+   arena apart so both sides read clearly (Arcanes Manga feedback). */
 .arena.arena--atb-side {
-  --atb-team-front-y: 56%;
-  --atb-team-back-y: 44%;
-  --atb-enemy-front-y: 56%;
-  --atb-enemy-back-y: 44%;
+  --atb-team-front-y: 50%;
+  --atb-team-back-y: 40%;
+  --atb-enemy-front-y: 50%;
+  --atb-enemy-back-y: 40%;
 }
 /* Mode override: wins over every format/landscape default layout. */
 .arena.arena--atb-side .fighter.fighter--player {
-  z-index: 5 !important; top: var(--atb-team-front-y) !important; left: 68% !important; width: min(22%, 14rem) !important;
+  z-index: 5 !important; top: var(--atb-team-front-y) !important; left: 22% !important; width: min(22%, 14rem) !important;
 }
 .arena.arena--atb-side .fighter.fighter--ally {
-  z-index: 4 !important; top: var(--atb-team-back-y) !important; left: 84% !important; width: min(19%, 12rem) !important;
+  z-index: 4 !important; top: var(--atb-team-back-y) !important; left: 9% !important; width: min(19%, 12rem) !important;
 }
 .arena.arena--atb-side .fighter.fighter--opponent {
-  z-index: 5 !important; top: var(--atb-enemy-front-y) !important; left: 24% !important; width: min(22%, 14rem) !important;
+  z-index: 5 !important; top: var(--atb-enemy-front-y) !important; left: 78% !important; width: min(22%, 14rem) !important;
 }
 .arena.arena--atb-side .fighter.fighter--opponent-b {
-  z-index: 4 !important; top: var(--atb-enemy-back-y) !important; left: 10% !important; width: min(19%, 12rem) !important;
+  z-index: 4 !important; top: var(--atb-enemy-back-y) !important; left: 90% !important; width: min(19%, 12rem) !important;
 }
 /* Phone landscape: lift both rows above the skill bar so no fighter hides
    behind the HUD. */
@@ -2543,13 +2543,8 @@ button.reserve-card {
 @media (max-height: 520px) {
   .arena.arena .fighter.fighter[data-crowd] { top: calc(36% + (var(--crowd-top) - 50%) * 0.5) !important; }
 }
-.arena.arena--atb-side .fighter[data-crowd="local"] .fighter__image {
-  transform: scaleX(-1);
-}
-/* Side view with 3 to 7 team members (player feedback 20/12: « mon équipe
-   est à gauche »): the team stands clearly on the RIGHT, as in the 1-2 fighter
-   side view. The ally cards of the command column become compact so the two
-   team columns fit between the middle and the right-hand HUD. */
+/* Side view with 3 to 7 team members: the ally cards of the command column
+   become compact so the enemy columns on the right stay readable. */
 .arena.arena--atb-side[data-crowd-local="true"] .coop-command-stack .squad-card--command-ally {
   position: relative !important;
   inset: auto !important;
@@ -2606,16 +2601,16 @@ button.reserve-card {
   color: #9fe8ff;
   font-variant-numeric: tabular-nums;
 }
-/* Side view: life cards follow the sides of the fighters (team on the RIGHT,
-   enemies on the LEFT). An authored HUD layout (data-hud-box) still wins. */
+/* Side view: life cards follow the sides of the fighters (team on the LEFT,
+   enemies on the RIGHT). An authored HUD layout (data-hud-box) still wins. */
 .arena.arena.arena--atb-side:is([data-enemy-count="1"], [data-enemy-count="2"]) .squad-card.squad-card--opponent:not([data-hud-box]) {
-  top: 0.45rem !important; left: 8.4rem !important; right: auto !important;
+  top: 5.6rem !important; right: 0.45rem !important; left: auto !important;
 }
 .arena.arena.arena--atb-side:is([data-enemy-count="1"], [data-enemy-count="2"]) .squad-card.squad-card--opponent-b:not([data-hud-box]) {
-  top: 5.2rem !important; left: 8.4rem !important; right: auto !important;
+  top: 10.4rem !important; right: 0.45rem !important; left: auto !important;
 }
 .arena.arena.arena--atb-side:is([data-enemy-count="1"], [data-enemy-count="2"]) .squad-card.squad-card--player:not([data-hud-box]) {
-  top: 0.45rem !important; right: 0.45rem !important; bottom: auto !important; left: auto !important;
+  top: 0.45rem !important; left: 8.4rem !important; bottom: auto !important; right: auto !important;
 }
 @media (max-height: 520px) {
   /* Phone landscape: a compact turn banner between the two teams, so it no

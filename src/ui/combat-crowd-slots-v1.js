@@ -65,16 +65,17 @@ export function combatCrowdFormationV1({ count, side }) {
     throw new RangeError("Nombre de combattants invalide");
   }
   if (!["local", "enemy"].includes(side)) throw new RangeError("Camp invalide");
-  const tops = count > 4 ? [68, 56, 44] : [64, 50];
+  const tops = count > 4 ? [57, 50.5, 44] : [56, 46];
   const rows = tops.length, columns = Math.ceil(count / rows);
   const width = count <= 2 ? 17 : count <= 4 ? 13 : 11;
-  // Kept clear of the right-hand HUD cards (no box beyond 80 %).
-  const step = Math.min(12, (22 - width / 2) / Math.max(columns - 1 / rows, 1));
+  // The player's team stands on the left, enemies on the right; both camps stay
+  // well apart and no fighter centre goes beyond 19 % / 81 % (HUD cards).
+  const step = Math.min(12, 16 / Math.max(columns - 1 / rows, 1));
   return Object.freeze(Array.from({ length: count }, (_, index) => {
     const row = index % rows, column = Math.floor(index / rows);
-    const fromMiddle = 8 + (column + row / rows) * step;
+    const fromMiddle = 15 + (column + row / rows) * step;
     return Object.freeze({
-      left: Math.round((side === "local" ? 50 + fromMiddle : 50 - fromMiddle) * 10) / 10,
+      left: Math.round((side === "local" ? 50 - fromMiddle : 50 + fromMiddle) * 10) / 10,
       top: tops[row],
       width,
       zIndex: 10 + (rows - row) * 5 + column

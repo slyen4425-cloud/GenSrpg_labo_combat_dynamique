@@ -32,6 +32,6 @@ test('authored positions override the layout and are removed again without them'
 test('the editor starts from the automatic layout and keeps markers on the floor',()=>{
   for(let count=1;count<=7;count++)for(const side of ['local','enemy'])
     assert.equal(automaticCombatPlacesV1({style:'atb-side',side,count}).length,count);
-  assert.ok(automaticCombatPlacesV1({style:'atb-side',side:'local',count:4}).every(p=>p.x>50));
+  assert.ok(automaticCombatPlacesV1({style:'atb-side',side:'local',count:4}).every(p=>p.x<50));
   assert.deepEqual(clampCombatPlaceV1({x:-5,y:99}),{x:4,y:85});
 });

@@ -1639,7 +1639,9 @@ function createSlot({
     }
 
     meta = nextMeta;
-    separateProfile = sideSpriteMirror && slotContainer.dataset?.demoSide === "local" &&
+    // Only the camp facing left (the enemies, on the right of the screen) needs
+    // an authored left profile; the team faces right with its right profile.
+    separateProfile = sideSpriteMirror && slotContainer.dataset?.demoSide !== "local" &&
       sideViewSeparateCreatureIds.includes(meta.id);
     view = separateProfile ? "player" : declaredView;
     if (separateProfile && facing !== 1) {
