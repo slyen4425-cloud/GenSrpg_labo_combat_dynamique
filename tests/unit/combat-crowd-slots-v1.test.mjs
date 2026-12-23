@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { combatCrowdFormationV1, COMBAT_CROWD_MAX_PER_SIDE_V1 } from "../../src/ui/combat-crowd-slots-v1.js";
 
-test("crowd formation places up to 7 fighters per side in two columns", () => {
+test("crowd formation places up to 7 fighters per side on the floor", () => {
   assert.equal(COMBAT_CROWD_MAX_PER_SIDE_V1, 7);
   for (const side of ["local", "enemy"]) {
     for (let count = 1; count <= 7; count += 1) {
@@ -38,14 +38,16 @@ test("side view: a crowded team (3 to 7) stands on the right with compact ally c
   applyCombatCrowdLayoutV1({ root, localActorIds: ["a", "b"], enemyActorIds: ["x"] });
   assert.equal(attrs.has("data-crowd-local"), false, "1-2 fighters keep the authored side view");
   const css = await readFile(new URL("../../examples/dom-demo/demo.css", import.meta.url), "utf8");
-  const shift = css.match(/\.arena\.arena\.arena--atb-side \.fighter\.fighter\[data-crowd="local"\] \{\s*left: calc\(var\(--crowd-left\) \+ (\d+)%\) !important;/);
-  assert.ok(shift, "side-view team shift rule");
-  const local = combatCrowdFormationV1({ count: 7, side: "local" });
-  const enemy = combatCrowdFormationV1({ count: 7, side: "enemy" });
-  const front = Math.min(...local.map((p) => p.left)) + Number(shift[1]);
-  assert.ok(front > 50, "the team's front column is right of the middle");
-  assert.ok(Math.max(...local.map((p) => p.left + p.width / 2)) + Number(shift[1]) <= 80, "clear of the compact ally cards");
-  assert.ok(Math.max(...enemy.map((p) => p.left)) < 50, "enemies stay on the left");
+  assert.doesNotMatch(css, /var\(--crowd-left\) \+/, "one owner of the horizontal place: the formation");
+  for (let count = 3; count <= 7; count += 1) {
+    const local = combatCrowdFormationV1({ count, side: "local" });
+    const enemy = combatCrowdFormationV1({ count, side: "enemy" });
+    assert.ok(Math.min(...local.map((p) => p.left)) > 50, "the team is right of the middle");
+    assert.ok(Math.max(...local.map((p) => p.left + p.width / 2)) <= 80, "clear of the compact ally cards");
+    assert.ok(Math.max(...enemy.map((p) => p.left)) < 50, "enemies stay on the left");
+    assert.equal(new Set(local.map((p) => p.left)).size, count, "no fighter stands right behind another");
+    assert.ok(local.every((p) => p.top >= 44), "feet on the floor, not on the back wall");
+  }
   assert.match(css, /\[data-crowd-local="true"\] \.coop-command-stack \.squad-card--command-ally \{[^}]*width: clamp\(7\.5rem, 15vw, 9\.5rem\)/);
   const editor = await readFile(new URL("../../examples/dom-demo/capture-editor-v2.html", import.meta.url), "utf8");
   assert.match(editor, /demo\.css\?v=team-right-20261220-/);

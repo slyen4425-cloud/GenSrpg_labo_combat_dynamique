@@ -56,25 +56,27 @@ export function ensureCombatCrowdSlotsV1({ root, teams, displayNameByActor = nul
   return Object.freeze(created);
 }
 
-// Two staggered columns per crowded side: front column nearer the middle.
+// Fighters standing on the arena floor, mirrored around the middle: two rows
+// (three from 5 fighters), every fighter keeps its own horizontal place.
+// Percentages of the arena; « top » is the centre of the fighter box.
 export function combatCrowdFormationV1({ count, side }) {
   if (!Number.isInteger(count) || count < 1 || count > COMBAT_CROWD_MAX_PER_SIDE_V1) {
     throw new RangeError("Nombre de combattants invalide");
   }
   if (!["local", "enemy"].includes(side)) throw new RangeError("Camp invalide");
-  const rows = Math.ceil(count / 2);
+  const tops = count > 4 ? [68, 56, 44] : [64, 50];
+  const rows = tops.length, columns = Math.ceil(count / rows);
   const width = count <= 2 ? 17 : count <= 4 ? 13 : 11;
-  // Kept clear of the right-hand HUD cards and the left-hand enemy card.
-  const front = side === "local" ? 44 : 27, back = side === "local" ? 56 : 11;
-  const top = 34, span = 34;
+  // Kept clear of the right-hand HUD cards (no box beyond 80 %).
+  const step = Math.min(12, (22 - width / 2) / Math.max(columns - 1 / rows, 1));
   return Object.freeze(Array.from({ length: count }, (_, index) => {
-    const column = index % 2, row = Math.floor(index / 2);
-    const y = top + (row + (column ? 0.5 : 0)) * (span / Math.max(rows, 1));
+    const row = index % rows, column = Math.floor(index / rows);
+    const fromMiddle = 8 + (column + row / rows) * step;
     return Object.freeze({
-      left: column ? back : front,
-      top: Math.round(y * 10) / 10,
+      left: Math.round((side === "local" ? 50 + fromMiddle : 50 - fromMiddle) * 10) / 10,
+      top: tops[row],
       width,
-      zIndex: 10 + row * 2 + (column ? 0 : 1)
+      zIndex: 10 + (rows - row) * 5 + column
     });
   }));
 }
