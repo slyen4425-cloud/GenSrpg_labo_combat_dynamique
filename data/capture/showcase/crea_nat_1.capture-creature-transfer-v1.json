@@ -184,6 +184,50 @@
             "offsetY": 0,
             "frameSpeedMultiplier": 1
           }
+        },
+        "movement": {
+          "assetId": "pack:capture:creature-heriplante-movement-opponent-12-v1",
+          "mode": "sprite",
+          "displayScale": 1,
+          "rotationTurns": 3,
+          "frameCount": 12,
+          "transitionMs": 80
+        },
+        "movementScaleByView": {
+          "player": 1.274,
+          "opponent": 0.935
+        },
+        "movementPlayback": {
+          "frameMs": 0,
+          "mode": "loop"
+        },
+        "movementBack": {
+          "assetId": "pack:capture:creature-heriplante-movement-player-12-v1",
+          "mode": "sprite",
+          "displayScale": 1,
+          "rotationTurns": 3,
+          "frameCount": 12,
+          "transitionMs": 80
+        },
+        "rangedAttack": {
+          "assetId": "pack:capture:creature-heriplante-attack-opponent-12-v1",
+          "mode": "sprite",
+          "displayScale": 1,
+          "rotationTurns": 0,
+          "frameCount": 12,
+          "transitionMs": 80
+        },
+        "rangedAttackScaleByView": {
+          "player": 0.934,
+          "opponent": 0.935
+        },
+        "rangedAttackBack": {
+          "assetId": "pack:capture:creature-heriplante-attack-player-12-v1",
+          "mode": "sprite",
+          "displayScale": 1,
+          "rotationTurns": 0,
+          "frameCount": 12,
+          "transitionMs": 80
         }
       },
       "sockets": [

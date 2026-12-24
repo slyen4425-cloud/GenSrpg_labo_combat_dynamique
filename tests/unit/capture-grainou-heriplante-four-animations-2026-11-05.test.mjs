@@ -13,7 +13,7 @@ const list=[
  {action:"movement",view:"opponent",name:"heriplante_movement_opponent_12f.webp",ms:115,mode:"loop"},
  {action:"movement",view:"player",name:"heriplante_movement_player_12f.webp",ms:100,mode:"loop"}
 ];
-test("Grainou author transfer remains unchanged; media library never overwrites creator data",()=>{
+test("Grainou transfer carries the four animations the author asked to wire on 2026-12-24",()=>{
  const draft=normalizeCaptureCreatureEditorDraftV3(record.draft);
  assert.equal(draft.id,"crea_nat_1");
  assert.equal(draft.presentation.version,11);
@@ -22,8 +22,9 @@ test("Grainou author transfer remains unchanged; media library never overwrites 
  assert.equal(draft.presentation.visual.back.assetId,"pack:capture:creature-heriplante-player-01");
  assert.equal(draft.presentation.visual.icon.assetId,"pack:capture:creature-heriplante-icon-01");
  assert.equal(draft.presentation.visual.dodge.assetId,"pack:capture:sprite-fleur-defense-01");
- for(const prop of ["movement","movementBack","rangedAttack","rangedAttackBack"]){
-   assert.equal(draft.presentation.visual[prop],undefined,"author has not saved an animation assignment; do not invent it");
+ for(const [prop,name] of [["movement","movement-opponent"],["movementBack","movement-player"],
+   ["rangedAttack","attack-opponent"],["rangedAttackBack","attack-player"]]){
+   assert.equal(draft.presentation.visual[prop].assetId,"pack:capture:creature-heriplante-"+name+"-12-v1");
  }
  assert.deepEqual(draft.sourceStats,record.draft.sourceStats);
  assert.deepEqual(draft.combat,record.draft.combat);

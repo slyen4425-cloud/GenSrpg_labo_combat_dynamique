@@ -179,6 +179,50 @@
           "durationMs": 500,
           "offsetX": 0,
           "offsetY": 0
+        },
+        "movement": {
+          "assetId": "pack:capture:creature-ailevent-movement-opponent-12-v1",
+          "mode": "sprite",
+          "displayScale": 1,
+          "rotationTurns": 3,
+          "frameCount": 12,
+          "transitionMs": 80
+        },
+        "movementScaleByView": {
+          "player": 1.588,
+          "opponent": 1.284
+        },
+        "movementPlayback": {
+          "frameMs": 0,
+          "mode": "loop"
+        },
+        "movementBack": {
+          "assetId": "pack:capture:creature-ailevent-movement-player-10-v1",
+          "mode": "sprite",
+          "displayScale": 1,
+          "rotationTurns": 3,
+          "frameCount": 10,
+          "transitionMs": 80
+        },
+        "rangedAttack": {
+          "assetId": "pack:capture:creature-ailevent-attack-opponent-12-v1",
+          "mode": "sprite",
+          "displayScale": 1,
+          "rotationTurns": 0,
+          "frameCount": 12,
+          "transitionMs": 80
+        },
+        "rangedAttackScaleByView": {
+          "player": 1.35,
+          "opponent": 1.366
+        },
+        "rangedAttackBack": {
+          "assetId": "pack:capture:creature-ailevent-attack-player-12-v1",
+          "mode": "sprite",
+          "displayScale": 1,
+          "rotationTurns": 0,
+          "frameCount": 12,
+          "transitionMs": 80
         }
       },
       "sockets": [
