@@ -14,9 +14,9 @@
     "workBranchesAreNotRuntimeSources": true
   },
   "counts": {
-    "assets": 702,
+    "assets": 708,
     "icons": 217,
-    "sprites": 419,
+    "sprites": 425,
     "fx": 2,
     "portraits": 34,
     "backgrounds": 30,
@@ -23810,6 +23810,214 @@
       "resource": {
         "file": "capture/creatures/fonderak/release-v1/icon-opponent.webp",
         "mime": "image/webp"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-ephemus-idle-opponent-gif-v1",
+      "label": "Ephemus V1 — idle opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "ephemus",
+        "idle",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/ephemus/release-v1/idle-opponent.webp",
+        "format": "animated-image",
+        "mime": "image/webp",
+        "frameCount": 1,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-ephemus-movement-opponent-v1",
+      "label": "Ephemus V1 — movement opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "ephemus",
+        "movement",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/ephemus/release-v1/movement-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 12,
+        "frameMs": 83,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-ephemus-attack-opponent-v1",
+      "label": "Ephemus V1 — attack opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "ephemus",
+        "attack",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/ephemus/release-v1/attack-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 12,
+        "frameMs": 83,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-ephemus-idle-player-gif-v1",
+      "label": "Ephemus V1 — idle player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "ephemus",
+        "idle",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/ephemus/release-v1/idle-player.webp",
+        "format": "animated-image",
+        "mime": "image/webp",
+        "frameCount": 1,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-ephemus-movement-player-v1",
+      "label": "Ephemus V1 — movement player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "ephemus",
+        "movement",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/ephemus/release-v1/movement-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 12,
+        "frameMs": 83,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-ephemus-attack-player-v1",
+      "label": "Ephemus V1 — attack player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "ephemus",
+        "attack",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/ephemus/release-v1/attack-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 12,
+        "frameMs": 83,
+        "playbackMode": "once"
       },
       "compatibility": {
         "uses": [
