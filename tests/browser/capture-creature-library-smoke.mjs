@@ -718,7 +718,8 @@ const server = createServer(async (req, res) => {
               const v=exported?.draft?.presentation?.visual;
               if(v?.movement?.assetId!=="pack:capture:creature-guepe-cybernetique-movement-opponent-12-v1" ||
                  v.movement?.mode!=="sprite" || v.movementBack?.mode!=="sprite" ||
-                 v.rangedAttack!==undefined || v.rangedAttackBack?.mode!=="sprite" ||
+                 v.rangedAttack?.mode!=="sprite" || v.rangedAttackBack?.mode!=="sprite" ||
+                 v.rangedAttack.assetId!=="pack:capture:creature-guepe-cybernetique-attack-opponent-12-v1" ||
                  v.movementBack.assetId!=="pack:capture:creature-guepe-cybernetique-movement-player-12-v1" ||
                  v.movementScaleByView?.opponent!==1.5 ||
                  exported?.draft?.presentation?.viewOverrides?.opponent?.displayScale!==0.5 ||
