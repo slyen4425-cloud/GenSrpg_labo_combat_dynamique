@@ -1,5 +1,6 @@
 // Test-only reverse projection; exact prior Git blobs remain the authority for all other fields.
 import assert from "node:assert/strict";
+import {beforeAnimationWiringV1} from "./showcase-animation-wiring-20261224.mjs";
 export const reactionCalibrationBaselineV1 = [
   [
     "Ephemus",
@@ -177,7 +178,8 @@ export const reactionCalibrationBaselineV1 = [
   ]
 ];
 export const defaultReactionFxV1 = Object.freeze({assetId:"pack:capture:sprite-teleportation-1",displayScale:1,durationMs:500,offsetX:0,offsetY:0});
-export function beforeReactionCalibrationV1(record) {
+export function beforeReactionCalibrationV1(input) {
+ const record=beforeAnimationWiringV1(input);
  const row=reactionCalibrationBaselineV1.find(x=>x[0]===record?.draft?.id);
  if(!row)return record;
  const [,window,added]=row;

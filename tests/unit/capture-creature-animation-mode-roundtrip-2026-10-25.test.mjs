@@ -6,14 +6,14 @@ import {captureCreatureEditorVisualSlotForSettingsV1,buildHumanCreatureDraftV3} 
 const author=JSON.parse(readFileSync(new URL("../../data/capture/showcase/crea_foudrillon.capture-creature-transfer-v1.json",import.meta.url),"utf8"));
 const visual=author.draft.presentation.visual;
 
-test("Freclairions V10 front/back movement and back-only attack sprites drive common animation controls",()=>{
+test("Freclairions V10 front/back movement and attack sprites drive common animation controls",()=>{
   assert.equal(visual.movement.mode,"sprite");
   assert.equal(visual.movement.assetId,"pack:capture:creature-guepe-cybernetique-movement-opponent-12-v1");
-  assert.equal(visual.rangedAttack,undefined);
+  assert.equal(visual.rangedAttack.assetId,"pack:capture:creature-guepe-cybernetique-attack-opponent-12-v1");
   assert.equal(visual.movementBack.mode,"sprite");
   assert.equal(visual.rangedAttackBack.mode,"sprite");
   assert.equal(captureCreatureEditorVisualSlotForSettingsV1(visual,"movement"),visual.movement);
-  assert.equal(captureCreatureEditorVisualSlotForSettingsV1(visual,"attack"),visual.rangedAttackBack);
+  assert.equal(captureCreatureEditorVisualSlotForSettingsV1(visual,"attack"),visual.rangedAttack);
   assert.equal(captureCreatureEditorVisualSlotForSettingsV1(visual,"movement").rotationTurns,3);
   assert.equal(captureCreatureEditorVisualSlotForSettingsV1(visual,"attack").transitionMs,80);
 });
@@ -62,7 +62,7 @@ test("rebuilding the real two-view movement from displayed settings preserves bo
       movementPlaybackMode:visual.movementPlayback.mode,
       movementPlayerScale:visual.movementScaleByView.player,
       movementOpponentScale:visual.movementScaleByView.opponent,
-      rangedAttackAssetId:"",rangedAttackBackAssetId:visual.rangedAttackBack.assetId,
+      rangedAttackAssetId:visual.rangedAttack.assetId,rangedAttackBackAssetId:visual.rangedAttackBack.assetId,
       rangedAttackMode:ranged.mode,rangedAttackDisplayScale:ranged.displayScale,
       rangedAttackRotationTurns:ranged.rotationTurns,rangedAttackFrameCount:ranged.frameCount,
       rangedAttackTransitionMs:ranged.transitionMs,
@@ -75,7 +75,7 @@ test("rebuilding the real two-view movement from displayed settings preserves bo
   assert.equal(rebuilt.presentation.visual.rangedAttackBack.mode,"sprite");
   assert.equal(rebuilt.presentation.visual.movement.assetId,visual.movement.assetId);
   assert.equal(rebuilt.presentation.visual.movement.mode,"sprite");
-  assert.equal(rebuilt.presentation.visual.rangedAttack,undefined);
+  assert.equal(rebuilt.presentation.visual.rangedAttack.assetId,visual.rangedAttack.assetId);
   assert.equal(rebuilt.presentation.visual.movementBack.assetId,visual.movementBack.assetId);
   assert.equal(rebuilt.presentation.visual.rangedAttackBack.assetId,visual.rangedAttackBack.assetId);
 });

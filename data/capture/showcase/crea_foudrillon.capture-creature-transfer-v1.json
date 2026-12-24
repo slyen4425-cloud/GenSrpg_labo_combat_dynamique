@@ -199,7 +199,7 @@
         },
         "rangedAttackScaleByView": {
           "player": 1,
-          "opponent": 1
+          "opponent": 1.435
         },
         "movementPlayback": {
           "frameMs": 0,
@@ -229,6 +229,14 @@
             "offsetY": 0,
             "frameSpeedMultiplier": 1
           }
+        },
+        "rangedAttack": {
+          "assetId": "pack:capture:creature-guepe-cybernetique-attack-opponent-12-v1",
+          "mode": "sprite",
+          "displayScale": 1,
+          "rotationTurns": 0,
+          "frameCount": 12,
+          "transitionMs": 80
         }
       },
       "sockets": [
