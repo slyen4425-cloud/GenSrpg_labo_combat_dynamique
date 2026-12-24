@@ -108,7 +108,7 @@
     ],
     "presentation": {
       "id": "creature:Ephemus",
-      "version": 10,
+      "version": 11,
       "subjectType": "creature",
       "subjectId": "Ephemus",
       "profileId": "flying",
@@ -153,6 +153,67 @@
           "durationMs": 500,
           "offsetX": 0,
           "offsetY": 0
+        },
+        "idle": {
+          "mode": "both",
+          "frontAssetId": "pack:capture:creature-ephemus-idle-opponent-gif-v1",
+          "backAssetId": "pack:capture:creature-ephemus-idle-player-gif-v1",
+          "front": {
+            "displayScale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "frameSpeedMultiplier": 1
+          },
+          "back": {
+            "displayScale": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "frameSpeedMultiplier": 1
+          }
+        },
+        "movement": {
+          "assetId": "pack:capture:creature-ephemus-movement-opponent-v1",
+          "mode": "sprite",
+          "displayScale": 1,
+          "rotationTurns": 0,
+          "frameCount": 12,
+          "transitionMs": 80
+        },
+        "movementBack": {
+          "assetId": "pack:capture:creature-ephemus-movement-player-v1",
+          "mode": "sprite",
+          "displayScale": 1,
+          "rotationTurns": 0,
+          "frameCount": 12,
+          "transitionMs": 80
+        },
+        "rangedAttack": {
+          "assetId": "pack:capture:creature-ephemus-attack-opponent-v1",
+          "mode": "sprite",
+          "displayScale": 1,
+          "rotationTurns": 0,
+          "frameCount": 12,
+          "transitionMs": 80
+        },
+        "rangedAttackBack": {
+          "assetId": "pack:capture:creature-ephemus-attack-player-v1",
+          "mode": "sprite",
+          "displayScale": 1,
+          "rotationTurns": 0,
+          "frameCount": 12,
+          "transitionMs": 80
+        },
+        "movementScaleByView": {
+          "player": 1,
+          "opponent": 1
+        },
+        "movementPlayback": {
+          "frameMs": 0,
+          "mode": "loop"
+        },
+        "rangedAttackScaleByView": {
+          "player": 1,
+          "opponent": 1
         }
       },
       "sockets": [

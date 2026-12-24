@@ -22,7 +22,7 @@ test("Éphémus: official character, stats and 5 slots are compatible with the n
  const creature=normalizeCaptureCreatureTransferV1(original,registry);
  assert.deepEqual(creature.draft.skillIds,ids);
  assert.deepEqual(creature.loadout.slots.map(x=>x.skillId),ids);
- assert.equal(creature.draft.presentation.version,10);
+ assert.equal(creature.draft.presentation.version,11);
  assert.equal(creature.draft.combat.maxHp,120);
  assert.deepEqual(skills.map(x=>x.id),ids);
  assert.deepEqual(skills.map(x=>x.loadoutSlot),["standard","standard","standard","standard","ultimate"]);
