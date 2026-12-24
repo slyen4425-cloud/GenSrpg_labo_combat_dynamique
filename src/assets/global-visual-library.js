@@ -3,7 +3,7 @@ const BRANCH = "global-assets";
 // Cache revision for the one canonical global-assets catalog and its image URLs.
 // Delivery must wait until the authoritative branch has propagated; the REAL
 // browser test now checks its metadata rather than inventing directional assets.
-const REVISION = "2026-12-23-v79-golems-special-attack";
+const REVISION = "2026-12-24-v80-ephemus";
 
 export const GLOBAL_VISUAL_LIBRARY = Object.freeze({
   repository: REPOSITORY,
@@ -22,8 +22,8 @@ export function globalVisualAssetUrl(relativePath) {
   // A Release-backed file is physically staged exactly once by the canonical
   // Pages publisher; the catalogue still owns its stable ID and logical path.
   // Never try raw Git for these new media (no binaries committed there).
-  if (/^capture\/creatures\/(?:(?:veldra|braisombre|golem-moussu)\/release-v2|voltige\/release-v3|cheval-de-feu\/release-v8|manteor\/release-v1|(?:gravok|fonderak|astrolithe)\/release-v1)\//.test(relativePath)) {
-    if (!/^capture\/creatures\/(?:(?:veldra|braisombre|golem-moussu)\/release-v2|voltige\/release-v3|cheval-de-feu\/release-v8|manteor\/release-v1|(?:gravok|fonderak|astrolithe)\/release-v1)\/[a-z0-9.-]+$/.test(relativePath))
+  if (/^capture\/creatures\/(?:(?:veldra|braisombre|golem-moussu)\/release-v2|voltige\/release-v3|cheval-de-feu\/release-v8|manteor\/release-v1|(?:gravok|fonderak|astrolithe|ephemus)\/release-v1)\//.test(relativePath)) {
+    if (!/^capture\/creatures\/(?:(?:veldra|braisombre|golem-moussu)\/release-v2|voltige\/release-v3|cheval-de-feu\/release-v8|manteor\/release-v1|(?:gravok|fonderak|astrolithe|ephemus)\/release-v1)\/[a-z0-9.-]+$/.test(relativePath))
       throw new TypeError("Invalid creature release media path");
     return new URL(relativePath,"https://slyen4425-cloud.github.io/gensrpg-media/assets/library/").href;
   }
