@@ -14,9 +14,9 @@
     "workBranchesAreNotRuntimeSources": true
   },
   "counts": {
-    "assets": 708,
+    "assets": 737,
     "icons": 217,
-    "sprites": 425,
+    "sprites": 454,
     "fx": 2,
     "portraits": 34,
     "backgrounds": 30,
@@ -2481,7 +2481,7 @@
     },
     {
       "id": "pack:capture:creature-renard-magique-dore-opponent-01",
-      "label": "Renard magique doré — opponent",
+      "label": "Lumilo V2 — model opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -2502,7 +2502,7 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/renard_magique_dore/runtime/renard_magique_dore_opponent.webp",
+        "file": "capture/creatures/lumilo/release-v1/model-opponent.webp",
         "mime": "image/webp"
       },
       "compatibility": {
@@ -2515,7 +2515,7 @@
     },
     {
       "id": "pack:capture:creature-renard-magique-dore-player-01",
-      "label": "Renard magique doré — player",
+      "label": "Lumilo V2 — model player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -2536,7 +2536,7 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/renard_magique_dore/runtime/renard_magique_dore_player.webp",
+        "file": "capture/creatures/lumilo/release-v1/model-player.webp",
         "mime": "image/webp"
       },
       "compatibility": {
@@ -5667,7 +5667,7 @@
     },
     {
       "id": "pack:capture:creature-requin-opponent-01",
-      "label": "Requin (glace/eau) — face adversaire",
+      "label": "Sélachombre V2 — model opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -5681,11 +5681,11 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSrpG / ChatGPT (visuel approuvé utilisateur)",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/requin/runtime/requin_opponent.webp",
+        "file": "capture/creatures/selachombre/release-v1/model-opponent.webp",
         "mime": "image/webp"
       },
       "compatibility": {
@@ -5698,7 +5698,7 @@
     },
     {
       "id": "pack:capture:creature-requin-player-01",
-      "label": "Requin (glace/eau) — dos joueur",
+      "label": "Sélachombre V2 — model player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -5712,11 +5712,11 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSrpG / ChatGPT (visuel approuvé utilisateur)",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/requin/runtime/requin_player.webp",
+        "file": "capture/creatures/selachombre/release-v1/model-player.webp",
         "mime": "image/webp"
       },
       "compatibility": {
@@ -5729,7 +5729,7 @@
     },
     {
       "id": "pack:capture:creature-requin-icon-01",
-      "label": "Requin (glace/eau) — icône",
+      "label": "Sélachombre V2 — icon opponent",
       "assetType": "portrait",
       "mediaType": "image",
       "category": "ui",
@@ -5743,11 +5743,11 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSrpG / ChatGPT (visuel approuvé utilisateur)",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/requin/runtime/requin_icon.webp",
+        "file": "capture/creatures/selachombre/release-v1/icon-opponent.webp",
         "mime": "image/webp"
       },
       "compatibility": {
@@ -5760,7 +5760,7 @@
     },
     {
       "id": "pack:capture:creature-scarabacier-opponent-01",
-      "label": "Scarabacier — face adversaire",
+      "label": "Scarabacier V2 — model opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -5774,11 +5774,11 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSrpG / ChatGPT (visuel approuvé utilisateur)",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/scarabacier/runtime/scarabacier_opponent.webp",
+        "file": "capture/creatures/scarabacier/release-v1/model-opponent.webp",
         "mime": "image/webp"
       },
       "compatibility": {
@@ -5791,7 +5791,7 @@
     },
     {
       "id": "pack:capture:creature-scarabacier-player-01",
-      "label": "Scarabacier — dos joueur",
+      "label": "Scarabacier V2 — model player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -5805,11 +5805,11 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSrpG / ChatGPT (visuel approuvé utilisateur)",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/scarabacier/runtime/scarabacier_player.webp",
+        "file": "capture/creatures/scarabacier/release-v1/model-player.webp",
         "mime": "image/webp"
       },
       "compatibility": {
@@ -5822,7 +5822,7 @@
     },
     {
       "id": "pack:capture:creature-scarabacier-icon-01",
-      "label": "Scarabacier — icône",
+      "label": "Scarabacier V2 — icon opponent",
       "assetType": "portrait",
       "mediaType": "image",
       "category": "ui",
@@ -5836,11 +5836,11 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSrpG / ChatGPT (visuel approuvé utilisateur)",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/scarabacier/runtime/scarabacier_icon.webp",
+        "file": "capture/creatures/scarabacier/release-v1/icon-opponent.webp",
         "mime": "image/webp"
       },
       "compatibility": {
@@ -6127,45 +6127,8 @@
       }
     },
     {
-      "id": "pack:capture:creature-scarabacier-roll-01",
-      "label": "Scarabacier — boule roulante (déplacement, 16 frames)",
-      "assetType": "sprite",
-      "mediaType": "image",
-      "category": "creature",
-      "tags": [
-        "capture",
-        "creature",
-        "scarabacier",
-        "steel",
-        "movement",
-        "roll",
-        "animated"
-      ],
-      "source": {
-        "scope": "pack",
-        "packId": "capture",
-        "author": "GenSrpG",
-        "license": "project-internal"
-      },
-      "resource": {
-        "file": "capture/creatures/scarabacier/animations/roll/atlases/scarabacier_roll_atlas.webp",
-        "format": "sprite-strip",
-        "mime": "image/webp",
-        "frameCount": 16,
-        "frameMs": 85,
-        "playbackMode": "loop"
-      },
-      "compatibility": {
-        "uses": [
-          "combat",
-          "capture",
-          "editor"
-        ]
-      }
-    },
-    {
       "id": "pack:capture:creature-scarabacier-attack-face-v5",
-      "label": "Scarabacier — attaque ailes V5 (face adversaire, 20 frames)",
+      "label": "Scarabacier V2 — attack opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -6182,15 +6145,15 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSrpG / user-approved 2026-10-19",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/scarabacier/animations/attack_wings_v5/face/atlases/scarabacier_attack_wings_face_atlas.webp",
+        "file": "capture/creatures/scarabacier/release-v1/attack-opponent-strip.webp",
         "format": "sprite-strip",
         "mime": "image/webp",
-        "frameCount": 20,
-        "frameMs": 83,
+        "frameCount": 22,
+        "frameMs": 55,
         "playbackMode": "once"
       },
       "compatibility": {
@@ -6203,7 +6166,7 @@
     },
     {
       "id": "pack:capture:creature-scarabacier-attack-dos-v5",
-      "label": "Scarabacier — attaque ailes V5 (dos joueur, 20 frames)",
+      "label": "Scarabacier V2 — attack player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -6220,15 +6183,15 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSrpG / user-approved 2026-10-19",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/scarabacier/animations/attack_wings_v5/dos/atlases/scarabacier_attack_wings_dos_atlas.webp",
+        "file": "capture/creatures/scarabacier/release-v1/attack-player-strip.webp",
         "format": "sprite-strip",
         "mime": "image/webp",
-        "frameCount": 20,
-        "frameMs": 83,
+        "frameCount": 22,
+        "frameMs": 55,
         "playbackMode": "once"
       },
       "compatibility": {
@@ -8705,7 +8668,7 @@
     },
     {
       "id": "pack:capture:creature-plante-carnivore-opponent-01",
-      "label": "Plante carnivore — opponent",
+      "label": "Gemmor V2 — model opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -8722,8 +8685,8 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/plante_carnivore/runtime/plante_carnivore_face.png",
-        "mime": "image/png"
+        "file": "capture/creatures/gemmor/release-v1/model-opponent.webp",
+        "mime": "image/webp"
       },
       "compatibility": {
         "uses": [
@@ -8735,7 +8698,7 @@
     },
     {
       "id": "pack:capture:creature-plante-carnivore-player-01",
-      "label": "Plante carnivore — player",
+      "label": "Gemmor V2 — model player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -8752,8 +8715,8 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/plante_carnivore/runtime/plante_carnivore_dos.png",
-        "mime": "image/png"
+        "file": "capture/creatures/gemmor/release-v1/model-player.webp",
+        "mime": "image/webp"
       },
       "compatibility": {
         "uses": [
@@ -8795,7 +8758,7 @@
     },
     {
       "id": "pack:capture:creature-gorille-des-glaces-opponent-01",
-      "label": "Gorille des glaces — opponent",
+      "label": "Gorice V2 — model opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -8813,8 +8776,8 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/gorille_des_glaces/runtime/gorille_des_glaces_face.png",
-        "mime": "image/png"
+        "file": "capture/creatures/gorice/release-v1/model-opponent.webp",
+        "mime": "image/webp"
       },
       "compatibility": {
         "uses": [
@@ -8826,7 +8789,7 @@
     },
     {
       "id": "pack:capture:creature-gorille-des-glaces-player-01",
-      "label": "Gorille des glaces — player",
+      "label": "Gorice V2 — model player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -8844,8 +8807,8 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/gorille_des_glaces/runtime/gorille_des_glaces_dos.png",
-        "mime": "image/png"
+        "file": "capture/creatures/gorice/release-v1/model-player.webp",
+        "mime": "image/webp"
       },
       "compatibility": {
         "uses": [
@@ -10297,7 +10260,7 @@
     },
     {
       "id": "pack:capture:creature-renard-magique-dore-movement-player-12-v1",
-      "label": "Renard magique doré (Lumilo) — attaque joueur / dos, vol ondulant (12 frames)",
+      "label": "Lumilo V2 — movement player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -10318,15 +10281,15 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSrpG / animation approuvée 2026-11-03",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/renard_magique_dore/animations/movement/player/atlases/renard_magique_dore_mouvement_joueur_12f.webp",
+        "file": "capture/creatures/lumilo/release-v1/movement-player-strip.webp",
         "format": "sprite-strip",
         "mime": "image/webp",
         "frameCount": 12,
-        "frameMs": 120,
+        "frameMs": 70,
         "playbackMode": "loop"
       },
       "compatibility": {
@@ -10339,7 +10302,7 @@
     },
     {
       "id": "pack:capture:creature-renard-magique-dore-attack-opponent-12-v1",
-      "label": "Renard magique doré — attaque spirituelle adversaire (12 frames)",
+      "label": "Lumilo V2 — attack opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -10359,15 +10322,15 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSrpG / WebP approved 2026-11-04",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/renard_magique_dore/animations/attack/opponent/atlases/renard_magique_dore_attaque_adversaire_12f.webp",
+        "file": "capture/creatures/lumilo/release-v1/attack-opponent-strip.webp",
         "format": "sprite-strip",
         "mime": "image/webp",
-        "frameCount": 12,
-        "frameMs": 115,
+        "frameCount": 20,
+        "frameMs": 56,
         "playbackMode": "once"
       },
       "compatibility": {
@@ -13580,7 +13543,7 @@
     },
     {
       "id": "pack:capture:creature-sylvorne-opponent-01",
-      "label": "Sylvorne — adversaire (face)",
+      "label": "Sylvorne V2 — model opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -13595,13 +13558,13 @@
         "earth"
       ],
       "resource": {
-        "file": "capture/creatures/sylvorne/runtime/sylvorne_face.png",
-        "mime": "image/png"
+        "file": "capture/creatures/sylvorne/release-v1/model-opponent.webp",
+        "mime": "image/webp"
       },
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / composition originale déposée par auteur le 2026-11-10, triptyque 512px préparé pour revue",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "compatibility": {
@@ -13614,7 +13577,7 @@
     },
     {
       "id": "pack:capture:creature-sylvorne-player-01",
-      "label": "Sylvorne — joueur (dos)",
+      "label": "Sylvorne V2 — model player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -13629,13 +13592,13 @@
         "earth"
       ],
       "resource": {
-        "file": "capture/creatures/sylvorne/runtime/sylvorne_dos.png",
-        "mime": "image/png"
+        "file": "capture/creatures/sylvorne/release-v1/model-player.webp",
+        "mime": "image/webp"
       },
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / composition originale déposée par auteur le 2026-11-10, triptyque 512px préparé pour revue",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "compatibility": {
@@ -13861,7 +13824,7 @@
     },
     {
       "id": "pack:capture:creature-veuve-jaune-opponent-01",
-      "label": "Veuve jaune — opponent",
+      "label": "Veuve jaune V2 — model opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -13874,12 +13837,12 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / archives visuelles auteur validées",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/veuve_jaune/runtime/veuve_jaune_face.png",
-        "mime": "image/png"
+        "file": "capture/creatures/veuve-jaune/release-v1/model-opponent.webp",
+        "mime": "image/webp"
       },
       "compatibility": {
         "uses": [
@@ -13891,7 +13854,7 @@
     },
     {
       "id": "pack:capture:creature-veuve-jaune-player-01",
-      "label": "Veuve jaune — player",
+      "label": "Veuve jaune V2 — model player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -13904,12 +13867,12 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / archives visuelles auteur validées",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/veuve_jaune/runtime/veuve_jaune_dos.png",
-        "mime": "image/png"
+        "file": "capture/creatures/veuve-jaune/release-v1/model-player.webp",
+        "mime": "image/webp"
       },
       "compatibility": {
         "uses": [
@@ -17087,7 +17050,7 @@
     },
     {
       "id": "pack:capture:creature-veuve-jaune-movement-opponent-5-20261125",
-      "label": "Veuve jaune — déplacement face (5 frames)",
+      "label": "Veuve jaune V2 — movement opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -17104,15 +17067,15 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "Séquence auteur approuvée 23-25 novembre 2026",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/veuve_jaune/animations/movement-opponent-5f-20261125.webp",
-        "mime": "image/webp",
+        "file": "capture/creatures/veuve-jaune/release-v1/movement-opponent-strip.webp",
         "format": "sprite-strip",
-        "frameCount": 5,
-        "frameMs": 120,
+        "mime": "image/webp",
+        "frameCount": 12,
+        "frameMs": 30,
         "playbackMode": "loop"
       },
       "compatibility": {
@@ -17125,7 +17088,7 @@
     },
     {
       "id": "pack:capture:creature-veuve-jaune-attack-opponent-6-20261125",
-      "label": "Veuve jaune — attaque face (6 frames)",
+      "label": "Veuve jaune V2 — attack opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -17142,15 +17105,15 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "Séquence auteur approuvée 23-25 novembre 2026",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/veuve_jaune/animations/attack-opponent-6f-20261125.webp",
-        "mime": "image/webp",
+        "file": "capture/creatures/veuve-jaune/release-v1/attack-opponent-strip.webp",
         "format": "sprite-strip",
-        "frameCount": 6,
-        "frameMs": 150,
+        "mime": "image/webp",
+        "frameCount": 22,
+        "frameMs": 56,
         "playbackMode": "once"
       },
       "compatibility": {
@@ -17163,7 +17126,7 @@
     },
     {
       "id": "pack:capture:creature-veuve-jaune-movement-player-6-20261125",
-      "label": "Veuve jaune — déplacement dos (6 frames)",
+      "label": "Veuve jaune V2 — movement player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -17180,15 +17143,15 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "Séquence auteur approuvée 23-25 novembre 2026",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/veuve_jaune/animations/movement-player-6f-20261125.webp",
-        "mime": "image/webp",
+        "file": "capture/creatures/veuve-jaune/release-v1/movement-player-strip.webp",
         "format": "sprite-strip",
-        "frameCount": 6,
-        "frameMs": 140,
+        "mime": "image/webp",
+        "frameCount": 12,
+        "frameMs": 30,
         "playbackMode": "loop"
       },
       "compatibility": {
@@ -17201,7 +17164,7 @@
     },
     {
       "id": "pack:capture:creature-veuve-jaune-attack-player-9-20261125",
-      "label": "Veuve jaune — attaque dos (9 frames)",
+      "label": "Veuve jaune V2 — attack player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -17218,15 +17181,15 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "Séquence auteur approuvée 23-25 novembre 2026",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/veuve_jaune/animations/attack-player-9f-20261125.webp",
-        "mime": "image/webp",
+        "file": "capture/creatures/veuve-jaune/release-v1/attack-player-strip.webp",
         "format": "sprite-strip",
-        "frameCount": 9,
-        "frameMs": 90,
+        "mime": "image/webp",
+        "frameCount": 22,
+        "frameMs": 56,
         "playbackMode": "once"
       },
       "compatibility": {
@@ -17375,7 +17338,7 @@
     },
     {
       "id": "pack:capture:creature-veuve-jaune-idle-opponent-gif-v1",
-      "label": "Veuve jaune — idle FACE (GIF)",
+      "label": "Veuve jaune V2 — idle opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -17389,13 +17352,13 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / Rigby2D",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/veuve_jaune/animations/idle/opponent/veuve_jaune_idle_face.gif",
+        "file": "capture/creatures/veuve-jaune/release-v1/idle-opponent.webp",
         "format": "animated-image",
-        "mime": "image/gif",
+        "mime": "image/webp",
         "frameCount": 1,
         "playbackMode": "loop"
       },
@@ -17409,7 +17372,7 @@
     },
     {
       "id": "pack:capture:creature-veuve-jaune-idle-player-gif-v1",
-      "label": "Veuve jaune — idle DOS (GIF)",
+      "label": "Veuve jaune V2 — idle player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -17423,13 +17386,13 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / Rigby2D",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/veuve_jaune/animations/idle/player/veuve_jaune_idle_dos.gif",
+        "file": "capture/creatures/veuve-jaune/release-v1/idle-player.webp",
         "format": "animated-image",
-        "mime": "image/gif",
+        "mime": "image/webp",
         "frameCount": 1,
         "playbackMode": "loop"
       },
@@ -17511,7 +17474,7 @@
     },
     {
       "id": "pack:capture:creature-sylvorne-idle-opponent-gif-v1",
-      "label": "Sylvorne — idle FACE (GIF)",
+      "label": "Sylvorne V2 — idle opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -17525,13 +17488,13 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / Rigby2D",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/sylvorne/animations/idle/opponent/sylvorne_idle_face.gif",
+        "file": "capture/creatures/sylvorne/release-v1/idle-opponent.webp",
         "format": "animated-image",
-        "mime": "image/gif",
+        "mime": "image/webp",
         "frameCount": 1,
         "playbackMode": "loop"
       },
@@ -17545,7 +17508,7 @@
     },
     {
       "id": "pack:capture:creature-sylvorne-idle-player-gif-v1",
-      "label": "Sylvorne — idle DOS (GIF)",
+      "label": "Sylvorne V2 — idle player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -17559,13 +17522,13 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / Rigby2D",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/sylvorne/animations/idle/player/sylvorne_idle_dos.gif",
+        "file": "capture/creatures/sylvorne/release-v1/idle-player.webp",
         "format": "animated-image",
-        "mime": "image/gif",
+        "mime": "image/webp",
         "frameCount": 1,
         "playbackMode": "loop"
       },
@@ -17851,7 +17814,7 @@
     },
     {
       "id": "pack:capture:creature-gorille-des-glaces-idle-opponent-gif-v1",
-      "label": "Gorice — idle FACE (GIF)",
+      "label": "Gorice V2 — idle opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -17865,13 +17828,13 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / Rigby2D",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/gorille_des_glaces/animations/idle/opponent/gorice_idle_face.gif",
+        "file": "capture/creatures/gorice/release-v1/idle-opponent.webp",
         "format": "animated-image",
-        "mime": "image/gif",
+        "mime": "image/webp",
         "frameCount": 1,
         "playbackMode": "loop"
       },
@@ -17885,7 +17848,7 @@
     },
     {
       "id": "pack:capture:creature-gorille-des-glaces-idle-player-gif-v1",
-      "label": "Gorice — idle DOS (GIF)",
+      "label": "Gorice V2 — idle player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -17899,13 +17862,13 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / Rigby2D",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/gorille_des_glaces/animations/idle/player/gorice_idle_dos.gif",
+        "file": "capture/creatures/gorice/release-v1/idle-player.webp",
         "format": "animated-image",
-        "mime": "image/gif",
+        "mime": "image/webp",
         "frameCount": 1,
         "playbackMode": "loop"
       },
@@ -17987,7 +17950,7 @@
     },
     {
       "id": "pack:capture:creature-requin-idle-opponent-gif-v1",
-      "label": "Sélachombre — idle FACE (GIF)",
+      "label": "Sélachombre V2 — idle opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -18001,13 +17964,13 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / Rigby2D",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/requin/animations/idle/opponent/selachombre_idle_face.gif",
+        "file": "capture/creatures/selachombre/release-v1/idle-opponent.webp",
         "format": "animated-image",
-        "mime": "image/gif",
+        "mime": "image/webp",
         "frameCount": 1,
         "playbackMode": "loop"
       },
@@ -18021,7 +17984,7 @@
     },
     {
       "id": "pack:capture:creature-requin-idle-player-gif-v1",
-      "label": "Sélachombre — idle DOS (GIF)",
+      "label": "Sélachombre V2 — idle player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -18035,13 +17998,13 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / Rigby2D",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/requin/animations/idle/player/selachombre_idle_dos.gif",
+        "file": "capture/creatures/selachombre/release-v1/idle-player.webp",
         "format": "animated-image",
-        "mime": "image/gif",
+        "mime": "image/webp",
         "frameCount": 1,
         "playbackMode": "loop"
       },
@@ -18123,7 +18086,7 @@
     },
     {
       "id": "pack:capture:creature-renard-magique-dore-idle-opponent-gif-v1",
-      "label": "Lumilo — idle FACE (GIF)",
+      "label": "Lumilo V2 — idle opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -18137,13 +18100,13 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / Rigby2D",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/renard_magique_dore/animations/idle/opponent/lumilo_idle_face.gif",
+        "file": "capture/creatures/lumilo/release-v1/idle-opponent.webp",
         "format": "animated-image",
-        "mime": "image/gif",
+        "mime": "image/webp",
         "frameCount": 1,
         "playbackMode": "loop"
       },
@@ -18157,7 +18120,7 @@
     },
     {
       "id": "pack:capture:creature-renard-magique-dore-idle-player-gif-v1",
-      "label": "Lumilo — idle DOS (GIF)",
+      "label": "Lumilo V2 — idle player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -18171,13 +18134,13 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / Rigby2D",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/renard_magique_dore/animations/idle/player/lumilo_idle_dos.gif",
+        "file": "capture/creatures/lumilo/release-v1/idle-player.webp",
         "format": "animated-image",
-        "mime": "image/gif",
+        "mime": "image/webp",
         "frameCount": 1,
         "playbackMode": "loop"
       },
@@ -18259,7 +18222,7 @@
     },
     {
       "id": "pack:capture:creature-plante-carnivore-idle-opponent-gif-v1",
-      "label": "Gemmor — idle FACE (GIF)",
+      "label": "Gemmor V2 — idle opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -18273,13 +18236,13 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / Rigby2D",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/plante_carnivore/animations/idle/opponent/gemmor_idle_face.gif",
+        "file": "capture/creatures/gemmor/release-v1/idle-opponent.webp",
         "format": "animated-image",
-        "mime": "image/gif",
+        "mime": "image/webp",
         "frameCount": 1,
         "playbackMode": "loop"
       },
@@ -18293,7 +18256,7 @@
     },
     {
       "id": "pack:capture:creature-plante-carnivore-idle-player-gif-v1",
-      "label": "Gemmor — idle DOS (GIF)",
+      "label": "Gemmor V2 — idle player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -18307,13 +18270,13 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / Rigby2D",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/plante_carnivore/animations/idle/player/gemmor_idle_dos.gif",
+        "file": "capture/creatures/gemmor/release-v1/idle-player.webp",
         "format": "animated-image",
-        "mime": "image/gif",
+        "mime": "image/webp",
         "frameCount": 1,
         "playbackMode": "loop"
       },
@@ -18463,7 +18426,7 @@
     },
     {
       "id": "pack:capture:creature-scarabacier-idle-opponent-gif-v1",
-      "label": "Scarabacier — idle FACE (GIF)",
+      "label": "Scarabacier V2 — idle opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -18477,13 +18440,13 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / Rigby2D",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/scarabacier/animations/idle/opponent/scarabacier_idle_face.gif",
+        "file": "capture/creatures/scarabacier/release-v1/idle-opponent.webp",
         "format": "animated-image",
-        "mime": "image/gif",
+        "mime": "image/webp",
         "frameCount": 1,
         "playbackMode": "loop"
       },
@@ -18497,7 +18460,7 @@
     },
     {
       "id": "pack:capture:creature-scarabacier-idle-player-gif-v1",
-      "label": "Scarabacier — idle DOS (GIF)",
+      "label": "Scarabacier V2 — idle player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -18511,13 +18474,13 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / Rigby2D",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/scarabacier/animations/idle/player/scarabacier_idle_dos.gif",
+        "file": "capture/creatures/scarabacier/release-v1/idle-player.webp",
         "format": "animated-image",
-        "mime": "image/gif",
+        "mime": "image/webp",
         "frameCount": 1,
         "playbackMode": "loop"
       },
@@ -24018,6 +23981,1056 @@
         "frameCount": 12,
         "frameMs": 83,
         "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-plante-carnivore-attack-player-v1",
+      "label": "Gemmor V2 — attack player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "gemmor",
+        "attack",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/gemmor/release-v1/attack-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 20,
+        "frameMs": 56,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-plante-carnivore-attack-opponent-v1",
+      "label": "Gemmor V2 — attack opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "gemmor",
+        "attack",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/gemmor/release-v1/attack-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 20,
+        "frameMs": 56,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-plante-carnivore-ko-player-v1",
+      "label": "Gemmor V2 — ko player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "gemmor",
+        "ko",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/gemmor/release-v1/ko-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 23,
+        "frameMs": 54,
+        "playbackMode": "hold-last"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-plante-carnivore-ko-opponent-v1",
+      "label": "Gemmor V2 — ko opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "gemmor",
+        "ko",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/gemmor/release-v1/ko-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 23,
+        "frameMs": 54,
+        "playbackMode": "hold-last"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-plante-carnivore-movement-player-v1",
+      "label": "Gemmor V2 — movement player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "gemmor",
+        "movement",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/gemmor/release-v1/movement-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 12,
+        "frameMs": 90,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-plante-carnivore-movement-opponent-v1",
+      "label": "Gemmor V2 — movement opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "gemmor",
+        "movement",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/gemmor/release-v1/movement-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 12,
+        "frameMs": 90,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-gorille-des-glaces-ko-player-v1",
+      "label": "Gorice V2 — ko player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "gorice",
+        "ko",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/gorice/release-v1/ko-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 23,
+        "frameMs": 54,
+        "playbackMode": "hold-last"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-gorille-des-glaces-ko-opponent-v1",
+      "label": "Gorice V2 — ko opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "gorice",
+        "ko",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/gorice/release-v1/ko-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 23,
+        "frameMs": 54,
+        "playbackMode": "hold-last"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-renard-magique-dore-attack-player-v1",
+      "label": "Lumilo V2 — attack player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "lumilo",
+        "attack",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/lumilo/release-v1/attack-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 20,
+        "frameMs": 56,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-renard-magique-dore-ko-player-v1",
+      "label": "Lumilo V2 — ko player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "lumilo",
+        "ko",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/lumilo/release-v1/ko-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 23,
+        "frameMs": 54,
+        "playbackMode": "hold-last"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-renard-magique-dore-ko-opponent-v1",
+      "label": "Lumilo V2 — ko opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "lumilo",
+        "ko",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/lumilo/release-v1/ko-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 23,
+        "frameMs": 54,
+        "playbackMode": "hold-last"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-renard-magique-dore-movement-opponent-v1",
+      "label": "Lumilo V2 — movement opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "lumilo",
+        "movement",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/lumilo/release-v1/movement-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 12,
+        "frameMs": 70,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-scarabacier-movement-player-v1",
+      "label": "Scarabacier V2 — movement player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "scarabacier",
+        "movement",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/scarabacier/release-v1/movement-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 31,
+        "frameMs": 78,
+        "playbackMode": "stretch"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-scarabacier-movement-opponent-v1",
+      "label": "Scarabacier V2 — movement opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "scarabacier",
+        "movement",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/scarabacier/release-v1/movement-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 31,
+        "frameMs": 78,
+        "playbackMode": "stretch"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-scarabacier-ko-player-v1",
+      "label": "Scarabacier V2 — ko player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "scarabacier",
+        "ko",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/scarabacier/release-v1/ko-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 23,
+        "frameMs": 54,
+        "playbackMode": "hold-last"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-scarabacier-ko-opponent-v1",
+      "label": "Scarabacier V2 — ko opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "scarabacier",
+        "ko",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/scarabacier/release-v1/ko-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 23,
+        "frameMs": 54,
+        "playbackMode": "hold-last"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-requin-attack-player-v1",
+      "label": "Sélachombre V2 — attack player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "selachombre",
+        "attack",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/selachombre/release-v1/attack-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 20,
+        "frameMs": 56,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-requin-attack-opponent-v1",
+      "label": "Sélachombre V2 — attack opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "selachombre",
+        "attack",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/selachombre/release-v1/attack-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 20,
+        "frameMs": 56,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-requin-movement-player-v1",
+      "label": "Sélachombre V2 — movement player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "selachombre",
+        "movement",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/selachombre/release-v1/movement-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 12,
+        "frameMs": 48,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-requin-movement-opponent-v1",
+      "label": "Sélachombre V2 — movement opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "selachombre",
+        "movement",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/selachombre/release-v1/movement-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 12,
+        "frameMs": 48,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-requin-ko-player-v1",
+      "label": "Sélachombre V2 — ko player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "selachombre",
+        "ko",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/selachombre/release-v1/ko-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 23,
+        "frameMs": 54,
+        "playbackMode": "hold-last"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-requin-ko-opponent-v1",
+      "label": "Sélachombre V2 — ko opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "selachombre",
+        "ko",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/selachombre/release-v1/ko-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 23,
+        "frameMs": 54,
+        "playbackMode": "hold-last"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-sylvorne-attack-player-v1",
+      "label": "Sylvorne V2 — attack player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "sylvorne",
+        "attack",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/sylvorne/release-v1/attack-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 21,
+        "frameMs": 54,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-sylvorne-attack-opponent-v1",
+      "label": "Sylvorne V2 — attack opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "sylvorne",
+        "attack",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/sylvorne/release-v1/attack-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 21,
+        "frameMs": 54,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-sylvorne-ko-player-v1",
+      "label": "Sylvorne V2 — ko player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "sylvorne",
+        "ko",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/sylvorne/release-v1/ko-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 23,
+        "frameMs": 54,
+        "playbackMode": "hold-last"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-sylvorne-ko-opponent-v1",
+      "label": "Sylvorne V2 — ko opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "sylvorne",
+        "ko",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/sylvorne/release-v1/ko-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 23,
+        "frameMs": 54,
+        "playbackMode": "hold-last"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-sylvorne-movement-player-v1",
+      "label": "Sylvorne V2 — movement player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "sylvorne",
+        "movement",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/sylvorne/release-v1/movement-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 12,
+        "frameMs": 95,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-sylvorne-movement-opponent-v1",
+      "label": "Sylvorne V2 — movement opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "sylvorne",
+        "movement",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/sylvorne/release-v1/movement-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 12,
+        "frameMs": 95,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-veuve-jaune-ko-player-v1",
+      "label": "Veuve jaune V2 — ko player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "veuve-jaune",
+        "ko",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/veuve-jaune/release-v1/ko-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 23,
+        "frameMs": 54,
+        "playbackMode": "hold-last"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-veuve-jaune-ko-opponent-v1",
+      "label": "Veuve jaune V2 — ko opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "veuve-jaune",
+        "ko",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/veuve-jaune/release-v1/ko-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 23,
+        "frameMs": 54,
+        "playbackMode": "hold-last"
       },
       "compatibility": {
         "uses": [
