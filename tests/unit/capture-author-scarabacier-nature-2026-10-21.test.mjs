@@ -1,3 +1,4 @@
+import {beforeRefaitesTextV1} from "../helpers/showcase-refaites-20261225.mjs";
 import {beforeBestiaryIdleActivationV1,beforeBestiaryIdleActivationBytesV1} from "../helpers/bestiary-idle-activation-archive-v1.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -9,7 +10,7 @@ import {normalizeCaptureCreatureStatValuesV1} from "../../src/contracts/capture-
 import {importCaptureTransferJsonV1} from "../../src/adapters/input/capture/capture-entity-transfer-v1.js";
 import {normalizeCreaturePresentationBinding} from "../../src/contracts/creature-presentation-binding.js";
 
-const read = path => readFileSync(new URL("../../"+path,import.meta.url),"utf8");
+const read = path => beforeRefaitesTextV1(readFileSync(new URL("../../"+path,import.meta.url),"utf8"));
 const registryPath="data/capture/monster-capture-stat-registry.v1.json";
 const activePath="data/capture/showcase/crea_scar_2.capture-creature-transfer-v1.json";
 const sourcePath="data/capture/source-exports/gensrpg-capture-creature-crea_scar_2-2026-10-21.json";

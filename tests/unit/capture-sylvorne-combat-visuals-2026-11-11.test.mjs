@@ -1,3 +1,4 @@
+import {beforeRefaitesTextV1} from "../helpers/showcase-refaites-20261225.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
@@ -9,7 +10,7 @@ import {adaptCaptureExportToNativeVisualSourceV1} from "../../src/adapters/input
 import {loadCombatDemoVisualSource} from "../../src/ui/demo-app.js";
 import {captureEditorAssetMatchesRoleV1} from "../../src/ui/capture-editor-human-v2.js";
 import {globalVisualAssetUrl} from "../../src/assets/global-visual-library.js";
-const read=path=>readFile(new URL("../../"+path,import.meta.url),"utf8");
+const read=async path=>beforeRefaitesTextV1(await readFile(new URL("../../"+path,import.meta.url),"utf8"));
 const media=[
   ["front","pack:capture:creature-sylvorne-opponent-01","capture/creatures/sylvorne/runtime/sylvorne_face.png","sprite"],
   ["back","pack:capture:creature-sylvorne-player-01","capture/creatures/sylvorne/runtime/sylvorne_dos.png","sprite"],

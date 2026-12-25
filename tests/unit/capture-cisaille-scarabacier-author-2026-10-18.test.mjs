@@ -1,3 +1,4 @@
+import {beforeRefaitesTextV1} from "../helpers/showcase-refaites-20261225.mjs";
 import {beforeBestiaryIdleActivationV1,beforeBestiaryIdleActivationBytesV1} from "../helpers/bestiary-idle-activation-archive-v1.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -13,7 +14,7 @@ import {capturePortableNativeSkillDraftsV1} from "../../src/catalogs/capture-por
 import {captureComplexNativeSkillDraftsV1} from "../../src/catalogs/capture-complex-native-skill-catalog-v1.js";
 import {importMonsterCaptureCreatureRecordV1} from "../../src/adapters/input/capture/monster-capture-creature-import-v1.js";
 import {importMonsterCaptureStatValuesV1} from "../../src/adapters/input/capture/monster-capture-stat-values-v1.js";
-const read = p => readFile(new URL("../../"+p, import.meta.url),"utf8");
+const read = async p => beforeRefaitesTextV1(await readFile(new URL("../../"+p, import.meta.url),"utf8"));
 const skillPath="data/capture/showcase/cisaille.capture-skill-transfer-v1.json";
 const creaturePath="data/capture/showcase/crea_scar_2.capture-creature-transfer-v1.json";
 const archiveSkill="data/capture/source-exports/gensrpg-capture-skill-cisaille-2026-10-18.json";
