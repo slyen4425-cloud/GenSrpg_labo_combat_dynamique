@@ -52,7 +52,7 @@ test("real mobile-native UI uses provenance and elementary category and preserve
   assert.ok(!body.includes('"Modèles fixes (compatibilité)"'));
   const html=readFileSync(new URL("../../examples/dom-demo/capture-editor-v2.html",import.meta.url),"utf8");
   assert.equal((html.match(/data-asset-role="movement"/g)||[]).length,2);
-  assert.equal((html.match(/data-asset-role="attack"/g)||[]).length,4); // attack + special attack, face and back
+  assert.equal((html.match(/data-asset-role="attack"/g)||[]).length,8); // attack, special attack, channel loop and end, face and back
   assert.match(html,/Sprite de déplacement — DOS \(joueur\)/);
   assert.match(html,/Sprite d’attaque|Sprite d'attaque/);
 });

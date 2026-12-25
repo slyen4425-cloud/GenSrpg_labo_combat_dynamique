@@ -854,7 +854,24 @@ export const refaitesWiringV1 = {
 };
 // Fields removed by the delivery return to their original position.
 const keyOrderV1={"crea_scar_2": ["front", "back", "icon", "dodge", "movement", "rangedAttack", "rangedAttackBack", "rangedAttackPlacement", "movementScaleByView", "rangedAttackScaleByView", "movementPlayback", "idle"], "veuve-jaune": ["front", "back", "icon", "movement", "rangedAttack", "rangedAttackBack", "rangedAttackPlacement", "movementScaleByView", "rangedAttackScaleByView", "movementPlayback", "movementBack", "idle", "dodge"]};
-export function beforeRefaitesV1(record) {
+// The Gorice channel wired after the redrawn delivery: checked, then removed.
+function beforeChannelV1(record) {
+ const visual=record?.draft?.presentation?.visual;
+ if(record?.draft?.id!=="gorice"||!visual?.channel)return record;
+ const restored=JSON.parse(JSON.stringify(record));
+ const presentation=restored.draft.presentation;
+ assert.equal(presentation.version,13);
+ for(const [key,role,view,frameCount] of [["channel","channel","opponent",16],["channelBack","channel","player",16],
+   ["channelEnd","channel-end","opponent",7],["channelEndBack","channel-end","player",7]]){
+  assert.deepEqual(presentation.visual[key],{assetId:"pack:capture:creature-gorille-des-glaces-"+role+"-"+view+"-v1",
+   mode:"sprite",displayScale:1,rotationTurns:0,frameCount,transitionMs:80},key);
+  delete presentation.visual[key];
+ }
+ presentation.version=11;
+ return restored;
+}
+export function beforeRefaitesV1(input) {
+ const record=beforeChannelV1(input);
  const fields=refaitesWiringV1[record?.draft?.id];
  if(!fields)return record;
  const visual=record.draft.presentation.visual;
@@ -877,6 +894,6 @@ export function beforeRefaitesTextV1(text) {
  if(!text.includes('"capture-creature-transfer-v1"'))return text;
  const record=JSON.parse(text);
  const restored=beforeRefaitesV1(record);
- if(restored===record)return text;
+ if(restored===record&&!text.includes('"channelEnd"'))return text;
  return JSON.stringify(restored,null,2)+(text.endsWith("\n")?"\n":"");
 }

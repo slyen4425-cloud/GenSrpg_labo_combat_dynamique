@@ -273,13 +273,15 @@ export function createCombatResolutionPresenter({
 
   const ultimateCastByActor = new Set();
 
-  function releaseAttackPose(actorSlot) {
+  function releaseAttackPose(actorSlot, options) {
     heldAttackPoseByActor.delete(actorSlot);
-    return visuals.releaseHeldAttackPoseFor?.(actorSlot) === true;
+    return visuals.releaseHeldAttackPoseFor?.(actorSlot, options) === true;
   }
 
-  function beginAttackPose({ actorSlot, targetSlot, special = false }) {
-    if (heldAttackPoseByActor.has(actorSlot) && visuals.hasHeldAttackPoseFor?.(actorSlot)) return false;
+  function beginAttackPose({ actorSlot, targetSlot, special = false, channel = false }) {
+    // The channel start may replace the pose held by a charge (the renderer
+    // keeps the held one when the creature has no channel appearance).
+    if (!channel && heldAttackPoseByActor.has(actorSlot) && visuals.hasHeldAttackPoseFor?.(actorSlot)) return false;
     if (typeof visuals.hasHeldAttackPoseFor !== "function") return false;
     // An old animation promise may reject after this actor has started a NEW
     // cast; its rejection only owns this cast token, never the replacement.
@@ -288,7 +290,8 @@ export function createCombatResolutionPresenter({
     Promise.resolve(visuals.playEventFor(actorSlot, "attack", {
       targetSlot,
       metadata: { useRangedAppearance: true, holdAttackPose: true,
-        ...(special ? { useSpecialAppearance: true } : {}) }
+        ...(special ? { useSpecialAppearance: true } : {}),
+        ...(channel ? { useChannelAppearance: true } : {}) }
     })).catch(() => {
       if (heldAttackPoseByActor.get(actorSlot) === poseToken) releaseAttackPose(actorSlot);
     });
@@ -300,14 +303,14 @@ export function createCombatResolutionPresenter({
     if (disposed) return false;
     // The native channel event names no skill: the preparation of this same
     // cast recorded whether it is the ultimate.
-    return beginAttackPose({ actorSlot, targetSlot, special: ultimateCastByActor.has(actorSlot) });
+    return beginAttackPose({ actorSlot, targetSlot, special: ultimateCastByActor.has(actorSlot), channel: true });
   }
 
   function endChannelPose({ actorSlot = "player" }) {
     // Native onChannelEnd is the sole end signal for both the creature pose
     // and the single cast FX loop. The next cast is free to start afterward.
     const castStopped = cancelPreparation(actorSlot);
-    return releaseAttackPose(actorSlot) || castStopped;
+    return releaseAttackPose(actorSlot, { playChannelEnd: true }) || castStopped;
   }
 
   function cancelActionPresentation(
@@ -360,7 +363,8 @@ export function createCombatResolutionPresenter({
         (action.chargeState || action.skill?.channeling) &&
         (action.skill?.approachMode ?? "none") === "none") {
       beginAttackPose({ actorSlot, targetSlot: action.targetId,
-        special: action.skill?.loadoutSlot === "ultimate" });
+        special: action.skill?.loadoutSlot === "ultimate",
+        channel: Boolean(action.skill?.channeling) && !action.chargeState });
     }
 
     // The ultimate shows its own animation whatever its form: it starts near

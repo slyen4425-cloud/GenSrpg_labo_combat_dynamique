@@ -17,7 +17,7 @@ test("every published creature with a certified idle pair has its own FACE and D
    waiting++;continue;
   }
   const normalized=normalizeCreaturePresentationBinding(p);
-  assert.ok(normalized.version===11||normalized.version===12,path); // 12 = with a special attack
+  assert.ok([11,12,13].includes(normalized.version),path); // 12 = special attack, 13 = channel
   const idle=normalized.visual.idle;
   assert.equal(idle.mode,"both",path);
   for(const view of ["front","back"]){
