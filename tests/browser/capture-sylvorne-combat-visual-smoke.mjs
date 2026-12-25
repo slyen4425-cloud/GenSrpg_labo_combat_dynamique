@@ -1,4 +1,4 @@
-// The REAL Combat renderer mounts Sylvorne FACE / DOS from approved original PNG bytes.
+// The REAL Combat renderer mounts Sylvorne FACE / DOS from the published model bytes.
 // Unlike a catalog-only fixture, this probes [data-demo-image] in the true arena template.
 // One run uses the normal collision-mask path; another denies canvas readback to
 // prove that a successfully decoded original creature is still visible.
@@ -13,10 +13,12 @@ const transfer=JSON.parse(readFileSync("data/capture/showcase/crea_sylvorne.capt
 const binding=transfer.presentation;
 const profile=JSON.parse(readFileSync("data/profiles/massive.profile.json","utf8"));
 const remoteBase="https://raw.githubusercontent.com/slyen4425-cloud/GenSrpg_labo_combat_dynamique/global-assets/assets/library/";
+// The redrawn models come from the Release and are served by the media site.
+const mediaBase="https://slyen4425-cloud.github.io/gensrpg-media/assets/library/";
 const media={
-  player:{id:"pack:capture:creature-sylvorne-player-01",name:"sylvorne_dos.png"},
-  opponent:{id:"pack:capture:creature-sylvorne-opponent-01",name:"sylvorne_face.png"},
-  icon:{id:"pack:capture:creature-sylvorne-icon-01",name:"sylvorne_icone.png"}
+  player:{id:"pack:capture:creature-sylvorne-player-01",name:"release-v1/model-player.webp",base:mediaBase},
+  opponent:{id:"pack:capture:creature-sylvorne-opponent-01",name:"release-v1/model-opponent.webp",base:mediaBase},
+  icon:{id:"pack:capture:creature-sylvorne-icon-01",name:"runtime/sylvorne_icone.png",base:remoteBase}
 };
 for(const [role,ref] of Object.entries(media)) {
   const v=binding.visual[role==="player"?"back":role==="opponent"?"front":"icon"];
@@ -24,15 +26,15 @@ for(const [role,ref] of Object.entries(media)) {
 }
 const pngs={};
 for(const [role,ref] of Object.entries(media)){
-  const path="capture/creatures/sylvorne/runtime/"+ref.name;
-  const remote=remoteBase+path;
+  const remote=ref.base+"capture/creatures/sylvorne/"+ref.name;
   const request=spawnSync("curl",["--fail","--location","--silent","--show-error",
     "--retry","2","--retry-delay","1","--max-time","35",remote],
     {maxBuffer:3*1024*1024,timeout:90000});
   if(request.status!==0)throw Error("Original Sylvorne image missing: "+remote+" "+request.stderr);
   const bytes=request.stdout;
-  if(!bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])))
-    throw Error("Original Sylvorne image is not PNG: "+remote);
+  const isPng=bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]));
+  const isWebp=bytes.toString("ascii",0,4)==="RIFF"&&bytes.toString("ascii",8,12)==="WEBP";
+  if(ref.name.endsWith(".png")?!isPng:!isWebp)throw Error("Unexpected Sylvorne image format: "+remote);
   pngs[role]=bytes;
 }
 const original=readFileSync("examples/dom-demo/capture-editor-v2.html","utf8");
@@ -57,7 +59,7 @@ try {
     root:stage, nativeVisualSource:data,
     fetchImpl:()=>{throw Error("Demo fixtures must not replace Sylvorne")}
   });
-  const ids=[["local-1","sylvorne_dos.png"],["opponent-1","sylvorne_face.png"]];
+  const ids=[["local-1","model-player.webp"],["opponent-1","model-opponent.webp"]];
   for(const [id,name] of ids){
     const slot=stage.querySelector('[data-demo-slot="'+id+'"]');
     const img=slot?.querySelector("[data-demo-image]");
@@ -75,7 +77,7 @@ try {
       throw Error("Original actor shadow is missing");
   }
   visuals.dispose();
-  document.body.dataset.sylvorneCombatSmoke="pass:real-arena:original-png:face-dos:"+(fallback?"mask-fallback":"mask-native");
+  document.body.dataset.sylvorneCombatSmoke="pass:real-arena:published-model:face-dos:"+(fallback?"mask-fallback":"mask-native");
 }catch(error){
   document.body.dataset.sylvorneCombatSmoke="error:"+String(error.stack||error.message).slice(0,800);
 }finally{
@@ -131,7 +133,7 @@ server=createServer((request,response)=>{
     }
     if(path.startsWith("/__media/")){
       const bytes=pngs[path.slice("/__media/".length)];
-      return bytes?void response.writeHead(200,{"Content-Type":"image/png"}).end(bytes)
+      return bytes?void response.writeHead(200,{"Content-Type":bytes[0]===137?"image/png":"image/webp"}).end(bytes)
        :void response.writeHead(404).end("Unknown original media");
     }
     const target=resolve(root,"."+path);
