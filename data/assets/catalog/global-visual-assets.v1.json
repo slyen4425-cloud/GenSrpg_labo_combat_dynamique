@@ -14,9 +14,9 @@
     "workBranchesAreNotRuntimeSources": true
   },
   "counts": {
-    "assets": 737,
+    "assets": 741,
     "icons": 217,
-    "sprites": 454,
+    "sprites": 458,
     "fx": 2,
     "portraits": 34,
     "backgrounds": 30,
@@ -25031,6 +25031,146 @@
         "frameCount": 23,
         "frameMs": 54,
         "playbackMode": "hold-last"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-gorille-des-glaces-channel-opponent-v1",
+      "label": "Gorice V2 — canalisation adversaire",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "gorice",
+        "channel",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/gorice/release-v1/channel-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 16,
+        "frameMs": 90,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-gorille-des-glaces-channel-player-v1",
+      "label": "Gorice V2 — canalisation joueur",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "gorice",
+        "channel",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/gorice/release-v1/channel-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 16,
+        "frameMs": 90,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-gorille-des-glaces-channel-end-opponent-v1",
+      "label": "Gorice V2 — fin de canalisation adversaire",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "gorice",
+        "channel-end",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/gorice/release-v1/channel-end-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 7,
+        "frameMs": 80,
+        "playbackMode": "once"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-gorille-des-glaces-channel-end-player-v1",
+      "label": "Gorice V2 — fin de canalisation joueur",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "gorice",
+        "channel-end",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/gorice/release-v1/channel-end-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 7,
+        "frameMs": 80,
+        "playbackMode": "once"
       },
       "compatibility": {
         "uses": [
