@@ -9,6 +9,15 @@ for(const name of ['requin','scarabacier','venombre']){
   test(name+' : trois visuels réels et références uniques',()=>{
     const meta=JSON.parse(read('assets/library/capture/creatures/'+name+'/'+name+'.meta.json'));
     for(const role of ['player','opponent','icon']){
+      if(name!=='venombre'){
+        const redrawn=catalog.assets.filter(a=>a.id==='pack:capture:creature-'+name+'-'+role+'-01');
+        assert.equal(redrawn.length,1);
+        assert.equal(redrawn[0].resource.file,'capture/creatures/'+(name==='requin'?'selachombre':name)+'/release-v1/'+
+          (role==='icon'?'icon-opponent':'model-'+role)+'.webp');
+        assert.equal(meta.assetIds[role],redrawn[0].id);
+        assert.equal(existsSync(new URL('assets/library/capture/creatures/'+name+'/runtime/'+name+'_'+role+'.webp',root)),false);
+        continue;
+      }
       const id='pack:capture:creature-'+name+'-'+role+'-01';
       const hit=catalog.assets.filter(a=>a.id===id);
       assert.equal(hit.length,1);

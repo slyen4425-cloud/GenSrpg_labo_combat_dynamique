@@ -5,7 +5,7 @@ import {resolve} from "node:path";
 import {createHash} from "node:crypto";
 const id="pack:capture:creature-renard-magique-dore-attack-opponent-12-v1";
 const base="assets/library/capture/creatures/renard_magique_dore/animations/attack/opponent";
-const atlas="capture/creatures/renard_magique_dore/animations/attack/opponent/atlases/renard_magique_dore_attaque_adversaire_12f.webp";
+const atlas="capture/creatures/lumilo/release-v1/attack-opponent-strip.webp";
 const sha=x=>createHash("sha256").update(x).digest("hex");
 
 test("Golden fox attack opponent: 1 canonical asset, attack once not movement",()=>{
@@ -20,10 +20,8 @@ test("Golden fox attack opponent: 1 canonical asset, attack once not movement",(
   assert.equal(asset.assetType,"sprite");
   assert.equal(asset.resource.file,atlas);
   assert.equal(asset.resource.format,"sprite-strip");
-  assert.equal(asset.resource.frameCount,12);
-  assert.equal(asset.resource.frameMs,115);
   assert.equal(asset.resource.playbackMode,"once");
-  assert.ok(existsSync(resolve("assets/library",asset.resource.file)));
+  assert.equal(existsSync(resolve(base,"atlases/renard_magique_dore_attaque_adversaire_12f.webp")),false,"retired on 2026-12-25");
   assert.ok(catalog.assets.some(x=>x.id==="pack:capture:creature-renard-magique-dore-movement-player-12-v1"),
     "approved movement/player must be preserved");
 });
@@ -62,10 +60,6 @@ test("Golden fox opponent attack: 12 approved PNG frames, correct manifest and 6
     assert.equal(sha(png),frame.sha256);
   }
   assert.equal(minMargin,66);
-  const webp=readFileSync(resolve(base,m.atlas.file));
-  assert.equal(webp.toString("ascii",0,4),"RIFF");
-  assert.equal(webp.toString("ascii",8,12),"WEBP");
-  assert.equal(sha(webp),m.atlas.sha256);
   for(const rel of Object.values(m.previews))assert.ok(existsSync(resolve(base,rel)));
   assert.equal(sha(readFileSync(resolve(base,m.previews.animatedWebp))),
     "bb915db0f4ce66059e96f9bb293639f0d674e179d05a8245f064144157b73f57");

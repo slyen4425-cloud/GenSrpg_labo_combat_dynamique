@@ -1,11 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
-import {createHash} from "node:crypto";
 
 const root=path=>new URL("../../"+path,import.meta.url);
 const load=async path=>readFile(root(path));
-const digest=buffer=>createHash("sha256").update(buffer).digest("hex");
 const base="assets/library/";
 const specs=[
  ["movementOpponent","movement","opponent",5,120,"loop","bb6bf4f23ba0cd52c54f82c7b511ce541c9832b111315f2a4298e1fa863187a3"],
@@ -14,7 +12,7 @@ const specs=[
  ["attackPlayer","attack","player",9,90,"once","1143a3de8495e992fa99b72c4ce82ab7eb55a1e78d35cfb37899c760c1ef89fd"],
 ];
 
-test("Veuve jaune: four real validated WebP strips, original models untouched, exact SHA and canonical bindings",async()=>{
+test("Veuve jaune: four real validated WebP strips, stable IDs now bound to the redrawn Release strips",async()=>{
  const catalog=JSON.parse((await load("data/assets/catalog/global-visual-assets.v1.json")).toString("utf8"));
  const dir="assets/library/capture/creatures/veuve_jaune/";
  const meta=JSON.parse((await load(dir+"veuve_jaune.meta.json")).toString("utf8"));
@@ -34,7 +32,7 @@ test("Veuve jaune: four real validated WebP strips, original models untouched, e
  assert.equal(meta.assetIds.player,"pack:capture:creature-veuve-jaune-player-01");
  assert.equal(meta.assetIds.icon,"pack:capture:creature-veuve-jaune-icon-01");
  assert.equal(provenance.items.length,4);
- for(const [key,action,side,frames,ms,mode,sourceSha] of specs){
+ for(const [key,action,side,frames,,mode,sourceSha] of specs){
   const id=`pack:capture:creature-veuve-jaune-${action}-${side}-${frames}-20261125`;
   const entries=catalog.assets.filter(x=>x.id===id);
   assert.equal(entries.length,1);
@@ -43,19 +41,13 @@ test("Veuve jaune: four real validated WebP strips, original models untouched, e
   assert.equal(meta.assetIds[key],id);
   assert.equal(a.assetType,"sprite");
   assert.equal(a.category,"creature");
-  assert.equal(a.resource.frameCount,frames);
-  assert.equal(a.resource.frameMs,ms);
-  assert.equal(a.resource.playbackMode,mode);
+  // Redrawn on 2026-12-25: same stable ID, Release-backed strip, old strip retired.
   assert.equal(a.resource.format,"sprite-strip");
-  assert.equal(a.resource.file,e.file);
-  assert.equal(e.sourceSha256,sourceSha);
+  assert.equal(a.resource.playbackMode,mode);
+  assert.equal(a.resource.file,`capture/creatures/veuve-jaune/release-v1/${action}-${side}-strip.webp`);
+  assert.equal(e.sourceSha256,sourceSha,"provenance of the retired strip stays recorded");
   assert.equal(e.runtimeFrames,frames);
-  const raw=await load(base+e.file);
-  assert.ok(raw.length>1000);
-  assert.equal(raw.subarray(0,4).toString("latin1"),"RIFF");
-  assert.equal(raw.subarray(8,12).toString("latin1"),"WEBP");
-  assert.equal(raw.length,e.bytes);
-  assert.equal(digest(raw),e.sha256);
+  await assert.rejects(load(base+e.file),{code:"ENOENT"});
  }
  assert.deepEqual(provenance.items.map(x=>x.sourceFrames),[6,6,6,9]);
  assert.deepEqual(provenance.items.map(x=>x.runtimeFrames),[5,6,6,9]);

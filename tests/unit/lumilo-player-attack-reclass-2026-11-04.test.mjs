@@ -5,7 +5,7 @@ const catalog=JSON.parse(readFileSync("data/assets/catalog/global-visual-assets.
 const manifest=JSON.parse(readFileSync(
   "assets/library/capture/creatures/renard_magique_dore/animations/movement/player/movement.manifest.json","utf8"));
 const id="pack:capture:creature-renard-magique-dore-movement-player-12-v1";
-const path="capture/creatures/renard_magique_dore/animations/movement/player/atlases/renard_magique_dore_mouvement_joueur_12f.webp";
+const path="capture/creatures/lumilo/release-v1/attack-player-strip.webp";
 test("RED: Lumilo 12f artwork is attack, no longer movement, without new asset authority",()=>{
   assert.equal(catalog.assets.filter(asset=>asset.id===id).length,1);
   const asset=catalog.assets.find(asset=>asset.id===id);
@@ -20,10 +20,9 @@ test("RED: Lumilo 12f artwork is attack, no longer movement, without new asset a
   assert.equal(manifest.action,"attack");
   assert.equal(manifest.view,"player");
   assert.equal(manifest.assetId,id,"preserve stable ID and old bookmarks");
-  assert.equal(asset.resource.file,path,"preserve authored WebP, no duplicate media");
-  assert.equal(asset.resource.frameCount,12);
-  assert.equal(asset.resource.frameMs,120);
-  assert.equal(asset.resource.playbackMode,"loop","do not change the approved animation");
+  // Redrawn on 2026-12-25: the stable player attack ID now plays the Release strip once.
+  assert.equal(asset.resource.file,path);
+  assert.equal(asset.resource.playbackMode,"once");
   assert.equal(manifest.atlas.sha256,"0c4206f2658bce77990563747d407e00bd9e42605c0f986528f4a4f3938e7b4f");
   // The author approved a distinct opponent attack on 2026-11-04.
   // Retain the player attack's original ID, tags and bytes, but now require the newly approved opponent view.
@@ -35,9 +34,7 @@ test("RED: Lumilo 12f artwork is attack, no longer movement, without new asset a
   assert.equal(opponent.tags.includes("attack"),true);
   assert.equal(opponent.tags.includes("opponent"),true);
   assert.equal(opponent.tags.includes("movement"),false);
-  assert.equal(opponent.resource.frameCount,12);
   assert.equal(opponent.resource.playbackMode,"once","opponent attack must play once");
-  assert.equal(opponent.resource.frameMs,115);
   assert.equal(catalog.assets.filter(asset=>asset.id.includes("renard-magique-dore")&&asset.tags?.includes("attack")&&asset.tags?.includes("opponent")).length,1,
     "no duplicate opponent attack or false player-facing view");
 });

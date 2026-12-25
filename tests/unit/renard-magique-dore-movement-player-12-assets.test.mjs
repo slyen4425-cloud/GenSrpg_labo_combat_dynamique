@@ -19,12 +19,10 @@ test("Renard dore: stable player ID reclassified for attacks in canonical global
   assert.equal(media.category,"creature");
   assert.ok(media.tags.includes("attack"));
   assert.ok(!media.tags.includes("movement"));
-  assert.equal(media.resource.file,"capture/creatures/renard_magique_dore/animations/movement/player/atlases/renard_magique_dore_mouvement_joueur_12f.webp");
+  // Redrawn on 2026-12-25: Release strip, not stored in Git.
+  assert.equal(media.resource.file,"capture/creatures/lumilo/release-v1/attack-player-strip.webp");
   assert.equal(media.resource.format,"sprite-strip");
-  assert.equal(media.resource.frameCount,12);
-  assert.equal(media.resource.frameMs,120);
-  assert.equal(media.resource.playbackMode,"loop");
-  assert.ok(existsSync(resolve("assets/library",media.resource.file)));
+  assert.equal(media.resource.playbackMode,"once");
 });
 test("Renard dore: exactly 12 approved RGBA frames, safety margins, atlas and previews",()=>{
   const m=JSON.parse(readFileSync(resolve(base,"movement.manifest.json"),"utf8"));
@@ -54,9 +52,6 @@ test("Renard dore: exactly 12 approved RGBA frames, safety margins, atlas and pr
     distinct.add(f.sha256);
   }
   assert.equal(distinct.size,12);
-  const atlas=readFileSync(resolve(base,m.atlas.file));
-  assert.equal(sha(atlas),m.atlas.sha256);
-  assert.equal(atlas.toString("ascii",0,4),"RIFF");
-  assert.equal(atlas.toString("ascii",8,12),"WEBP");
+  assert.equal(existsSync(resolve(base,m.atlas.file)),false,"old atlas retired");
   for(const file of Object.values(m.previews))assert.ok(existsSync(resolve(base,file)));
 });

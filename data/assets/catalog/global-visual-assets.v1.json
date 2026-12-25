@@ -2481,7 +2481,7 @@
     },
     {
       "id": "pack:capture:creature-renard-magique-dore-opponent-01",
-      "label": "Lumilo V2 — model opponent",
+      "label": "Lumilo V2 — modèle adversaire",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -2515,7 +2515,7 @@
     },
     {
       "id": "pack:capture:creature-renard-magique-dore-player-01",
-      "label": "Lumilo V2 — model player",
+      "label": "Lumilo V2 — modèle joueur",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -5667,7 +5667,7 @@
     },
     {
       "id": "pack:capture:creature-requin-opponent-01",
-      "label": "Sélachombre V2 — model opponent",
+      "label": "Sélachombre V2 — modèle adversaire",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -5698,7 +5698,7 @@
     },
     {
       "id": "pack:capture:creature-requin-player-01",
-      "label": "Sélachombre V2 — model player",
+      "label": "Sélachombre V2 — modèle joueur",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -5729,7 +5729,7 @@
     },
     {
       "id": "pack:capture:creature-requin-icon-01",
-      "label": "Sélachombre V2 — icon opponent",
+      "label": "Sélachombre V2 — icône",
       "assetType": "portrait",
       "mediaType": "image",
       "category": "ui",
@@ -5760,7 +5760,7 @@
     },
     {
       "id": "pack:capture:creature-scarabacier-opponent-01",
-      "label": "Scarabacier V2 — model opponent",
+      "label": "Scarabacier V2 — modèle adversaire",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -5791,7 +5791,7 @@
     },
     {
       "id": "pack:capture:creature-scarabacier-player-01",
-      "label": "Scarabacier V2 — model player",
+      "label": "Scarabacier V2 — modèle joueur",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -5822,7 +5822,7 @@
     },
     {
       "id": "pack:capture:creature-scarabacier-icon-01",
-      "label": "Scarabacier V2 — icon opponent",
+      "label": "Scarabacier V2 — icône",
       "assetType": "portrait",
       "mediaType": "image",
       "category": "ui",
@@ -6128,7 +6128,7 @@
     },
     {
       "id": "pack:capture:creature-scarabacier-attack-face-v5",
-      "label": "Scarabacier V2 — attack opponent",
+      "label": "Scarabacier V2 — attaque adversaire",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -6166,7 +6166,7 @@
     },
     {
       "id": "pack:capture:creature-scarabacier-attack-dos-v5",
-      "label": "Scarabacier V2 — attack player",
+      "label": "Scarabacier V2 — attaque joueur",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -8668,7 +8668,7 @@
     },
     {
       "id": "pack:capture:creature-plante-carnivore-opponent-01",
-      "label": "Gemmor V2 — model opponent",
+      "label": "Gemmor V2 — modèle adversaire",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -8698,7 +8698,7 @@
     },
     {
       "id": "pack:capture:creature-plante-carnivore-player-01",
-      "label": "Gemmor V2 — model player",
+      "label": "Gemmor V2 — modèle joueur",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -8758,7 +8758,7 @@
     },
     {
       "id": "pack:capture:creature-gorille-des-glaces-opponent-01",
-      "label": "Gorice V2 — model opponent",
+      "label": "Gorice V2 — modèle adversaire",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -8789,7 +8789,7 @@
     },
     {
       "id": "pack:capture:creature-gorille-des-glaces-player-01",
-      "label": "Gorice V2 — model player",
+      "label": "Gorice V2 — modèle joueur",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -10260,7 +10260,7 @@
     },
     {
       "id": "pack:capture:creature-renard-magique-dore-movement-player-12-v1",
-      "label": "Lumilo V2 — movement player",
+      "label": "Lumilo V2 — attaque joueur",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -10285,12 +10285,12 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/lumilo/release-v1/movement-player-strip.webp",
+        "file": "capture/creatures/lumilo/release-v1/attack-player-strip.webp",
         "format": "sprite-strip",
         "mime": "image/webp",
-        "frameCount": 12,
-        "frameMs": 70,
-        "playbackMode": "loop"
+        "frameCount": 20,
+        "frameMs": 56,
+        "playbackMode": "once"
       },
       "compatibility": {
         "uses": [
@@ -10302,7 +10302,7 @@
     },
     {
       "id": "pack:capture:creature-renard-magique-dore-attack-opponent-12-v1",
-      "label": "Lumilo V2 — attack opponent",
+      "label": "Lumilo V2 — attaque adversaire",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -13543,7 +13543,7 @@
     },
     {
       "id": "pack:capture:creature-sylvorne-opponent-01",
-      "label": "Sylvorne V2 — model opponent",
+      "label": "Sylvorne V2 — modèle adversaire",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -13577,7 +13577,7 @@
     },
     {
       "id": "pack:capture:creature-sylvorne-player-01",
-      "label": "Sylvorne V2 — model player",
+      "label": "Sylvorne V2 — modèle joueur",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -13824,7 +13824,7 @@
     },
     {
       "id": "pack:capture:creature-veuve-jaune-opponent-01",
-      "label": "Veuve jaune V2 — model opponent",
+      "label": "Veuve jaune V2 — modèle adversaire",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -13854,7 +13854,7 @@
     },
     {
       "id": "pack:capture:creature-veuve-jaune-player-01",
-      "label": "Veuve jaune V2 — model player",
+      "label": "Veuve jaune V2 — modèle joueur",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -17050,7 +17050,7 @@
     },
     {
       "id": "pack:capture:creature-veuve-jaune-movement-opponent-5-20261125",
-      "label": "Veuve jaune V2 — movement opponent",
+      "label": "Veuve jaune V2 — déplacement adversaire",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -17088,7 +17088,7 @@
     },
     {
       "id": "pack:capture:creature-veuve-jaune-attack-opponent-6-20261125",
-      "label": "Veuve jaune V2 — attack opponent",
+      "label": "Veuve jaune V2 — attaque adversaire",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -17126,7 +17126,7 @@
     },
     {
       "id": "pack:capture:creature-veuve-jaune-movement-player-6-20261125",
-      "label": "Veuve jaune V2 — movement player",
+      "label": "Veuve jaune V2 — déplacement joueur",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -17164,7 +17164,7 @@
     },
     {
       "id": "pack:capture:creature-veuve-jaune-attack-player-9-20261125",
-      "label": "Veuve jaune V2 — attack player",
+      "label": "Veuve jaune V2 — attaque joueur",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -17338,7 +17338,7 @@
     },
     {
       "id": "pack:capture:creature-veuve-jaune-idle-opponent-gif-v1",
-      "label": "Veuve jaune V2 — idle opponent",
+      "label": "Veuve jaune V2 — repos adversaire",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -17372,7 +17372,7 @@
     },
     {
       "id": "pack:capture:creature-veuve-jaune-idle-player-gif-v1",
-      "label": "Veuve jaune V2 — idle player",
+      "label": "Veuve jaune V2 — repos joueur",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -17474,7 +17474,7 @@
     },
     {
       "id": "pack:capture:creature-sylvorne-idle-opponent-gif-v1",
-      "label": "Sylvorne V2 — idle opponent",
+      "label": "Sylvorne V2 — repos adversaire",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -17508,7 +17508,7 @@
     },
     {
       "id": "pack:capture:creature-sylvorne-idle-player-gif-v1",
-      "label": "Sylvorne V2 — idle player",
+      "label": "Sylvorne V2 — repos joueur",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -17814,7 +17814,7 @@
     },
     {
       "id": "pack:capture:creature-gorille-des-glaces-idle-opponent-gif-v1",
-      "label": "Gorice V2 — idle opponent",
+      "label": "Gorice V2 — repos adversaire",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -17848,7 +17848,7 @@
     },
     {
       "id": "pack:capture:creature-gorille-des-glaces-idle-player-gif-v1",
-      "label": "Gorice V2 — idle player",
+      "label": "Gorice V2 — repos joueur",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -17950,7 +17950,7 @@
     },
     {
       "id": "pack:capture:creature-requin-idle-opponent-gif-v1",
-      "label": "Sélachombre V2 — idle opponent",
+      "label": "Sélachombre V2 — repos adversaire",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -17984,7 +17984,7 @@
     },
     {
       "id": "pack:capture:creature-requin-idle-player-gif-v1",
-      "label": "Sélachombre V2 — idle player",
+      "label": "Sélachombre V2 — repos joueur",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -18086,7 +18086,7 @@
     },
     {
       "id": "pack:capture:creature-renard-magique-dore-idle-opponent-gif-v1",
-      "label": "Lumilo V2 — idle opponent",
+      "label": "Lumilo V2 — repos adversaire",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -18120,7 +18120,7 @@
     },
     {
       "id": "pack:capture:creature-renard-magique-dore-idle-player-gif-v1",
-      "label": "Lumilo V2 — idle player",
+      "label": "Lumilo V2 — repos joueur",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -18222,7 +18222,7 @@
     },
     {
       "id": "pack:capture:creature-plante-carnivore-idle-opponent-gif-v1",
-      "label": "Gemmor V2 — idle opponent",
+      "label": "Gemmor V2 — repos adversaire",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -18256,7 +18256,7 @@
     },
     {
       "id": "pack:capture:creature-plante-carnivore-idle-player-gif-v1",
-      "label": "Gemmor V2 — idle player",
+      "label": "Gemmor V2 — repos joueur",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -18426,7 +18426,7 @@
     },
     {
       "id": "pack:capture:creature-scarabacier-idle-opponent-gif-v1",
-      "label": "Scarabacier V2 — idle opponent",
+      "label": "Scarabacier V2 — repos adversaire",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -18460,7 +18460,7 @@
     },
     {
       "id": "pack:capture:creature-scarabacier-idle-player-gif-v1",
-      "label": "Scarabacier V2 — idle player",
+      "label": "Scarabacier V2 — repos joueur",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -23991,7 +23991,7 @@
     },
     {
       "id": "pack:capture:creature-plante-carnivore-attack-player-v1",
-      "label": "Gemmor V2 — attack player",
+      "label": "Gemmor V2 — attaque joueur",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -24026,7 +24026,7 @@
     },
     {
       "id": "pack:capture:creature-plante-carnivore-attack-opponent-v1",
-      "label": "Gemmor V2 — attack opponent",
+      "label": "Gemmor V2 — attaque adversaire",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -24061,7 +24061,7 @@
     },
     {
       "id": "pack:capture:creature-plante-carnivore-ko-player-v1",
-      "label": "Gemmor V2 — ko player",
+      "label": "Gemmor V2 — KO joueur",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -24096,7 +24096,7 @@
     },
     {
       "id": "pack:capture:creature-plante-carnivore-ko-opponent-v1",
-      "label": "Gemmor V2 — ko opponent",
+      "label": "Gemmor V2 — KO adversaire",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -24131,7 +24131,7 @@
     },
     {
       "id": "pack:capture:creature-plante-carnivore-movement-player-v1",
-      "label": "Gemmor V2 — movement player",
+      "label": "Gemmor V2 — déplacement joueur",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -24166,7 +24166,7 @@
     },
     {
       "id": "pack:capture:creature-plante-carnivore-movement-opponent-v1",
-      "label": "Gemmor V2 — movement opponent",
+      "label": "Gemmor V2 — déplacement adversaire",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -24201,7 +24201,7 @@
     },
     {
       "id": "pack:capture:creature-gorille-des-glaces-ko-player-v1",
-      "label": "Gorice V2 — ko player",
+      "label": "Gorice V2 — KO joueur",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -24236,7 +24236,7 @@
     },
     {
       "id": "pack:capture:creature-gorille-des-glaces-ko-opponent-v1",
-      "label": "Gorice V2 — ko opponent",
+      "label": "Gorice V2 — KO adversaire",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -24270,43 +24270,8 @@
       }
     },
     {
-      "id": "pack:capture:creature-renard-magique-dore-attack-player-v1",
-      "label": "Lumilo V2 — attack player",
-      "assetType": "sprite",
-      "mediaType": "image",
-      "category": "creature",
-      "tags": [
-        "capture",
-        "creature",
-        "lumilo",
-        "attack",
-        "animated",
-        "player"
-      ],
-      "source": {
-        "scope": "pack",
-        "packId": "capture",
-        "author": "GenSrpG",
-        "license": "project-internal"
-      },
-      "resource": {
-        "file": "capture/creatures/lumilo/release-v1/attack-player-strip.webp",
-        "format": "sprite-strip",
-        "mime": "image/webp",
-        "frameCount": 20,
-        "frameMs": 56,
-        "playbackMode": "once"
-      },
-      "compatibility": {
-        "uses": [
-          "combat",
-          "capture"
-        ]
-      }
-    },
-    {
       "id": "pack:capture:creature-renard-magique-dore-ko-player-v1",
-      "label": "Lumilo V2 — ko player",
+      "label": "Lumilo V2 — KO joueur",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -24341,7 +24306,7 @@
     },
     {
       "id": "pack:capture:creature-renard-magique-dore-ko-opponent-v1",
-      "label": "Lumilo V2 — ko opponent",
+      "label": "Lumilo V2 — KO adversaire",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -24375,8 +24340,43 @@
       }
     },
     {
+      "id": "pack:capture:creature-renard-magique-dore-movement-player-v1",
+      "label": "Lumilo V2 — déplacement joueur",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "lumilo",
+        "movement",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/lumilo/release-v1/movement-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 12,
+        "frameMs": 70,
+        "playbackMode": "loop"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
       "id": "pack:capture:creature-renard-magique-dore-movement-opponent-v1",
-      "label": "Lumilo V2 — movement opponent",
+      "label": "Lumilo V2 — déplacement adversaire",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -24411,7 +24411,7 @@
     },
     {
       "id": "pack:capture:creature-scarabacier-movement-player-v1",
-      "label": "Scarabacier V2 — movement player",
+      "label": "Scarabacier V2 — déplacement joueur",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -24446,7 +24446,7 @@
     },
     {
       "id": "pack:capture:creature-scarabacier-movement-opponent-v1",
-      "label": "Scarabacier V2 — movement opponent",
+      "label": "Scarabacier V2 — déplacement adversaire",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -24481,7 +24481,7 @@
     },
     {
       "id": "pack:capture:creature-scarabacier-ko-player-v1",
-      "label": "Scarabacier V2 — ko player",
+      "label": "Scarabacier V2 — KO joueur",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -24516,7 +24516,7 @@
     },
     {
       "id": "pack:capture:creature-scarabacier-ko-opponent-v1",
-      "label": "Scarabacier V2 — ko opponent",
+      "label": "Scarabacier V2 — KO adversaire",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -24551,7 +24551,7 @@
     },
     {
       "id": "pack:capture:creature-requin-attack-player-v1",
-      "label": "Sélachombre V2 — attack player",
+      "label": "Sélachombre V2 — attaque joueur",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -24586,7 +24586,7 @@
     },
     {
       "id": "pack:capture:creature-requin-attack-opponent-v1",
-      "label": "Sélachombre V2 — attack opponent",
+      "label": "Sélachombre V2 — attaque adversaire",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -24621,7 +24621,7 @@
     },
     {
       "id": "pack:capture:creature-requin-movement-player-v1",
-      "label": "Sélachombre V2 — movement player",
+      "label": "Sélachombre V2 — déplacement joueur",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -24656,7 +24656,7 @@
     },
     {
       "id": "pack:capture:creature-requin-movement-opponent-v1",
-      "label": "Sélachombre V2 — movement opponent",
+      "label": "Sélachombre V2 — déplacement adversaire",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -24691,7 +24691,7 @@
     },
     {
       "id": "pack:capture:creature-requin-ko-player-v1",
-      "label": "Sélachombre V2 — ko player",
+      "label": "Sélachombre V2 — KO joueur",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -24726,7 +24726,7 @@
     },
     {
       "id": "pack:capture:creature-requin-ko-opponent-v1",
-      "label": "Sélachombre V2 — ko opponent",
+      "label": "Sélachombre V2 — KO adversaire",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -24761,7 +24761,7 @@
     },
     {
       "id": "pack:capture:creature-sylvorne-attack-player-v1",
-      "label": "Sylvorne V2 — attack player",
+      "label": "Sylvorne V2 — attaque joueur",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -24796,7 +24796,7 @@
     },
     {
       "id": "pack:capture:creature-sylvorne-attack-opponent-v1",
-      "label": "Sylvorne V2 — attack opponent",
+      "label": "Sylvorne V2 — attaque adversaire",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -24831,7 +24831,7 @@
     },
     {
       "id": "pack:capture:creature-sylvorne-ko-player-v1",
-      "label": "Sylvorne V2 — ko player",
+      "label": "Sylvorne V2 — KO joueur",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -24866,7 +24866,7 @@
     },
     {
       "id": "pack:capture:creature-sylvorne-ko-opponent-v1",
-      "label": "Sylvorne V2 — ko opponent",
+      "label": "Sylvorne V2 — KO adversaire",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -24901,7 +24901,7 @@
     },
     {
       "id": "pack:capture:creature-sylvorne-movement-player-v1",
-      "label": "Sylvorne V2 — movement player",
+      "label": "Sylvorne V2 — déplacement joueur",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -24936,7 +24936,7 @@
     },
     {
       "id": "pack:capture:creature-sylvorne-movement-opponent-v1",
-      "label": "Sylvorne V2 — movement opponent",
+      "label": "Sylvorne V2 — déplacement adversaire",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -24971,7 +24971,7 @@
     },
     {
       "id": "pack:capture:creature-veuve-jaune-ko-player-v1",
-      "label": "Veuve jaune V2 — ko player",
+      "label": "Veuve jaune V2 — KO joueur",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -25006,7 +25006,7 @@
     },
     {
       "id": "pack:capture:creature-veuve-jaune-ko-opponent-v1",
-      "label": "Veuve jaune V2 — ko opponent",
+      "label": "Veuve jaune V2 — KO adversaire",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
