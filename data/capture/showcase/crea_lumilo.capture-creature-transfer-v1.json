@@ -181,7 +181,7 @@
           "offsetY": 0
         },
         "movementBack": {
-          "assetId": "pack:capture:creature-renard-magique-dore-movement-player-12-v1",
+          "assetId": "pack:capture:creature-renard-magique-dore-movement-player-v1",
           "mode": "sprite",
           "displayScale": 1,
           "rotationTurns": 0,
@@ -209,7 +209,7 @@
           "opponent": 1.237
         },
         "rangedAttackBack": {
-          "assetId": "pack:capture:creature-renard-magique-dore-attack-player-v1",
+          "assetId": "pack:capture:creature-renard-magique-dore-movement-player-12-v1",
           "mode": "sprite",
           "displayScale": 1,
           "rotationTurns": 0,

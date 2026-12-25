@@ -5,6 +5,24 @@ import assert from "node:assert/strict";
 // id -> visual field -> [previous value or null, redrawn value or null]
 export const refaitesWiringV1 = {
  "crea_crys_2": {
+  "rangedAttackScaleByView": [
+   null,
+   {
+    "player": 0.935,
+    "opponent": 0.934
+   }
+  ],
+  "movement": [
+   null,
+   {
+    "assetId": "pack:capture:creature-plante-carnivore-movement-opponent-v1",
+    "mode": "sprite",
+    "displayScale": 1,
+    "rotationTurns": 0,
+    "frameCount": 12,
+    "transitionMs": 80
+   }
+  ],
   "rangedAttack": [
    null,
    {
@@ -16,6 +34,37 @@ export const refaitesWiringV1 = {
     "transitionMs": 80
    }
   ],
+  "movementScaleByView": [
+   null,
+   {
+    "player": 0.935,
+    "opponent": 0.934
+   }
+  ],
+  "rangedAttackBack": [
+   null,
+   {
+    "assetId": "pack:capture:creature-plante-carnivore-attack-player-v1",
+    "mode": "sprite",
+    "displayScale": 1,
+    "rotationTurns": 0,
+    "frameCount": 20,
+    "transitionMs": 80
+   }
+  ],
+  "ko": [
+   null,
+   {
+    "front": {
+     "mode": "sprite",
+     "assetId": "pack:capture:creature-plante-carnivore-ko-opponent-v1"
+    },
+    "back": {
+     "mode": "sprite",
+     "assetId": "pack:capture:creature-plante-carnivore-ko-player-v1"
+    }
+   }
+  ],
   "movementBack": [
    null,
    {
@@ -25,20 +74,6 @@ export const refaitesWiringV1 = {
     "rotationTurns": 0,
     "frameCount": 12,
     "transitionMs": 80
-   }
-  ],
-  "rangedAttackScaleByView": [
-   null,
-   {
-    "player": 0.935,
-    "opponent": 0.934
-   }
-  ],
-  "movementPlayback": [
-   null,
-   {
-    "frameMs": 0,
-    "mode": "loop"
    }
   ],
   "idle": [
@@ -77,50 +112,28 @@ export const refaitesWiringV1 = {
     }
    }
   ],
-  "movement": [
+  "movementPlayback": [
    null,
    {
-    "assetId": "pack:capture:creature-plante-carnivore-movement-opponent-v1",
-    "mode": "sprite",
-    "displayScale": 1,
-    "rotationTurns": 0,
-    "frameCount": 12,
-    "transitionMs": 80
+    "frameMs": 0,
+    "mode": "loop"
    }
-  ],
-  "movementScaleByView": [
-   null,
-   {
-    "player": 0.935,
-    "opponent": 0.934
-   }
-  ],
-  "rangedAttackBack": [
-   null,
-   {
-    "assetId": "pack:capture:creature-plante-carnivore-attack-player-v1",
-    "mode": "sprite",
-    "displayScale": 1,
-    "rotationTurns": 0,
-    "frameCount": 20,
-    "transitionMs": 80
-   }
-  ],
+  ]
+ },
+ "gorice": {
   "ko": [
    null,
    {
     "front": {
      "mode": "sprite",
-     "assetId": "pack:capture:creature-plante-carnivore-ko-opponent-v1"
+     "assetId": "pack:capture:creature-gorille-des-glaces-ko-opponent-v1"
     },
     "back": {
      "mode": "sprite",
-     "assetId": "pack:capture:creature-plante-carnivore-ko-player-v1"
+     "assetId": "pack:capture:creature-gorille-des-glaces-ko-player-v1"
     }
    }
-  ]
- },
- "gorice": {
+  ],
   "idle": [
    {
     "mode": "both",
@@ -156,22 +169,89 @@ export const refaitesWiringV1 = {
      "frameSpeedMultiplier": 1
     }
    }
+  ]
+ },
+ "crea_lumilo": {
+  "rangedAttackScaleByView": [
+   {
+    "player": 0.931,
+    "opponent": 1.474
+   },
+   {
+    "player": 1.241,
+    "opponent": 1.237
+   }
+  ],
+  "movement": [
+   null,
+   {
+    "assetId": "pack:capture:creature-renard-magique-dore-movement-opponent-v1",
+    "mode": "sprite",
+    "displayScale": 1,
+    "rotationTurns": 0,
+    "frameCount": 12,
+    "transitionMs": 80
+   }
+  ],
+  "rangedAttack": [
+   {
+    "assetId": "pack:capture:creature-renard-magique-dore-attack-opponent-12-v1",
+    "mode": "sprite",
+    "displayScale": 1,
+    "rotationTurns": 0,
+    "frameCount": 12,
+    "transitionMs": 80
+   },
+   {
+    "assetId": "pack:capture:creature-renard-magique-dore-attack-opponent-12-v1",
+    "mode": "sprite",
+    "displayScale": 1,
+    "rotationTurns": 0,
+    "frameCount": 20,
+    "transitionMs": 80
+   }
+  ],
+  "movementScaleByView": [
+   {
+    "player": 1.567,
+    "opponent": 1
+   },
+   {
+    "player": 1.241,
+    "opponent": 1.237
+   }
+  ],
+  "rangedAttackBack": [
+   {
+    "assetId": "pack:capture:creature-renard-magique-dore-player-01",
+    "mode": "static",
+    "displayScale": 1,
+    "rotationTurns": 0,
+    "frameCount": 1,
+    "transitionMs": 80
+   },
+   {
+    "assetId": "pack:capture:creature-renard-magique-dore-movement-player-12-v1",
+    "mode": "sprite",
+    "displayScale": 1,
+    "rotationTurns": 0,
+    "frameCount": 20,
+    "transitionMs": 80
+   }
   ],
   "ko": [
    null,
    {
     "front": {
      "mode": "sprite",
-     "assetId": "pack:capture:creature-gorille-des-glaces-ko-opponent-v1"
+     "assetId": "pack:capture:creature-renard-magique-dore-ko-opponent-v1"
     },
     "back": {
      "mode": "sprite",
-     "assetId": "pack:capture:creature-gorille-des-glaces-ko-player-v1"
+     "assetId": "pack:capture:creature-renard-magique-dore-ko-player-v1"
     }
    }
-  ]
- },
- "crea_lumilo": {
+  ],
   "movementBack": [
    {
     "assetId": "pack:capture:creature-renard-magique-dore-movement-player-12-v1",
@@ -182,7 +262,7 @@ export const refaitesWiringV1 = {
     "transitionMs": 80
    },
    {
-    "assetId": "pack:capture:creature-renard-magique-dore-movement-player-12-v1",
+    "assetId": "pack:capture:creature-renard-magique-dore-movement-player-v1",
     "mode": "sprite",
     "displayScale": 1,
     "rotationTurns": 0,
@@ -225,89 +305,37 @@ export const refaitesWiringV1 = {
      "frameSpeedMultiplier": 1
     }
    }
-  ],
+  ]
+ },
+ "crea_scar_2": {
   "rangedAttackScaleByView": [
    {
-    "player": 0.931,
-    "opponent": 1.474
-   },
-   {
-    "player": 1.241,
-    "opponent": 1.237
-   }
-  ],
-  "rangedAttack": [
-   {
-    "assetId": "pack:capture:creature-renard-magique-dore-attack-opponent-12-v1",
-    "mode": "sprite",
-    "displayScale": 1,
-    "rotationTurns": 0,
-    "frameCount": 12,
-    "transitionMs": 80
-   },
-   {
-    "assetId": "pack:capture:creature-renard-magique-dore-attack-opponent-12-v1",
-    "mode": "sprite",
-    "displayScale": 1,
-    "rotationTurns": 0,
-    "frameCount": 20,
-    "transitionMs": 80
-   }
-  ],
-  "movement": [
-   null,
-   {
-    "assetId": "pack:capture:creature-renard-magique-dore-movement-opponent-v1",
-    "mode": "sprite",
-    "displayScale": 1,
-    "rotationTurns": 0,
-    "frameCount": 12,
-    "transitionMs": 80
-   }
-  ],
-  "movementScaleByView": [
-   {
-    "player": 1.567,
+    "player": 0.8,
     "opponent": 1
    },
    {
-    "player": 1.241,
-    "opponent": 1.237
+    "player": 1.176,
+    "opponent": 1.162
    }
   ],
-  "rangedAttackBack": [
+  "movement": [
    {
-    "assetId": "pack:capture:creature-renard-magique-dore-player-01",
-    "mode": "static",
-    "displayScale": 1,
-    "rotationTurns": 0,
+    "assetId": "pack:capture:creature-scarabacier-roll-01",
+    "mode": "roll",
+    "displayScale": 1.2,
+    "rotationTurns": 6,
     "frameCount": 1,
     "transitionMs": 80
    },
    {
-    "assetId": "pack:capture:creature-renard-magique-dore-attack-player-v1",
+    "assetId": "pack:capture:creature-scarabacier-movement-opponent-v1",
     "mode": "sprite",
     "displayScale": 1,
     "rotationTurns": 0,
-    "frameCount": 20,
+    "frameCount": 31,
     "transitionMs": 80
    }
   ],
-  "ko": [
-   null,
-   {
-    "front": {
-     "mode": "sprite",
-     "assetId": "pack:capture:creature-renard-magique-dore-ko-opponent-v1"
-    },
-    "back": {
-     "mode": "sprite",
-     "assetId": "pack:capture:creature-renard-magique-dore-ko-player-v1"
-    }
-   }
-  ]
- },
- "crea_scar_2": {
   "rangedAttack": [
    {
     "assetId": "pack:capture:creature-scarabacier-attack-face-v5",
@@ -326,18 +354,46 @@ export const refaitesWiringV1 = {
     "transitionMs": 80
    }
   ],
-  "rangedAttackPlacement": [
+  "rangedAttackBack": [
+   {
+    "assetId": "pack:capture:creature-scarabacier-attack-dos-v5",
+    "mode": "sprite",
+    "displayScale": 0.8,
+    "rotationTurns": 0,
+    "frameCount": 1,
+    "transitionMs": 80
+   },
+   {
+    "assetId": "pack:capture:creature-scarabacier-attack-dos-v5",
+    "mode": "sprite",
+    "displayScale": 1,
+    "rotationTurns": 0,
+    "frameCount": 22,
+    "transitionMs": 80
+   }
+  ],
+  "movementScaleByView": [
+   {
+    "player": 1,
+    "opponent": 1.2
+   },
+   {
+    "player": 1.176,
+    "opponent": 1.162
+   }
+  ],
+  "ko": [
+   null,
    {
     "front": {
-     "x": 0,
-     "y": 0
+     "mode": "sprite",
+     "assetId": "pack:capture:creature-scarabacier-ko-opponent-v1"
     },
     "back": {
-     "x": -20,
-     "y": -20
+     "mode": "sprite",
+     "assetId": "pack:capture:creature-scarabacier-ko-player-v1"
     }
-   },
-   null
+   }
   ],
   "movementBack": [
    null,
@@ -349,23 +405,6 @@ export const refaitesWiringV1 = {
     "frameCount": 31,
     "transitionMs": 80
    }
-  ],
-  "rangedAttackScaleByView": [
-   {
-    "player": 0.8,
-    "opponent": 1
-   },
-   {
-    "player": 1.176,
-    "opponent": 1.162
-   }
-  ],
-  "movementPlayback": [
-   {
-    "frameMs": 0,
-    "mode": "loop"
-   },
-   null
   ],
   "idle": [
    {
@@ -403,67 +442,46 @@ export const refaitesWiringV1 = {
     }
    }
   ],
-  "movement": [
+  "movementPlayback": [
    {
-    "assetId": "pack:capture:creature-scarabacier-roll-01",
-    "mode": "roll",
-    "displayScale": 1.2,
-    "rotationTurns": 6,
-    "frameCount": 1,
-    "transitionMs": 80
+    "frameMs": 0,
+    "mode": "loop"
    },
-   {
-    "assetId": "pack:capture:creature-scarabacier-movement-opponent-v1",
-    "mode": "sprite",
-    "displayScale": 1,
-    "rotationTurns": 0,
-    "frameCount": 31,
-    "transitionMs": 80
-   }
+   null
   ],
-  "movementScaleByView": [
-   {
-    "player": 1,
-    "opponent": 1.2
-   },
-   {
-    "player": 1.176,
-    "opponent": 1.162
-   }
-  ],
-  "rangedAttackBack": [
-   {
-    "assetId": "pack:capture:creature-scarabacier-attack-dos-v5",
-    "mode": "sprite",
-    "displayScale": 0.8,
-    "rotationTurns": 0,
-    "frameCount": 1,
-    "transitionMs": 80
-   },
-   {
-    "assetId": "pack:capture:creature-scarabacier-attack-dos-v5",
-    "mode": "sprite",
-    "displayScale": 1,
-    "rotationTurns": 0,
-    "frameCount": 22,
-    "transitionMs": 80
-   }
-  ],
-  "ko": [
-   null,
+  "rangedAttackPlacement": [
    {
     "front": {
-     "mode": "sprite",
-     "assetId": "pack:capture:creature-scarabacier-ko-opponent-v1"
+     "x": 0,
+     "y": 0
     },
     "back": {
-     "mode": "sprite",
-     "assetId": "pack:capture:creature-scarabacier-ko-player-v1"
+     "x": -20,
+     "y": -20
     }
-   }
+   },
+   null
   ]
  },
  "crea_selachombre": {
+  "rangedAttackScaleByView": [
+   null,
+   {
+    "player": 0.88,
+    "opponent": 0.875
+   }
+  ],
+  "movement": [
+   null,
+   {
+    "assetId": "pack:capture:creature-requin-movement-opponent-v1",
+    "mode": "sprite",
+    "displayScale": 1,
+    "rotationTurns": 0,
+    "frameCount": 12,
+    "transitionMs": 80
+   }
+  ],
   "rangedAttack": [
    null,
    {
@@ -475,6 +493,37 @@ export const refaitesWiringV1 = {
     "transitionMs": 80
    }
   ],
+  "movementScaleByView": [
+   null,
+   {
+    "player": 0.88,
+    "opponent": 0.875
+   }
+  ],
+  "rangedAttackBack": [
+   null,
+   {
+    "assetId": "pack:capture:creature-requin-attack-player-v1",
+    "mode": "sprite",
+    "displayScale": 1,
+    "rotationTurns": 0,
+    "frameCount": 20,
+    "transitionMs": 80
+   }
+  ],
+  "ko": [
+   null,
+   {
+    "front": {
+     "mode": "sprite",
+     "assetId": "pack:capture:creature-requin-ko-opponent-v1"
+    },
+    "back": {
+     "mode": "sprite",
+     "assetId": "pack:capture:creature-requin-ko-player-v1"
+    }
+   }
+  ],
   "movementBack": [
    null,
    {
@@ -484,20 +533,6 @@ export const refaitesWiringV1 = {
     "rotationTurns": 0,
     "frameCount": 12,
     "transitionMs": 80
-   }
-  ],
-  "rangedAttackScaleByView": [
-   null,
-   {
-    "player": 0.88,
-    "opponent": 0.875
-   }
-  ],
-  "movementPlayback": [
-   null,
-   {
-    "frameMs": 0,
-    "mode": "loop"
    }
   ],
   "idle": [
@@ -536,10 +571,26 @@ export const refaitesWiringV1 = {
     }
    }
   ],
+  "movementPlayback": [
+   null,
+   {
+    "frameMs": 0,
+    "mode": "loop"
+   }
+  ]
+ },
+ "crea_sylvorne": {
+  "rangedAttackScaleByView": [
+   null,
+   {
+    "player": 1.06,
+    "opponent": 1.194
+   }
+  ],
   "movement": [
    null,
    {
-    "assetId": "pack:capture:creature-requin-movement-opponent-v1",
+    "assetId": "pack:capture:creature-sylvorne-movement-opponent-v1",
     "mode": "sprite",
     "displayScale": 1,
     "rotationTurns": 0,
@@ -547,39 +598,6 @@ export const refaitesWiringV1 = {
     "transitionMs": 80
    }
   ],
-  "movementScaleByView": [
-   null,
-   {
-    "player": 0.88,
-    "opponent": 0.875
-   }
-  ],
-  "rangedAttackBack": [
-   null,
-   {
-    "assetId": "pack:capture:creature-requin-attack-player-v1",
-    "mode": "sprite",
-    "displayScale": 1,
-    "rotationTurns": 0,
-    "frameCount": 20,
-    "transitionMs": 80
-   }
-  ],
-  "ko": [
-   null,
-   {
-    "front": {
-     "mode": "sprite",
-     "assetId": "pack:capture:creature-requin-ko-opponent-v1"
-    },
-    "back": {
-     "mode": "sprite",
-     "assetId": "pack:capture:creature-requin-ko-player-v1"
-    }
-   }
-  ]
- },
- "crea_sylvorne": {
   "rangedAttack": [
    null,
    {
@@ -591,6 +609,37 @@ export const refaitesWiringV1 = {
     "transitionMs": 80
    }
   ],
+  "movementScaleByView": [
+   null,
+   {
+    "player": 1.06,
+    "opponent": 1.194
+   }
+  ],
+  "rangedAttackBack": [
+   null,
+   {
+    "assetId": "pack:capture:creature-sylvorne-attack-player-v1",
+    "mode": "sprite",
+    "displayScale": 1,
+    "rotationTurns": 0,
+    "frameCount": 21,
+    "transitionMs": 80
+   }
+  ],
+  "ko": [
+   null,
+   {
+    "front": {
+     "mode": "sprite",
+     "assetId": "pack:capture:creature-sylvorne-ko-opponent-v1"
+    },
+    "back": {
+     "mode": "sprite",
+     "assetId": "pack:capture:creature-sylvorne-ko-player-v1"
+    }
+   }
+  ],
   "movementBack": [
    null,
    {
@@ -600,20 +649,6 @@ export const refaitesWiringV1 = {
     "rotationTurns": 0,
     "frameCount": 12,
     "transitionMs": 80
-   }
-  ],
-  "rangedAttackScaleByView": [
-   null,
-   {
-    "player": 1.06,
-    "opponent": 1.194
-   }
-  ],
-  "movementPlayback": [
-   null,
-   {
-    "frameMs": 0,
-    "mode": "loop"
    }
   ],
   "idle": [
@@ -652,10 +687,36 @@ export const refaitesWiringV1 = {
     }
    }
   ],
-  "movement": [
+  "movementPlayback": [
    null,
    {
-    "assetId": "pack:capture:creature-sylvorne-movement-opponent-v1",
+    "frameMs": 0,
+    "mode": "loop"
+   }
+  ]
+ },
+ "veuve-jaune": {
+  "rangedAttackScaleByView": [
+   {
+    "player": 1.2,
+    "opponent": 1
+   },
+   {
+    "player": 1.314,
+    "opponent": 1.324
+   }
+  ],
+  "movement": [
+   {
+    "assetId": "pack:capture:creature-veuve-jaune-movement-opponent-5-20261125",
+    "mode": "sprite",
+    "displayScale": 1,
+    "rotationTurns": 3,
+    "frameCount": 1,
+    "transitionMs": 80
+   },
+   {
+    "assetId": "pack:capture:creature-veuve-jaune-movement-opponent-5-20261125",
     "mode": "sprite",
     "displayScale": 1,
     "rotationTurns": 0,
@@ -663,39 +724,6 @@ export const refaitesWiringV1 = {
     "transitionMs": 80
    }
   ],
-  "movementScaleByView": [
-   null,
-   {
-    "player": 1.06,
-    "opponent": 1.194
-   }
-  ],
-  "rangedAttackBack": [
-   null,
-   {
-    "assetId": "pack:capture:creature-sylvorne-attack-player-v1",
-    "mode": "sprite",
-    "displayScale": 1,
-    "rotationTurns": 0,
-    "frameCount": 21,
-    "transitionMs": 80
-   }
-  ],
-  "ko": [
-   null,
-   {
-    "front": {
-     "mode": "sprite",
-     "assetId": "pack:capture:creature-sylvorne-ko-opponent-v1"
-    },
-    "back": {
-     "mode": "sprite",
-     "assetId": "pack:capture:creature-sylvorne-ko-player-v1"
-    }
-   }
-  ]
- },
- "veuve-jaune": {
   "rangedAttack": [
    {
     "assetId": "pack:capture:creature-veuve-jaune-attack-opponent-6-20261125",
@@ -714,18 +742,46 @@ export const refaitesWiringV1 = {
     "transitionMs": 80
    }
   ],
-  "rangedAttackPlacement": [
+  "rangedAttackBack": [
+   {
+    "assetId": "pack:capture:creature-veuve-jaune-attack-player-9-20261125",
+    "mode": "sprite",
+    "displayScale": 1,
+    "rotationTurns": 0,
+    "frameCount": 1,
+    "transitionMs": 80
+   },
+   {
+    "assetId": "pack:capture:creature-veuve-jaune-attack-player-9-20261125",
+    "mode": "sprite",
+    "displayScale": 1,
+    "rotationTurns": 0,
+    "frameCount": 22,
+    "transitionMs": 80
+   }
+  ],
+  "movementScaleByView": [
+   {
+    "player": 1,
+    "opponent": 1
+   },
+   {
+    "player": 1.314,
+    "opponent": 1.324
+   }
+  ],
+  "ko": [
+   null,
    {
     "front": {
-     "x": 0,
-     "y": 0
+     "mode": "sprite",
+     "assetId": "pack:capture:creature-veuve-jaune-ko-opponent-v1"
     },
     "back": {
-     "x": 0,
-     "y": -20
+     "mode": "sprite",
+     "assetId": "pack:capture:creature-veuve-jaune-ko-player-v1"
     }
-   },
-   null
+   }
   ],
   "movementBack": [
    {
@@ -743,16 +799,6 @@ export const refaitesWiringV1 = {
     "rotationTurns": 0,
     "frameCount": 12,
     "transitionMs": 80
-   }
-  ],
-  "rangedAttackScaleByView": [
-   {
-    "player": 1.2,
-    "opponent": 1
-   },
-   {
-    "player": 1.314,
-    "opponent": 1.324
    }
   ],
   "idle": [
@@ -791,64 +837,18 @@ export const refaitesWiringV1 = {
     }
    }
   ],
-  "movement": [
-   {
-    "assetId": "pack:capture:creature-veuve-jaune-movement-opponent-5-20261125",
-    "mode": "sprite",
-    "displayScale": 1,
-    "rotationTurns": 3,
-    "frameCount": 1,
-    "transitionMs": 80
-   },
-   {
-    "assetId": "pack:capture:creature-veuve-jaune-movement-opponent-5-20261125",
-    "mode": "sprite",
-    "displayScale": 1,
-    "rotationTurns": 0,
-    "frameCount": 12,
-    "transitionMs": 80
-   }
-  ],
-  "movementScaleByView": [
-   {
-    "player": 1,
-    "opponent": 1
-   },
-   {
-    "player": 1.314,
-    "opponent": 1.324
-   }
-  ],
-  "rangedAttackBack": [
-   {
-    "assetId": "pack:capture:creature-veuve-jaune-attack-player-9-20261125",
-    "mode": "sprite",
-    "displayScale": 1,
-    "rotationTurns": 0,
-    "frameCount": 1,
-    "transitionMs": 80
-   },
-   {
-    "assetId": "pack:capture:creature-veuve-jaune-attack-player-9-20261125",
-    "mode": "sprite",
-    "displayScale": 1,
-    "rotationTurns": 0,
-    "frameCount": 22,
-    "transitionMs": 80
-   }
-  ],
-  "ko": [
-   null,
+  "rangedAttackPlacement": [
    {
     "front": {
-     "mode": "sprite",
-     "assetId": "pack:capture:creature-veuve-jaune-ko-opponent-v1"
+     "x": 0,
+     "y": 0
     },
     "back": {
-     "mode": "sprite",
-     "assetId": "pack:capture:creature-veuve-jaune-ko-player-v1"
+     "x": 0,
+     "y": -20
     }
-   }
+   },
+   null
   ]
  }
 };
