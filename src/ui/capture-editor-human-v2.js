@@ -90,7 +90,7 @@ import {captureStatIconV1} from "../assets/capture-ui-stat-icon-bindings-v1.js";
 import {
   GLOBAL_VISUAL_LIBRARY,
   globalVisualAssetUrl
-} from "../assets/global-visual-library.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-side-profiles-20261222-team-max-20261222-published-list-adventure-mirror-20261222-reglages-univers-20261222-roles-20261222-hero-look-20261222-published-retry-20261222-regles-univers-20261223-univers-mots-20261223-side-placement-20261223-stat-save-20261223-personnages-20261223-placements-20261223-summon-20261223-team-left-20261223-turns-20261223-rest-size-20261223-sons-20261223-sons2-20261223-golems-20261223-visuels-20261223-speciale-20261223-reglages-20261223-ephemus-20261224";
+} from "../assets/global-visual-library.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-side-profiles-20261222-team-max-20261222-published-list-adventure-mirror-20261222-reglages-univers-20261222-roles-20261222-hero-look-20261222-published-retry-20261222-regles-univers-20261223-univers-mots-20261223-side-placement-20261223-stat-save-20261223-personnages-20261223-placements-20261223-summon-20261223-team-left-20261223-turns-20261223-rest-size-20261223-sons-20261223-sons2-20261223-golems-20261223-visuels-20261223-speciale-20261223-reglages-20261223-ephemus-20261224-canalisation-20261225";
 import { captureReactionIconAssetIdV1 } from "../assets/capture-reaction-icon-presets-v1.js";
 import {
   capturePortableNativeSkillDraftsV1
@@ -134,14 +134,14 @@ import {
 } from "../catalogs/capture-creature-historical-loadout-v1.js";
 import {
   applyCaptureShowcaseAudioV1
-} from "../catalogs/capture-showcase-audio-v1.js?v=sons2-20261223-golems-20261223-visuels-20261223-speciale-20261223-reglages-20261223-ephemus-20261224";
+} from "../catalogs/capture-showcase-audio-v1.js?v=sons2-20261223-golems-20261223-visuels-20261223-speciale-20261223-reglages-20261223-ephemus-20261224-canalisation-20261225";
 import {
   CAPTURE_SHOWCASE_CREATURE_PRESET_FILES_V1
-} from "../catalogs/capture-showcase-creature-presets-v1.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-side-profiles-20261222-team-max-20261222-published-list-adventure-mirror-20261222-reglages-univers-20261222-roles-20261222-hero-look-20261222-published-retry-20261222-regles-univers-20261223-univers-mots-20261223-side-placement-20261223-stat-save-20261223-personnages-20261223-placements-20261223-summon-20261223-team-left-20261223-turns-20261223-rest-size-20261223-sons-20261223-sons2-20261223-golems-20261223-visuels-20261223-speciale-20261223-reglages-20261223-ephemus-20261224";
+} from "../catalogs/capture-showcase-creature-presets-v1.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-side-profiles-20261222-team-max-20261222-published-list-adventure-mirror-20261222-reglages-univers-20261222-roles-20261222-hero-look-20261222-published-retry-20261222-regles-univers-20261223-univers-mots-20261223-side-placement-20261223-stat-save-20261223-personnages-20261223-placements-20261223-summon-20261223-team-left-20261223-turns-20261223-rest-size-20261223-sons-20261223-sons2-20261223-golems-20261223-visuels-20261223-speciale-20261223-reglages-20261223-ephemus-20261224-canalisation-20261225";
 import {
   CAPTURE_SHOWCASE_SKILL_PRESET_FILES_V1,
   CAPTURE_SHOWCASE_RETIRED_NATIVE_SKILL_IDS_V1
-} from "../catalogs/capture-showcase-skill-presets-v1.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-side-profiles-20261222-team-max-20261222-published-list-adventure-mirror-20261222-reglages-univers-20261222-roles-20261222-hero-look-20261222-published-retry-20261222-regles-univers-20261223-univers-mots-20261223-side-placement-20261223-stat-save-20261223-personnages-20261223-placements-20261223-summon-20261223-team-left-20261223-turns-20261223-rest-size-20261223-sons-20261223-sons2-20261223-golems-20261223-visuels-20261223-speciale-20261223-reglages-20261223-ephemus-20261224";
+} from "../catalogs/capture-showcase-skill-presets-v1.js?v=liane-audio-r2-20261030-snowball-v46-20261031-stage-energy-boule-20261031-ice-author-r2-20261031-charged-effects-20261031-ice-ground-spike-fog-20261031-barrier-20261031-hud-20261031-wall-spatial-20261031-wall-state-20261031-wall-geometry-20261031-persistent-ice-walls-20261101-wall-live-r2-20261101-wall-placement-ux-20261101-wall-layer-scale-xy-20261101-wall-impact-20261101-wall-bestiary-hp-20261102-channel-ground-mine-filter-20261102-ice-channel-spikes-20261102-unified-effects-20261102-pique-glace-editor-20261102-ground-filter-20261102-attack-pose-hold-20261102-gorice-pique-furie-20261102-self-periodic-prose-20261102-author-three-wall-side-hp-20261103-wall-channel-loop-audio-20261103-phone-pc-author-offset-20261103-global-fx-phone-pc-20261103-wall-trajectory-phone-pc-20261103-wall-opponent-channel-safe-20261103-lumilo-attack-role-20261104-reference-elements-skill-id-20261104-dual-status-sprite-20261104-armure-pointe-import-20261105-visual-elements-20261105-ground-approach-steps-20261105-ai-charge-hold-20261105-barrier-dual-view-20261105-barrier-side-layout-20261105-burrow-visual-fields-20261107-sylvorne-showcase-media-20261111-sylvorne-editor-media-20261111-sylvorne-combat-visuals-20261111-ko-editor-20261217-sylvorne-fx-size-20261111-recolor-20261113-recolor-sliders-20261113-carglasse-20261206-feralune-20261213-idle-exclusive-20261215-manteor-20261218-balance-clash-20261219-personal-visuals-20261219-atb-side-20261219-balance-20261220-combat-resource-20261220-stat-effects-20261220-initiative-20261220-start-full-stat-icons-20261221-combat-test-20261222-side-profiles-20261222-team-max-20261222-published-list-adventure-mirror-20261222-reglages-univers-20261222-roles-20261222-hero-look-20261222-published-retry-20261222-regles-univers-20261223-univers-mots-20261223-side-placement-20261223-stat-save-20261223-personnages-20261223-placements-20261223-summon-20261223-team-left-20261223-turns-20261223-rest-size-20261223-sons-20261223-sons2-20261223-golems-20261223-visuels-20261223-speciale-20261223-reglages-20261223-ephemus-20261224-canalisation-20261225";
 import {
   CAPTURE_FX_STARTER_PROFILES_V1,
   captureFxStarterProfileByIdV1,
@@ -2356,6 +2356,32 @@ export function buildHumanCreatureDraftV3(fields) {
     const size = finiteNumber(fields?.visual?.[key] ?? 0, "Taille attaque spéciale");
     if (size !== 0) specialAttackScaleByView[view] = size;
   }
+  // Channel: loop while channeling, then one release; 0 follows the attack.
+  const channelSprite = (key) => specialSprite(optionalText(fields?.visual?.[key]));
+  const channelSprites = Object.entries({
+    channel: channelSprite("channelAssetId"), channelBack: channelSprite("channelBackAssetId"),
+    channelEnd: channelSprite("channelEndAssetId"), channelEndBack: channelSprite("channelEndBackAssetId")
+  }).filter(([, sprite]) => sprite !== null);
+  const hasChannel = channelSprites.some(([key]) => key === "channel" || key === "channelBack");
+  if (!hasChannel && channelSprites.length) {
+    throw new RangeError("La fin de canalisation demande une animation de canalisation");
+  }
+  const channelPlacement = {
+    front: {
+      x: finiteNumber(fields?.visual?.channelFrontOffsetX ?? 0, "Décalage X de la canalisation face"),
+      y: finiteNumber(fields?.visual?.channelFrontOffsetY ?? 0, "Décalage Y de la canalisation face")
+    },
+    back: {
+      x: finiteNumber(fields?.visual?.channelBackOffsetX ?? 0, "Décalage X de la canalisation dos"),
+      y: finiteNumber(fields?.visual?.channelBackOffsetY ?? 0, "Décalage Y de la canalisation dos")
+    }
+  };
+  const hasChannelPlacement = Object.values(channelPlacement).some(point => point.x !== 0 || point.y !== 0);
+  const channelScaleByView = {};
+  for (const [view, key] of [["player", "channelPlayerScale"], ["opponent", "channelOpponentScale"]]) {
+    const size = finiteNumber(fields?.visual?.[key] ?? 0, "Taille canalisation");
+    if (size !== 0) channelScaleByView[view] = size;
+  }
   const movementAssetId = optionalText(fields?.visual?.movementAssetId);
   const movementBackAssetId = optionalText(fields?.visual?.movementBackAssetId);
   const movementVisual = movementAssetId === null ? null : {
@@ -2473,7 +2499,7 @@ export function buildHumanCreatureDraftV3(fields) {
         : {
             ...base.presentation,
             version:
-              hasSpecialAttack ? 12 : hasIdleSettings ? 11 : (hasShadowOffset ? 10 : (hasAppearanceV9 ? 9 : (hasAppearanceV8 ? 8 : (hasAttackPlacement ? 7 : (rangedAttackBackVisual !== null ? 6 : (rangedAttackVisual !== null ? 5 : (movementVisual !== null ? 4 : (dodgeVisual === null ? 2 : 3)))))))),
+              hasChannel ? 13 : hasSpecialAttack ? 12 : hasIdleSettings ? 11 : (hasShadowOffset ? 10 : (hasAppearanceV9 ? 9 : (hasAppearanceV8 ? 8 : (hasAttackPlacement ? 7 : (rangedAttackBackVisual !== null ? 6 : (rangedAttackVisual !== null ? 5 : (movementVisual !== null ? 4 : (dodgeVisual === null ? 2 : 3)))))))),
             displayScale,
             ...(hasShadowOffset ? { shadowOffset } : {}),
             ...(fields?.viewOverrides == null ? {} : { viewOverrides: fields.viewOverrides }),
@@ -2487,7 +2513,7 @@ export function buildHumanCreatureDraftV3(fields) {
                 x: "50%",
                 y: "50%"
               },
-            ...((idleVisual === null && dodgeVisual === null && movementVisual === null && movementBackVisual === null && rangedAttackVisual === null && rangedAttackBackVisual === null && !hasSpecialAttack) ? {} : {
+            ...((idleVisual === null && dodgeVisual === null && movementVisual === null && movementBackVisual === null && rangedAttackVisual === null && rangedAttackBackVisual === null && !hasSpecialAttack && !hasChannel) ? {} : {
               visual: {
                 ...base.presentation.visual,
                 ...(idleVisual === null ? {} : { idle: idleVisual }),
@@ -2503,6 +2529,9 @@ export function buildHumanCreatureDraftV3(fields) {
                 ...(hasSpecialAttack && hasSpecialPlacement ? { specialAttackPlacement } : {}),
                 ...(hasSpecialAttack && Object.keys(specialAttackScaleByView).length
                   ? { specialAttackScaleByView } : {}),
+                ...Object.fromEntries(channelSprites),
+                ...(hasChannel && hasChannelPlacement ? { channelPlacement } : {}),
+                ...(hasChannel && Object.keys(channelScaleByView).length ? { channelScaleByView } : {}),
                 ...((hasAppearanceV8 || hasAppearanceV9) && movementScaleByView !== null ? { movementScaleByView } : {}),
                 ...(hasAppearanceV8 && attackScaleByView !== null ? { rangedAttackScaleByView: attackScaleByView } : {}),
                 ...((hasAppearanceV8 || hasAppearanceV9) && movementPlayback !== null ? { movementPlayback } : {})
@@ -4771,6 +4800,18 @@ function writeCreatureRecordFields(
       : spriteSize(v.specialAttackScaleByView.player, "player", true)],
     ["[data-creature-special-attack-opponent-scale]", v?.specialAttackScaleByView?.opponent == null ? 0
       : spriteSize(v.specialAttackScaleByView.opponent, "opponent", true)],
+    ["[data-creature-channel-visual]", v?.channel?.assetId ?? ""],
+    ["[data-creature-channel-back-visual]", v?.channelBack?.assetId ?? ""],
+    ["[data-creature-channel-end-visual]", v?.channelEnd?.assetId ?? ""],
+    ["[data-creature-channel-end-back-visual]", v?.channelEndBack?.assetId ?? ""],
+    ["[data-creature-channel-front-offset-x]", v?.channelPlacement?.front?.x ?? 0],
+    ["[data-creature-channel-front-offset-y]", v?.channelPlacement?.front?.y ?? 0],
+    ["[data-creature-channel-back-offset-x]", v?.channelPlacement?.back?.x ?? 0],
+    ["[data-creature-channel-back-offset-y]", v?.channelPlacement?.back?.y ?? 0],
+    ["[data-creature-channel-player-scale]", v?.channelScaleByView?.player == null ? 0
+      : spriteSize(v.channelScaleByView.player, "player", true)],
+    ["[data-creature-channel-opponent-scale]", v?.channelScaleByView?.opponent == null ? 0
+      : spriteSize(v.channelScaleByView.opponent, "opponent", true)],
     [
       "[data-creature-audio-attack]",
       creatureAudioAssetId(
@@ -5019,6 +5060,16 @@ function prepareNewCreatureDraftFields(
     ["[data-creature-special-back-offset-y]", 0],
     ["[data-creature-special-attack-player-scale]", 0],
     ["[data-creature-special-attack-opponent-scale]", 0],
+    ["[data-creature-channel-visual]", ""],
+    ["[data-creature-channel-back-visual]", ""],
+    ["[data-creature-channel-end-visual]", ""],
+    ["[data-creature-channel-end-back-visual]", ""],
+    ["[data-creature-channel-front-offset-x]", 0],
+    ["[data-creature-channel-front-offset-y]", 0],
+    ["[data-creature-channel-back-offset-x]", 0],
+    ["[data-creature-channel-back-offset-y]", 0],
+    ["[data-creature-channel-player-scale]", 0],
+    ["[data-creature-channel-opponent-scale]", 0],
     ["[data-creature-audio-attack]", ""],
     ["[data-creature-audio-movement]", ""],
     ["[data-creature-audio-movement-mode]", "once"],
@@ -10736,6 +10787,22 @@ function readCreatureFields(
       specialAttackOpponentScale: numericValue(root, "[data-creature-special-attack-opponent-scale]") === 0
         ? 0 : captureCreatureSpriteScaleFromEditorV1(
           numericValue(root, "[data-creature-special-attack-opponent-scale]"),
+          captureCreatureEditorBaseScaleV1(root, "opponent")),
+      channelAssetId: selectedValue(root, "[data-creature-channel-visual]"),
+      channelBackAssetId: selectedValue(root, "[data-creature-channel-back-visual]"),
+      channelEndAssetId: selectedValue(root, "[data-creature-channel-end-visual]"),
+      channelEndBackAssetId: selectedValue(root, "[data-creature-channel-end-back-visual]"),
+      channelFrontOffsetX: numericValue(root, "[data-creature-channel-front-offset-x]"),
+      channelFrontOffsetY: numericValue(root, "[data-creature-channel-front-offset-y]"),
+      channelBackOffsetX: numericValue(root, "[data-creature-channel-back-offset-x]"),
+      channelBackOffsetY: numericValue(root, "[data-creature-channel-back-offset-y]"),
+      channelPlayerScale: numericValue(root, "[data-creature-channel-player-scale]") === 0
+        ? 0 : captureCreatureSpriteScaleFromEditorV1(
+          numericValue(root, "[data-creature-channel-player-scale]"),
+          captureCreatureEditorBaseScaleV1(root, "player")),
+      channelOpponentScale: numericValue(root, "[data-creature-channel-opponent-scale]") === 0
+        ? 0 : captureCreatureSpriteScaleFromEditorV1(
+          numericValue(root, "[data-creature-channel-opponent-scale]"),
           captureCreatureEditorBaseScaleV1(root, "opponent"))
     },
     sockets: socketList(sockets),

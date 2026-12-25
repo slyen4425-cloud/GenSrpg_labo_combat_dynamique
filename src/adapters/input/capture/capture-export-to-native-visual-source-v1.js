@@ -303,6 +303,25 @@ export function adaptCaptureExportToNativeVisualSourceV1({
     });
   }
 
+  // Looping while a skill is channeled, then once at the end. Size and offsets
+  // follow the attack ones unless the author gave the channel its own.
+  function channelFxFor(binding, key, view = "front") {
+    if (binding.version < 13) return null;
+    const slot = binding.visual?.[view === "back" ? key + "Back" : key] ?? null;
+    if (!slot) return null;
+    const camera = view === "back" ? "player" : "opponent";
+    const source = movementFxFor({ version: 4, visual: { movement: slot } });
+    const placement = binding.visual?.channelPlacement?.[view] ??
+      binding.visual?.rangedAttackPlacement?.[view] ?? null;
+    const scale = binding.visual?.channelScaleByView?.[camera] ??
+      binding.visual?.rangedAttackScaleByView?.[camera];
+    return Object.freeze({
+      ...source,
+      ...(placement === null ? {} : { offsetX: placement.x, offsetY: placement.y }),
+      ...(scale === undefined ? {} : { displayScale: scale })
+    });
+  }
+
   const creatureById = new Map(
     captureExport.creatures.map((creature) => [
       creature.id,
@@ -343,7 +362,11 @@ export function adaptCaptureExportToNativeVisualSourceV1({
         rangedAttackFx: null,
         rangedAttackBackFx: null,
         specialAttackFx: null,
-        specialAttackBackFx: null
+        specialAttackBackFx: null,
+        channelFx: null,
+        channelBackFx: null,
+        channelEndFx: null,
+        channelEndBackFx: null
       });
     }
 
@@ -459,7 +482,11 @@ export function adaptCaptureExportToNativeVisualSourceV1({
       rangedAttackFx: rangedAttackFxFor(binding),
       rangedAttackBackFx: rangedAttackFxFor(binding, "back"),
       specialAttackFx: specialAttackFxFor(binding),
-      specialAttackBackFx: specialAttackFxFor(binding, "back")
+      specialAttackBackFx: specialAttackFxFor(binding, "back"),
+      channelFx: channelFxFor(binding, "channel"),
+      channelBackFx: channelFxFor(binding, "channel", "back"),
+      channelEndFx: channelFxFor(binding, "channelEnd"),
+      channelEndBackFx: channelFxFor(binding, "channelEnd", "back")
     });
   });
 

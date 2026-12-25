@@ -4,7 +4,7 @@ import { normalizeVisualActor } from "../contracts/visual-actor.js";
 import { planAnimation,planAuthoredCreatureKoV1 } from "../core/animation/plan-animation.js?v=ground-approach-steps-20261105";
 import { createProfileRegistry } from "../core/profiles/profile-registry.js";
 import { createDomActorRenderer } from "../adapters/renderer/dom-actor-renderer.js";
-import { createDomCreatureMovementVisualV1 } from "../adapters/renderer/dom-creature-movement-visual-v1.js?v=idle-exclusive-20261215-manteor-20261218-rest-size-20261223-sons-20261223-sons2-20261223-golems-20261223-visuels-20261223-speciale-20261223-reglages-20261223-ephemus-20261224";
+import { createDomCreatureMovementVisualV1 } from "../adapters/renderer/dom-creature-movement-visual-v1.js?v=idle-exclusive-20261215-manteor-20261218-rest-size-20261223-sons-20261223-sons2-20261223-golems-20261223-visuels-20261223-speciale-20261223-reglages-20261223-ephemus-20261224-canalisation-20261225";
 import {
   groundShadowLayoutFromOpaqueMaskV2,projectGroundShadowAppearanceV1
 } from "../adapters/renderer/dom-ground-shadow-v2.js";
@@ -71,6 +71,13 @@ export function creatureSpecialOnlyAppearanceForViewV1(meta, view) {
 export function creatureSpecialAppearanceForViewV1(meta, view) {
   return creatureSpecialOnlyAppearanceForViewV1(meta, view) ??
     creatureRangedAppearanceForViewV1(meta, view);
+}
+
+// Channel loop ("channel") and release ("channelEnd"); null without one.
+export function creatureChannelAppearanceForViewV1(meta, view, key = "channel") {
+  if (view === "player") return meta?.[key + "BackFx"] ?? meta?.[key + "Fx"] ?? null;
+  if (view === "opponent") return meta?.[key + "Fx"] ?? null;
+  throw new RangeError("unknown creature view");
 }
 
 // An ultimate strip keeps its own length, inside readable bounds, instead of
@@ -773,7 +780,11 @@ export async function mountCombatDemo({
       // A non-lethal hit cannot restart idle over an unbroken channel pose.
       return Promise.resolve({ status: "held" });
     }
-    if (type === "attack" && metadata?.holdAttackPose === true && heldAttack) {
+    // A charged cast holds its attack pose until the channel itself starts.
+    const channelTakesOver = heldAttack && !heldAttack.channel &&
+      metadata?.useChannelAppearance === true &&
+      Boolean(creatureChannelAppearanceForViewV1(slot.meta, slot.view)?.url);
+    if (type === "attack" && metadata?.holdAttackPose === true && heldAttack && !channelTakesOver) {
       return Promise.resolve({ status: "held" });
     }
     if (heldAttack && type !== "defense" && type !== "hit") {
@@ -844,10 +855,12 @@ export async function mountCombatDemo({
       // The slot's real camera view chooses the pose. A V5 single-sprite
       // creature continues using its original rangedAttackFx for both sides.
       const useSpecial = metadata?.useSpecialAppearance === true;
-      const rangedVisual = useSpecial
+      const holdAttackPose = type === "attack" && metadata?.holdAttackPose === true;
+      const channelVisual = holdAttackPose && metadata?.useChannelAppearance === true
+        ? creatureChannelAppearanceForViewV1(slot.meta, slot.view) : null;
+      const rangedVisual = channelVisual?.url ? channelVisual : useSpecial
         ? creatureSpecialAppearanceForViewV1(slot.meta, slot.view)
         : creatureRangedAppearanceForViewV1(slot.meta, slot.view);
-      const holdAttackPose = type === "attack" && metadata?.holdAttackPose === true;
       const planMs = plan.segments.reduce((sum, segment) => sum + segment.durationMs, 0);
       // Only a real special sprite gets the longer, whole-strip playback.
       const specialMs = useSpecial && !holdAttackPose &&
@@ -859,7 +872,8 @@ export async function mountCombatDemo({
         metadata?.useRangedAppearance === true &&
         rangedVisual?.url
           ? slot.playMovementAppearance(
-              holdAttackPose ? { ...rangedVisual, playbackMode: "hold-last" }
+              holdAttackPose ? (channelVisual?.url ? { ...rangedVisual, playbackMode: "loop" }
+                : { ...rangedVisual, playbackMode: "hold-last" })
                 : specialMs ? { ...rangedVisual, playbackMode: "stretch" } : rangedVisual,
               specialMs || planMs,
               sideSpriteMirror ? slot.sideDirection : (slot.view === "player" ? 1 : -1)
@@ -884,7 +898,7 @@ export async function mountCombatDemo({
       }
 
       if (holdAttackPose) {
-        heldAttackBySlot.set(slotKey, { appearance: rangedAppearance });
+        heldAttackBySlot.set(slotKey, { appearance: rangedAppearance, channel: Boolean(channelVisual?.url) });
       }
       const finished = specialMs && rangedAppearance
         ? Promise.all([handle.finished,
@@ -1251,13 +1265,30 @@ export async function mountCombatDemo({
     return heldAttackBySlot.has(slotKey);
   }
 
-  function releaseHeldAttackPoseFor(slotKey) {
+  function releaseHeldAttackPoseFor(slotKey, { playChannelEnd = false } = {}) {
     const held = heldAttackBySlot.get(slotKey);
     if (!held) return false;
     heldAttackBySlot.delete(slotKey);
     held.appearance?.cancel?.();
     const slot = slotOf(slotKey);
-    if (slot.visible) startIdleFor(slotKey);
+    if (!slot.visible) return true;
+    const end = playChannelEnd && held.channel
+      ? creatureChannelAppearanceForViewV1(slot.meta, slot.view, "channelEnd") : null;
+    if (!end?.url) {
+      startIdleFor(slotKey);
+      return true;
+    }
+    // Any later gesture replaces the release and keeps ownership of the pose.
+    const gesture = nextGesture(slotKey);
+    const durationMs = creatureSpecialAttackDurationMsV1(end);
+    const appearance = slot.playMovementAppearance(
+      { ...end, playbackMode: "stretch" }, durationMs,
+      sideSpriteMirror ? slot.sideDirection : (slot.view === "player" ? 1 : -1));
+    globalThis.setTimeout(() => {
+      if (disposed || gestureBySlot.get(slotKey) !== gesture) return;
+      appearance?.cancel?.();
+      if (slot.visible) startIdleFor(slotKey);
+    }, durationMs);
     return true;
   }
 
@@ -1733,6 +1764,10 @@ function createSlot({
       meta.rangedAttackBackFx ?? null,
       meta.specialAttackFx ?? null,
       meta.specialAttackBackFx ?? null,
+      meta.channelFx ?? null,
+      meta.channelBackFx ?? null,
+      meta.channelEndFx ?? null,
+      meta.channelEndBackFx ?? null,
       meta.idleFxByView?.[view] ?? null,
       meta.koFxByView?.[view] ?? null
     );

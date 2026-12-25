@@ -28,7 +28,7 @@ test("RED: author original Gorice V9 is the exact single published transfer, wit
  const d=JSON.parse(published);
  assert.equal(d.schema,"capture-creature-transfer-v1");
  assert.equal(d.draft.id,"gorice");
- assert.equal(d.draft.presentation.version,11);
+ assert.equal(d.draft.presentation.version,13); // 13 = channel appearance wired on 2026-12-25
  assert.equal(d.draft.presentation.visual.idle.mode,"both");
  assert.equal(d.draft.presentation.visual.movementBack.assetId,
   "pack:capture:creature-gorille-des-glaces-movement-player-12-v1");
