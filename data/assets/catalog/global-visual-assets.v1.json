@@ -5747,7 +5747,7 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/selachombre/release-v1/icon-opponent.webp",
+        "file": "capture/creatures/selachombre/release-v1/icon-medallion.webp",
         "mime": "image/webp"
       },
       "compatibility": {
@@ -5840,7 +5840,7 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/scarabacier/release-v1/icon-opponent.webp",
+        "file": "capture/creatures/scarabacier/release-v1/icon-medallion.webp",
         "mime": "image/webp"
       },
       "compatibility": {
@@ -9006,7 +9006,7 @@
     },
     {
       "id": "pack:capture:creature-heriplante-icon-01",
-      "label": "Hériplante — icon",
+      "label": "Hériplante — icône",
       "assetType": "portrait",
       "mediaType": "image",
       "category": "ui",
@@ -9024,8 +9024,8 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/heriplante/runtime/heriplante_icone.png",
-        "mime": "image/png"
+        "file": "capture/creatures/heriplante/release-v1/icon-medallion.webp",
+        "mime": "image/webp"
       },
       "compatibility": {
         "uses": [
@@ -13704,7 +13704,7 @@
     },
     {
       "id": "pack:capture:creature-pourpre-icon-01",
-      "label": "Créature pourpre (modèle visuel) — icon",
+      "label": "Créature pourpre — icône",
       "assetType": "portrait",
       "mediaType": "image",
       "category": "ui",
@@ -13717,12 +13717,12 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / validé 2026-11-12",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/creature_pourpre/runtime/creature_pourpre_icone.png",
-        "mime": "image/png"
+        "file": "capture/creatures/pourpre/release-v1/icon-medallion.webp",
+        "mime": "image/webp"
       },
       "compatibility": {
         "uses": [
