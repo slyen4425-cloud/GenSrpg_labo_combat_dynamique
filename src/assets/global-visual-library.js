@@ -22,8 +22,8 @@ export function globalVisualAssetUrl(relativePath) {
   // A Release-backed file is physically staged exactly once by the canonical
   // Pages publisher; the catalogue still owns its stable ID and logical path.
   // Never try raw Git for these new media (no binaries committed there).
-  if (/^capture\/creatures\/(?:(?:veldra|braisombre|golem-moussu)\/release-v2|voltige\/release-v3|cheval-de-feu\/release-v8|manteor\/release-v1|(?:gravok|fonderak|astrolithe|ephemus|gemmor|gorice|lumilo|scarabacier|selachombre|sylvorne|veuve-jaune)\/release-v1)\//.test(relativePath)) {
-    if (!/^capture\/creatures\/(?:(?:veldra|braisombre|golem-moussu)\/release-v2|voltige\/release-v3|cheval-de-feu\/release-v8|manteor\/release-v1|(?:gravok|fonderak|astrolithe|ephemus|gemmor|gorice|lumilo|scarabacier|selachombre|sylvorne|veuve-jaune)\/release-v1)\/[a-z0-9.-]+$/.test(relativePath))
+  if (/^capture\/creatures\/(?:(?:veldra|braisombre|golem-moussu)\/release-v2|voltige\/release-v3|cheval-de-feu\/release-v8|manteor\/release-v1|(?:gravok|fonderak|astrolithe|ephemus|gemmor|gorice|lumilo|scarabacier|selachombre|sylvorne|veuve-jaune|heriplante|pourpre)\/release-v1)\//.test(relativePath)) {
+    if (!/^capture\/creatures\/(?:(?:veldra|braisombre|golem-moussu)\/release-v2|voltige\/release-v3|cheval-de-feu\/release-v8|manteor\/release-v1|(?:gravok|fonderak|astrolithe|ephemus|gemmor|gorice|lumilo|scarabacier|selachombre|sylvorne|veuve-jaune|heriplante|pourpre)\/release-v1)\/[a-z0-9.-]+$/.test(relativePath))
       throw new TypeError("Invalid creature release media path");
     return new URL(relativePath,"https://slyen4425-cloud.github.io/gensrpg-media/assets/library/").href;
   }
