@@ -13,7 +13,7 @@ for(const name of ['requin','scarabacier','venombre']){
         const redrawn=catalog.assets.filter(a=>a.id==='pack:capture:creature-'+name+'-'+role+'-01');
         assert.equal(redrawn.length,1);
         assert.equal(redrawn[0].resource.file,'capture/creatures/'+(name==='requin'?'selachombre':name)+'/release-v1/'+
-          (role==='icon'?'icon-opponent':'model-'+role)+'.webp');
+          (role==='icon'?'icon-medallion':'model-'+role)+'.webp');
         assert.equal(meta.assetIds[role],redrawn[0].id);
         assert.equal(existsSync(new URL('assets/library/capture/creatures/'+name+'/runtime/'+name+'_'+role+'.webp',root)),false);
         continue;
