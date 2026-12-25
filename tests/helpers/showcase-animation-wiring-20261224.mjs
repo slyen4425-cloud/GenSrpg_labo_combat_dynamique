@@ -2,6 +2,7 @@
 // 2026-12-24. Each wired value is checked exactly, then the previous one is put
 // back so that the historical Git blobs still guard every other field.
 import assert from "node:assert/strict";
+import {beforeRefaitesV1} from "./showcase-refaites-20261225.mjs";
 // id -> visual field -> [previous value or null, wired value]
 export const animationWiringV1 = {
  "crea_nat_1": {
@@ -248,7 +249,8 @@ export const animationWiringV1 = {
   ]
  }
 };
-export function beforeAnimationWiringV1(record) {
+export function beforeAnimationWiringV1(input) {
+ const record=beforeRefaitesV1(input);
  const fields=animationWiringV1[record?.draft?.id];
  if(!fields)return record;
  const restored=JSON.parse(JSON.stringify(record));

@@ -1,3 +1,4 @@
+import {beforeRefaitesTextV1} from "../helpers/showcase-refaites-20261225.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
@@ -11,7 +12,7 @@ import {importMonsterCaptureStatValuesV1} from "../../src/adapters/input/capture
 import {capturePortableNativeSkillDraftsV1} from "../../src/catalogs/capture-portable-native-skill-catalog-v1.js";
 import {captureComplexNativeSkillDraftsV1} from "../../src/catalogs/capture-complex-native-skill-catalog-v1.js";
 
-const read=path=>readFile(new URL("../../"+path,import.meta.url),"utf8");
+const read=async path=>beforeRefaitesTextV1(await readFile(new URL("../../"+path,import.meta.url),"utf8"));
 const scaraPath="data/capture/showcase/crea_scar_2.capture-creature-transfer-v1.json";
 const registryPath="data/capture/monster-capture-stat-registry.v1.json";
 const archivePath="data/capture/source-exports/gensrpg-capture-database-creature-crea_scar_2-2026-10-18.json";

@@ -206,13 +206,13 @@
           "frontAssetId": "pack:capture:creature-gorille-des-glaces-idle-opponent-gif-v1",
           "backAssetId": "pack:capture:creature-gorille-des-glaces-idle-player-gif-v1",
           "front": {
-            "displayScale": 1.2,
+            "displayScale": 1.225,
             "offsetX": 0,
             "offsetY": 0,
             "frameSpeedMultiplier": 1
           },
           "back": {
-            "displayScale": 1.2,
+            "displayScale": 1.233,
             "offsetX": 0,
             "offsetY": 0,
             "frameSpeedMultiplier": 1
@@ -224,6 +224,16 @@
           "durationMs": 500,
           "offsetX": 0,
           "offsetY": 0
+        },
+        "ko": {
+          "front": {
+            "mode": "sprite",
+            "assetId": "pack:capture:creature-gorille-des-glaces-ko-opponent-v1"
+          },
+          "back": {
+            "mode": "sprite",
+            "assetId": "pack:capture:creature-gorille-des-glaces-ko-player-v1"
+          }
         }
       },
       "sockets": [

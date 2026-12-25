@@ -1,3 +1,4 @@
+import {beforeRefaitesTextV1} from "../helpers/showcase-refaites-20261225.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
@@ -130,7 +131,7 @@ test("one battle presentation renderer owns authored idle transforms and frame d
  assert.match(renderer,/decodedGifByUrl\.clear\(\)/);
 });
 test("submitted Veuve jaune animation references are preserved in one canonical showcase",()=>{
- const value=JSON.parse(readFileSync(new URL("../../data/capture/showcase/veuve-jaune.capture-creature-transfer-v1.json",import.meta.url),"utf8"));
+ const value=JSON.parse(beforeRefaitesTextV1(readFileSync(new URL("../../data/capture/showcase/veuve-jaune.capture-creature-transfer-v1.json",import.meta.url),"utf8")));
  assert.equal(value.draft.presentation.subjectId,"veuve-jaune");
  assert.equal(value.draft.presentation.visual.movement.assetId,"pack:capture:creature-veuve-jaune-movement-opponent-5-20261125");
  assert.equal(value.draft.presentation.visual.movementBack.assetId,"pack:capture:creature-veuve-jaune-movement-player-6-20261125");

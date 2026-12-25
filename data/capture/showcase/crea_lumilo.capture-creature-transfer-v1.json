@@ -161,13 +161,13 @@
           "frontAssetId": "pack:capture:creature-renard-magique-dore-idle-opponent-gif-v1",
           "backAssetId": "pack:capture:creature-renard-magique-dore-idle-player-gif-v1",
           "front": {
-            "displayScale": 1.2,
+            "displayScale": 1.237,
             "offsetX": 0,
             "offsetY": 0,
             "frameSpeedMultiplier": 1
           },
           "back": {
-            "displayScale": 1.2,
+            "displayScale": 1.241,
             "offsetX": 0,
             "offsetY": 0,
             "frameSpeedMultiplier": 1
@@ -181,16 +181,16 @@
           "offsetY": 0
         },
         "movementBack": {
-          "assetId": "pack:capture:creature-renard-magique-dore-movement-player-12-v1",
+          "assetId": "pack:capture:creature-renard-magique-dore-movement-player-v1",
           "mode": "sprite",
           "displayScale": 1,
-          "rotationTurns": 3,
+          "rotationTurns": 0,
           "frameCount": 12,
           "transitionMs": 80
         },
         "movementScaleByView": {
-          "player": 1.567,
-          "opponent": 1
+          "player": 1.241,
+          "opponent": 1.237
         },
         "movementPlayback": {
           "frameMs": 0,
@@ -201,20 +201,38 @@
           "mode": "sprite",
           "displayScale": 1,
           "rotationTurns": 0,
-          "frameCount": 12,
+          "frameCount": 20,
           "transitionMs": 80
         },
         "rangedAttackScaleByView": {
-          "player": 0.931,
-          "opponent": 1.474
+          "player": 1.241,
+          "opponent": 1.237
         },
         "rangedAttackBack": {
-          "assetId": "pack:capture:creature-renard-magique-dore-player-01",
-          "mode": "static",
+          "assetId": "pack:capture:creature-renard-magique-dore-movement-player-12-v1",
+          "mode": "sprite",
           "displayScale": 1,
           "rotationTurns": 0,
-          "frameCount": 1,
+          "frameCount": 20,
           "transitionMs": 80
+        },
+        "movement": {
+          "assetId": "pack:capture:creature-renard-magique-dore-movement-opponent-v1",
+          "mode": "sprite",
+          "displayScale": 1,
+          "rotationTurns": 0,
+          "frameCount": 12,
+          "transitionMs": 80
+        },
+        "ko": {
+          "front": {
+            "mode": "sprite",
+            "assetId": "pack:capture:creature-renard-magique-dore-ko-opponent-v1"
+          },
+          "back": {
+            "mode": "sprite",
+            "assetId": "pack:capture:creature-renard-magique-dore-ko-player-v1"
+          }
         }
       },
       "sockets": [

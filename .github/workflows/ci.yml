@@ -55,10 +55,8 @@ jobs:
         run: node tests/browser/capture-ice-wall-persistent-atlas-smoke.mjs
       - name: Real Chromium Gorice player/opponent official movement 12f media and resolver
         run: node tests/browser/capture-gorice-movement-media-smoke.mjs
-      - name: Real Chromium Renard magique dore official 12f movement and resolver
-        run: node tests/browser/capture-renard-dore-movement-media-smoke.mjs
-      - name: Real Chromium Lumilo opponent attack official 12f and once playback
-        run: node tests/browser/capture-renard-dore-attack-opponent-media-smoke.mjs
+      - name: Real Chromium redrawn animations (2026-12-25) decode from the media site
+        run: node tests/browser/capture-redrawn-animations-media-smoke.mjs
       - name: Real Chromium Heriplante player attack and movement 12f from official catalog
         run: node tests/browser/capture-heriplante-player-animations-media-smoke.mjs
       - name: Real Chromium Heriplante opponent attack 12f from official catalog
