@@ -14,7 +14,7 @@ const get=url=>{
 const catalog=JSON.parse(get(GLOBAL_VISUAL_LIBRARY.catalogUrl).toString("utf8"));
 const redrawn=/^capture\/creatures\/(gemmor|gorice|lumilo|scarabacier|selachombre|sylvorne|veuve-jaune)\/release-v1\//;
 const rows=catalog.assets.filter(a=>redrawn.test(a.resource?.file??""));
-if(rows.length!==68)throw Error("Redrawn catalogue rows: "+rows.length);
+if(rows.length!==72)throw Error("Redrawn catalogue rows: "+rows.length);
 const bytes=rows.map(a=>get(globalVisualAssetUrl(a.resource.file)));
 const expected=rows.map(a=>[a.id,a.resource.format==="sprite-strip"?512*a.resource.frameCount:512]);
 const html='<!doctype html><body><script type="module">try{const list='+JSON.stringify(expected)+';'+
