@@ -12,7 +12,7 @@ import {captureEditorAssetMatchesRoleV1,buildHumanCreatureDraftV3} from "../../s
 
 const author=JSON.parse(readFileSync(new URL("../../data/capture/showcase/crea_foudrillon.capture-creature-transfer-v1.json",import.meta.url),"utf8"));
 // Deliberately test a historical V10 binding, even when the published author card is now V11.
-const {idle:publishedIdle,...oldVisual}=author.draft.presentation.visual;
+const {idle:publishedIdle,ko:publishedKo,...oldVisual}=author.draft.presentation.visual;
 const old={...author.draft.presentation,version:10,visual:oldVisual};
 
 test("idle uses engine by default and accepts GIF only, combined, and dual-view author modes",()=>{

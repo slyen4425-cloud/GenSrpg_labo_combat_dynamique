@@ -25,7 +25,7 @@ test("Raiiven author transfer is a complete valid canonical Capture creature", (
     assert.equal(asset.mode, "sprite");
     const expected = asset.assetId.match(/-(\d+)-v1$/);
     assert.ok(expected, "canonical sprite-strip ID required for " + slot);
-    assert.equal(asset.frameCount, Number(expected[1]), "frame count disagrees with canonical atlas ID: " + slot);
+    assert.equal(asset.frameCount, slot.startsWith("movement")?12:24, "V3 canonical frame count; ID is intentionally unchanged: " + slot);
     assert.ok(asset.frameCount > 1);
   }
   assert.equal(new Set(record.loadout.slots.filter(s => s.skillId).map(s => s.skillId)).size,

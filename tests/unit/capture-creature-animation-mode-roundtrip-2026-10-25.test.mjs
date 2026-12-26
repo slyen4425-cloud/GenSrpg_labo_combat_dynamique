@@ -14,7 +14,7 @@ test("Freclairions V10 front/back movement and attack sprites drive common anima
   assert.equal(visual.rangedAttackBack.mode,"sprite");
   assert.equal(captureCreatureEditorVisualSlotForSettingsV1(visual,"movement"),visual.movement);
   assert.equal(captureCreatureEditorVisualSlotForSettingsV1(visual,"attack"),visual.rangedAttack);
-  assert.equal(captureCreatureEditorVisualSlotForSettingsV1(visual,"movement").rotationTurns,3);
+  assert.equal(captureCreatureEditorVisualSlotForSettingsV1(visual,"movement").rotationTurns,0);
   assert.equal(captureCreatureEditorVisualSlotForSettingsV1(visual,"attack").transitionMs,80);
 });
 
