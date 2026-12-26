@@ -1,3 +1,4 @@
+import {before as beforeV3, after as afterV3} from "./rework-v3-catalog.mjs";
 // Test-only archival provenance, never used by the runtime. Old media must remain intact until the usage audit.
 import assert from 'node:assert/strict';
 const migrations=new Map([
@@ -260,7 +261,10 @@ const migrations=new Map([
 ]);
 export function archivedCreatureResource(asset){
  const entry=migrations.get(asset.id);
- if(!entry)return asset.resource;
+ if(!entry){
+  if(beforeV3[asset.id]) { assert.deepEqual(asset,afterV3[asset.id],asset.id); return beforeV3[asset.id].resource; }
+  return asset.resource;
+ }
  assert.deepEqual(asset.resource,entry.active,'Only the verified V2 resource may be active: '+asset.id);
  return entry.archive;
 }

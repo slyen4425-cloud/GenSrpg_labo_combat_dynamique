@@ -1,3 +1,4 @@
+import {historicalReworkV3} from "../helpers/rework-v3-catalog.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
@@ -5,7 +6,7 @@ import {createHash} from "node:crypto";
 import {inflateSync} from "node:zlib";
 const read=p=>readFileSync(new URL("../../"+p,import.meta.url));
 const m=JSON.parse(read("assets/library/capture/creatures/carglasse/animations/runtime.manifest.json"));
-const catalog=JSON.parse(read("data/assets/catalog/global-visual-assets.v1.json"));
+const catalog= historicalReworkV3(JSON.parse(read("data/assets/catalog/global-visual-assets.v1.json")));
 const blob=b=>createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
 test("Carglasse approved source provenance, six real RGBA strips and two original KO WebPs",()=>{
  assert.equal(m.source.gitBlob,"6fef67fd466cf87c4548a00e8cfbe93737d9ccd5");

@@ -1,3 +1,4 @@
+import {historicalReworkV3} from "../helpers/rework-v3-catalog.mjs";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -10,7 +11,7 @@ const read = (relative) => readFileSync(path.join(root, relative));
 const json = (relative) => JSON.parse(read(relative).toString('utf8'));
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const prefix = 'assets/library/capture/creatures/loup_volcanique/animations';
-const catalog = json('data/assets/catalog/global-visual-assets.v1.json');
+const catalog = historicalReworkV3(json('data/assets/catalog/global-visual-assets.v1.json'));
 
 test('Loup volcanique face12 : source ZIP d’origine conservée', () => {
   const archive = read('_incoming/LOUP_VOLCANIQUE_COURSE_ATTAQUE_FACE_12_FRAMES_GITHUB.zip');

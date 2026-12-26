@@ -14,9 +14,9 @@
     "workBranchesAreNotRuntimeSources": true
   },
   "counts": {
-    "assets": 755,
+    "assets": 765,
     "icons": 217,
-    "sprites": 472,
+    "sprites": 482,
     "fx": 2,
     "portraits": 34,
     "backgrounds": 30,
@@ -6328,7 +6328,7 @@
     },
     {
       "id": "pack:capture:creature-loup-volcanique-movement-face-12-v1",
-      "label": "Loup volcanique — course face (12 frames)",
+      "label": "Loup volcanique V3 — movement opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -6345,15 +6345,15 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSrpG / user-approved 2026-10-21",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/loup_volcanique/animations/movement/face/atlases/loup_volcanique_movement_face_12_atlas.webp",
+        "file": "capture/creatures/loup-volcanique/release-v10/movement-opponent-strip.webp",
         "format": "sprite-strip",
         "mime": "image/webp",
         "frameCount": 12,
-        "frameMs": 80,
+        "frameMs": 45,
         "playbackMode": "loop"
       },
       "compatibility": {
@@ -6366,7 +6366,7 @@
     },
     {
       "id": "pack:capture:creature-loup-volcanique-attack-face-12-v1",
-      "label": "Loup volcanique — attaque face (12 frames)",
+      "label": "Loup volcanique V3 — attack opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -6383,15 +6383,15 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSrpG / user-approved 2026-10-21",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/loup_volcanique/animations/attack/face/atlases/loup_volcanique_attack_face_12_atlas.webp",
+        "file": "capture/creatures/loup-volcanique/release-v10/attack-opponent-strip.webp",
         "format": "sprite-strip",
         "mime": "image/webp",
-        "frameCount": 12,
-        "frameMs": 99,
+        "frameCount": 25,
+        "frameMs": 60,
         "playbackMode": "once"
       },
       "compatibility": {
@@ -6404,7 +6404,7 @@
     },
     {
       "id": "pack:capture:creature-loup-volcanique-movement-dos-12-v1",
-      "label": "Loup volcanique — course dos (12 frames)",
+      "label": "Loup volcanique V3 — movement player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -6422,15 +6422,15 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSrpG / animation approuvée 2026-10-21",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/loup_volcanique/animations/movement/dos/atlases/loup_volcanique_movement_dos_sprite_strip.webp",
+        "file": "capture/creatures/loup-volcanique/release-v10/movement-player-strip.webp",
         "format": "sprite-strip",
         "mime": "image/webp",
         "frameCount": 12,
-        "frameMs": 80,
+        "frameMs": 45,
         "playbackMode": "loop"
       },
       "compatibility": {
@@ -6443,7 +6443,7 @@
     },
     {
       "id": "pack:capture:creature-loup-volcanique-attack-dos-12-v1",
-      "label": "Loup volcanique — attaque dos (12 frames)",
+      "label": "Loup volcanique V3 — attack player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -6461,15 +6461,15 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSrpG / animation approuvée 2026-10-21",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/loup_volcanique/animations/attack/dos/atlases/loup_volcanique_attack_dos_sprite_strip.webp",
+        "file": "capture/creatures/loup-volcanique/release-v10/attack-player-strip.webp",
         "format": "sprite-strip",
         "mime": "image/webp",
-        "frameCount": 12,
-        "frameMs": 100,
+        "frameCount": 25,
+        "frameMs": 60,
         "playbackMode": "once"
       },
       "compatibility": {
@@ -7742,7 +7742,7 @@
     },
     {
       "id": "pack:capture:creature-guepe-cybernetique-movement-player-12-v1",
-      "label": "Guêpe cybernétique — vol / déplacement côté joueur (12 frames nettoyées)",
+      "label": "Freclairions V3 — movement player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -7764,15 +7764,15 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSrpG / source validée et nettoyée 2026-10-24",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/guepe_cybernetique/animations/movement/player/atlases/guepe_cybernetique_movement_player_12_atlas.webp",
+        "file": "capture/creatures/guepe-cybernetique/release-v10/movement-player-strip.webp",
         "format": "sprite-strip",
         "mime": "image/webp",
         "frameCount": 12,
-        "frameMs": 100,
+        "frameMs": 45,
         "playbackMode": "loop"
       },
       "compatibility": {
@@ -7785,7 +7785,7 @@
     },
     {
       "id": "pack:capture:creature-guepe-cybernetique-attack-player-12-v1",
-      "label": "Guêpe cybernétique — attaque côté joueur (12 frames nettoyées)",
+      "label": "Freclairions V3 — attack player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -7805,15 +7805,15 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSrpG / source validée et nettoyée 2026-10-24",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/guepe_cybernetique/animations/attack/player/atlases/guepe_cybernetique_attack_player_12_atlas.webp",
+        "file": "capture/creatures/guepe-cybernetique/release-v10/attack-player-strip.webp",
         "format": "sprite-strip",
         "mime": "image/webp",
-        "frameCount": 12,
-        "frameMs": 100,
+        "frameCount": 23,
+        "frameMs": 59,
         "playbackMode": "once"
       },
       "compatibility": {
@@ -7986,7 +7986,7 @@
     },
     {
       "id": "pack:capture:creature-guepe-cybernetique-movement-opponent-12-v1",
-      "label": "Guêpe cybernétique — vol / déplacement face (12 frames nettoyées)",
+      "label": "Freclairions V3 — movement opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -8007,15 +8007,15 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSrpG / sprites auteur nettoyés 2026-10-24",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/guepe_cybernetique/animations/movement/opponent/atlases/guepe_cybernetique_movement_opponent_12_atlas.webp",
+        "file": "capture/creatures/guepe-cybernetique/release-v10/movement-opponent-strip.webp",
         "format": "sprite-strip",
         "mime": "image/webp",
         "frameCount": 12,
-        "frameMs": 100,
+        "frameMs": 45,
         "playbackMode": "loop"
       },
       "compatibility": {
@@ -8028,7 +8028,7 @@
     },
     {
       "id": "pack:capture:creature-guepe-cybernetique-attack-opponent-12-v1",
-      "label": "Guêpe cybernétique — attaque face (12 frames nettoyées)",
+      "label": "Freclairions V3 — attack opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -8047,15 +8047,15 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSrpG / sprites auteur nettoyés 2026-10-24",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/guepe_cybernetique/animations/attack/opponent/atlases/guepe_cybernetique_attack_opponent_12_atlas.webp",
+        "file": "capture/creatures/guepe-cybernetique/release-v10/attack-opponent-strip.webp",
         "format": "sprite-strip",
         "mime": "image/webp",
-        "frameCount": 12,
-        "frameMs": 100,
+        "frameCount": 23,
+        "frameMs": 59,
         "playbackMode": "once"
       },
       "compatibility": {
@@ -8224,7 +8224,7 @@
     },
     {
       "id": "pack:capture:creature-lunaire-movement-opponent-8-v1",
-      "label": "Kitsune Lunaire — Course face (8 frames)",
+      "label": "Kitsune Lunaire V3 — movement opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -8245,11 +8245,11 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/creature_lunaire/animations/movement/opponent/atlases/creature_lunaire_movement_opponent_8_atlas.webp",
+        "file": "capture/creatures/renard-lunaire/release-v10/movement-opponent-strip.webp",
         "format": "sprite-strip",
         "mime": "image/webp",
-        "frameCount": 8,
-        "frameMs": 110,
+        "frameCount": 12,
+        "frameMs": 45,
         "playbackMode": "loop"
       },
       "compatibility": {
@@ -8262,7 +8262,7 @@
     },
     {
       "id": "pack:capture:creature-lunaire-attack-opponent-8-v1",
-      "label": "Kitsune Lunaire — Attaque face (8 frames)",
+      "label": "Kitsune Lunaire V3 — attack opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -8283,11 +8283,11 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/creature_lunaire/animations/attack/opponent/atlases/creature_lunaire_attack_opponent_8_atlas.webp",
+        "file": "capture/creatures/renard-lunaire/release-v10/attack-opponent-strip.webp",
         "format": "sprite-strip",
         "mime": "image/webp",
-        "frameCount": 8,
-        "frameMs": 110,
+        "frameCount": 23,
+        "frameMs": 61,
         "playbackMode": "once"
       },
       "compatibility": {
@@ -8300,7 +8300,7 @@
     },
     {
       "id": "pack:capture:creature-lunaire-movement-player-8-v1",
-      "label": "Kitsune Lunaire — Course dos (8 frames)",
+      "label": "Kitsune Lunaire V3 — movement player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -8321,11 +8321,11 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/creature_lunaire/animations/movement/player/atlases/creature_lunaire_movement_player_8_atlas.webp",
+        "file": "capture/creatures/renard-lunaire/release-v10/movement-player-strip.webp",
         "format": "sprite-strip",
         "mime": "image/webp",
-        "frameCount": 8,
-        "frameMs": 110,
+        "frameCount": 12,
+        "frameMs": 45,
         "playbackMode": "loop"
       },
       "compatibility": {
@@ -8338,7 +8338,7 @@
     },
     {
       "id": "pack:capture:creature-lunaire-attack-player-8-v1",
-      "label": "Kitsune Lunaire — Attaque dos (8 frames)",
+      "label": "Kitsune Lunaire V3 — attack player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -8359,11 +8359,11 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/creature_lunaire/animations/attack/player/atlases/creature_lunaire_attack_player_8_atlas.webp",
+        "file": "capture/creatures/renard-lunaire/release-v10/attack-player-strip.webp",
         "format": "sprite-strip",
         "mime": "image/webp",
-        "frameCount": 8,
-        "frameMs": 110,
+        "frameCount": 23,
+        "frameMs": 61,
         "playbackMode": "once"
       },
       "compatibility": {
@@ -15533,7 +15533,7 @@
     },
     {
       "id": "pack:capture:creature-raiiven-movement-player-7-v1",
-      "label": "Raiiven — galop dos (7 frames)",
+      "label": "Raiiven V3 — movement player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -15550,15 +15550,15 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / visuels auteur approuvés",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/raiiven/animations/movement/player/raiiven_movement_player_7f.png",
+        "file": "capture/creatures/raiiven/release-v10/movement-player-strip.webp",
         "format": "sprite-strip",
-        "mime": "image/png",
-        "frameCount": 7,
-        "frameMs": 120,
+        "mime": "image/webp",
+        "frameCount": 12,
+        "frameMs": 45,
         "playbackMode": "loop"
       },
       "compatibility": {
@@ -15571,7 +15571,7 @@
     },
     {
       "id": "pack:capture:creature-raiiven-attack-player-5-v1",
-      "label": "Raiiven — attaque dos (5 frames)",
+      "label": "Raiiven V3 — attack player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -15588,15 +15588,15 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / visuels auteur approuvés",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/raiiven/animations/attack/player/raiiven_attack_player_5f.png",
+        "file": "capture/creatures/raiiven/release-v10/attack-player-strip.webp",
         "format": "sprite-strip",
-        "mime": "image/png",
-        "frameCount": 5,
-        "frameMs": 180,
+        "mime": "image/webp",
+        "frameCount": 24,
+        "frameMs": 60,
         "playbackMode": "once"
       },
       "compatibility": {
@@ -15609,7 +15609,7 @@
     },
     {
       "id": "pack:capture:creature-raiiven-attack-opponent-5-v1",
-      "label": "Raiiven — attaque face (5 frames)",
+      "label": "Raiiven V3 — attack opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -15626,15 +15626,15 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / visuels auteur approuvés",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/raiiven/animations/attack/opponent/raiiven_attack_opponent_5f.png",
+        "file": "capture/creatures/raiiven/release-v10/attack-opponent-strip.webp",
         "format": "sprite-strip",
-        "mime": "image/png",
-        "frameCount": 5,
-        "frameMs": 180,
+        "mime": "image/webp",
+        "frameCount": 24,
+        "frameMs": 60,
         "playbackMode": "once"
       },
       "compatibility": {
@@ -15647,7 +15647,7 @@
     },
     {
       "id": "pack:capture:creature-raiiven-movement-opponent-6-v1",
-      "label": "Raiiven — mouvement adversaire face (6 frames)",
+      "label": "Raiiven V3 — movement opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -15664,15 +15664,15 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / visuels auteur approuvés",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/raiiven/animations/movement/opponent/raiiven_movement_opponent_6f.png",
+        "file": "capture/creatures/raiiven/release-v10/movement-opponent-strip.webp",
         "format": "sprite-strip",
-        "mime": "image/png",
-        "frameCount": 6,
-        "frameMs": 130,
+        "mime": "image/webp",
+        "frameCount": 12,
+        "frameMs": 45,
         "playbackMode": "loop"
       },
       "compatibility": {
@@ -17370,7 +17370,7 @@
     },
     {
       "id": "pack:capture:creature-raiiven-idle-opponent-gif-v1",
-      "label": "Raiiven — idle FACE (GIF)",
+      "label": "Raiiven V3 — idle opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -17384,13 +17384,13 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / Rigby2D",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/raiiven/animations/idle/opponent/raiiven_idle_face.gif",
+        "file": "capture/creatures/raiiven/release-v10/idle-opponent.webp",
         "format": "animated-image",
-        "mime": "image/gif",
+        "mime": "image/webp",
         "frameCount": 1,
         "playbackMode": "loop"
       },
@@ -17404,7 +17404,7 @@
     },
     {
       "id": "pack:capture:creature-raiiven-idle-player-gif-v1",
-      "label": "Raiiven — idle DOS (GIF)",
+      "label": "Raiiven V3 — idle player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -17418,13 +17418,13 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / Rigby2D",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/raiiven/animations/idle/player/raiiven_idle_dos.gif",
+        "file": "capture/creatures/raiiven/release-v10/idle-player.webp",
         "format": "animated-image",
-        "mime": "image/gif",
+        "mime": "image/webp",
         "frameCount": 1,
         "playbackMode": "loop"
       },
@@ -17574,7 +17574,7 @@
     },
     {
       "id": "pack:capture:creature-loup-volcanique-idle-opponent-gif-v1",
-      "label": "Loup volcanique — idle FACE (GIF)",
+      "label": "Loup volcanique V3 — idle opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -17588,13 +17588,13 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / Rigby2D",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/loup_volcanique/animations/idle/opponent/loup_volcanique_idle_face.gif",
+        "file": "capture/creatures/loup-volcanique/release-v10/idle-opponent.webp",
         "format": "animated-image",
-        "mime": "image/gif",
+        "mime": "image/webp",
         "frameCount": 1,
         "playbackMode": "loop"
       },
@@ -17608,7 +17608,7 @@
     },
     {
       "id": "pack:capture:creature-loup-volcanique-idle-player-gif-v1",
-      "label": "Loup volcanique — idle DOS (GIF)",
+      "label": "Loup volcanique V3 — idle player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -17622,13 +17622,13 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / Rigby2D",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/loup_volcanique/animations/idle/player/loup_volcanique_idle_dos.gif",
+        "file": "capture/creatures/loup-volcanique/release-v10/idle-player.webp",
         "format": "animated-image",
-        "mime": "image/gif",
+        "mime": "image/webp",
         "frameCount": 1,
         "playbackMode": "loop"
       },
@@ -17846,7 +17846,7 @@
     },
     {
       "id": "pack:capture:creature-guepe-cybernetique-idle-opponent-gif-v1",
-      "label": "Freclairions — idle FACE (GIF)",
+      "label": "Freclairions V3 — idle opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -17860,13 +17860,13 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / Rigby2D",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/guepe_cybernetique/animations/idle/opponent/freclairions_idle_face.gif",
+        "file": "capture/creatures/guepe-cybernetique/release-v10/idle-opponent.webp",
         "format": "animated-image",
-        "mime": "image/gif",
+        "mime": "image/webp",
         "frameCount": 1,
         "playbackMode": "loop"
       },
@@ -17880,7 +17880,7 @@
     },
     {
       "id": "pack:capture:creature-guepe-cybernetique-idle-player-gif-v1",
-      "label": "Freclairions — idle DOS (GIF)",
+      "label": "Freclairions V3 — idle player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -17894,13 +17894,13 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / Rigby2D",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/guepe_cybernetique/animations/idle/player/freclairions_idle_dos.gif",
+        "file": "capture/creatures/guepe-cybernetique/release-v10/idle-player.webp",
         "format": "animated-image",
-        "mime": "image/gif",
+        "mime": "image/webp",
         "frameCount": 1,
         "playbackMode": "loop"
       },
@@ -18662,7 +18662,7 @@
     },
     {
       "id": "pack:capture:creature-renard-lunaire-idle-opponent-gif-v1",
-      "label": "Kitsune Lunaire — idle FACE (GIF)",
+      "label": "Kitsune Lunaire V3 — idle opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -18676,13 +18676,13 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / Rigby2D",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/renard_lunaire/animations/idle/opponent/kitsune_lunaire_idle_face.gif",
+        "file": "capture/creatures/renard-lunaire/release-v10/idle-opponent.webp",
         "format": "animated-image",
-        "mime": "image/gif",
+        "mime": "image/webp",
         "frameCount": 1,
         "playbackMode": "loop"
       },
@@ -18696,7 +18696,7 @@
     },
     {
       "id": "pack:capture:creature-renard-lunaire-idle-player-gif-v1",
-      "label": "Kitsune Lunaire — idle DOS (GIF)",
+      "label": "Kitsune Lunaire V3 — idle player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -18710,13 +18710,13 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / Rigby2D",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/renard_lunaire/animations/idle/player/kitsune_lunaire_idle_dos.gif",
+        "file": "capture/creatures/renard-lunaire/release-v10/idle-player.webp",
         "format": "animated-image",
-        "mime": "image/gif",
+        "mime": "image/webp",
         "frameCount": 1,
         "playbackMode": "loop"
       },
@@ -20142,7 +20142,7 @@
     },
     {
       "id": "pack:capture:creature-lupacier-ko-player-gif-v1",
-      "label": "Lupacier — ko DOS (GIF)",
+      "label": "Lupacier V3 — ko player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -20158,25 +20158,28 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / ZIP auteur 2026-12-10",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/lupacier/animations/ko/player/lupacier_ko_dos.gif",
-        "format": "animated-image",
-        "mime": "image/gif",
-        "frameCount": 1,
-        "playbackMode": "once"
+        "file": "capture/creatures/lupacier/release-v10/ko-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 16,
+        "frameMs": 58,
+        "playbackMode": "hold-last"
       },
       "compatibility": {
         "uses": [
-          "editor"
+          "editor",
+          "combat",
+          "capture"
         ]
       }
     },
     {
       "id": "pack:capture:creature-lupacier-ko-opponent-gif-v1",
-      "label": "Lupacier — ko FACE (GIF)",
+      "label": "Lupacier V3 — ko opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -20192,19 +20195,22 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / ZIP auteur 2026-12-10",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/lupacier/animations/ko/opponent/lupacier_ko_face.gif",
-        "format": "animated-image",
-        "mime": "image/gif",
-        "frameCount": 1,
-        "playbackMode": "once"
+        "file": "capture/creatures/lupacier/release-v10/ko-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 12,
+        "frameMs": 61,
+        "playbackMode": "hold-last"
       },
       "compatibility": {
         "uses": [
-          "editor"
+          "editor",
+          "combat",
+          "capture"
         ]
       }
     },
@@ -20512,7 +20518,7 @@
     },
     {
       "id": "pack:capture:creature-carglasse-ko-player-webp-v1",
-      "label": "Carglasse — ko DOS",
+      "label": "Carglasse V3 — ko player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -20529,24 +20535,28 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / archive auteur Carglasse validée",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/carglasse/animations/ko/player/carglasse-ko-player.webp",
-        "format": "animated-image",
+        "file": "capture/creatures/carglasse/release-v10/ko-player-strip.webp",
+        "format": "sprite-strip",
         "mime": "image/webp",
-        "frameCount": 1
+        "frameCount": 13,
+        "frameMs": 61,
+        "playbackMode": "hold-last"
       },
       "compatibility": {
         "uses": [
-          "editor"
+          "editor",
+          "combat",
+          "capture"
         ]
       }
     },
     {
       "id": "pack:capture:creature-carglasse-ko-opponent-webp-v1",
-      "label": "Carglasse — ko FACE",
+      "label": "Carglasse V3 — ko opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -20563,18 +20573,22 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / archive auteur Carglasse validée",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/carglasse/animations/ko/opponent/carglasse-ko-opponent.webp",
-        "format": "animated-image",
+        "file": "capture/creatures/carglasse/release-v10/ko-opponent-strip.webp",
+        "format": "sprite-strip",
         "mime": "image/webp",
-        "frameCount": 1
+        "frameCount": 9,
+        "frameMs": 60,
+        "playbackMode": "hold-last"
       },
       "compatibility": {
         "uses": [
-          "editor"
+          "editor",
+          "combat",
+          "capture"
         ]
       }
     },
@@ -20730,7 +20744,7 @@
     },
     {
       "id": "pack:capture:creature-vipfer-ko-opponent-webp-v1",
-      "label": "Vipfer — ko FACE",
+      "label": "Vipfer V3 — ko opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -20746,19 +20760,22 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / archive auteur 2026-12-13",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/vipfer/animations/ko/opponent/vipfer-ko-opponent.webp",
-        "format": "animated-image",
+        "file": "capture/creatures/vipfer/release-v10/ko-opponent-strip.webp",
+        "format": "sprite-strip",
         "mime": "image/webp",
-        "frameCount": 1,
-        "playbackMode": "once"
+        "frameCount": 25,
+        "frameMs": 70,
+        "playbackMode": "hold-last"
       },
       "compatibility": {
         "uses": [
-          "editor"
+          "editor",
+          "combat",
+          "capture"
         ]
       }
     },
@@ -20875,7 +20892,7 @@
     },
     {
       "id": "pack:capture:creature-vipfer-ko-player-webp-v1",
-      "label": "Vipfer — ko DOS",
+      "label": "Vipfer V3 — ko player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -20891,19 +20908,22 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / archive auteur 2026-12-13",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/vipfer/animations/ko/player/vipfer-ko-player.webp",
-        "format": "animated-image",
+        "file": "capture/creatures/vipfer/release-v10/ko-player-strip.webp",
+        "format": "sprite-strip",
         "mime": "image/webp",
-        "frameCount": 1,
-        "playbackMode": "once"
+        "frameCount": 25,
+        "frameMs": 70,
+        "playbackMode": "hold-last"
       },
       "compatibility": {
         "uses": [
-          "editor"
+          "editor",
+          "combat",
+          "capture"
         ]
       }
     },
@@ -21020,7 +21040,7 @@
     },
     {
       "id": "pack:capture:creature-pieuvre-ko-opponent-webp-v1",
-      "label": "Krakenor — ko FACE",
+      "label": "Krakenor V3 — ko opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -21036,19 +21056,22 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / archive auteur 2026-12-13",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/pieuvre/animations/ko/opponent/pieuvre-ko-opponent.webp",
-        "format": "animated-image",
+        "file": "capture/creatures/pieuvre/release-v10/ko-opponent-strip.webp",
+        "format": "sprite-strip",
         "mime": "image/webp",
-        "frameCount": 1,
-        "playbackMode": "once"
+        "frameCount": 25,
+        "frameMs": 70,
+        "playbackMode": "hold-last"
       },
       "compatibility": {
         "uses": [
-          "editor"
+          "editor",
+          "combat",
+          "capture"
         ]
       }
     },
@@ -21165,7 +21188,7 @@
     },
     {
       "id": "pack:capture:creature-pieuvre-ko-player-webp-v1",
-      "label": "Krakenor — ko DOS",
+      "label": "Krakenor V3 — ko player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -21181,19 +21204,22 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / archive auteur 2026-12-13",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/pieuvre/animations/ko/player/pieuvre-ko-player.webp",
-        "format": "animated-image",
+        "file": "capture/creatures/pieuvre/release-v10/ko-player-strip.webp",
+        "format": "sprite-strip",
         "mime": "image/webp",
-        "frameCount": 1,
-        "playbackMode": "once"
+        "frameCount": 25,
+        "frameMs": 70,
+        "playbackMode": "hold-last"
       },
       "compatibility": {
         "uses": [
-          "editor"
+          "editor",
+          "combat",
+          "capture"
         ]
       }
     },
@@ -21522,7 +21548,7 @@
     },
     {
       "id": "pack:capture:creature-feralune-ko-opponent-gif-v1",
-      "label": "Féralune — ko FACE",
+      "label": "Feralune V3 — ko opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -21538,25 +21564,28 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / archive auteur 2026-12-11",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/feralune/animations/ko/opponent/feralune-ko-opponent.gif",
-        "format": "animated-image",
-        "mime": "image/gif",
-        "frameCount": 1,
-        "playbackMode": "once"
+        "file": "capture/creatures/feralune/release-v10/ko-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 8,
+        "frameMs": 120,
+        "playbackMode": "hold-last"
       },
       "compatibility": {
         "uses": [
-          "editor"
+          "editor",
+          "combat",
+          "capture"
         ]
       }
     },
     {
       "id": "pack:capture:creature-feralune-ko-player-gif-v1",
-      "label": "Féralune — ko DOS",
+      "label": "Feralune V3 — ko player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -21572,19 +21601,22 @@
       "source": {
         "scope": "pack",
         "packId": "capture",
-        "author": "GenSRPG / archive auteur 2026-12-11",
+        "author": "GenSrpG",
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/feralune/animations/ko/player/feralune-ko-player.gif",
-        "format": "animated-image",
-        "mime": "image/gif",
-        "frameCount": 1,
-        "playbackMode": "once"
+        "file": "capture/creatures/feralune/release-v10/ko-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 8,
+        "frameMs": 170,
+        "playbackMode": "hold-last"
       },
       "compatibility": {
         "uses": [
-          "editor"
+          "editor",
+          "combat",
+          "capture"
         ]
       }
     },
@@ -23747,7 +23779,7 @@
     },
     {
       "id": "pack:capture:creature-ephemus-idle-opponent-gif-v1",
-      "label": "Ephemus V1 — idle opponent",
+      "label": "Ephemus V3 — idle opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -23766,7 +23798,7 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/ephemus/release-v1/idle-opponent.webp",
+        "file": "capture/creatures/ephemus/release-v10/idle-opponent.webp",
         "format": "animated-image",
         "mime": "image/webp",
         "frameCount": 1,
@@ -23781,7 +23813,7 @@
     },
     {
       "id": "pack:capture:creature-ephemus-movement-opponent-v1",
-      "label": "Ephemus V1 — movement opponent",
+      "label": "Ephemus V3 — movement opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -23800,11 +23832,11 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/ephemus/release-v1/movement-opponent-strip.webp",
+        "file": "capture/creatures/ephemus/release-v10/movement-opponent-strip.webp",
         "format": "sprite-strip",
         "mime": "image/webp",
         "frameCount": 12,
-        "frameMs": 83,
+        "frameMs": 50,
         "playbackMode": "loop"
       },
       "compatibility": {
@@ -23816,7 +23848,7 @@
     },
     {
       "id": "pack:capture:creature-ephemus-attack-opponent-v1",
-      "label": "Ephemus V1 — attack opponent",
+      "label": "Ephemus V3 — attack opponent",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -23835,11 +23867,11 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/ephemus/release-v1/attack-opponent-strip.webp",
+        "file": "capture/creatures/ephemus/release-v10/attack-opponent-strip.webp",
         "format": "sprite-strip",
         "mime": "image/webp",
-        "frameCount": 12,
-        "frameMs": 83,
+        "frameCount": 25,
+        "frameMs": 59,
         "playbackMode": "once"
       },
       "compatibility": {
@@ -23851,7 +23883,7 @@
     },
     {
       "id": "pack:capture:creature-ephemus-idle-player-gif-v1",
-      "label": "Ephemus V1 — idle player",
+      "label": "Ephemus V3 — idle player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -23870,7 +23902,7 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/ephemus/release-v1/idle-player.webp",
+        "file": "capture/creatures/ephemus/release-v10/idle-player.webp",
         "format": "animated-image",
         "mime": "image/webp",
         "frameCount": 1,
@@ -23885,7 +23917,7 @@
     },
     {
       "id": "pack:capture:creature-ephemus-movement-player-v1",
-      "label": "Ephemus V1 — movement player",
+      "label": "Ephemus V3 — movement player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -23904,11 +23936,11 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/ephemus/release-v1/movement-player-strip.webp",
+        "file": "capture/creatures/ephemus/release-v10/movement-player-strip.webp",
         "format": "sprite-strip",
         "mime": "image/webp",
         "frameCount": 12,
-        "frameMs": 83,
+        "frameMs": 50,
         "playbackMode": "loop"
       },
       "compatibility": {
@@ -23920,7 +23952,7 @@
     },
     {
       "id": "pack:capture:creature-ephemus-attack-player-v1",
-      "label": "Ephemus V1 — attack player",
+      "label": "Ephemus V3 — attack player",
       "assetType": "sprite",
       "mediaType": "image",
       "category": "creature",
@@ -23939,11 +23971,11 @@
         "license": "project-internal"
       },
       "resource": {
-        "file": "capture/creatures/ephemus/release-v1/attack-player-strip.webp",
+        "file": "capture/creatures/ephemus/release-v10/attack-player-strip.webp",
         "format": "sprite-strip",
         "mime": "image/webp",
-        "frameCount": 12,
-        "frameMs": 83,
+        "frameCount": 25,
+        "frameMs": 59,
         "playbackMode": "once"
       },
       "compatibility": {
@@ -25668,6 +25700,356 @@
           "combat",
           "capture",
           "editor"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-ephemus-ko-player-v1",
+      "label": "Ephemus V3 — ko player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "ephemus",
+        "ko",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/ephemus/release-v10/ko-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 22,
+        "frameMs": 60,
+        "playbackMode": "hold-last"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-ephemus-ko-opponent-v1",
+      "label": "Ephemus V3 — ko opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "ephemus",
+        "ko",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/ephemus/release-v10/ko-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 22,
+        "frameMs": 60,
+        "playbackMode": "hold-last"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-guepe-cybernetique-ko-player-v1",
+      "label": "Freclairions V3 — ko player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "guepe-cybernetique",
+        "ko",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/guepe-cybernetique/release-v10/ko-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 20,
+        "frameMs": 60,
+        "playbackMode": "hold-last"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-guepe-cybernetique-ko-opponent-v1",
+      "label": "Freclairions V3 — ko opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "guepe-cybernetique",
+        "ko",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/guepe-cybernetique/release-v10/ko-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 20,
+        "frameMs": 60,
+        "playbackMode": "hold-last"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-renard-lunaire-ko-player-v1",
+      "label": "Kitsune Lunaire V3 — ko player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "renard-lunaire",
+        "ko",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/renard-lunaire/release-v10/ko-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 22,
+        "frameMs": 60,
+        "playbackMode": "hold-last"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-renard-lunaire-ko-opponent-v1",
+      "label": "Kitsune Lunaire V3 — ko opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "renard-lunaire",
+        "ko",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/renard-lunaire/release-v10/ko-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 22,
+        "frameMs": 60,
+        "playbackMode": "hold-last"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-loup-volcanique-ko-player-v1",
+      "label": "Loup volcanique V3 — ko player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "loup-volcanique",
+        "ko",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/loup-volcanique/release-v10/ko-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 22,
+        "frameMs": 60,
+        "playbackMode": "hold-last"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-loup-volcanique-ko-opponent-v1",
+      "label": "Loup volcanique V3 — ko opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "loup-volcanique",
+        "ko",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/loup-volcanique/release-v10/ko-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 22,
+        "frameMs": 60,
+        "playbackMode": "hold-last"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-raiiven-ko-player-v1",
+      "label": "Raiiven V3 — ko player",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "raiiven",
+        "ko",
+        "animated",
+        "player"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/raiiven/release-v10/ko-player-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 22,
+        "frameMs": 60,
+        "playbackMode": "hold-last"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
+        ]
+      }
+    },
+    {
+      "id": "pack:capture:creature-raiiven-ko-opponent-v1",
+      "label": "Raiiven V3 — ko opponent",
+      "assetType": "sprite",
+      "mediaType": "image",
+      "category": "creature",
+      "tags": [
+        "capture",
+        "creature",
+        "raiiven",
+        "ko",
+        "animated",
+        "opponent"
+      ],
+      "source": {
+        "scope": "pack",
+        "packId": "capture",
+        "author": "GenSrpG",
+        "license": "project-internal"
+      },
+      "resource": {
+        "file": "capture/creatures/raiiven/release-v10/ko-opponent-strip.webp",
+        "format": "sprite-strip",
+        "mime": "image/webp",
+        "frameCount": 22,
+        "frameMs": 60,
+        "playbackMode": "hold-last"
+      },
+      "compatibility": {
+        "uses": [
+          "combat",
+          "capture"
         ]
       }
     }
