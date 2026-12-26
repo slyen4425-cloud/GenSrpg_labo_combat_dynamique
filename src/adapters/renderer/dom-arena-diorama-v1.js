@@ -2,7 +2,7 @@
 // et des découpes placées en profondeur. Vue de face immobile = la peinture d'origine,
 // à l'identique ; la profondeur apparaît quand la caméra glisse. Présentation seule :
 // aucune règle de combat, aucune position de combattant n'est modifiée.
-import { arenaDioramaForAssetV1 } from "../../assets/arena-dioramas-v1.js?v=reglage-univers-20261226";
+import { arenaDioramaForAssetV1 } from "../../assets/arena-dioramas-v1.js?v=arenes-relief-20261226";
 import { readArenaReliefV1 } from "../../contracts/arena-relief-setting-v1.js";
 
 export const THREE_MODULE_URL_V1 = "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
@@ -49,6 +49,17 @@ export function shiftedWindowV1(config, window_, dx, dy) {
     v0: cv + (window_.v0 - cv) * z + k * dy, v1: cv + (window_.v1 - cv) * z + k * dy };
 }
 
+// Contour adouci d'une découpe : dessiné en tout petit, son bord se fond une fois agrandi.
+function softMask(documentRef, points, width, height) {
+  const small = Object.assign(documentRef.createElement("canvas"), { width: width / 8, height: height / 8 });
+  const g = small.getContext("2d");
+  g.fillStyle = "#000"; g.fillRect(0, 0, small.width, small.height);
+  g.fillStyle = "#fff"; g.beginPath();
+  points.forEach(([u, v], i) => i ? g.lineTo(u / 8, v / 8) : g.moveTo(u / 8, v / 8));
+  g.closePath(); g.fill();
+  return small;
+}
+
 // Comble, dans la peinture du fond, la place des découpes avec les couleurs voisines :
 // seules de fines bandes en apparaissent quand la caméra bouge.
 function paintBehind(documentRef, image, config) {
@@ -57,6 +68,15 @@ function paintBehind(documentRef, image, config) {
   const hole = canvas(width, height), mask = hole.getContext("2d");
   mask.fillStyle = "#000";
   for (const layer of config.layers) {
+    if (layer.behind) {
+      // Premier plan : le même bord fondu que la découpe, pour ne laisser aucune trace au sol.
+      const soft = softMask(documentRef, layer.points, width, height), g = soft.getContext("2d");
+      const data = g.getImageData(0, 0, soft.width, soft.height);
+      for (let i = 0; i < data.data.length; i += 4) { data.data[i + 3] = data.data[i]; data.data[i] = data.data[i + 1] = data.data[i + 2] = 0; }
+      g.putImageData(data, 0, 0);
+      mask.drawImage(soft, 0, 0, width, height);
+      continue;
+    }
     mask.beginPath();
     layer.points.forEach(([u, v], i) => i ? mask.lineTo(u, v) : mask.moveTo(u, v));
     mask.closePath(); mask.fill();
@@ -107,10 +127,10 @@ void main(){
 }`;
 
 const FRAGMENT = `
-uniform sampler2D map;
-uniform float t, water, horizonY, focal, halfWidth;
+uniform sampler2D map, edge;
+uniform float soft, t, water, lava, glow, horizonY, focal, halfWidth;
 uniform vec2 size;
-uniform vec4 fall, lake;
+uniform vec4 falls[4], lakes[6];
 varying vec3 rest;
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -122,13 +142,24 @@ void main(){
   // Calculé ici, pixel par pixel : sur un sol en perspective, l'interpolation entre sommets déformerait la peinture.
   vec2 px = vec2(halfWidth - rest.x * focal / rest.z, horizonY + rest.y * focal / rest.z);
   vec2 q = px;
-  float onLake = water * inside(lake, px, 14.0), onFall = water * inside(fall, px, 14.0);
-  q.x += onLake * sin(px.y * 0.55 + t * 2.1) * 2.2;
+  float onLake = 0.0, onFall = 0.0;
+  for (int i = 0; i < 6; i++) onLake = max(onLake, inside(lakes[i], px, 14.0));
+  for (int i = 0; i < 4; i++) onFall = max(onFall, inside(falls[i], px, 14.0));
+  onLake *= water; onFall *= water;
+  q.x += onLake * sin(px.y * 0.55 + t * 2.1) * mix(2.2, 1.4, lava);
   vec4 c = texture2D(map, vec2(q.x / size.x, 1.0 - q.y / size.y));
-  float white = smoothstep(0.55, 0.9, dot(c.rgb, vec3(0.333)));
-  c.rgb += onFall * white * (noise(vec2(px.x * 0.32, (px.y - t * 95.0) * 0.07)) - 0.45) * 0.42;
-  c.rgb += onLake * pow(noise(vec2(px.x * 0.09 + t * 0.7, px.y * 0.45 - t * 0.3)), 8.0) * 0.6;
-  gl_FragColor = vec4(c.rgb, 1.0);
+  // Eau : traînées blanches qui descendent et éclats. Lave : coulée plus lente, dorée.
+  float bright = smoothstep(mix(0.55, 0.45, lava), mix(0.9, 0.8, lava), mix(dot(c.rgb, vec3(0.333)), c.r * 0.5 + c.g * 0.5, lava));
+  float run = noise(vec2(px.x * 0.32, (px.y - t * mix(95.0, 38.0, lava)) * 0.07)) - 0.45;
+  c.rgb += onFall * bright * run * mix(vec3(0.42), vec3(0.45, 0.3, 0.05), lava);
+  c.rgb += onLake * pow(noise(vec2(px.x * 0.09 + t * 0.7, px.y * 0.45 - t * 0.3)), 8.0) * mix(vec3(0.6), vec3(0.8, 0.45, 0.05), lava);
+  // Lueurs qui respirent : fissures de lave (1) ou cristaux (2), reconnus à leur couleur.
+  float breathe = noise(vec2(px.x * 0.012, px.y * 0.012 + t * 0.55)) - 0.5;
+  if (glow > 1.5) c.rgb += smoothstep(0.3, 0.55, c.b - c.r) * smoothstep(0.7, 0.95, c.b) * breathe * vec3(0.25, 0.45, 0.6);
+  else if (glow > 0.5) c.rgb += smoothstep(0.35, 0.65, c.r - c.b) * smoothstep(0.75, 0.98, c.r) * breathe * vec3(0.4, 0.28, 0.05);
+  float alpha = 1.0;
+  if (soft > 0.5) alpha = smoothstep(0.05, 0.75, texture2D(edge, vec2(px.x / size.x, 1.0 - px.y / size.y)).r);
+  gl_FragColor = vec4(c.rgb, alpha);
 }`;
 
 function buildScene(THREE, config, image, behind) {
@@ -141,13 +172,16 @@ function buildScene(THREE, config, image, behind) {
   };
   const painting = texture(image), background = texture(behind);
   const time = { value: 0 };
-  const material = (map, { sway = 0, footY = 0, water = 0 } = {}) => new THREE.ShaderMaterial({
+  const boxes = (list, length) => Array.from({ length }, (_, i) => new THREE.Vector4(...(list[i] ?? [-9000, -9000, -8900, -8900])));
+  const material = (map, { sway = 0, footY = 0, water = 0, edge = null } = {}) => new THREE.ShaderMaterial({
     vertexShader: VERTEX, fragmentShader: FRAGMENT, side: THREE.DoubleSide,
+    transparent: Boolean(edge), depthWrite: !edge,
     uniforms: {
-      map: { value: map }, t: time, sway: { value: sway }, footY: { value: footY }, water: { value: water },
+      map: { value: map }, edge: { value: edge }, soft: { value: edge ? 1 : 0 }, t: time, sway: { value: sway }, footY: { value: footY }, water: { value: water },
       horizonY: { value: config.horizonY }, focal: { value: config.focalPx }, halfWidth: { value: config.width / 2 },
       size: { value: new THREE.Vector2(config.width, config.height) },
-      fall: { value: new THREE.Vector4(...config.water.fall) }, lake: { value: new THREE.Vector4(...config.water.lake) }
+      falls: { value: boxes(config.water.falls, 4) }, lakes: { value: boxes(config.water.lakes, 6) },
+      lava: { value: config.flow === "lava" ? 1 : 0 }, glow: { value: config.glow === "lava" ? 1 : config.glow === "crystal" ? 2 : 0 }
     }
   });
   const mesh = (points, depthAt, mat, order) => {
@@ -160,12 +194,33 @@ function buildScene(THREE, config, image, behind) {
     const m = new THREE.Mesh(geometry, mat);
     m.renderOrder = order; m.frustumCulled = false; scene.add(m);
   };
+  const edges = [];
+  const grid = (points, depth, mat, order, n = 12) => {
+    const us = points.map(p => p[0]), vs = points.map(p => p[1]);
+    const u0 = Math.min(...us) - 16, u1 = Math.max(...us) + 16, v0 = Math.min(...vs) - 16, v1 = Math.max(...vs);
+    const position = [], index = [];
+    for (let j = 0; j <= n; j += 1) for (let i = 0; i <= n; i += 1) {
+      position.push(...imagePointToWorldV1(config, u0 + (u1 - u0) * i / n, v0 + (v1 - v0) * j / n, depth));
+      if (i < n && j < n) { const a = j * (n + 1) + i, b = a + n + 1; index.push(a, b, a + 1, a + 1, b, b + 1); }
+    }
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.Float32BufferAttribute(position, 3));
+    geometry.setIndex(index);
+    const m = new THREE.Mesh(geometry, mat);
+    m.renderOrder = order; m.frustumCulled = false; scene.add(m);
+  };
   const left = -200, right = config.width + 200, far = groundDepthV1(config, config.groundTopY);
   mesh([[left, -200], [right, -200], [right, config.groundTopY], [left, config.groundTopY]], () => far, material(background, { water: 1 }), 0);
-  mesh([[left, config.groundTopY], [right, config.groundTopY], [right, 1100], [left, 1100]], v => groundDepthV1(config, v), material(background), 1);
+  mesh([[left, config.groundTopY], [right, config.groundTopY], [right, 1100], [left, 1100]], v => groundDepthV1(config, v), material(background, { water: 1 }), 1);
   config.layers.forEach((layer, i) => {
     const depth = groundDepthV1(config, layer.footY);
-    mesh(layer.points, () => depth, material(painting, { sway: layer.sway, footY: Math.min(layer.footY, config.height) }), 2 + i);
+    const look = { sway: layer.sway, footY: Math.min(layer.footY, config.height), water: 1 };
+    if (!layer.behind) { mesh(layer.points, () => depth, material(painting, look), 2 + i); return; }
+    // Premier plan : un rectangle quadrillé, découpé par un contour au bord fondu.
+    const edge = texture(softMask(image.ownerDocument, layer.points, config.width, config.height));
+    edge.wrapS = edge.wrapT = THREE.ClampToEdgeWrapping;
+    edges.push(edge);
+    grid(layer.points, depth, material(painting, { ...look, edge }), 2 + i);
   });
 
   // Feuilles qui tombent, portées par le vent, à plusieurs profondeurs.
@@ -190,6 +245,28 @@ function buildScene(THREE, config, image, behind) {
     return { leaf, depth: 3.5 + random() * 9, u: random() * config.width, v: random() * 760,
       size: 34 + random() * 22, speed: 0.6 + random() * 0.8, phase: random() * 6.28 };
   });
+  // Neige qui tombe, braises qui montent ou sable qui file, selon l'arène.
+  const kinds = {
+    snow: { color: "255,255,255", size: [5, 11], vx: -14, vy: 34, sway: 20 },
+    ember: { color: "255,170,60", size: [4, 9], vx: 8, vy: -30, sway: 14 },
+    sand: { color: "255,226,170", size: [3, 6], vx: -150, vy: 8, sway: 6 }
+  };
+  const kind = kinds[config.particles?.kind] ?? null;
+  let dotMaterial = null, dots = [];
+  if (kind) {
+    const c = Object.assign(image.ownerDocument.createElement("canvas"), { width: 32, height: 32 });
+    const g = c.getContext("2d"), halo = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+    halo.addColorStop(0, `rgba(${kind.color},1)`); halo.addColorStop(0.5, `rgba(${kind.color},0.75)`);
+    halo.addColorStop(1, `rgba(${kind.color},0)`);
+    g.fillStyle = halo; g.fillRect(0, 0, 32, 32);
+    dotMaterial = new THREE.MeshBasicMaterial({ map: texture(c), transparent: true, depthWrite: false });
+    dots = Array.from({ length: config.particles.count }, () => {
+      const dot = new THREE.Mesh(leafGeometry, dotMaterial);
+      dot.frustumCulled = false; dot.renderOrder = 21; scene.add(dot);
+      return { dot, depth: 3.5 + random() * 9, u: random() * config.width, v: random() * 800,
+        size: kind.size[0] + random() * (kind.size[1] - kind.size[0]), speed: 0.6 + random() * 0.8, phase: random() * 6.28 };
+    });
+  }
   const wrap = (value, span) => (value % span + span) % span;
   const blow = seconds => {
     const gust = seconds + 2.2 * Math.sin(seconds * 0.45);   // le vent souffle par rafales
@@ -202,12 +279,23 @@ function buildScene(THREE, config, image, behind) {
         Math.sin(seconds * 1.4 + p.phase) * 0.5, p.phase + seconds * 1.6 * p.speed);
     }
   };
+  const drift = seconds => {
+    for (const p of dots) {
+      const u = wrap(p.u + seconds * kind.vx * p.speed, config.width + 80) - 40 + Math.sin(seconds * 1.1 + p.phase) * kind.sway;
+      const v = wrap(p.v + seconds * kind.vy * p.speed, 800) + 30;
+      p.dot.position.set(...imagePointToWorldV1(config, u, v, p.depth));
+      const s = p.size * p.depth / config.focalPx;
+      p.dot.scale.set(s, s / 0.66, 1);
+    }
+  };
   return {
     scene,
-    update(seconds) { time.value = seconds; blow(seconds); },
+    update(seconds) { time.value = seconds; blow(seconds); drift(seconds); },
     dispose() {
       scene.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
       for (const m of leafMaterials) m.map.dispose();
+      dotMaterial?.map.dispose();
+      for (const edge of edges) edge.dispose();
       painting.dispose(); background.dispose();
     }
   };

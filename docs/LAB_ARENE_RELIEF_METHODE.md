@@ -1,12 +1,12 @@
 # Arènes de combat en relief : méthode pour ajouter les autres décors
 
-Ce document se suffit à lui-même : une autre IA ou une autre personne peut le suivre sans connaître le travail déjà fait. Une seule arène est faite : **Forêt** (`core:arena-forest-01`).
+Ce document se suffit à lui-même : une autre IA ou une autre personne peut le suivre sans connaître le travail déjà fait. Les 20 arènes de combat hors temples sont faites (l'exemple détaillé est la **Forêt**, `core:arena-forest-01`). Restent les **arènes de gardien** (`core:arena-champion-…`) : l'auteur fait refaire leurs peintures avant de les découper.
 
 Dépôt : `slyen4425-cloud/GenSrpg_labo_combat_dynamique` (public).
 
 ## Consigne (à donner telle quelle)
 
-> Ajoute le décor en relief aux autres arènes de combat en suivant `docs/LAB_ARENE_RELIEF_METHODE.md`. Commence par **une seule** arène et fais-la valider par l'auteur avant de continuer. Lis d'abord `docs/LAB_CHARTE.md`. Travaille sur une branche à part, puis une PR, avec les contrôles verts. Ne dis jamais « c'est en ligne » sans l'avoir vérifié, et dis ce que tu n'as pas pu tester. Réponds en français, simplement.
+> Ajoute le décor en relief aux arènes de gardien en suivant `docs/LAB_ARENE_RELIEF_METHODE.md`. Commence par **une seule** arène et fais-la valider par l'auteur avant de continuer. Lis d'abord `docs/LAB_CHARTE.md`. Travaille sur une branche à part, puis une PR, avec les contrôles verts. Ne dis jamais « c'est en ligne » sans l'avoir vérifié, et dis ce que tu n'as pas pu tester. Réponds en français, simplement.
 
 ## 1. Le principe
 
@@ -71,7 +71,8 @@ Toutes les coordonnées sont en **pixels de la peinture** (x vers la droite, y v
     { id: "bois-gauche", footY: 344, sway: 0, points: [[-90,-70], /* … */ [-90,352]] },
     { id: "premier-gauche", footY: 930, sway: 5, behind: [-230, 0], points: [[-90,478], /* … */] }
   ]),
-  water: Object.freeze({ fall: [1006,176,1110,262], lake: [735,272,1190,309] }),
+  water: { falls: [[1006,176,1110,262]], lakes: [[735,272,1190,309]] },
+  flow: "water", glow: null, particles: null,
   leaves: ["#7fae35", "#5f8f2c", "#a9b84a", "#b98a34"]
 })
 ```
@@ -87,7 +88,10 @@ Toutes les coordonnées sont en **pixels de la peinture** (x vers la droite, y v
 | `footY` | Ligne où l'objet touche le sol. Elle fixe sa profondeur. |
 | `sway` | Balancement en pixels : 0 pour la pierre, 3 à 5 pour le feuillage proche. |
 | `behind` | Facultatif. Décalage `[dx, dy]` : on recopie la peinture voisine derrière la découpe au lieu d'un flou. |
-| `water` | Rectangles `[x0, y0, x1, y1]` de la chute et du lac. Sans eau : `[0,0,0,0]` pour les deux (le champ reste obligatoire). Sert aussi à toute matière qui coule, mais le traitement est pensé pour de l'eau. |
+| `water` | `falls` (4 au plus) et `lakes` (6 au plus) : rectangles `[x0, y0, x1, y1]` des chutes et des étendues d'eau. Listes vides sans eau. |
+| `flow` | `"water"` ou `"lava"` (coulée plus lente et dorée). |
+| `glow` | `"lava"` (fissures qui respirent), `"crystal"` (cristaux bleus) ou `null`. Pas de `crystal` sous un ciel bleu : le ciel clignoterait. |
+| `particles` | `{ kind: "snow" \| "ember" \| "sand", count }` ou `null`. |
 | `leaves` | Couleurs des feuilles qui tombent, ou `[]` pour aucune (voir §6). |
 
 **Quoi découper :** tout ce qui est **debout** sur le sol. Un arbre ou un pilier non découpé est couché sur le sol et s'étire. Les dalles, l'herbe et les motifs au sol ne se découpent pas. Suivre le contour de près : un contour lâche emporte un morceau du fond, qui se voit quand la caméra bouge.
@@ -96,7 +100,7 @@ Toutes les coordonnées sont en **pixels de la peinture** (x vers la droite, y v
 
 1. Ajouter l'entrée dans `ARENA_DIORAMAS_V1`.
 2. Dans `capture-editor-v2.js`, changer le jeton `?v=` des **deux imports** du relief (`dom-arena-diorama-v1.js` et `arena-dioramas-v1.js`), sinon le navigateur garde l'ancienne version. **Ne pas** ajouter de jeton aux balises `js` / `css` du HTML : des tests échouent.
-3. Mettre à jour le texte de la case dans le HTML (il dit « seule la Forêt 01 est prête »).
+3. Dans `arena-dioramas-v1.js`, l'écriture courte `scene(groundTopY, [back(…), frontLeft(…), frontRight(…)], { falls, lakes, flow, glow, particles })` règle le reste toute seule.
 4. Dans le test, `arenaDioramaForAssetV1("core:arena-cave-01")` doit renvoyer `null`. Si la grotte est ajoutée, remplacer par un identifiant qui n'a pas de découpe.
 
 Chemin dans l'éditeur : onglet **Combat** → ouvrir la carte **Équipes du test** → choisir l'**Arène du test** → cocher **Arènes en relief** → **Tester en combat**.
@@ -105,9 +109,10 @@ Chemin dans l'éditeur : onglet **Combat** → ouvrir la carte **Équipes du tes
 
 - **Feuilles jugées trop « cartoon »** par l'auteur, et pas au niveau de la peinture. Ne pas les reproduire telles quelles : les retirer, ou les refaire fidèles au style.
 - `leaves: []` : aucune feuille.
-- Le moteur anime les feuilles seulement. Neige, braises ou sable volant n'existent pas : ce serait du code en plus, à proposer d'abord.
+- Neige, braises et sable volant sont gérés (`particles`). Tout autre effet serait du code en plus, à proposer d’abord.
 - Une caméra qui bouge plus fort montre les trous derrière les découpes. Garder les amplitudes actuelles.
-- Le relief n'existe que dans le **labo** (combat de test de l'éditeur), pas encore dans les combats de la PWA publique.
+- Premier plan : la découpe a un bord fondu et emporte un peu de sol ; garder `footY` vers 850 et `behind` à une cinquantaine de pixels, sinon une trace apparaît au sol quand la caméra bouge.
+- Les combats d'aventure de la PWA montent ce relief une fois le Hub épinglé sur ce Combat ; vérifier la version publiée avant de le dire.
 - Three.js 0.160.0 est chargé depuis jsDelivr à la demande. Sans réseau, l'arène peinte reste affichée.
 - La fluidité sur vrai téléphone ou vraie carte graphique **n'a pas été mesurée**.
 

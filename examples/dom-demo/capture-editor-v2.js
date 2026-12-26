@@ -57,7 +57,7 @@ import {mountCaptureHudVisualAuthorV1} from '../../src/ui/capture-hud-visual-aut
 import {
   createCapturePreviewDisplayModeV1
 } from "../../src/ui/capture-preview-display-mode-v1.js";
-import {mountUniverseArenaReliefV1} from "../../src/adapters/renderer/dom-arena-diorama-v1.js?v=reglage-univers-20261226";
+import {mountUniverseArenaReliefV1} from "../../src/adapters/renderer/dom-arena-diorama-v1.js?v=arenes-relief-20261226";
 import {readArenaReliefV1,writeArenaReliefV1} from "../../src/contracts/arena-relief-setting-v1.js";
 const PROFILE_URLS = Object.freeze([
   new URL("../../data/profiles/biped.profile.json", import.meta.url),
