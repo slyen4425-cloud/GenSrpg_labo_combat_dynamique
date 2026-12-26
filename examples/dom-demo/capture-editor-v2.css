@@ -2541,3 +2541,7 @@ html {
   background: rgba(30, 110, 210, 0.9);
 }
 .arena-placement__marker[data-side="enemy"] { background: rgba(200, 50, 50, 0.9); }
+
+/* Essai « décor en relief » : case compacte, texte à côté. */
+[data-capture-editor-human] .arena-3d-toggle{display:flex;flex-direction:row;align-items:center;gap:.5rem}
+[data-capture-editor-human] .arena-3d-toggle input{width:auto;min-height:0;flex:none}
