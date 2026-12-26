@@ -9,6 +9,15 @@ for(const name of ['requin','scarabacier','venombre']){
   test(name+' : trois visuels réels et références uniques',()=>{
     const meta=JSON.parse(read('assets/library/capture/creatures/'+name+'/'+name+'.meta.json'));
     for(const role of ['player','opponent','icon']){
+      // Venombre keeps its icon; its two views were redrawn on 2026-12-26.
+      if(name==='venombre'&&role!=='icon'){
+        const redrawn=catalog.assets.filter(a=>a.id==='pack:capture:creature-venombre-'+role+'-01');
+        assert.equal(redrawn.length,1);
+        assert.equal(redrawn[0].resource.file,'capture/creatures/venombre/release-v9/model-'+role+'.webp');
+        assert.equal(meta.assetIds[role],redrawn[0].id);
+        assert.equal(existsSync(new URL('assets/library/capture/creatures/venombre/runtime/venombre_'+role+'.webp',root)),false);
+        continue;
+      }
       if(name!=='venombre'){
         const redrawn=catalog.assets.filter(a=>a.id==='pack:capture:creature-'+name+'-'+role+'-01');
         assert.equal(redrawn.length,1);
