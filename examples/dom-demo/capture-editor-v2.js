@@ -57,8 +57,8 @@ import {mountCaptureHudVisualAuthorV1} from '../../src/ui/capture-hud-visual-aut
 import {
   createCapturePreviewDisplayModeV1
 } from "../../src/ui/capture-preview-display-mode-v1.js";
-import {mountArenaDioramaV1} from "../../src/adapters/renderer/dom-arena-diorama-v1.js?v=diorama-feuilles-20261226";
-import {arenaDioramaForAssetV1} from "../../src/assets/arena-dioramas-v1.js?v=diorama-feuilles-20261226";
+import {mountUniverseArenaReliefV1} from "../../src/adapters/renderer/dom-arena-diorama-v1.js?v=reglage-univers-20261226";
+import {readArenaReliefV1,writeArenaReliefV1} from "../../src/contracts/arena-relief-setting-v1.js";
 const PROFILE_URLS = Object.freeze([
   new URL("../../data/profiles/biped.profile.json", import.meta.url),
   new URL("../../data/profiles/quadruped.profile.json", import.meta.url),
@@ -236,6 +236,15 @@ function resolveEditorAudioAsset(assetId) {
 const {universeId,universeStore,universeSnapshot} =
  createCaptureUniverseEditorBrowserV1({search:globalThis.location?.search ?? ''});
 let universeRevision=universeSnapshot?.revision??null;
+
+const arenaReliefToggle=document.querySelector("[data-test-arena-3d]");
+if(arenaReliefToggle){
+  arenaReliefToggle.checked=readArenaReliefV1(universeId);
+  arenaReliefToggle.addEventListener("change",()=>{
+    try{writeArenaReliefV1(universeId,arenaReliefToggle.checked);}
+    catch(error){console.warn("Réglage des arènes en relief non enregistré",error);}
+  });
+}
 
 let editor;
 try {
@@ -516,14 +525,12 @@ function applyPreviewArenaPresentation(
   mountPreviewDiorama(arena, presentation);
 }
 
-// Essai : la peinture de l'arène en relief derrière les combattants. Elle se libère
-// seule quand la preview est retirée ; sans elle, l'arène peinte reste affichée.
+// Relief de l'arène derrière les combattants, selon le réglage de l'univers. Il se
+// libère seul quand la preview est retirée ; sans lui, l'arène peinte reste affichée.
 function mountPreviewDiorama(arena, presentation) {
-  if (!root.querySelector("[data-test-arena-3d]")?.checked) return;
-  const config = arenaDioramaForAssetV1(presentation.background.assetId);
-  if (!config) return;
-  requestAnimationFrame(() => mountArenaDioramaV1({
-    arena, imageUrl: presentation.background.url, config
+  requestAnimationFrame(() => mountUniverseArenaReliefV1({
+    arena, background: presentation.background,
+    universeId
   }).catch(error => console.warn("Décor en relief indisponible", error)));
 }
 

@@ -2,6 +2,9 @@
 // et des découpes placées en profondeur. Vue de face immobile = la peinture d'origine,
 // à l'identique ; la profondeur apparaît quand la caméra glisse. Présentation seule :
 // aucune règle de combat, aucune position de combattant n'est modifiée.
+import { arenaDioramaForAssetV1 } from "../../assets/arena-dioramas-v1.js?v=reglage-univers-20261226";
+import { readArenaReliefV1 } from "../../contracts/arena-relief-setting-v1.js";
+
 export const THREE_MODULE_URL_V1 = "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
 
 const percent = (value, fallback) => {
@@ -181,7 +184,7 @@ function buildScene(THREE, config, image, behind) {
   const leafMaterials = config.leaves.map(color => new THREE.MeshBasicMaterial({
     map: leafTexture(color), transparent: true, depthWrite: false, side: THREE.DoubleSide
   }));
-  const leaves = Array.from({ length: 26 }, (_, i) => {
+  const leaves = Array.from({ length: config.leaves.length ? 26 : 0 }, (_, i) => {
     const leaf = new THREE.Mesh(leafGeometry, leafMaterials[i % leafMaterials.length]);
     leaf.frustumCulled = false; leaf.renderOrder = 20; scene.add(leaf);
     return { leaf, depth: 3.5 + random() * 9, u: random() * config.width, v: random() * 760,
@@ -295,4 +298,13 @@ export async function mountArenaDioramaV1({
   render(0, 0, 0);
   frame = view.requestAnimationFrame(loop);
   return Object.freeze({ canvas, render, dispose });
+}
+
+// Point d'entrée d'un combat : monte le relief seulement si l'univers l'a activé et
+// si l'arène choisie a sa découpe. Sinon l'arène peinte reste telle quelle.
+export function mountUniverseArenaReliefV1({ arena, background, universeId, storage, loadThree }) {
+  if (!readArenaReliefV1(universeId, storage)) return Promise.resolve(null);
+  const config = arenaDioramaForAssetV1(background?.assetId);
+  if (!config || !background.url) return Promise.resolve(null);
+  return mountArenaDioramaV1({ arena, imageUrl: background.url, config, ...(loadThree ? { loadThree } : {}) });
 }

@@ -43,6 +43,20 @@ Exemples : `forest/arena_forest_01.png`, `cave/arena_cave_02.webp`, `champion/ai
 
 Règle : **pas de gros binaire dans Git**. Si une nouvelle image devenait nécessaire, demander à l'auteur avant.
 
+## 3 bis. Si tu es chargé des visuels (GPT)
+
+Tu fournis des **images**, pas du code. Une arène à la fois, à faire valider avant la suivante. Toujours **exactement 1536 × 864**, sans recadrer, zoomer ni déplacer quoi que ce soit : chaque pixel doit rester au même endroit que dans la peinture d'origine. Si ton outil sort une autre taille (souvent 1536 × 1024), recadre et vérifie en superposant avec l'original.
+
+| Image | Contenu | Sert à |
+|---|---|---|
+| `<arène>_masque.png` | La peinture, avec **chaque objet debout** (arbre, pilier, rocher, statue) rempli d'un aplat de couleur différente et franche, bord net. Le sol, l'eau et le ciel restent peints. | On en tire les contours (`points`) et la ligne du pied (`footY`). **C'est la plus importante.** |
+| `<arène>_fond.png` (facultatif) | La peinture **sans** ces objets, la place cachée repeinte dans le même style. | Fond propre derrière les découpes. Le moteur ne sait pas encore la charger : petit ajout de code à prévoir. Sans elle, il comble lui-même. |
+| `<arène>_feuille_01.png` … (facultatif) | Une feuille, un flocon ou une braise seul, fond transparent, 256 × 128, dans le style de la peinture. | Particules. Même remarque : petit ajout de code à prévoir. |
+
+**Les effets sont faits par le code, pas par les images** : eau qui coule, lac qui scintille, balancement du feuillage, feuilles au vent. Ne les dessine pas. Indique seulement où ils vont (rectangles de la chute et du lac, objets qui doivent bouger).
+
+Ne repeins pas la peinture d'origine et n'ajoute aucun objet : le style ne doit pas changer. Remets les fichiers à l'auteur ; **ne les ajoute pas dans Git** (les médias restent dans une Release).
+
 ## 4. Décrire une arène
 
 Toutes les coordonnées sont en **pixels de la peinture** (x vers la droite, y vers le bas). Exemple de la Forêt, abrégé :
@@ -74,7 +88,7 @@ Toutes les coordonnées sont en **pixels de la peinture** (x vers la droite, y v
 | `sway` | Balancement en pixels : 0 pour la pierre, 3 à 5 pour le feuillage proche. |
 | `behind` | Facultatif. Décalage `[dx, dy]` : on recopie la peinture voisine derrière la découpe au lieu d'un flou. |
 | `water` | Rectangles `[x0, y0, x1, y1]` de la chute et du lac. Sans eau : `[0,0,0,0]` pour les deux (le champ reste obligatoire). Sert aussi à toute matière qui coule, mais le traitement est pensé pour de l'eau. |
-| `leaves` | Couleurs des feuilles qui tombent (voir §6). |
+| `leaves` | Couleurs des feuilles qui tombent, ou `[]` pour aucune (voir §6). |
 
 **Quoi découper :** tout ce qui est **debout** sur le sol. Un arbre ou un pilier non découpé est couché sur le sol et s'étire. Les dalles, l'herbe et les motifs au sol ne se découpent pas. Suivre le contour de près : un contour lâche emporte un morceau du fond, qui se voit quand la caméra bouge.
 
@@ -82,18 +96,18 @@ Toutes les coordonnées sont en **pixels de la peinture** (x vers la droite, y v
 
 1. Ajouter l'entrée dans `ARENA_DIORAMAS_V1`.
 2. Dans `capture-editor-v2.js`, changer le jeton `?v=` des **deux imports** du relief (`dom-arena-diorama-v1.js` et `arena-dioramas-v1.js`), sinon le navigateur garde l'ancienne version. **Ne pas** ajouter de jeton aux balises `js` / `css` du HTML : des tests échouent.
-3. Mettre à jour le texte de la case dans le HTML (il dit « arène Forêt »).
+3. Mettre à jour le texte de la case dans le HTML (il dit « seule la Forêt 01 est prête »).
 4. Dans le test, `arenaDioramaForAssetV1("core:arena-cave-01")` doit renvoyer `null`. Si la grotte est ajoutée, remplacer par un identifiant qui n'a pas de découpe.
 
-Chemin dans l'éditeur : onglet **Combat** → ouvrir la carte **Équipes du test** → choisir l'**Arène du test** → cocher **Décor en relief** → **Tester en combat**.
+Chemin dans l'éditeur : onglet **Combat** → ouvrir la carte **Équipes du test** → choisir l'**Arène du test** → cocher **Arènes en relief** → **Tester en combat**.
 
 ## 6. Pièges et défauts connus
 
 - **Feuilles jugées trop « cartoon »** par l'auteur, et pas au niveau de la peinture. Ne pas les reproduire telles quelles : les retirer, ou les refaire fidèles au style.
-- **Ne pas mettre `leaves: []` sans corriger le moteur** : il créerait 26 carrés blancs. Dans `buildScene`, remplacer `length: 26` par `length: config.leaves.length ? 26 : 0`.
+- `leaves: []` : aucune feuille.
 - Le moteur anime les feuilles seulement. Neige, braises ou sable volant n'existent pas : ce serait du code en plus, à proposer d'abord.
 - Une caméra qui bouge plus fort montre les trous derrière les découpes. Garder les amplitudes actuelles.
-- Le relief n'existe que dans **l'aperçu de l'éditeur**, pas dans la PWA publique.
+- Le relief n'existe que dans le **labo** (combat de test de l'éditeur), pas encore dans les combats de la PWA publique.
 - Three.js 0.160.0 est chargé depuis jsDelivr à la demande. Sans réseau, l'arène peinte reste affichée.
 - La fluidité sur vrai téléphone ou vraie carte graphique **n'a pas été mesurée**.
 
@@ -106,6 +120,6 @@ Chemin dans l'éditeur : onglet **Combat** → ouvrir la carte **Équipes du tes
 3. Pour figer la caméra, remplacer `window.requestAnimationFrame` par une fonction vide avant de monter le décor, puis appeler `diorama.render(3, 0.2, 0)` (temps, décalage x, décalage y), où `diorama` est l'objet renvoyé par `mountArenaDioramaV1`.
 4. Faire tester l'auteur avant de passer à l'arène suivante, en lui disant exactement quoi regarder.
 
-## 8. Prévu plus tard (ne pas coder sans demande)
+## 8. Le réglage d'univers
 
-L'auteur prévoit un **bouton activer / désactiver les arènes 3D dans les réglages de l'univers**. Aujourd'hui il n'y a que la case d'essai de l'éditeur. Rappel du projet : tout ce qui est créé doit rester éditable dans l'éditeur.
+La case **Arènes en relief** de l'éditeur est un réglage enregistré par univers (`src/contracts/arena-relief-setting-v1.js`), **désactivé par défaut**. Un combat monte le relief avec `mountUniverseArenaReliefV1` (moteur) : réglage activé **et** découpe existante pour l'arène, sinon l'arène peinte reste. La PWA publique ne l'utilise pas encore.
