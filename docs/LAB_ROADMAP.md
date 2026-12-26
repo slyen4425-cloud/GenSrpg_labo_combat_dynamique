@@ -617,3 +617,11 @@ Autres événements à ajouter par lots propres selon les vrais propriétaires (
 **Décisions à tester avant réalisation :** interaction entre bonus aux soins et conversion ; résistance/armure/boucliers/protections/immunités vis-à-vis de la perte de PV convertie ; conversion de soins à PV déjà complets ; attribution de la source des dégâts et récompenses ; priorité/cumul de plusieurs malédictions ; application sur la cible ou sur les alliés ; effets instantanés et périodiques ; cible KO et interdiction de résurrection implicite ; protection contre la récursion `dégâts → soin → dégâts`. Pas de faux buff qui réapplique périodiquement des dégâts sans soin réel.
 
 **Garde-fou :** aucun changement du moteur, des exports auteur, du dépôt GenSrpg, de `main` ni des bibliothèques d'assets dans le cadre de cette inscription documentaire. Après le raccord seulement : conception/contrat → tests RED de soins directs, HoT et vol de vie → implémentation minimale propriétaire unique → vérification KO/1v1/2v2 et affichage → CI GREEN et validation smartphone.
+
+## Améliorations à faire plus tard (demande auteur, 26 décembre 2026)
+
+**Rien de ce qui suit n'est lancé** : à reprendre seulement quand l'auteur le demande.
+
+- **Décor en relief pour toutes les arènes.** L'essai « Forêt » (`arena-dioramas-v1`, `dom-arena-diorama-v1`) est validé pour la profondeur ; l'auteur pense le généraliser à toutes les arènes. Chaque arène demande ses propres contours de découpe. Rappel : tout ce qui est créé doit rester éditable dans l'éditeur.
+- **Feuilles au vent.** Jugées trop « cartoon » et de qualité insuffisante par rapport à la peinture derrière : à refaire avec des feuilles fidèles au style de l'arène, ou à retirer.
+- **Influence du relief sur le jeu** (placements, distances, abris) : à décider après l'essai séparé d'un combat réellement en 3D.
