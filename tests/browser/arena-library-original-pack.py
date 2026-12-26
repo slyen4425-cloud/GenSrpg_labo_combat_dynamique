@@ -5,6 +5,8 @@ import re
 import shutil
 import tempfile
 import threading
+import time
+import urllib.error
 import urllib.request
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -17,8 +19,15 @@ ASSET_SHA = "5faa3921d250e648643d9f99dbd4896b70e95050"
 MANIFEST = "assets/library/core/arenas/arena-pack-20261208.manifest.json"
 
 def read_remote(sha, path):
-    with urllib.request.urlopen(REPO + sha + "/" + path, timeout=60) as response:
-        return response.read()
+    # GitHub répond parfois 503 quand plusieurs contrôles téléchargent en même temps.
+    for attempt in range(5):
+        try:
+            with urllib.request.urlopen(REPO + sha + "/" + path, timeout=60) as response:
+                return response.read()
+        except urllib.error.HTTPError as error:
+            if error.code not in (429, 500, 502, 503, 504) or attempt == 4:
+                raise
+        time.sleep(5 * (attempt + 1))
 
 manifest = json.loads(read_remote(ASSET_SHA, MANIFEST))
 assert len(manifest["added"]) == 25
