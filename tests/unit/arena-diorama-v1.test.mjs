@@ -3,9 +3,11 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {
   coverWindowV1, groundDepthV1, imagePointToWorldV1, shiftedWindowV1, DIORAMA_OVERSCAN_V1,
-  mountArenaDioramaV1
+  mountArenaDioramaV1, mountUniverseArenaReliefV1
 } from "../../src/adapters/renderer/dom-arena-diorama-v1.js";
 import {ARENA_DIORAMAS_V1,arenaDioramaForAssetV1} from "../../src/assets/arena-dioramas-v1.js";
+
+import {arenaReliefKeyV1,readArenaReliefV1,writeArenaReliefV1} from "../../src/contracts/arena-relief-setting-v1.js";
 
 const forest = arenaDioramaForAssetV1("core:arena-forest-01");
 
@@ -43,16 +45,44 @@ test("cut-outs are declared far to near and only reuse the painting", () => {
       previous = layer.footY;
     }
   }
-  assert.equal(arenaDioramaForAssetV1("core:arena-cave-01"), null);
+  assert.equal(arenaDioramaForAssetV1("core:arena-champion-feu-01"), null);
 });
 
 test("mounting requires an arena, a painting and its cut-out", async () => {
   await assert.rejects(mountArenaDioramaV1({arena: null, imageUrl: "x", config: forest}), TypeError);
 });
 
-test("the editor offers the relief decor as an unchecked preview option", () => {
+test("the universe setting is off by default and only stores the enabled choice", async () => {
+  const data = new Map(), storage = {getItem: k => data.get(k) ?? null, setItem: (k, v) => data.set(k, v), removeItem: k => data.delete(k)};
+  assert.equal(readArenaReliefV1("unv_a", storage), false);
+  writeArenaReliefV1("unv_a", true, storage);
+  assert.equal(readArenaReliefV1("unv_a", storage), true);
+  assert.equal(readArenaReliefV1("unv_b", storage), false);
+  assert.equal(arenaReliefKeyV1(null), "gensrpg.combat.universe-arena-relief.v1:monster-invoc");
+  writeArenaReliefV1("unv_a", false, storage);
+  assert.equal(data.size, 0);
+  assert.equal(await mountUniverseArenaReliefV1({arena: null, background: {assetId: "core:arena-forest-01", url: "x"}, storage, universeId: "unv_a"}), null);
+  writeArenaReliefV1("unv_a", true, storage);
+  assert.equal(await mountUniverseArenaReliefV1({arena: null, background: {assetId: "core:arena-champion-feu-01", url: "x"}, storage, universeId: "unv_a"}), null);
+});
+
+test("the editor reads and writes the universe setting", () => {
   const html = readFileSync(new URL("../../examples/dom-demo/capture-editor-v2.html", import.meta.url), "utf8");
   const script = readFileSync(new URL("../../examples/dom-demo/capture-editor-v2.js", import.meta.url), "utf8");
   assert.match(html, /<input type="checkbox" data-test-arena-3d>/);
-  assert.match(script, /data-test-arena-3d\]"\)\?\.checked\) return;/);
+  assert.match(script, /writeArenaReliefV1\(universeId,/);
+});
+
+test("every non-guardian arena has a cut-out, with effects the renderer can hold", async () => {
+  const {OFFICIAL_ARENA_PACK_20261208} = await import("../../src/assets/official-arena-pack-20261208.js");
+  const legacy = ["forest", "cave", "snow", "city", "lava"].map(name => `core:arena-${name}-01`);
+  const ids = [...OFFICIAL_ARENA_PACK_20261208.map(a => a.assetId), ...legacy];
+  for (const id of ids) assert.equal(arenaDioramaForAssetV1(id) === null, id.includes("champion"), id);
+  assert.equal(Object.keys(ARENA_DIORAMAS_V1).length, 20);
+  for (const [id, config] of Object.entries(ARENA_DIORAMAS_V1)) {
+    assert.ok(config.horizonY < config.groundTopY, id);
+    assert.ok(config.water.falls.length <= 4 && config.water.lakes.length <= 6, id);
+    assert.ok([null, "lava", "crystal"].includes(config.glow), id);
+    assert.ok(config.particles === null || ["snow", "ember", "sand"].includes(config.particles.kind), id);
+  }
 });
