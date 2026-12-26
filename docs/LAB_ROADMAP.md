@@ -622,7 +622,7 @@ Autres événements à ajouter par lots propres selon les vrais propriétaires (
 
 **Rien de ce qui suit n'est lancé** : à reprendre seulement quand l'auteur le demande.
 
-- **Décor en relief des arènes.** Fait pour les 20 arènes hors temples (eau, lave, lueurs, neige, braises), réglage par univers désactivé par défaut. Reste : les arènes de gardien, une fois leurs peintures refaites.
+- **Décor en relief des arènes.** Fait pour les 30 arènes, temples de gardien v2 compris (eau, lave, lueurs, neige, braises), réglage par univers désactivé par défaut.
   - Méthode à suivre : [`LAB_ARENE_RELIEF_METHODE.md`](LAB_ARENE_RELIEF_METHODE.md).
   - Fait : réglage « arènes en relief » par univers, désactivé par défaut.
 - **Feuilles au vent.** Jugées trop « cartoon » et de qualité insuffisante par rapport à la peinture derrière : à refaire avec des feuilles fidèles au style de l'arène, ou à retirer.

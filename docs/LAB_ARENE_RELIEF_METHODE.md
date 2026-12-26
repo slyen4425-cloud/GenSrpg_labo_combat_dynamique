@@ -1,12 +1,12 @@
 # Arènes de combat en relief : méthode pour ajouter les autres décors
 
-Ce document se suffit à lui-même : une autre IA ou une autre personne peut le suivre sans connaître le travail déjà fait. Les 20 arènes de combat hors temples sont faites (l'exemple détaillé est la **Forêt**, `core:arena-forest-01`). Restent les **arènes de gardien** (`core:arena-champion-…`) : l'auteur fait refaire leurs peintures avant de les découper.
+Ce document se suffit à lui-même : une autre IA ou une autre personne peut le suivre sans connaître le travail déjà fait. Les 30 arènes de combat officielles sont faites, les 10 temples de gardien compris (l'exemple détaillé est la **Forêt**, `core:arena-forest-01`). Ce document sert pour ajouter un nouveau décor.
 
 Dépôt : `slyen4425-cloud/GenSrpg_labo_combat_dynamique` (public).
 
 ## Consigne (à donner telle quelle)
 
-> Ajoute le décor en relief aux arènes de gardien en suivant `docs/LAB_ARENE_RELIEF_METHODE.md`. Commence par **une seule** arène et fais-la valider par l'auteur avant de continuer. Lis d'abord `docs/LAB_CHARTE.md`. Travaille sur une branche à part, puis une PR, avec les contrôles verts. Ne dis jamais « c'est en ligne » sans l'avoir vérifié, et dis ce que tu n'as pas pu tester. Réponds en français, simplement.
+> Ajoute le décor en relief à la nouvelle arène en suivant `docs/LAB_ARENE_RELIEF_METHODE.md`. Commence par **une seule** arène et fais-la valider par l'auteur avant de continuer. Lis d'abord `docs/LAB_CHARTE.md`. Travaille sur une branche à part, puis une PR, avec les contrôles verts. Ne dis jamais « c'est en ligne » sans l'avoir vérifié, et dis ce que tu n'as pas pu tester. Réponds en français, simplement.
 
 ## 1. Le principe
 
@@ -35,7 +35,7 @@ Le style graphique de la peinture ne doit pas être dénaturé : aucune peinture
 
 ## 3. Les images
 
-Aucune nouvelle image n'est nécessaire. Les peintures sont sur la branche `global-assets`, au format **1536 × 864** :
+Aucune nouvelle image n'est nécessaire. Exception : les 10 temples de gardien (v2) sont servis par le site des médias (`https://slyen4425-cloud.github.io/gensrpg-media/assets/library/core/arenas/champion/…`), pas par `global-assets` qui garde les anciens. Les autres peintures sont sur la branche `global-assets`, au format **1536 × 864** :
 
 `https://raw.githubusercontent.com/slyen4425-cloud/GenSrpg_labo_combat_dynamique/global-assets/assets/library/core/arenas/<dossier>/<fichier>`
 

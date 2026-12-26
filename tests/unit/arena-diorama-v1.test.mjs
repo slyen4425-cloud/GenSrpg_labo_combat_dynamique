@@ -45,7 +45,7 @@ test("cut-outs are declared far to near and only reuse the painting", () => {
       previous = layer.footY;
     }
   }
-  assert.equal(arenaDioramaForAssetV1("core:arena-champion-feu-01"), null);
+  assert.equal(arenaDioramaForAssetV1("core:arena-inconnue-01"), null);
 });
 
 test("mounting requires an arena, a painting and its cut-out", async () => {
@@ -63,7 +63,7 @@ test("the universe setting is off by default and only stores the enabled choice"
   assert.equal(data.size, 0);
   assert.equal(await mountUniverseArenaReliefV1({arena: null, background: {assetId: "core:arena-forest-01", url: "x"}, storage, universeId: "unv_a"}), null);
   writeArenaReliefV1("unv_a", true, storage);
-  assert.equal(await mountUniverseArenaReliefV1({arena: null, background: {assetId: "core:arena-champion-feu-01", url: "x"}, storage, universeId: "unv_a"}), null);
+  assert.equal(await mountUniverseArenaReliefV1({arena: null, background: {assetId: "core:arena-inconnue-01", url: "x"}, storage, universeId: "unv_a"}), null);
 });
 
 test("the editor reads and writes the universe setting", () => {
@@ -73,16 +73,23 @@ test("the editor reads and writes the universe setting", () => {
   assert.match(script, /writeArenaReliefV1\(universeId,/);
 });
 
-test("every non-guardian arena has a cut-out, with effects the renderer can hold", async () => {
+test("every official arena has a cut-out, with effects the renderer can hold", async () => {
   const {OFFICIAL_ARENA_PACK_20261208} = await import("../../src/assets/official-arena-pack-20261208.js");
   const legacy = ["forest", "cave", "snow", "city", "lava"].map(name => `core:arena-${name}-01`);
   const ids = [...OFFICIAL_ARENA_PACK_20261208.map(a => a.assetId), ...legacy];
-  for (const id of ids) assert.equal(arenaDioramaForAssetV1(id) === null, id.includes("champion"), id);
-  assert.equal(Object.keys(ARENA_DIORAMAS_V1).length, 20);
+  for (const id of ids) assert.notEqual(arenaDioramaForAssetV1(id), null, id);
+  assert.equal(Object.keys(ARENA_DIORAMAS_V1).length, 30);
   for (const [id, config] of Object.entries(ARENA_DIORAMAS_V1)) {
     assert.ok(config.horizonY < config.groundTopY, id);
     assert.ok(config.water.falls.length <= 4 && config.water.lakes.length <= 6, id);
-    assert.ok([null, "lava", "crystal"].includes(config.glow), id);
-    assert.ok(config.particles === null || ["snow", "ember", "sand"].includes(config.particles.kind), id);
+    assert.ok([null, "lava", "crystal", "violet"].includes(config.glow), id);
+    assert.ok(config.particles === null || ["snow", "ember", "sand", "spark"].includes(config.particles.kind), id);
   }
+});
+
+test("guardian temples use the replaced paintings the PWA publishes", async () => {
+  const {globalVisualAssetUrl} = await import("../../src/assets/global-visual-library.js");
+  assert.equal(globalVisualAssetUrl("core/arenas/champion/feu/arena_champion_feu_01.webp"),
+    "https://slyen4425-cloud.github.io/gensrpg-media/assets/library/core/arenas/champion/feu/arena_champion_feu_01.webp?v=temples-v2");
+  assert.match(globalVisualAssetUrl("core/arenas/forest/arena_forest_02.webp"), /global-assets/);
 });
