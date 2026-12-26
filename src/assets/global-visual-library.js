@@ -27,6 +27,11 @@ export function globalVisualAssetUrl(relativePath) {
       throw new TypeError("Invalid creature release media path");
     return new URL(relativePath,"https://slyen4425-cloud.github.io/gensrpg-media/assets/library/").href;
   }
+  // Les temples de gardien v2 remplacent les anciens fonds aux mêmes chemins, sur le
+  // site des médias : le labo doit montrer la même peinture que la PWA (et ses découpes).
+  if (/^core\/arenas\/champion\/([a-z]+)\/arena_champion_\1_01\.webp$/.test(relativePath)) {
+    return new URL(`${relativePath}?v=temples-v2`, "https://slyen4425-cloud.github.io/gensrpg-media/assets/library/").href;
+  }
   const url = new URL(relativePath, GLOBAL_VISUAL_LIBRARY.baseUrl);
   url.searchParams.set("v", GLOBAL_VISUAL_LIBRARY.revision);
   return url.href;

@@ -2,7 +2,7 @@
 // et des découpes placées en profondeur. Vue de face immobile = la peinture d'origine,
 // à l'identique ; la profondeur apparaît quand la caméra glisse. Présentation seule :
 // aucune règle de combat, aucune position de combattant n'est modifiée.
-import { arenaDioramaForAssetV1 } from "../../assets/arena-dioramas-v1.js?v=arenes-relief-20261226";
+import { arenaDioramaForAssetV1 } from "../../assets/arena-dioramas-v1.js?v=arenes-temples-20261226";
 import { readArenaReliefV1 } from "../../contracts/arena-relief-setting-v1.js";
 
 export const THREE_MODULE_URL_V1 = "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
@@ -155,7 +155,10 @@ void main(){
   c.rgb += onLake * pow(noise(vec2(px.x * 0.09 + t * 0.7, px.y * 0.45 - t * 0.3)), 8.0) * mix(vec3(0.6), vec3(0.8, 0.45, 0.05), lava);
   // Lueurs qui respirent : fissures de lave (1) ou cristaux (2), reconnus à leur couleur.
   float breathe = noise(vec2(px.x * 0.012, px.y * 0.012 + t * 0.55)) - 0.5;
-  if (glow > 1.5) c.rgb += smoothstep(0.3, 0.55, c.b - c.r) * smoothstep(0.7, 0.95, c.b) * breathe * vec3(0.25, 0.45, 0.6);
+  // 3 : violet (flammes, orbe, éclairs), qui scintille plus vite.
+  if (glow > 2.5) c.rgb += smoothstep(0.08, 0.3, min(c.r, c.b) - c.g) * smoothstep(0.75, 0.97, c.b)
+    * (noise(vec2(px.x * 0.02, px.y * 0.02 + t * 2.6)) - 0.45) * vec3(0.55, 0.4, 0.55);
+  else if (glow > 1.5) c.rgb += smoothstep(0.3, 0.55, c.b - c.r) * smoothstep(0.7, 0.95, c.b) * breathe * vec3(0.25, 0.45, 0.6);
   else if (glow > 0.5) c.rgb += smoothstep(0.35, 0.65, c.r - c.b) * smoothstep(0.75, 0.98, c.r) * breathe * vec3(0.4, 0.28, 0.05);
   float alpha = 1.0;
   if (soft > 0.5) alpha = smoothstep(0.05, 0.75, texture2D(edge, vec2(px.x / size.x, 1.0 - px.y / size.y)).r);
@@ -181,7 +184,7 @@ function buildScene(THREE, config, image, behind) {
       horizonY: { value: config.horizonY }, focal: { value: config.focalPx }, halfWidth: { value: config.width / 2 },
       size: { value: new THREE.Vector2(config.width, config.height) },
       falls: { value: boxes(config.water.falls, 4) }, lakes: { value: boxes(config.water.lakes, 6) },
-      lava: { value: config.flow === "lava" ? 1 : 0 }, glow: { value: config.glow === "lava" ? 1 : config.glow === "crystal" ? 2 : 0 }
+      lava: { value: config.flow === "lava" ? 1 : 0 }, glow: { value: { lava: 1, crystal: 2, violet: 3 }[config.glow] ?? 0 }
     }
   });
   const mesh = (points, depthAt, mat, order) => {
@@ -245,11 +248,12 @@ function buildScene(THREE, config, image, behind) {
     return { leaf, depth: 3.5 + random() * 9, u: random() * config.width, v: random() * 760,
       size: 34 + random() * 22, speed: 0.6 + random() * 0.8, phase: random() * 6.28 };
   });
-  // Neige qui tombe, braises qui montent ou sable qui file, selon l'arène.
+  // Neige qui tombe, braises ou étincelles qui montent, sable qui file, selon l'arène.
   const kinds = {
     snow: { color: "255,255,255", size: [5, 11], vx: -14, vy: 34, sway: 20 },
     ember: { color: "255,170,60", size: [4, 9], vx: 8, vy: -30, sway: 14 },
-    sand: { color: "255,226,170", size: [3, 6], vx: -150, vy: 8, sway: 6 }
+    sand: { color: "255,226,170", size: [3, 6], vx: -150, vy: 8, sway: 6 },
+    spark: { color: "214,150,255", size: [4, 8], vx: 6, vy: -18, sway: 18 }
   };
   const kind = kinds[config.particles?.kind] ?? null;
   let dotMaterial = null, dots = [];
