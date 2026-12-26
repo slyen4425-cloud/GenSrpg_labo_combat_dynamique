@@ -1,3 +1,4 @@
+import {beforeRefaitesTextV1} from "../helpers/showcase-refaites-20261225.mjs";
 import {beforeBestiaryIdleActivationV1,beforeBestiaryIdleActivationBytesV1} from "../helpers/bestiary-idle-activation-archive-v1.mjs";
 import {withoutNewDefaultDodgeV1,originalCreatureBytesBeforeDodgeV1} from "../helpers/showcase-author-dodge-archive-v1.mjs";
 import test from "node:test";
@@ -33,7 +34,7 @@ test("Maraileron active Showcase transfer matches the archived author export wit
 });
 
 test("Maraileron authored movement and attack bindings survive the canonical Capture import/export",()=>{
-  const json=readFileSync(new URL("../../"+currentPath,import.meta.url),"utf8");
+  const json=beforeRefaitesTextV1(readFileSync(new URL("../../"+currentPath,import.meta.url),"utf8"));
   const transfer=importCaptureTransferJsonV1(json,{statRegistry:registry});
   assert.equal(transfer.kind,"creature");
   const d=transfer.value.draft;

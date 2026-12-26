@@ -2,6 +2,7 @@
 // 2026-12-25 (Release animations-refaites-v1). Each new value is checked exactly,
 // then the previous one is put back so historical blobs still guard every other field.
 import assert from "node:assert/strict";
+import {beforeRefaitesV2} from "./showcase-refaites-v2-20261226.mjs";
 // id -> visual field -> [previous value or null, redrawn value or null]
 export const refaitesWiringV1 = {
  "crea_crys_2": {
@@ -871,7 +872,7 @@ function beforeChannelV1(record) {
  return restored;
 }
 export function beforeRefaitesV1(input) {
- const record=beforeChannelV1(input);
+ const record=beforeRefaitesV2(beforeChannelV1(input));
  const fields=refaitesWiringV1[record?.draft?.id];
  if(!fields)return record;
  const visual=record.draft.presentation.visual;

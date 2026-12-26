@@ -57,12 +57,8 @@ jobs:
         run: node tests/browser/capture-gorice-movement-media-smoke.mjs
       - name: Real Chromium redrawn animations (2026-12-25) decode from the media site
         run: node tests/browser/capture-redrawn-animations-media-smoke.mjs
-      - name: Real Chromium Heriplante player attack and movement 12f from official catalog
-        run: node tests/browser/capture-heriplante-player-animations-media-smoke.mjs
-      - name: Real Chromium Heriplante opponent attack 12f from official catalog
-        run: node tests/browser/capture-heriplante-attack-opponent-media-smoke.mjs
-      - name: Real Chromium Heriplante opponent run 12f and Grainou catalog resolver
-        run: node tests/browser/capture-heriplante-opponent-run-media-smoke.mjs
+      - name: Real Chromium second redrawn set (2026-12-26) decodes from the media site
+        run: node tests/browser/capture-redrawn-animations-v2-media-smoke.mjs
       - name: Real Chromium Ice VFX zone floor spike fog selectors and 3 actual WebP images
         run: node tests/browser/capture-ice-ground-spike-fog-editor-smoke.mjs
       - name: Real Chromium charged projectile author fields

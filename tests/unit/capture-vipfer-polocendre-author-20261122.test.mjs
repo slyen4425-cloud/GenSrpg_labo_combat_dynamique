@@ -1,3 +1,4 @@
+import {beforeRefaitesTextV1} from "../helpers/showcase-refaites-20261225.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
@@ -28,7 +29,7 @@ test("both author exports are published exactly once, with the author's native s
  }
 });
 test("Polocendre's four animation frame counts match canonical atlas identities",()=>{
- const v=read("data/capture/showcase/polocendre.capture-creature-transfer-v1.json").draft.presentation.visual;
+ const v=JSON.parse(beforeRefaitesTextV1(readFileSync(new URL("../../data/capture/showcase/polocendre.capture-creature-transfer-v1.json",import.meta.url),"utf8"))).draft.presentation.visual;
  for(const [field,n] of [["movement",6],["movementBack",7],["rangedAttack",5],["rangedAttackBack",5]]){
   assert.equal(v[field].mode,"sprite");assert.equal(v[field].frameCount,n);
   assert.ok(v[field].assetId.endsWith("-"+n+"-v1"));

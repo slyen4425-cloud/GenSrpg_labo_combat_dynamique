@@ -4,12 +4,12 @@ import {readFileSync} from "node:fs";
 import {GLOBAL_VISUAL_LIBRARY,globalVisualAssetUrl} from "../../src/assets/global-visual-library.js";
 test("one canonical global-assets owner refreshes the Polocendre and Voltige media revision without breaking earlier published species",()=>{
  const src=readFileSync(new URL("../../src/assets/global-visual-library.js",import.meta.url),"utf8");
- assert.match(src,/2026-12-25-v82-canalisation/);
+ assert.match(src,/2026-12-26-v83-refaites-v2/);
  assert.equal(GLOBAL_VISUAL_LIBRARY.branch,"global-assets");
- assert.equal(GLOBAL_VISUAL_LIBRARY.revision,"2026-12-25-v82-canalisation");
- assert.match(GLOBAL_VISUAL_LIBRARY.catalogUrl,/global-visual-assets\.v1\.json\?v=2026-12-25-v82-canalisation$/);
+ assert.equal(GLOBAL_VISUAL_LIBRARY.revision,"2026-12-26-v83-refaites-v2");
+ assert.match(GLOBAL_VISUAL_LIBRARY.catalogUrl,/global-visual-assets\.v1\.json\?v=2026-12-26-v83-refaites-v2$/);
  const sprite=globalVisualAssetUrl("capture/creatures/vipfer/runtime/vipfer_face.png");
- assert.ok(sprite.endsWith("?v=2026-12-25-v82-canalisation"));
+ assert.ok(sprite.endsWith("?v=2026-12-26-v83-refaites-v2"));
  assert.ok(sprite.includes("/global-assets/assets/library/"));
  const veuveIcon=globalVisualAssetUrl("capture/icons/skills/veuve_jaune/toile-paralysante.webp");
  assert.ok(veuveIcon.includes("/global-assets/assets/library/capture/icons/skills/veuve_jaune/"));
