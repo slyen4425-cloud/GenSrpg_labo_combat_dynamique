@@ -51,12 +51,12 @@ test("V10 import keeps 26 learned skills, five slots, stats, player height and s
   assert.equal(draft.combat.approachTimeModifierPct,-40);
   assert.deepEqual([statValues.values.acier,statValues.values.nature,statValues.values.esprit],[0,0,0]);
   assert.deepEqual(draft.presentation.visual.movementScaleByView,{player:1.5,opponent:1.5});
-  assert.equal(draft.presentation.visual.movementBack.frameCount,1);
-  assert.equal(draft.presentation.visual.rangedAttackBack.frameCount,1);
+  assert.equal(draft.presentation.visual.movementBack.frameCount,12);
+  assert.equal(draft.presentation.visual.rangedAttackBack.frameCount,23);
   // FACE attack: the existing official atlas, wired at the author's request (2026-12-24).
   assert.deepEqual(draft.presentation.visual.movement,{
     assetId:"pack:capture:creature-guepe-cybernetique-movement-opponent-12-v1",
-    mode:"sprite",displayScale:1,rotationTurns:3,frameCount:1,transitionMs:80
+    mode:"sprite",displayScale:1,rotationTurns:0,frameCount:12,transitionMs:80
   });
   assert.equal(draft.presentation.visual.rangedAttack.assetId,"pack:capture:creature-guepe-cybernetique-attack-opponent-12-v1");
 });
@@ -74,10 +74,10 @@ test("native visual adapter resolves real movement metadata for both flying view
     ["pack:capture:creature-guepe-cybernetique-opponent-01",{file:"opponent.webp"}],
     ["pack:capture:creature-guepe-cybernetique-icon-01",{file:"icon.webp"}],
     ["pack:capture:sprite-electric-yellow-beam-impact-01",{file:"dodge.webp",frameCount:8}],
-    [visual.movementBack.assetId,{file:"fly-back-12.webp",frameCount:12,frameMs:100}],
-    [visual.movement.assetId,{file:"fly-front-12.webp",frameCount:12,frameMs:100}],
-    [visual.rangedAttackBack.assetId,{file:"attack-back-12.webp",frameCount:12,frameMs:100}],
-    [visual.rangedAttack.assetId,{file:"attack-front-12.webp",frameCount:12,frameMs:100}]
+    [visual.movementBack.assetId,{file:"fly-back-12.webp",frameCount:12,frameMs:45}],
+    [visual.movement.assetId,{file:"fly-front-12.webp",frameCount:12,frameMs:45}],
+    [visual.rangedAttackBack.assetId,{file:"attack-back-23.webp",frameCount:23,frameMs:59}],
+    [visual.rangedAttack.assetId,{file:"attack-front-23.webp",frameCount:23,frameMs:59}]
   ]);
   const idleIds=["pack:capture:creature-guepe-cybernetique-idle-player-gif-v1","pack:capture:creature-guepe-cybernetique-idle-opponent-gif-v1"];
   const idleAssets=idleIds.map(id=>({id,mediaType:"image",resource:{file:id+".gif",mime:"image/gif",frameCount:1}}));
@@ -99,11 +99,11 @@ test("native visual adapter resolves real movement metadata for both flying view
   assert.equal(meta.idleFxByView.player.displayScale,1.2);
   assert.equal(meta.idleFxByView.opponent.displayScale,1.2);
   assert.equal(meta.movementFxByView.player.frameCount,12);
-  assert.equal(meta.rangedAttackBackFx.frameCount,12);
+  assert.equal(meta.rangedAttackBackFx.frameCount,23);
   assert.equal(creatureMovementAppearanceForApproachV1(meta,"player","aerial").assetId,visual.movementBack.assetId);
   assert.equal(creatureAerialAppearanceForPhaseV1(meta,"player","aerial-arc-impact").assetId,visual.rangedAttackBack.assetId);
   assert.equal(meta.movementFxByView.opponent.frameCount,12);
   assert.equal(creatureMovementAppearanceForApproachV1(meta,"opponent","aerial").assetId,visual.movement.assetId);
-  assert.equal(meta.rangedAttackFx.frameCount,12);
+  assert.equal(meta.rangedAttackFx.frameCount,23);
   assert.equal(creatureAerialAppearanceForPhaseV1(meta,"opponent","aerial-arc-impact").assetId,visual.rangedAttack.assetId);
 });

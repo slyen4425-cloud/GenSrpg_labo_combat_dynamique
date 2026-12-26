@@ -25,7 +25,7 @@ import {
 import { planLocomotionCueFx } from "../core/fx/locomotion-fx-plan.js";
 import { playDomBurrowTerrainFxV2 } from "../adapters/renderer/dom-burrow-terrain-fx-v2.js";
 import {defaultBurrowSpritesV1} from "../assets/burrow-terrain-builtins-v1.js";
-import { globalVisualAssetUrl } from "../assets/global-visual-library.js";
+import { globalVisualAssetUrl } from "../assets/global-visual-library.js?v=rework-v3-20261226";
 import {fxAuthorPixelsV1} from "../adapters/renderer/dom-skill-fx.js";
 
 // All authored visual settings use one reference: a 400 CSS-px high arena.
