@@ -15,7 +15,7 @@ export const ARENA_DIORAMAS_V1 = Object.freeze({
       { id: "rocher-bas", footY: 960, sway: 0, behind: [0, 80], points: [[745,960],[760,850],[800,834],[880,808],[962,826],[1012,872],[1020,960]] }
     ]),
     water: Object.freeze({ fall: [1006,176,1110,262], lake: [735,272,1190,309] }),
-    motes: "#ffe9a8", leaves: "#8fbf3a"
+    leaves: ["#7fae35", "#5f8f2c", "#a9b84a", "#b98a34"]
   })
 });
 
