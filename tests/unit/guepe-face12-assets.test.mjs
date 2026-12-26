@@ -1,3 +1,4 @@
+import {historicalReworkV3} from "../helpers/rework-v3-catalog.mjs";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -7,7 +8,7 @@ import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const b=p=>readFileSync(path.join(root,p));const j=p=>JSON.parse(b(p).toString('utf8'));
 const sha=p=>createHash('sha256').update(b(p)).digest('hex');
-const catalog=j('data/assets/catalog/global-visual-assets.v1.json');
+const catalog= historicalReworkV3(j('data/assets/catalog/global-visual-assets.v1.json'));
 const dir='assets/library/capture/creatures/guepe_cybernetique/animations/';
 const sh='082eb38273f46f306fef3076bfac287985a3bc38d057e00c8e5e51a04a48b4fa';
 test('Source and original models untouched',()=>{

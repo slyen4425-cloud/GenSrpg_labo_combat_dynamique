@@ -1,3 +1,4 @@
+import {historicalReworkV3} from "../helpers/rework-v3-catalog.mjs";
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -9,7 +10,7 @@ const bytes=p=>readFileSync(path.join(root,p));
 const json=p=>JSON.parse(bytes(p).toString('utf8'));
 const sha=p=>createHash('sha256').update(bytes(p)).digest('hex');
 const base='assets/library/capture/creatures/guepe_cybernetique/animations/';
-const cat=json('data/assets/catalog/global-visual-assets.v1.json');
+const cat= historicalReworkV3(json('data/assets/catalog/global-visual-assets.v1.json'));
 const zip='_incoming/GUEPE_CYBERNETIQUE_MOUVEMENT_ATTAQUE_12F_NETTOYES.zip';
 const zipSha='3912ff41f69f0e999ee47abf834030e19f2a991ec30ede72cad26156515f4923';
 test('Approved cleaned ZIP, unique catalogue and original models untouched',()=>{
