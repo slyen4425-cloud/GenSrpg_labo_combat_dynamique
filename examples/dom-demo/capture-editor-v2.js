@@ -57,6 +57,8 @@ import {mountCaptureHudVisualAuthorV1} from '../../src/ui/capture-hud-visual-aut
 import {
   createCapturePreviewDisplayModeV1
 } from "../../src/ui/capture-preview-display-mode-v1.js";
+import {mountArenaDioramaV1} from "../../src/adapters/renderer/dom-arena-diorama-v1.js?v=diorama-20261226";
+import {arenaDioramaForAssetV1} from "../../src/assets/arena-dioramas-v1.js?v=diorama-20261226";
 const PROFILE_URLS = Object.freeze([
   new URL("../../data/profiles/biped.profile.json", import.meta.url),
   new URL("../../data/profiles/quadruped.profile.json", import.meta.url),
@@ -511,6 +513,18 @@ function applyPreviewArenaPresentation(
     presentation.backgroundSize ??
       "cover"
   );
+  mountPreviewDiorama(arena, presentation);
+}
+
+// Essai : la peinture de l'arène en relief derrière les combattants. Elle se libère
+// seule quand la preview est retirée ; sans elle, l'arène peinte reste affichée.
+function mountPreviewDiorama(arena, presentation) {
+  if (!root.querySelector("[data-test-arena-3d]")?.checked) return;
+  const config = arenaDioramaForAssetV1(presentation.background.assetId);
+  if (!config) return;
+  requestAnimationFrame(() => mountArenaDioramaV1({
+    arena, imageUrl: presentation.background.url, config
+  }).catch(error => console.warn("Décor en relief indisponible", error)));
 }
 
 function resolvePreviewPresentationAsset(assetId) {

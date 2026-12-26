@@ -1,3 +1,6 @@
+# 2026-12-26 — Essai : décor de combat en relief, arène Forêt (NON GREEN)
+Base 9d98f292, branche claude/project-thread-g0wm2d. Demande auteur : un vrai combat dans une arène 3D reprenant les décors de combat actuels. La peinture existante est projetée sur un sol, un fond et des premiers plans (`dom-arena-diorama-v1`, contours dans `arena-dioramas-v1`) ; aucun média ajouté, aucune règle de combat touchée, créatures en 2D. Option non cochée par défaut dans l'onglet Combat (preview de l'éditeur seulement, pas la PWA). Three.js 0.160.0 est chargé à la demande depuis jsDelivr ; en cas d'échec, le décor peint reste. Vérifié en Chromium logiciel 1280x720 et 844x390 ; fluidité sur vrai matériel non mesurée.
+
 # 2026-12-23 — Créatures énormes au début du combat et pendant les compétences
 
 Cause : le modèle fixe (montré avant le chargement de l'idle, à la pose de lancement, au hit) recopiait l'échelle de l'idle animé, alors que les deux dessins n'ont pas les mêmes marges (jusqu'à 2,16 fois trop grand : Dracendre dos). Correction : `src/assets/creature-rest-pose-v1.js` mesure le corps visible des deux images et cale le modèle fixe (taille et sol) sur l'idle ; la taille et le décalage d'idle de l'éditeur pilotent toujours les deux. Modèle non peint pendant la mesure (4 s au plus). Aucune donnée ni média modifié.
