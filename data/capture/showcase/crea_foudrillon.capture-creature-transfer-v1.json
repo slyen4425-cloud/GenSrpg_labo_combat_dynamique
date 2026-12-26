@@ -181,8 +181,8 @@
           "assetId": "pack:capture:creature-guepe-cybernetique-movement-opponent-12-v1",
           "mode": "sprite",
           "displayScale": 1,
-          "rotationTurns": 3,
-          "frameCount": 1,
+          "rotationTurns": 0,
+          "frameCount": 12,
           "transitionMs": 80
         },
         "rangedAttackBack": {
@@ -190,7 +190,7 @@
           "mode": "sprite",
           "displayScale": 1,
           "rotationTurns": 0,
-          "frameCount": 1,
+          "frameCount": 23,
           "transitionMs": 80
         },
         "movementScaleByView": {
@@ -209,8 +209,8 @@
           "assetId": "pack:capture:creature-guepe-cybernetique-movement-player-12-v1",
           "mode": "sprite",
           "displayScale": 1,
-          "rotationTurns": 3,
-          "frameCount": 1,
+          "rotationTurns": 0,
+          "frameCount": 12,
           "transitionMs": 80
         },
         "idle": {
@@ -235,8 +235,18 @@
           "mode": "sprite",
           "displayScale": 1,
           "rotationTurns": 0,
-          "frameCount": 12,
+          "frameCount": 23,
           "transitionMs": 80
+        },
+        "ko": {
+          "front": {
+            "mode": "sprite",
+            "assetId": "pack:capture:creature-guepe-cybernetique-ko-opponent-v1"
+          },
+          "back": {
+            "mode": "sprite",
+            "assetId": "pack:capture:creature-guepe-cybernetique-ko-player-v1"
+          }
         }
       },
       "sockets": [

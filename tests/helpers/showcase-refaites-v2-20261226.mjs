@@ -2,6 +2,7 @@
 // on 2026-12-26 (Release animations-refaites-v2). Each new value is checked exactly,
 // then the previous one is put back so historical blobs still guard every other field.
 import assert from "node:assert/strict";
+import {beforeReworkV3} from "./showcase-rework-v3.mjs";
 // id -> visual field -> [previous value or null, redrawn value or null]
 export const refaitesWiringV2 = {
  "crea_ailevent": {
@@ -1012,7 +1013,8 @@ export const refaitesWiringV2 = {
 };
 // Fields removed by the delivery return to their original position.
 const keyOrderV2={"crea_ombre_2": ["front", "back", "icon", "dodge", "movement", "rangedAttack", "rangedAttackBack", "movementScaleByView", "rangedAttackScaleByView", "movementPlayback", "movementBack", "idle"], "polocendre": ["front", "back", "icon", "movement", "rangedAttack", "rangedAttackBack", "movementScaleByView", "movementPlayback", "movementBack", "idle", "dodge"], "crea_tox_2": ["front", "back", "icon", "movement", "rangedAttack", "rangedAttackBack", "movementScaleByView", "rangedAttackScaleByView", "movementPlayback", "movementBack", "idle", "dodge"], "crea_maraileron": ["front", "back", "icon", "movement", "rangedAttack", "rangedAttackBack", "movementScaleByView", "rangedAttackScaleByView", "movementPlayback", "movementBack", "idle", "dodge"], "crea_vyrame": ["front", "back", "icon", "movement", "rangedAttack", "rangedAttackBack", "movementScaleByView", "rangedAttackScaleByView", "movementPlayback", "movementBack", "idle", "dodge"], "crea_nat_1": ["front", "back", "icon", "dodge", "idle", "movement", "movementScaleByView", "movementPlayback", "movementBack", "rangedAttack", "rangedAttackScaleByView", "rangedAttackBack"], "crea_ailevent": ["front", "back", "icon", "idle", "dodge", "movement", "movementScaleByView", "movementPlayback", "movementBack", "rangedAttack", "rangedAttackScaleByView", "rangedAttackBack"]};
-export function beforeRefaitesV2(record) {
+export function beforeRefaitesV2(input) {
+ const record=beforeReworkV3(input);
  const fields=refaitesWiringV2[record?.draft?.id];
  // Records older than this delivery are returned untouched.
  if(!fields||!record.draft.presentation?.visual?.ko)return record;

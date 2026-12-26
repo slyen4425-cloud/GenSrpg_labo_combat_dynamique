@@ -215,6 +215,16 @@
             "offsetY": 0,
             "frameSpeedMultiplier": 0.6
           }
+        },
+        "ko": {
+          "front": {
+            "mode": "sprite",
+            "assetId": "pack:capture:creature-carglasse-ko-opponent-webp-v1"
+          },
+          "back": {
+            "mode": "sprite",
+            "assetId": "pack:capture:creature-carglasse-ko-player-webp-v1"
+          }
         }
       },
       "sockets": [],

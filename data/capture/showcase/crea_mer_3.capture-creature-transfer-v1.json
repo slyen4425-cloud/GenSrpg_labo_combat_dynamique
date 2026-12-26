@@ -223,6 +223,16 @@
           "durationMs": 500,
           "offsetX": 0,
           "offsetY": 0
+        },
+        "ko": {
+          "front": {
+            "mode": "sprite",
+            "assetId": "pack:capture:creature-pieuvre-ko-opponent-webp-v1"
+          },
+          "back": {
+            "mode": "sprite",
+            "assetId": "pack:capture:creature-pieuvre-ko-player-webp-v1"
+          }
         }
       },
       "sockets": [
