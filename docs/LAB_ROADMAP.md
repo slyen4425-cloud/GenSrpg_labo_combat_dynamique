@@ -624,6 +624,5 @@ Autres événements à ajouter par lots propres selon les vrais propriétaires (
 
 - **Décor en relief pour toutes les arènes.** L'essai « Forêt » (`arena-dioramas-v1`, `dom-arena-diorama-v1`) est validé pour la profondeur ; l'auteur pense le généraliser à toutes les arènes. Chaque arène demande ses propres contours de découpe. Rappel : tout ce qui est créé doit rester éditable dans l'éditeur.
 - **Feuilles au vent.** Jugées trop « cartoon » et de qualité insuffisante par rapport à la peinture derrière : à refaire avec des feuilles fidèles au style de l'arène, ou à retirer.
-- **Influence du relief sur le jeu** (placements, distances, abris) : à décider après l'essai séparé d'un combat réellement en 3D.
-- **Combat réellement en 3D.** Essai séparé (page hors dépôt, « Essai : combat en 3D dans la forêt ») : l'auteur ne s'attendait pas à ce rendu, mais demande de garder ce système en mémoire comme idée à développer. Format préféré pour le moment : le décor en profondeur de l'arène Forêt.
-- **Distance et temps de trajet.** Idée à décider : faire varier le temps de trajet selon la distance (courte, moyenne, longue) pour changer les fenêtres d'esquive. Aujourd'hui le temps de trajet ne dépend pas de la distance.
+- **La 3D sert la profondeur et l'embellissement des cartes** (décision auteur) : pas d'influence du relief sur les règles du combat actuel, et pas d'essai « temps de trajet selon la distance ».
+- **Combat sur carte 3D, choix de gameplay supplémentaire possible plus tard.** L'essai « combat en 3D dans la forêt » a beaucoup plu : page et code conservés, voir [`docs/prototypes/combat-3d/`](prototypes/combat-3d/README.md).
