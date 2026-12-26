@@ -150,8 +150,8 @@
           "assetId": "pack:capture:creature-pourpre-movement-opponent-12-v1",
           "mode": "sprite",
           "displayScale": 1,
-          "rotationTurns": 3,
-          "frameCount": 1,
+          "rotationTurns": 0,
+          "frameCount": 31,
           "transitionMs": 80
         },
         "rangedAttack": {
@@ -159,7 +159,7 @@
           "mode": "sprite",
           "displayScale": 1,
           "rotationTurns": 0,
-          "frameCount": 1,
+          "frameCount": 22,
           "transitionMs": 80
         },
         "rangedAttackBack": {
@@ -167,27 +167,23 @@
           "mode": "sprite",
           "displayScale": 1,
           "rotationTurns": 0,
-          "frameCount": 1,
+          "frameCount": 22,
           "transitionMs": 80
         },
         "movementScaleByView": {
-          "player": 1,
-          "opponent": 1.2
+          "player": 1.166,
+          "opponent": 1.166
         },
         "rangedAttackScaleByView": {
-          "player": 1,
-          "opponent": 1.2
-        },
-        "movementPlayback": {
-          "frameMs": 0,
-          "mode": "loop"
+          "player": 1.166,
+          "opponent": 1.166
         },
         "movementBack": {
           "assetId": "pack:capture:creature-pourpre-movement-player-8-v1",
           "mode": "sprite",
           "displayScale": 1,
-          "rotationTurns": 3,
-          "frameCount": 1,
+          "rotationTurns": 0,
+          "frameCount": 31,
           "transitionMs": 80
         },
         "idle": {
@@ -195,13 +191,13 @@
           "frontAssetId": "pack:capture:creature-pourpre-idle-opponent-gif-v1",
           "backAssetId": "pack:capture:creature-pourpre-idle-player-gif-v1",
           "front": {
-            "displayScale": 1.2,
+            "displayScale": 1.166,
             "offsetX": 0,
             "offsetY": 0,
             "frameSpeedMultiplier": 1
           },
           "back": {
-            "displayScale": 1.2,
+            "displayScale": 1.166,
             "offsetX": 0,
             "offsetY": 0,
             "frameSpeedMultiplier": 1
@@ -213,6 +209,16 @@
           "durationMs": 500,
           "offsetX": 0,
           "offsetY": 0
+        },
+        "ko": {
+          "front": {
+            "mode": "sprite",
+            "assetId": "pack:capture:creature-pourpre-ko-opponent-v1"
+          },
+          "back": {
+            "mode": "sprite",
+            "assetId": "pack:capture:creature-pourpre-ko-player-v1"
+          }
         }
       },
       "sockets": [
