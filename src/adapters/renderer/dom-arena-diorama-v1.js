@@ -165,50 +165,46 @@ function buildScene(THREE, config, image, behind) {
     mesh(layer.points, () => depth, material(painting, { sway: layer.sway, footY: Math.min(layer.footY, config.height) }), 2 + i);
   });
 
-  // Poussières de lumière et feuilles qui dérivent, à plusieurs profondeurs.
+  // Feuilles qui tombent, portées par le vent, à plusieurs profondeurs.
   let seed = 11;
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const drifting = (count, color, pixels, opacity, fallSpeed, additive) => {
-    const base = Array.from({ length: count }, () => {
-      const depth = 3 + random() * 12;
-      return { depth, u: random() * config.width, v: 80 + random() * 600, speed: 0.4 + random(), phase: random() * 6.28 };
-    });
-    const positions = new Float32Array(count * 3);
-    const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-    const dot = Object.assign(image.ownerDocument.createElement("canvas"), { width: 32, height: 32 });
-    const g = dot.getContext("2d");
-    if (additive) {
-      const halo = g.createRadialGradient(16, 16, 0, 16, 16, 16);
-      halo.addColorStop(0, "#fff"); halo.addColorStop(0.35, color); halo.addColorStop(1, "rgba(255,220,120,0)");
-      g.fillStyle = halo; g.fillRect(0, 0, 32, 32);
-    } else {
-      g.fillStyle = color; g.beginPath(); g.ellipse(16, 16, 15, 7, 0.6, 0, 6.29); g.fill();
-    }
-    const points = new THREE.Points(geometry, new THREE.PointsMaterial({
-      map: texture(dot), transparent: true, opacity, depthWrite: false, size: pixels, sizeAttenuation: false,
-      blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending
-    }));
-    points.frustumCulled = false; points.renderOrder = 20; scene.add(points);
-    return { points, update(seconds, scale) {
-      points.material.size = pixels * scale;
-      base.forEach((p, i) => {
-        const v = 80 + ((p.v - 80 + seconds * fallSpeed * p.speed) % 640 + 640) % 640;
-        const u = p.u + Math.sin(seconds * 0.6 * p.speed + p.phase) * 34;
-        positions.set(imagePointToWorldV1(config, u, v, p.depth), i * 3);
-      });
-      geometry.attributes.position.needsUpdate = true;
-    } };
+  const leafTexture = color => {
+    const c = Object.assign(image.ownerDocument.createElement("canvas"), { width: 64, height: 32 });
+    const g = c.getContext("2d");
+    g.fillStyle = color; g.beginPath(); g.moveTo(3, 17);
+    g.quadraticCurveTo(28, -3, 62, 14); g.quadraticCurveTo(34, 34, 3, 17); g.fill();
+    g.strokeStyle = "rgba(30,45,10,0.55)"; g.lineWidth = 2; g.beginPath(); g.moveTo(3, 17);
+    g.quadraticCurveTo(30, 13, 58, 14); g.stroke();
+    return texture(c);
   };
-  const particles = [
-    drifting(46, config.motes, 9, 0.75, -9, true),
-    drifting(12, config.leaves, 12, 0.95, 38, false)
-  ];
+  const leafGeometry = new THREE.PlaneGeometry(1, 0.66);
+  const leafMaterials = config.leaves.map(color => new THREE.MeshBasicMaterial({
+    map: leafTexture(color), transparent: true, depthWrite: false, side: THREE.DoubleSide
+  }));
+  const leaves = Array.from({ length: 26 }, (_, i) => {
+    const leaf = new THREE.Mesh(leafGeometry, leafMaterials[i % leafMaterials.length]);
+    leaf.frustumCulled = false; leaf.renderOrder = 20; scene.add(leaf);
+    return { leaf, depth: 3.5 + random() * 9, u: random() * config.width, v: random() * 760,
+      size: 34 + random() * 22, speed: 0.6 + random() * 0.8, phase: random() * 6.28 };
+  });
+  const wrap = (value, span) => (value % span + span) % span;
+  const blow = seconds => {
+    const gust = seconds + 2.2 * Math.sin(seconds * 0.45);   // le vent souffle par rafales
+    for (const p of leaves) {
+      const u = wrap(p.u - gust * 62 * p.speed, config.width + 120) - 60 + Math.sin(seconds * 1.3 + p.phase) * 22;
+      const v = wrap(p.v + seconds * 34 * p.speed + Math.sin(seconds * 0.9 + p.phase) * 30, 760) + 40;
+      p.leaf.position.set(...imagePointToWorldV1(config, u, v, p.depth));
+      p.leaf.scale.setScalar(p.size * p.depth / config.focalPx);
+      p.leaf.rotation.set(Math.sin(seconds * 2.1 * p.speed + p.phase) * 0.7,
+        Math.sin(seconds * 1.4 + p.phase) * 0.5, p.phase + seconds * 1.6 * p.speed);
+    }
+  };
   return {
     scene,
-    update(seconds, scale) { time.value = seconds; for (const p of particles) p.update(seconds, scale); },
+    update(seconds) { time.value = seconds; blow(seconds); },
     dispose() {
       scene.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
+      for (const m of leafMaterials) m.map.dispose();
       painting.dispose(); background.dispose();
     }
   };
@@ -271,7 +267,7 @@ export async function mountArenaDioramaV1({
     camera.projectionMatrix.makePerspective((s.u0 - cx) * k, (s.u1 - cx) * k,
       -(s.v0 - config.horizonY) * k, -(s.v1 - config.horizonY) * k, near, 200);
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
-    diorama.update(seconds, renderer.getPixelRatio() * h / 640);
+    diorama.update(seconds);
     renderer.render(diorama.scene, camera);
   }
   function dispose() {

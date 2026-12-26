@@ -57,8 +57,8 @@ import {mountCaptureHudVisualAuthorV1} from '../../src/ui/capture-hud-visual-aut
 import {
   createCapturePreviewDisplayModeV1
 } from "../../src/ui/capture-preview-display-mode-v1.js";
-import {mountArenaDioramaV1} from "../../src/adapters/renderer/dom-arena-diorama-v1.js?v=diorama-20261226";
-import {arenaDioramaForAssetV1} from "../../src/assets/arena-dioramas-v1.js?v=diorama-20261226";
+import {mountArenaDioramaV1} from "../../src/adapters/renderer/dom-arena-diorama-v1.js?v=diorama-feuilles-20261226";
+import {arenaDioramaForAssetV1} from "../../src/assets/arena-dioramas-v1.js?v=diorama-feuilles-20261226";
 const PROFILE_URLS = Object.freeze([
   new URL("../../data/profiles/biped.profile.json", import.meta.url),
   new URL("../../data/profiles/quadruped.profile.json", import.meta.url),
