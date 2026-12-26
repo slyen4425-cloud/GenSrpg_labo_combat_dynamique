@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Essai : combat en 3D dans la forêt</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#1d2a1c;font:14px/1.3 system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{display:block}
+.boite{position:fixed;background:#08121acc;border:1px solid #ffffff2a;border-radius:12px;padding:8px 10px}
+#moi{left:8px;top:8px;width:min(42vw,230px)}#lui{right:8px;top:8px;width:min(42vw,230px)}
+.pv{height:8px;background:#0008;border-radius:4px;overflow:hidden;margin:4px 0}.pv i{display:block;height:100%;background:#6fd36a;width:100%}
+#lui .pv i{background:#ef6a55}
+#bas{left:50%;transform:translateX(-50%);bottom:8px;width:min(96vw,520px);padding:8px}
+#nrj{display:flex;gap:3px;margin-bottom:6px}#nrj b{flex:1;height:9px;border-radius:3px;background:#ffffff1f}#nrj b.on{background:#4cc6ff}
+#actions{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+button{font:inherit;font-weight:600;color:#fff;background:#1d3446;border:1px solid #ffffff33;border-radius:10px;padding:8px 2px;cursor:pointer;touch-action:manipulation}
+button small{display:block;font-weight:400;opacity:.75;font-size:11px}button:disabled{opacity:.4}
+#tourne{position:fixed;right:8px;bottom:128px;display:flex;gap:6px}#tourne button{width:42px;height:42px;font-size:18px}
+#msg{position:fixed;left:0;right:0;top:88px;text-align:center;font-weight:700;text-shadow:0 1px 4px #000,0 0 8px #000;pointer-events:none;padding:0 12px}
+#vue{font-size:12px}
+#fin,#charge{position:fixed;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;background:#08121ae0;text-align:center;padding:16px}
+#fin h2{margin:0;font-size:28px}[hidden]{display:none!important}
+#aide{max-width:420px}#aide p{margin:6px 0}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head><body>
+<div class="boite" id="moi"><b>Ton loup</b><div class="pv"><i></i></div><span></span></div>
+<div class="boite" id="lui"><b>Loup adverse</b><div class="pv"><i></i></div><span id="vue"></span></div>
+<div id="msg"></div>
+<div id="tourne"><button id="g" aria-label="Tourner à gauche">⟲</button><button id="d" aria-label="Tourner à droite">⟳</button></div>
+<div class="boite" id="bas"><div id="nrj"></div><div id="actions">
+<button data-a="griffe">Griffe<small>au contact · 2</small></button>
+<button data-a="boule">Boule de feu<small>à distance · 3</small></button>
+<button data-a="bond">Bond<small>saute dessus · 4</small></button>
+<button data-a="esquive">Esquive<small id="esq">2 charges</small></button></div></div>
+<div id="charge">Chargement de l'arène…</div>
+<div id="fin" hidden><div id="aide"></div><button id="go" style="padding:12px 28px;font-size:17px">Commencer</button></div>
+<script type="module">
+const $=id=>document.getElementById(id);
+let THREE,SAPIN,ROC,PLANTE,SPR;
+try{THREE=await import('three');[SAPIN,ROC,PLANTE]=await Promise.all(['./sapin/lot14.js','./roc/lot19.js','./plantes/lot12.js'].map(u=>import(u)));SPR=(await import('./sprites.js')).default}
+catch(e){$('charge').textContent="La 3D n'a pas pu se charger. Recharge la page.";throw e}
+const R=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+R.setPixelRatio(Math.min(devicePixelRatio,1.6));R.setSize(innerWidth,innerHeight);document.body.prepend(R.domElement);
+const BRUME=0xa9cfd8,scene=new THREE.Scene();scene.background=new THREE.Color(BRUME);scene.fog=new THREE.Fog(BRUME,26,52);
+const cam=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.3,120);
+scene.add(new THREE.HemisphereLight(0xdfefff,0x50603a,1.25));
+const soleil=new THREE.DirectionalLight(0xfff1d6,2.4);soleil.position.set(-6,13,8);scene.add(soleil);
+const L=new THREE.TextureLoader(),image=async u=>{const t=await L.loadAsync(u);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t};
+const jeu=async(liste)=>Object.fromEntries(await Promise.all(liste.map(async([k,u])=>[k,await image(u)])));
+let graine=7;const hasard=()=>(graine=(graine*16807)%2147483647)/2147483647;
+const RAYON=10.5,lots={},secteurs={};
+let obstacles=[];
+
+async function monde(){
+  const [sa,ro,pl,terre,fond]=await Promise.all([
+    jeu(SAPIN.LOT.sapin.tex.map(n=>['sapin_'+n,'sapin/tex/sapin_'+n+'.webp'])),
+    jeu(['rocher_01','rocher_02','rocher_03','rocher_05','rocher_06'].flatMap(k=>ROC.LOT[k].tex.map(n=>[k+'_'+n,'roc/tex/'+k+'_'+n+'.webp']))),
+    jeu(['bush_green','bush_blossom','grass_tuft','grass_tall','flower_daisy','ground_leaves','flower_mixed'].flatMap(k=>[k,k+'_b'].map(n=>[n,'plantes/tex/'+n+'.webp']))),
+    image('sol/terre.webp'),image('sol/fond.webp')]);
+  sol(terre.image);
+  /* le lointain : le haut de ta peinture, derrière les arbres */
+  fond.wrapS=THREE.MirroredRepeatWrapping;fond.repeat.set(4,1);
+  const mur=new THREE.Mesh(new THREE.CylinderGeometry(33,33,13,64,1,true),new THREE.MeshBasicMaterial({map:fond,side:THREE.BackSide,fog:false}));
+  mur.position.y=4.6;scene.add(mur);
+  const secteur=a=>((Math.round(a/(Math.PI/4))%8)+8)%8;
+  const poser=(modele,x,z,taille,angle,axe='y',lot='fixe')=>{const o=new THREE.Group();o.add(modele);
+    const b=new THREE.Box3().setFromObject(modele),s=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3());
+    const e=taille/(axe==='y'?s.y:Math.max(s.x,s.z));modele.scale.setScalar(e);modele.position.set(-c.x*e,-b.min.y*e-.03,-c.z*e);
+    o.position.set(x,0,z);o.rotation.y=angle;(lots[lot]||=[]).push(o);return o};
+  const sapin=SAPIN.buildLot(THREE,'sapin',n=>sa[n]);
+  for(let i=0;i<26;i++){const a=i/26*Math.PI*2+hasard()*.12,d=RAYON+2.4+hasard()*2.4;
+    poser(sapin.clone(),Math.cos(a)*d,Math.sin(a)*d,4+hasard()*2.6,hasard()*6.3,'y',secteur(a))}
+  /* les rochers de l'arène : ils arrêtent les corps et les boules de feu */
+  for(const [k,x,z,large] of [['rocher_01',0,-.2,3.3],['rocher_02',-4.6,3.1,2.7],['rocher_03',4.7,-3.3,2.7],['rocher_05',-4,-4.6,2.4],['rocher_06',4.2,4.4,2.4]]){
+    const m=ROC.buildLot(THREE,k,n=>ro[n]);poser(m,x,z,large,hasard()*.8-.4,'x');obstacles.push({x,z,r:large*.42})}
+  for(let i=0;i<7;i++){const a=i/7*Math.PI*2+.2,k=['rocher_01','rocher_02','rocher_05','rocher_06'][i%4],d=RAYON+.7+hasard()*.7;
+    poser(ROC.buildLot(THREE,k,n=>ro[n]),Math.cos(a)*d,Math.sin(a)*d,1.2+hasard()*.8,hasard()*6.3,'x',secteur(a))}
+  const plantes={};const plante=k=>{return (plantes[k]||=PLANTE.buildLot(THREE,k,n=>pl[n])).clone()};
+  const noms=['grass_tuft','grass_tall','grass_tuft','flower_daisy','ground_leaves','grass_tuft','bush_green','flower_mixed','bush_blossom'];
+  for(let i=0;i<64;i++){const a=hasard()*Math.PI*2,bord=i<44,d=bord?RAYON-.6+hasard()*2.6:3+hasard()*5.5,k=bord?noms[i%noms.length]:['grass_tuft','flower_daisy'][i%2];
+    const x=Math.cos(a)*d,z=Math.sin(a)*d;if(!bord&&obstacles.some(o=>Math.hypot(x-o.x,z-o.z)<o.r+.4))continue;
+    poser(plante(k),x,z,bord?1+hasard()*.9:.45+hasard()*.25,hasard()*6.3,'x',bord?secteur(a):'fixe')}
+  for(const [nom,liste] of Object.entries(lots)){const g=fondre(liste);scene.add(g);if(nom!=='fixe')secteurs[nom]=g}
+}
+/* un seul dessin par matière : chaque lot d'objets immobiles est fondu en quelques grandes formes */
+function fondre(liste){
+  const sortie=new THREE.Group(),formes=new Map(),bouquets=new Map(),defaut=THREE.Material.prototype.onBeforeCompile,v=new THREE.Vector3(),e=new THREE.Vector3();
+  for(const objet of liste){objet.updateMatrixWorld(true);objet.traverse(o=>{
+    if(o.isSprite){const m=o.material,map=m.map;map.updateMatrix();const cle=[map.source.uuid,m.color.getHexString(),m.alphaTest,m.blending,m.opacity].join();
+      let b=bouquets.get(cle);if(!b)bouquets.set(cle,b={m,map,pos:[],uv:[],coin:[]});
+      v.setFromMatrixPosition(o.matrixWorld);e.setFromMatrixScale(o.matrixWorld);const c=Math.cos(m.rotation),n=Math.sin(m.rotation);
+      for(const [x,y] of [[0,0],[1,0],[1,1],[0,0],[1,1],[0,1]]){const px=(x-o.center.x)*e.x,py=(y-o.center.y)*e.y,uv=new THREE.Vector2(x,y).applyMatrix3(map.matrix);
+        b.pos.push(v.x,v.y,v.z);b.uv.push(uv.x,uv.y);b.coin.push(c*px-n*py,n*px+c*py)}}
+    else if(o.isMesh){const m=o.material;
+      if(o.isInstancedMesh||Array.isArray(m)||m.isShaderMaterial||m.onBeforeCompile!==defaut){const k=o.clone(false);o.matrixWorld.decompose(k.position,k.quaternion,k.scale);sortie.add(k);return}
+      const g=(o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone()).applyMatrix4(o.matrixWorld),cle=m.uuid+Object.keys(g.attributes).sort().join()+o.renderOrder;
+      let f=formes.get(cle);if(!f)formes.set(cle,f={m,ordre:o.renderOrder,l:[]});f.l.push(g)}})}
+  for(const f of formes.values()){const g=new THREE.BufferGeometry();
+    for(const nom in f.l[0].attributes){const t=f.l.reduce((a,x)=>a+x.attributes[nom].array.length,0),a=new f.l[0].attributes[nom].array.constructor(t);let i=0;for(const x of f.l){a.set(x.attributes[nom].array,i);i+=x.attributes[nom].array.length}
+      g.setAttribute(nom,new THREE.BufferAttribute(a,f.l[0].attributes[nom].itemSize,f.l[0].attributes[nom].normalized))}
+    const k=new THREE.Mesh(g,f.m);k.renderOrder=f.ordre;sortie.add(k)}
+  for(const b of bouquets.values()){const g=new THREE.BufferGeometry();
+    g.setAttribute('position',new THREE.Float32BufferAttribute(b.pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(b.uv,2));g.setAttribute('coin',new THREE.Float32BufferAttribute(b.coin,2));
+    const map=b.map.clone();map.repeat.set(1,1);map.offset.set(0,0);map.rotation=0;map.needsUpdate=true;
+    const m=new THREE.MeshBasicMaterial({map,color:b.m.color,alphaTest:Math.max(.35,b.m.alphaTest),transparent:b.m.opacity<1,opacity:b.m.opacity,side:THREE.DoubleSide});
+    m.onBeforeCompile=sh=>{sh.vertexShader='attribute vec2 coin;\n'+sh.vertexShader.replace('#include <project_vertex>','vec4 mvPosition=modelViewMatrix*vec4(transformed,1.);mvPosition.xy+=coin;gl_Position=projectionMatrix*mvPosition;')};
+    const k=new THREE.Mesh(g,m);k.frustumCulled=false;sortie.add(k)}
+  return sortie;
+}
+function sol(terre){
+  const S=1536,T=36,c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d'),u=S/T;
+  g.fillStyle='#5d7a2a';g.fillRect(0,0,S,S);
+  const tache=(x,y,r,col,a)=>{const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,col+a);gr.addColorStop(1,col+'00');g.fillStyle=gr;g.fillRect(x-r,y-r,2*r,2*r)};
+  for(let i=0;i<1400;i++)tache(hasard()*S,hasard()*S,12+hasard()*60,['#38521c','#7f9a33','#a3b145','#4a6424'][i%4],'99');
+  for(let i=0;i<26000;i++){const x=hasard()*S,y=hasard()*S;g.strokeStyle=['#8fa83a','#46611f','#b7c254','#6b8a2c'][i%4];g.lineWidth=1.6;g.beginPath();g.moveTo(x,y);g.lineTo(x+(hasard()-.5)*8,y-3-hasard()*7);g.stroke()}
+  /* la clairière de terre : un morceau de ta peinture, répété, aux bords irréguliers */
+  const d=document.createElement('canvas');d.width=d.height=S;const h=d.getContext('2d');
+  const m=document.createElement('canvas');m.width=m.height=Math.round(u*4.2);m.getContext('2d').drawImage(terre,0,0,m.width,m.height);
+  h.fillStyle=h.createPattern(m,'repeat');h.fillRect(0,0,S,S);
+  const k=document.createElement('canvas');k.width=k.height=S;const q=k.getContext('2d');
+  const rond=(x,y,r)=>{const gr=q.createRadialGradient(x,y,r*.35,x,y,r);gr.addColorStop(0,'#000');gr.addColorStop(1,'#0000');q.fillStyle=gr;q.fillRect(x-r,y-r,2*r,2*r)};
+  rond(S/2,S/2,u*8.6);for(let i=0;i<150;i++){const a=hasard()*6.3,r=(5+hasard()*3.4)*u;rond(S/2+Math.cos(a)*r,S/2+Math.sin(a)*r,u*(.4+hasard()*1.3))}
+  h.globalCompositeOperation='destination-in';h.drawImage(k,0,0);g.drawImage(d,0,0);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;
+  const p=new THREE.Mesh(new THREE.CircleGeometry(T/2*1.9,64).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:t}));
+  const uv=p.geometry.attributes.uv,pos=p.geometry.attributes.position;for(let i=0;i<uv.count;i++)uv.setXY(i,pos.getX(i)/T+.5,.5-pos.getZ(i)/T);
+  t.wrapS=t.wrapT=THREE.MirroredRepeatWrapping;scene.add(p);
+}
+
+/* ---------- les deux loups ---------- */
+const feuilles={};
+const rondOmbre=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),r=g.createRadialGradient(32,32,2,32,32,31);r.addColorStop(0,'#000a');r.addColorStop(1,'#0000');g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+const anneau=(r0,r1,couleur,opacite)=>{const m=new THREE.Mesh(new THREE.RingGeometry(r0,r1,64).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:couleur,transparent:true,opacity:opacite,depthWrite:false}));m.position.y=.04;scene.add(m);return m};
+function loup(couleur){
+  const corps=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({transparent:true,alphaTest:.25,side:THREE.DoubleSide}));
+  const ombre=new THREE.Mesh(new THREE.PlaneGeometry(1.7,1.1).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:rondOmbre,transparent:true,depthWrite:false}));
+  const textures={};for(const k in feuilles){textures[k]=feuilles[k].clone();textures[k].needsUpdate=true}
+  scene.add(corps,ombre);return{corps,ombre,cercle:anneau(.62,.72,couleur,.85),textures,couleur}
+}
+const EPAIS=.55;
+const libre=(p)=>{for(const o of obstacles){const dx=p.x-o.x,dz=p.z-o.z,d=Math.hypot(dx,dz),min=o.r+EPAIS;if(d<min){p.x=o.x+dx/(d||1)*min;p.z=o.z+dz/(d||1)*min}}
+  const d=Math.hypot(p.x,p.z);if(d>RAYON){p.x*=RAYON/d;p.z*=RAYON/d}return p};
+/* un rocher coupe-t-il la ligne entre a et b ? */
+function cache(a,b){for(const o of obstacles){const dx=b.x-a.x,dz=b.z-a.z,l=dx*dx+dz*dz||1,t=Math.max(0,Math.min(1,((o.x-a.x)*dx+(o.z-a.z)*dz)/l));if(Math.hypot(a.x+dx*t-o.x,a.z+dz*t-o.z)<o.r)return true}return false}
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
+
+let A,B,tirs=[],effets=[],etat='attente',temps=0,message='',finMessage=0;
+const combattant=(vue,x,z,ia)=>({...vue,x,z,ia,pv:120,nrj:4,cap:{x:x<0?.7:-.7,z:x<0?-.7:.7},but:null,action:null,tAction:0,recharge:0,esquives:2,tEsquive:0,glisse:0,glisseDir:null,touche:0,pense:0,cote:1});
+let vueA,vueB;
+function dire(t,duree=1.3){message=t;finMessage=temps+duree;$('msg').textContent=t}
+function nouveau(){
+  for(const t of tirs)scene.remove(t.m);for(const e of effets)scene.remove(e.m);tirs=[];effets=[];
+  A=combattant(vueA,-3.2,6,false);B=combattant(vueB,3.2,-6,true);temps=0;etat='combat';dire('Cache-toi derrière les rochers, attaque de dos.',3.5);
+}
+const vers=(f,c)=>{const dx=c.x-f.x,dz=c.z-f.z,d=Math.hypot(dx,dz)||1;f.cap={x:dx/d,z:dz/d}};
+function frapper(f,c,degats,nom){
+  if(etat!=='combat')return;
+  if(c.glisse>0){dire('Esquivé !');return}
+  /* de dos : l'attaque vient de derrière la direction où regarde la cible */
+  const dx=f.x-c.x,dz=f.z-c.z,d=Math.hypot(dx,dz)||1,dos=(dx*c.cap.x+dz*c.cap.z)/d<-.35;
+  const n=Math.round(degats*(dos?1.5:1));c.pv=Math.max(0,c.pv-n);c.touche=.25;
+  dire((c.ia?'':'Aïe ! ')+nom+' : −'+n+(dos?' (de dos !)':''));
+  if(!c.pv){etat='fini';setTimeout(()=>{$('aide').innerHTML='<h2>'+(c.ia?'Victoire !':'Défaite')+'</h2>';$('go').textContent='Rejouer';$('fin').hidden=false},900)}
+}
+function eclat(x,y,z,couleur,taille){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(1,1),new THREE.MeshBasicMaterial({color:couleur,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));m.position.set(x,y,z);scene.add(m);effets.push({m,t:0,taille})}
+const COUTS={griffe:2,boule:3,bond:4};
+function agir(f,c,a){
+  if(etat!=='combat'||f.action||f.recharge>0)return false;
+  if(a==='esquive'){if(!f.esquives)return false;f.esquives--;const dir=f.but?{x:f.but.x-f.x,z:f.but.z-f.z}:{x:-(c.z-f.z)*f.cote,z:(c.x-f.x)*f.cote},n=Math.hypot(dir.x,dir.z)||1;f.glisse=.28;f.glisseDir={x:dir.x/n,z:dir.z/n};return true}
+  const d=dist(f,c);
+  if(f.nrj<COUTS[a]){if(!f.ia)dire("Pas assez d'énergie");return false}
+  if(a==='griffe'&&d>2.1){if(!f.ia){f.but={suivre:true};f.voulu='griffe';dire('Trop loin : il s’approche')}return false}
+  if(a==='bond'&&(d>5.5||cache(f,c))){if(!f.ia)dire(d>5.5?'Trop loin pour bondir':'Un rocher gêne le bond');return false}
+  if(a==='boule'&&d>11){if(!f.ia)dire('Trop loin');return false}
+  f.nrj-=COUTS[a];f.action=a;f.tAction=0;f.fait=false;f.but=null;f.voulu=null;vers(f,c);f.depart={x:f.x,z:f.z};
+  return true;
+}
+function jouer(f,c,dt){
+  f.nrj=Math.min(10,f.nrj+dt*(f.ia?.85:1));f.recharge=Math.max(0,f.recharge-dt);f.touche=Math.max(0,f.touche-dt);
+  if(f.esquives<2){f.tEsquive+=dt;if(f.tEsquive>6){f.esquives++;f.tEsquive=0}}
+  f.court=false;
+  if(f.glisse>0){f.glisse-=dt;f.x+=f.glisseDir.x*11*dt;f.z+=f.glisseDir.z*11*dt;libre(f);return}
+  if(f.action){
+    f.tAction+=dt;const a=f.action;
+    if(a==='griffe'){if(!f.fait&&f.tAction>.34){f.fait=true;if(dist(f,c)<2.5){frapper(f,c,16,'Griffe');eclat(c.x,.8,c.z,0xffe2a0,.8)}else dire('Dans le vide')}if(f.tAction>.62){f.action=null;f.recharge=.25}}
+    else if(a==='boule'){if(!f.fait&&f.tAction>.42){f.fait=true;const m=new THREE.Mesh(new THREE.IcosahedronGeometry(.24,1),new THREE.MeshBasicMaterial({color:0xffb23a}));
+        const halo=new THREE.Mesh(new THREE.IcosahedronGeometry(.42,1),new THREE.MeshBasicMaterial({color:0xff5a12,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false}));m.add(halo);
+        m.position.set(f.x+f.cap.x*.8,.8,f.z+f.cap.z*.8);scene.add(m);tirs.push({m,de:f,sur:c,dx:f.cap.x,dz:f.cap.z,vie:1.5,trace:0})}
+      if(f.tAction>.75){f.action=null;f.recharge=.35}}
+    else if(a==='bond'){const t=Math.min(1,f.tAction/.5),but={x:c.x-f.cap.x*1.2,z:c.z-f.cap.z*1.2};f.x=f.depart.x+(but.x-f.depart.x)*t;f.z=f.depart.z+(but.z-f.depart.z)*t;f.haut=Math.sin(t*Math.PI)*1.4;
+      if(t>=1){f.haut=0;if(dist(f,c)<2)frapper(f,c,20,'Bond');eclat(c.x,.6,c.z,0xffa040,1.1);libre(f);f.action=null;f.recharge=.5}}
+    return;
+  }
+  if(f.but){
+    const b=f.but.suivre?c:f.but,dx=b.x-f.x,dz=b.z-f.z,d=Math.hypot(dx,dz);
+    if(f.but.suivre&&d<1.9){f.but=null;if(f.voulu)agir(f,c,f.voulu);return}
+    if(d<.12){f.but=null;return}
+    let ux=dx/d,uz=dz/d;
+    /* contourner un rocher sur le chemin */
+    for(const o of obstacles){const ox=o.x-f.x,oz=o.z-f.z,av=ox*ux+oz*uz,cote=ox*uz-oz*ux,marge=o.r+EPAIS+.15;
+      if(av>0&&av<Math.min(d,marge+1)&&Math.abs(cote)<marge){const s=cote>0?-1:1,px=ux+uz*s*1.4,pz=uz-ux*s*1.4,n=Math.hypot(px,pz);ux=px/n;uz=pz/n;break}}
+    const pas=Math.min(d,(f.ia?3.3:3.8)*dt);f.x+=ux*pas;f.z+=uz*pas;f.cap={x:ux,z:uz};f.court=true;libre(f);
+  }else vers(f,c);
+}
+function penser(f,c,dt){
+  f.pense-=dt;
+  if(tirs.some(t=>t.sur===f&&dist({x:t.m.position.x,z:t.m.position.z},f)<2.4)&&f.esquives&&hasard()<dt*3){f.cote=hasard()<.5?1:-1;f.but=null;agir(f,c,'esquive')}
+  if(f.pense>0||f.action)return;f.pense=.35+hasard()*.3;
+  const d=dist(f,c),vu=!cache(f,c);
+  if(d<2.2&&f.nrj>=2){agir(f,c,'griffe');return}
+  if(vu&&d<5&&f.nrj>=6&&hasard()<.45){agir(f,c,'bond');return}
+  if(vu&&d>2.5&&d<10&&f.nrj>=3&&hasard()<.7){agir(f,c,'boule');return}
+  if(f.nrj<3){ /* à court d'énergie : se mettre à l'abri d'un rocher */
+    let meilleur=null;for(const o of obstacles){const dx=o.x-c.x,dz=o.z-c.z,n=Math.hypot(dx,dz)||1,p={x:o.x+dx/n*(o.r+.9),z:o.z+dz/n*(o.r+.9)};if(Math.hypot(p.x,p.z)<RAYON&&(!meilleur||dist(f,p)<dist(f,meilleur)))meilleur=p}
+    if(meilleur){f.but=meilleur;return}}
+  const a=Math.atan2(f.z-c.z,f.x-c.x)+(hasard()<.5?-.7:.7),r=vu?5+hasard()*2:2.5;
+  f.but=libre({x:c.x+Math.cos(a)*r,z:c.z+Math.sin(a)*r});
+}
+function avancer(dt){
+  if(etat!=='combat')return;temps+=dt;if(temps>finMessage)$('msg').textContent='';
+  penser(B,A,dt);jouer(A,B,dt);jouer(B,A,dt);
+  const dx=B.x-A.x,dz=B.z-A.z,d=Math.hypot(dx,dz);if(d<1.1&&!A.haut&&!B.haut){const k=(1.1-d)/2/(d||1);A.x-=dx*k;A.z-=dz*k;B.x+=dx*k;B.z+=dz*k;libre(A);libre(B)}
+  tirs=tirs.filter(t=>{const p=t.m.position;p.x+=t.dx*9*dt;p.z+=t.dz*9*dt;t.vie-=dt;t.trace+=dt;if(t.trace>.05){t.trace=0;eclat(p.x,p.y,p.z,0xff7a1a,.28)}
+    let stop=t.vie<0||Math.hypot(p.x,p.z)>RAYON+1;
+    if(obstacles.some(o=>Math.hypot(p.x-o.x,p.z-o.z)<o.r)){stop=true;eclat(p.x,p.y,p.z,0xffc060,.9);dire(t.de.ia?'Le rocher t’a protégé !':'Le rocher arrête ta boule de feu')}
+    else if(Math.hypot(p.x-t.sur.x,p.z-t.sur.z)<.75&&!t.sur.haut&&!(t.sur.glisse>0)){stop=true;frapper(t.de,t.sur,18,'Boule de feu');eclat(p.x,p.y,p.z,0xff8020,1.2)}
+    if(stop)scene.remove(t.m);return!stop});
+  effets=effets.filter(e=>{e.t+=dt;const k=e.t/.35;e.m.scale.setScalar(e.taille*(.3+k*.9));e.m.material.opacity=Math.max(0,.9*(1-k));if(k>=1){scene.remove(e.m);e.m.geometry.dispose();e.m.material.dispose()}return k<1});
+}
+
+/* ---------- affichage ---------- */
+let tour=0,tourVoulu=0,zoom=1;const visee=new THREE.Vector3(),centre=new THREE.Vector3();
+const portee=anneau(1.95,2.05,0xffffff,.3),portee2=anneau(5.42,5.5,0xffb060,.22),marque=anneau(.16,.28,0xffffff,.9);
+const ligne=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]),new THREE.LineDashedMaterial({color:0xffffff,dashSize:.3,gapSize:.25,transparent:true,opacity:.8}));scene.add(ligne);
+function montrer(f,horloge){
+  const rx=Math.cos(tour),rz=-Math.sin(tour),ex=Math.sin(tour),ez=Math.cos(tour); /* droite de l'écran, vers la caméra */
+  const droite=f.cap.x*rx+f.cap.z*rz,face=f.cap.x*ex+f.cap.z*ez>(f.face?-.12:.12);f.face=face;
+  const attaque=f.action==='griffe'||f.action==='bond'||f.action==='boule';
+  const cle=(attaque?'atk_':f.court?'run_':'idle_')+(face?'face':'dos'),s=SPR[cle],t=f.textures[cle];
+  const duree=f.action==='griffe'?.62:f.action==='boule'?.75:.5;
+  const image=s.n===1?0:attaque?Math.min(s.n-1,Math.floor(f.tAction/duree*s.n)):Math.floor(horloge*14)%s.n;
+  const miroir=face?droite>.05:droite<-.05; /* « face » regarde à gauche, « dos » à droite */
+  t.repeat.set((miroir?-1:1)/s.n,1);t.offset.set((image+(miroir?1:0))/s.n,0);
+  if(f.corps.material.map!==t){f.corps.material.map=t;f.corps.material.needsUpdate=true}
+  const u=1.55/(cle==='atk_face'?215:cle==='atk_dos'?200:s.h),w=s.w*u,h=s.H*u,souffle=cle.startsWith('idle')?1+Math.sin(horloge*3+f.couleur)*.015:1;
+  f.corps.scale.set(w,h*souffle,1);
+  const decal=(miroir?-1:1)*(s.w/2-s.cx)*u,haut=(f.haut||0)+(s.foot-s.H/2)*u*souffle;
+  f.corps.position.set(f.x+rx*decal,haut,f.z+rz*decal);f.corps.rotation.y=tour;
+  f.corps.material.color.setHex(f.touche>0?0xff8a70:0xffffff);f.corps.material.opacity=f.glisse>0?.45:1;
+  f.ombre.position.set(f.x,.03,f.z);f.cercle.position.set(f.x,.045,f.z);
+}
+function dessiner(horloge){
+  montrer(A,horloge);montrer(B,horloge);
+  portee.position.set(A.x,.05,A.z);portee2.position.set(A.x,.05,A.z);
+  const b=A.but&&!A.but.suivre?A.but:null;marque.visible=!!b;if(b)marque.position.set(b.x,.06,b.z);
+  const gene=cache(A,B);ligne.material.color.setHex(gene?0xff5040:0xb8ff9a);
+  ligne.geometry.setFromPoints([new THREE.Vector3(A.x,.12,A.z),new THREE.Vector3(B.x,.12,B.z)]);ligne.computeLineDistances();
+  const d=dist(A,B);$('vue').textContent=(gene?'Caché par un rocher':'En vue')+' · '+d.toFixed(1).replace('.',',')+' m';
+  tour+=(tourVoulu-tour)*.12;
+  for(const [n,g] of Object.entries(secteurs)){const a=n*Math.PI/4;g.visible=Math.cos(a)*Math.sin(tour)+Math.sin(a)*Math.cos(tour)<.6}
+  centre.set((A.x*1.2+B.x*.8)/2,.4,(A.z*1.2+B.z*.8)/2);visee.lerp(centre,.09);
+  const etroit=Math.max(1,1.15/cam.aspect),r=(8.2+d*.55)*Math.pow(etroit,.72)*zoom,pente=.5;
+  cam.position.set(visee.x+Math.sin(tour)*r*Math.cos(pente),visee.y+r*Math.sin(pente),visee.z+Math.cos(tour)*r*Math.cos(pente));cam.lookAt(visee);scene.fog.near=r+9;scene.fog.far=r+40;
+  $('moi').querySelector('i').style.width=A.pv/1.2+'%';$('moi').querySelector('span').textContent=A.pv+' / 120 PV';
+  $('lui').querySelector('i').style.width=B.pv/1.2+'%';
+  [...$('nrj').children].forEach((e,i)=>e.classList.toggle('on',i<Math.floor(A.nrj)));
+  for(const x of document.querySelectorAll('#actions button')){const a=x.dataset.a;x.disabled=a==='esquive'?!A.esquives:A.nrj<COUTS[a]}
+  $('esq').textContent=A.esquives+' charge'+(A.esquives>1?'s':'');
+  R.render(scene,cam);
+}
+
+/* ---------- commandes ---------- */
+for(let i=0;i<10;i++)$('nrj').append(document.createElement('b'));
+for(const b of document.querySelectorAll('#actions button'))b.addEventListener('pointerdown',e=>{e.preventDefault();agir(A,B,b.dataset.a)});
+$('g').onclick=()=>tourVoulu-=Math.PI/8;$('d').onclick=()=>tourVoulu+=Math.PI/8;
+const rayon=new THREE.Raycaster(),plan=new THREE.Plane(new THREE.Vector3(0,1,0),0),p=new THREE.Vector3();
+const doigts=new Map();let glisse=0,ecart=0;
+function allerA(x,y){if(etat!=='combat')return;rayon.setFromCamera({x:x/innerWidth*2-1,y:1-y/innerHeight*2},cam);if(!rayon.ray.intersectPlane(plan,p))return;
+  if(Math.hypot(p.x-B.x,p.z-B.z)<1){A.but={suivre:true};A.voulu='griffe';return}A.but=libre({x:p.x,z:p.z});A.voulu=null}
+R.domElement.addEventListener('pointerdown',e=>{doigts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(doigts.size===1)glisse=0;if(doigts.size===2){const [a,b]=[...doigts.values()];ecart=Math.hypot(a.x-b.x,a.y-b.y);glisse=99}});
+addEventListener('pointermove',e=>{const d=doigts.get(e.pointerId);if(!d)return;const dx=e.clientX-d.x;glisse+=Math.hypot(dx,e.clientY-d.y);d.x=e.clientX;d.y=e.clientY;
+  if(doigts.size===1&&glisse>12)tourVoulu-=dx*.008;
+  if(doigts.size===2){const [a,b]=[...doigts.values()],n=Math.hypot(a.x-b.x,a.y-b.y);if(ecart&&n)zoom=Math.min(1.6,Math.max(.6,zoom*ecart/n));ecart=n}});
+const fin=e=>{const d=doigts.get(e.pointerId);if(d&&doigts.size===1&&glisse<=12&&e.type==='pointerup')allerA(e.clientX,e.clientY);doigts.delete(e.pointerId)};
+addEventListener('pointerup',fin);addEventListener('pointercancel',fin);
+addEventListener('wheel',e=>{zoom=Math.min(1.6,Math.max(.6,zoom*(e.deltaY>0?1.08:.93)))},{passive:true});
+addEventListener('keydown',e=>{const a={1:'griffe',2:'boule',3:'bond',4:'esquive',' ':'esquive'}[e.key];if(a){e.preventDefault();agir(A,B,a)}});
+const taille=()=>{R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};addEventListener('resize',taille);
+
+try{
+  for(const [k,s] of Object.entries(SPR)){feuilles[k]=await image(s.file)}
+  await monde();
+}catch(e){$('charge').textContent="Une image n'a pas pu se charger. Recharge la page.";throw e}
+vueA=loup(0x5fc8ff);vueB=loup(0xff5a46);nouveau();etat='attente';
+$('aide').innerHTML='<h2>Combat en 3D</h2><p><b>Touche le sol</b> pour placer ton loup. Glisse pour tourner la vue.</p><p>Les <b>rochers</b> arrêtent les boules de feu. Une attaque <b>de dos</b> fait 50 % de dégâts en plus.</p><p>Les cercles autour de toi montrent la portée de la griffe et du bond.</p>';
+$('charge').hidden=true;$('fin').hidden=false;
+$('go').onclick=()=>{$('fin').hidden=true;nouveau()};
+let avant=0,arret=false;
+function boucle(ms){if(arret)return;const dt=Math.min(.05,(ms-avant)/1000||0);avant=ms;avancer(dt);dessiner(ms/1000);requestAnimationFrame(boucle)}
+requestAnimationFrame(boucle);
+window.duel={fige(){arret=true},avance(n){for(let i=0;i<n;i++)avancer(1/30);montrer(A,temps);montrer(B,temps)},pas(n){for(let i=0;i<n;i++)avancer(1/30);for(let i=0;i<40;i++)dessiner(temps)},agir:a=>agir(A,B,a),aller(x,z){A.but=libre({x,z})},tour(v){tour=tourVoulu=v},
+  get etat(){return{etat,A:[A.x,A.z,A.pv,A.nrj],B:[B.x,B.z,B.pv,B.nrj],msg:message,tris:R.info.render.triangles,appels:R.info.render.calls}}};
+</script></body></html>
