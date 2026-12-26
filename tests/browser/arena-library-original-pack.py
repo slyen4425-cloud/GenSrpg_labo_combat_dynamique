@@ -62,9 +62,14 @@ try:
               const option=demoPresentationAssets.arenaOptions().find(o=>'core:arena-'+o.id===entry.id);
               if(!option)throw Error('Missing option '+entry.id);
               const binding=demoPresentationAssets.presentationForArena(option.id).background;
-              if(!binding.url.startsWith(GLOBAL_VISUAL_LIBRARY.baseUrl+entry.file+'?v='))throw Error('Non-canonical path '+binding.url);
+              // Les temples v2 sont publiés sur le site des médias, aux mêmes chemins.
+              const temple=entry.id.startsWith('core:arena-champion-');
+              const expected=temple?'https://slyen4425-cloud.github.io/gensrpg-media/assets/library/'+entry.file+'?v=temples-v2'
+                :GLOBAL_VISUAL_LIBRARY.baseUrl+entry.file+'?v=';
+              if(!binding.url.startsWith(expected))throw Error('Non-canonical path '+binding.url);
               const image=new Image();
-              image.src=root+entry.file;
+              image.src=temple?binding.url:root+entry.file;
+              if(temple)image.crossOrigin='anonymous';
               await image.decode();
               return [entry.id,image.naturalWidth,image.naturalHeight];
             })));
